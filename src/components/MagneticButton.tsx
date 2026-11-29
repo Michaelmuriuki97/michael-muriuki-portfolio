@@ -40,13 +40,17 @@ export function MagneticButton({
     rawY.set(0);
   };
 
+  const hasDisplayClass = /\b(hidden|block|inline-block|inline-flex|flex|grid)\b/.test(
+    className,
+  );
+
   return (
     <motion.div
       ref={ref}
       style={reducedMotion ? undefined : { x, y }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`inline-block ${className}`}
+      className={`${hasDisplayClass ? '' : 'inline-block '}${className}`.trim()}
     >
       {children}
     </motion.div>

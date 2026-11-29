@@ -4,9 +4,14 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { BrandLogo } from './BrandLogo';
 import { MagneticButton } from './MagneticButton';
 
-export function Navbar() {
+interface NavbarProps {
+  onReturnHome?: () => void;
+}
+
+export function Navbar({ onReturnHome }: NavbarProps) {
   const { language, setLanguage, options } = useLanguage();
   const content = PORTFOLIO_CONTENT[language];
   const reducedMotion = usePrefersReducedMotion();
@@ -94,24 +99,31 @@ export function Navbar() {
         aria-hidden="true"
       />
 
-      <header className="fixed left-0 right-0 top-3 z-40 px-4 sm:px-6 lg:px-8">
+      <header className="fixed left-0 right-0 top-3 z-40 px-3 sm:px-6 lg:px-8">
         <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:gap-6 sm:px-6 ${
+          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 transition-all duration-300 sm:gap-4 sm:px-5 lg:gap-6 lg:px-6 ${
             scrolled
               ? 'spatial-glass-elevated spatial-glass-blur bg-[#0F0F15]/88 shadow-2xl'
               : 'spatial-glass spatial-glass-blur bg-[#0F0F15]/65'
           }`}
         >
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Custom SVG Brand Logo */}
           <a
-            href="#home"
+            href={onReturnHome ? '/' : '#home'}
             onClick={(e) => {
               e.preventDefault();
-              handleNavigate('home');
+              if (onReturnHome) {
+                setMobileOpen(false);
+                setLangMenuOpen(false);
+                onReturnHome();
+              } else {
+                handleNavigate('home');
+              }
             }}
-            className="font-display text-xs font-bold tracking-[0.12em] text-silver-luminous whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] rounded-md px-1 py-0.5 sm:text-sm sm:tracking-[0.18em]"
+            aria-label={CONTACT_INFO.brandName}
+            className="min-w-0 shrink rounded-md px-0.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
           >
-            {CONTACT_INFO.brandName}
+            <BrandLogo variant="lockup" size="sm" />
           </a>
 
           {/* Zone 2: Single-Line Navigation Links */}
@@ -149,7 +161,7 @@ export function Navbar() {
           </nav>
 
           {/* Zone 3: Persistent Language Selector + Primary Magnetic CTA */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <div ref={langDropdownRef} className="relative">
               <button
                 type="button"
@@ -158,7 +170,7 @@ export function Navbar() {
                 aria-expanded={langMenuOpen}
                 aria-controls="navbar-language-menu"
                 aria-label={`Select language: ${activeLanguageOption.nativeName}`}
-                className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 sm:min-h-[40px] sm:gap-2 sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
                   langMenuOpen
                     ? 'border-[#8063B5]/70 bg-[#4A071F]/80 text-white shadow-lg shadow-[#4A071F]/35'
                     : 'border-white/16 bg-white/[0.05] text-white hover:border-white/30 hover:bg-white/[0.09]'
@@ -232,7 +244,7 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
-            <MagneticButton className="hidden sm:inline-block">
+            <MagneticButton className="hidden md:inline-block">
               <button
                 type="button"
                 onClick={() => handleNavigate('contact')}
@@ -252,7 +264,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-[#D9D9E0] transition-colors hover:bg-white/[0.1] hover:text-white lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-[#D9D9E0] transition-colors hover:bg-white/[0.1] hover:text-white sm:h-11 sm:w-11 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />

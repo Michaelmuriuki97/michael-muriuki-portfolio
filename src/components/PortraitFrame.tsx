@@ -30,32 +30,24 @@ export function PortraitFrame({ compact = true }: PortraitFrameProps) {
           className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
         />
 
-        <div
-          className={`relative w-full overflow-hidden rounded-[1.2rem] border border-white/15 bg-[#101016] shadow-inner ${
-            compact ? 'aspect-[4/4.6]' : 'aspect-[3/3.8]'
-          }`}
-        >
+        <div className="relative aspect-[896/1195] w-full overflow-hidden rounded-[1.2rem] border border-white/15 bg-[#101016] shadow-inner">
           {!imageError ? (
             <>
               <img
                 src={CONTACT_INFO.portraitSrc}
                 alt="Michael Muriuki in pharmaceutical laboratory coat"
-                width={3024}
-                height={4032}
+                width={896}
+                height={1195}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setImageError(true)}
-                className="h-full w-full object-cover object-[50%_13%] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                className="h-full w-full object-cover object-center"
               />
               {/* Subtle internal glass edge rim without blocking the portrait */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 rounded-[1.2rem] ring-1 ring-inset ring-white/15"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#09090D]/50 to-transparent"
               />
             </>
           ) : (

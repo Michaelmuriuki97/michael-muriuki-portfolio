@@ -549,6 +549,7 @@ interface SpatialSceneProps {
   selectedHubId?: string | null;
   focusKenyaSignal?: number;
   onSelectHub?: (hub: OpportunityHub) => void;
+  containerClassName?: string;
 }
 
 // Pre-allocated math helpers outside render loop (zero GC)
@@ -562,6 +563,7 @@ export function SpatialScene({
   selectedHubId = null,
   focusKenyaSignal = 0,
   onSelectHub,
+  containerClassName = 'relative h-full w-full min-h-[268px] sm:min-h-[345px] lg:min-h-[380px]',
 }: SpatialSceneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -1186,7 +1188,7 @@ export function SpatialScene({
   return (
     <div
       ref={containerRef}
-      className="relative h-full w-full min-h-[268px] sm:min-h-[345px] lg:min-h-[380px]"
+      className={containerClassName}
       aria-label="Interactive 3D rotating globe showing countries with global opportunities connected to Kenya"
     />
   );

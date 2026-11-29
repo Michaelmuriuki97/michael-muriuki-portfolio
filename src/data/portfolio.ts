@@ -82,7 +82,7 @@ export const CONTACT_INFO = {
   instagramUrl: 'https://www.instagram.com/_the._michaels/?next=%2Fusers%2Fself',
   linkedinUrl: 'https://www.linkedin.com/in/michaelmuriuki',
   githubUrl: 'https://github.com/',
-  portraitSrc: '/assets/aistudio/IMG-20260605-WA0008_a642f566.jpg',
+  portraitSrc: '/assets/aistudio/1795952125785_35e909a1.jpg',
   /**
    * Set to the public PDF path (e.g. '/assets/cv/Michael-Muriuki-CV.pdf') once uploaded
    * to enable one-click CV download. When empty, a "Request CV" action opens contact pre-filled.
@@ -233,6 +233,21 @@ export interface LocalizedPortfolioContent {
       errNetwork: string;
       successFallback: string;
     };
+  };
+  landing: {
+    navLinks: { label: string; sectionId: string }[];
+    enterNavCta: string;
+    eyebrow: string;
+    headline: string;
+    supportingText: string;
+    primaryCta: string;
+    secondaryCta: string;
+    visualTitle: string;
+    visualCaption: string;
+    visualHint: string;
+    pillars: string[];
+    footerNote: string;
+    rightsReserved: string;
   };
   footer: {
     tagline: string;
@@ -1026,6 +1041,32 @@ export async function runGuardedSynthesis(
         successFallback: 'Thank you. Your message has been received.',
       },
     },
+    landing: {
+      navLinks: [
+        { label: 'About', sectionId: 'about' },
+        { label: 'Projects', sectionId: 'projects' },
+        { label: 'Contact', sectionId: 'contact' },
+      ],
+      enterNavCta: 'Portfolio',
+      eyebrow: 'Welcome · Nairobi, Kenya',
+      headline: 'Building Ideas. Engineering Possibilities. Creating Impact.',
+      supportingText:
+        'A multidisciplinary professional exploring the intersection of technology, artificial intelligence, pharmaceutical sciences and innovation.',
+      primaryCta: 'ENTER PORTFOLIO',
+      secondaryCta: 'EXPLORE MY WORK',
+      visualTitle: 'Global Spatial Identity',
+      visualCaption:
+        'Nairobi origin connected to global technology and clinical research hubs',
+      visualHint: 'Drag to orbit',
+      pillars: [
+        'Technology',
+        'Artificial Intelligence',
+        'Pharmaceutical Sciences',
+        'Innovation',
+      ],
+      footerNote: 'Digital Identity & Multidisciplinary Portfolio',
+      rightsReserved: 'All rights reserved.',
+    },
     footer: {
       tagline: 'Building Ideas. Engineering Possibilities. Creating Impact.',
       backToTop: 'Back to top',
@@ -1815,6 +1856,32 @@ export async function runGuardedSynthesis(
         errNetwork: 'Hitilafu ya mtandao wakati wa kutuma. Tafadhali tuma barua pepe moja kwa moja kwenda michaelmuriuki707@gmail.com.',
         successFallback: 'Asante. Ujumbe wako umepokelewa.',
       },
+    },
+    landing: {
+      navLinks: [
+        { label: 'Kuhusu', sectionId: 'about' },
+        { label: 'Miradi', sectionId: 'projects' },
+        { label: 'Wasiliana', sectionId: 'contact' },
+      ],
+      enterNavCta: 'Wasifu',
+      eyebrow: 'Karibu · Nairobi, Kenya',
+      headline: 'Kujenga Mawazo. Kuunda Uwezekano. Kuleta Matokeo.',
+      supportingText:
+        'Mtaalamu wa nyanja mbalimbali anayechunguza makutano ya teknolojia, akili bandia, sayansi ya famasia na ubunifu.',
+      primaryCta: 'INGIA KWENYE WASIFU',
+      secondaryCta: 'GUNDUA KAZI ZANGU',
+      visualTitle: 'Utambulisho wa Anga wa Kimataifa',
+      visualCaption:
+        'Asili ya Nairobi ikiunganishwa na vituo vya teknolojia na utafiti wa kliniki duniani',
+      visualHint: 'Buruta kuzungusha',
+      pillars: [
+        'Teknolojia',
+        'Akili Bandia',
+        'Sayansi ya Famasia',
+        'Ubunifu',
+      ],
+      footerNote: 'Utambulisho wa Kidijitali na Wasifu wa Nyanja Mbalimbali',
+      rightsReserved: 'Haki zote zimehifadhiwa.',
     },
     footer: {
       tagline: 'Kujenga Mawazo. Kuunda Uwezekano. Kuleta Matokeo.',
@@ -2606,6 +2673,32 @@ export async function runGuardedSynthesis(
         successFallback: 'Merci. Votre message a bien été reçu.',
       },
     },
+    landing: {
+      navLinks: [
+        { label: 'À propos', sectionId: 'about' },
+        { label: 'Projets', sectionId: 'projects' },
+        { label: 'Contact', sectionId: 'contact' },
+      ],
+      enterNavCta: 'Portfolio',
+      eyebrow: 'Bienvenue · Nairobi, Kenya',
+      headline: 'Bâtir des Idées. Concevoir des Possibilités. Créer un Impact.',
+      supportingText:
+        'Un professionnel multidisciplinaire explorant la convergence de la technologie, de l’intelligence artificielle, des sciences pharmaceutiques et de l’innovation.',
+      primaryCta: 'ENTRER DANS LE PORTFOLIO',
+      secondaryCta: 'EXPLORER MES PROJETS',
+      visualTitle: 'Identité Spatiale Mondiale',
+      visualCaption:
+        'Origine de Nairobi reliée aux pôles mondiaux de technologie et de recherche clinique',
+      visualHint: 'Glisser pour pivoter',
+      pillars: [
+        'Technologie',
+        'Intelligence Artificielle',
+        'Sciences Pharmaceutiques',
+        'Innovation',
+      ],
+      footerNote: 'Identité Numérique et Portfolio Multidisciplinaire',
+      rightsReserved: 'Tous droits réservés.',
+    },
     footer: {
       tagline: 'Bâtir des Idées. Concevoir des Possibilités. Créer un Impact.',
       backToTop: 'Haut de page',
@@ -3395,6 +3488,32 @@ export async function runGuardedSynthesis(
         errNetwork: 'Error de red al enviar. Escribe directamente a michaelmuriuki707@gmail.com.',
         successFallback: 'Gracias. Tu mensaje ha sido recibido.',
       },
+    },
+    landing: {
+      navLinks: [
+        { label: 'Sobre mí', sectionId: 'about' },
+        { label: 'Proyectos', sectionId: 'projects' },
+        { label: 'Contacto', sectionId: 'contact' },
+      ],
+      enterNavCta: 'Portafolio',
+      eyebrow: 'Bienvenido · Nairobi, Kenia',
+      headline: 'Construyendo Ideas. Diseñando Posibilidades. Creando Impacto.',
+      supportingText:
+        'Un profesional multidisciplinario que explora la intersección entre tecnología, inteligencia artificial, ciencias farmacéuticas e innovación.',
+      primaryCta: 'ENTRAR AL PORTAFOLIO',
+      secondaryCta: 'EXPLORAR MI TRABAJO',
+      visualTitle: 'Identidad Espacial Global',
+      visualCaption:
+        'Origen en Nairobi conectado con centros globales de tecnología e investigación clínica',
+      visualHint: 'Arrastra para girar',
+      pillars: [
+        'Tecnología',
+        'Inteligencia Artificial',
+        'Ciencias Farmacéuticas',
+        'Innovación',
+      ],
+      footerNote: 'Identidad Digital y Portafolio Multidisciplinario',
+      rightsReserved: 'Todos los derechos reservados.',
     },
     footer: {
       tagline: 'Construyendo Ideas. Diseñando Posibilidades. Creando Impacto.',

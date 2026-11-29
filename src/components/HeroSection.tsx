@@ -280,7 +280,7 @@ export function HeroSection() {
                             fetchPriority="high"
                             referrerPolicy="no-referrer"
                             onError={() => setPortraitFailed(true)}
-                            className="h-full w-full object-cover object-[50%_14%]"
+                            className="h-full w-full object-cover object-top"
                           />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-white">

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AmbientMotionLayer } from './components/AmbientMotionLayer';
 import { BeyondSection } from './components/BeyondSection';
@@ -10,10 +10,25 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { IntroReveal } from './components/IntroReveal';
 import { JourneySection } from './components/JourneySection';
+import { LandingPage } from './components/LandingPage';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechStackSection } from './components/TechStackSection';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+
+type AppRoute = 'landing' | 'portfolio';
+
+const PORTFOLIO_SECTION_IDS = new Set([
+  'home',
+  'about',
+  'expertise',
+  'projects',
+  'journey',
+  'stack',
+  'code',
+  'beyond',
+  'contact',
+]);
 
 const TITLE_BY_LANGUAGE = {
   en: 'Michael Muriuki — Technology, AI & Pharmaceutical Sciences',
@@ -22,7 +37,20 @@ const TITLE_BY_LANGUAGE = {
   es: 'Michael Muriuki — Tecnología, IA y Ciencias Farmacéuticas',
 } as const;
 
-function SeoMetadataSync() {
+function resolveInitialRoute(): AppRoute {
+  if (typeof window === 'undefined') return 'landing';
+  const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (normalizedPath === '/portfolio') {
+    return 'portfolio';
+  }
+  const hashId = window.location.hash.replace('#', '');
+  if (hashId && PORTFOLIO_SECTION_IDS.has(hashId)) {
+    return 'portfolio';
+  }
+  return 'landing';
+}
+
+function SeoMetadataSync({ route }: { route: AppRoute }) {
   const { language } = useLanguage();
 
   useEffect(() => {
@@ -53,42 +81,136 @@ function SeoMetadataSync() {
     if (twImage && twImage.getAttribute('content')?.startsWith('/')) {
       twImage.content = `${window.location.origin}${twImage.getAttribute('content')}`;
     }
-  }, [language]);
+  }, [language, route]);
 
   return null;
 }
 
 export default function App() {
+  const [route, setRoute] = useState<AppRoute>(resolveInitialRoute);
+  const [pendingSectionId, setPendingSectionId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const hashId = window.location.hash.replace('#', '');
+    return PORTFOLIO_SECTION_IDS.has(hashId) ? hashId : null;
+  });
+
+  const navigateTo = useCallback((targetRoute: AppRoute, sectionId?: string) => {
+    const cleanSection =
+      sectionId && PORTFOLIO_SECTION_IDS.has(sectionId) ? sectionId : undefined;
+    const targetUrl =
+      targetRoute === 'landing'
+        ? '/'
+        : cleanSection
+          ? `/portfolio#${cleanSection}`
+          : '/portfolio';
+
+    const currentUrl = `${window.location.pathname}${window.location.hash}`;
+    if (currentUrl !== targetUrl) {
+      window.history.pushState(
+        { route: targetRoute, sectionId: cleanSection },
+        '',
+        targetUrl,
+      );
+    }
+
+    setRoute(targetRoute);
+    if (targetRoute === 'portfolio' && cleanSection) {
+      setPendingSectionId(cleanSection);
+    } else {
+      setPendingSectionId(null);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const nextRoute = resolveInitialRoute();
+      const hashId = window.location.hash.replace('#', '');
+      setRoute(nextRoute);
+      if (nextRoute === 'portfolio' && PORTFOLIO_SECTION_IDS.has(hashId)) {
+        setPendingSectionId(hashId);
+      } else {
+        setPendingSectionId(null);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (route !== 'portfolio' || !pendingSectionId) return;
+
+    let attempts = 0;
+    let rafId = 0;
+
+    const scrollWhenReady = () => {
+      const target = document.getElementById(pendingSectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setPendingSectionId(null);
+        return;
+      }
+      attempts += 1;
+      if (attempts < 15) {
+        rafId = requestAnimationFrame(scrollWhenReady);
+      } else {
+        setPendingSectionId(null);
+      }
+    };
+
+    rafId = requestAnimationFrame(scrollWhenReady);
+    return () => cancelAnimationFrame(rafId);
+  }, [route, pendingSectionId]);
+
+  const handleEnterPortfolio = useCallback(
+    (sectionId?: string) => {
+      navigateTo('portfolio', sectionId);
+    },
+    [navigateTo],
+  );
+
+  const handleReturnLanding = useCallback(() => {
+    navigateTo('landing');
+  }, [navigateTo]);
+
   return (
     <LanguageProvider>
-      <SeoMetadataSync />
+      <SeoMetadataSync route={route} />
       <div className="relative min-h-screen bg-[#09090D] text-white">
-        <IntroReveal />
+        {route === 'landing' ? (
+          <LandingPage onEnterPortfolio={handleEnterPortfolio} />
+        ) : (
+          <>
+            <IntroReveal />
 
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4A071F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to content
-        </a>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4A071F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            >
+              Skip to content
+            </a>
 
-        <AmbientMotionLayer />
-        <DesktopCursorGlow />
-        <Navbar />
+            <AmbientMotionLayer />
+            <DesktopCursorGlow />
+            <Navbar onReturnHome={handleReturnLanding} />
 
-        <main id="main-content" className="relative z-10">
-          <HeroSection />
-          <AboutSection />
-          <ExpertiseSection />
-          <ProjectsSection />
-          <JourneySection />
-          <TechStackSection />
-          <CodeShowcaseSection />
-          <BeyondSection />
-          <ContactSection />
-        </main>
+            <main id="main-content" className="relative z-10">
+              <HeroSection />
+              <AboutSection />
+              <ExpertiseSection />
+              <ProjectsSection />
+              <JourneySection />
+              <TechStackSection />
+              <CodeShowcaseSection />
+              <BeyondSection />
+              <ContactSection />
+            </main>
 
-        <Footer />
+            <Footer onReturnHome={handleReturnLanding} />
+          </>
+        )}
       </div>
     </LanguageProvider>
   );

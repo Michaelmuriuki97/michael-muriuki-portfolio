@@ -1,9 +1,14 @@
 import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { BrandLogo } from './BrandLogo';
 import { MagneticButton } from './MagneticButton';
 
-export function Footer() {
+interface FooterProps {
+  onReturnHome?: () => void;
+}
+
+export function Footer({ onReturnHome }: FooterProps) {
   const { language } = useLanguage();
   const content = PORTFOLIO_CONTENT[language];
   const currentYear = new Date().getFullYear();
@@ -21,10 +26,22 @@ export function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-display text-base font-bold tracking-[0.18em] text-silver-luminous">
-              {CONTACT_INFO.brandName}
-            </p>
-            <p className="mt-1.5 text-sm text-[#D9D9E0]/75">
+            {onReturnHome ? (
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onReturnHome();
+                }}
+                aria-label={CONTACT_INFO.brandName}
+                className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              >
+                <BrandLogo variant="lockup" size="sm" />
+              </a>
+            ) : (
+              <BrandLogo variant="lockup" size="sm" />
+            )}
+            <p className="mt-2 text-sm text-[#D9D9E0]/75">
               {content.footer.tagline}
             </p>
           </div>

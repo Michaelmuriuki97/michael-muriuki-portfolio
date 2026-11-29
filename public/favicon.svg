@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="mmSilverL" x1="17" y1="11" x2="56" y2="79" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#E5E6EC" />
+      <stop offset="100%" stop-color="#A8AAB6" />
+    </linearGradient>
+    <linearGradient id="mmSilverR" x1="53" y1="28" x2="96" y2="91" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F7FA" />
+      <stop offset="55%" stop-color="#D7D8E2" />
+      <stop offset="100%" stop-color="#9A9CA8" />
+    </linearGradient>
+    <linearGradient id="mmPurpleBlade" x1="4" y1="96" x2="96" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B1158" />
+      <stop offset="50%" stop-color="#6B2A94" />
+      <stop offset="100%" stop-color="#521B76" />
+    </linearGradient>
+    <filter id="mmShadow" x="-12%" y="-12%" width="128%" height="128%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.58" />
+    </filter>
+  </defs>
+
+  <g filter="url(#mmShadow)">
+    <!-- Left silver M wing -->
+    <path
+      d="M17 11 L56.5 48.5 L49.5 55.2 L26.2 33.5 V71.8 L17 79.8 Z"
+      fill="url(#mmSilverL)"
+      stroke="#FFFFFF"
+      stroke-opacity="0.35"
+      stroke-width="0.6"
+      stroke-linejoin="miter"
+    />
+
+    <!-- Right silver M wing -->
+    <path
+      d="M53.5 66.5 L58.5 60.8 L62.5 64.5 L96 28 V90.6 H86.5 V51.5 L62.5 76.5 Z"
+      fill="url(#mmSilverR)"
+      stroke="#FFFFFF"
+      stroke-opacity="0.3"
+      stroke-width="0.6"
+      stroke-linejoin="miter"
+    />
+
+    <!-- Diagonal purple slash blade -->
+    <path
+      d="M4 96 C36 69 68 38 96 4.2 V20.2 C67 51 35 76 4 96 Z"
+      fill="url(#mmPurpleBlade)"
+      stroke="#A574D8"
+      stroke-opacity="0.4"
+      stroke-width="0.5"
+      stroke-linejoin="miter"
+    />
+  </g>
+</svg>
