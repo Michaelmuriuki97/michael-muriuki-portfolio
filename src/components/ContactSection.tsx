@@ -120,7 +120,10 @@ export function ContactSection() {
       if (!response.ok || data.ok !== true) {
         setFieldErrors(data.fieldErrors ?? {});
         setStatus('error');
-        setFeedback(data.error || contact.form.errNetwork);
+        setFeedback(
+          data.error ||
+            `Server error (${response.status}). Please email ${CONTACT_INFO.email} directly.`,
+        );
         return;
       }
 

@@ -109,20 +109,39 @@ function countUrls(text: string): number {
   return matches ? matches.length : 0;
 }
 
+function cleanEnvValue(value: string | undefined): string {
+  if (!value) return '';
+  return value
+    .trim()
+    .replace(/^["']+/, '')
+    .replace(/["']+$/, '')
+    .trim();
+}
+
 function parseSenderConfig(rawSender: string | undefined): {
   email: string;
   name: string;
 } | null {
-  if (!rawSender) return null;
-  const trimmed = rawSender.trim();
-  const namedMatch = trimmed.match(/^(.+?)\s*<([^<>]+)>$/);
+  const cleaned = cleanEnvValue(rawSender).replace(/[\r\n]+/g, ' ').trim();
+  if (!cleaned) return null;
+
+  const namedMatch = cleaned.match(/^(.+?)\s*<([^<>]+)>$/);
   if (namedMatch) {
-    const name = sanitizeSingleLine(namedMatch[1], 80) || 'Michael Muriuki Portfolio';
-    const email = namedMatch[2].trim();
+    const rawName = cleanEnvValue(namedMatch[1]);
+    const name = sanitizeSingleLine(rawName, 80) || 'Michael Muriuki Portfolio';
+    const email = cleanEnvValue(namedMatch[2]);
     return isValidEmail(email) ? { email, name } : null;
   }
-  return isValidEmail(trimmed)
-    ? { email: trimmed, name: 'Michael Muriuki Portfolio' }
+
+  const trailingEmailMatch = cleaned.match(/^(.+?)\s+([^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,})$/);
+  if (trailingEmailMatch) {
+    const name = sanitizeSingleLine(cleanEnvValue(trailingEmailMatch[1]), 80) || 'Michael Muriuki Portfolio';
+    const email = cleanEnvValue(trailingEmailMatch[2]);
+    return isValidEmail(email) ? { email, name } : null;
+  }
+
+  return isValidEmail(cleaned)
+    ? { email: cleaned, name: 'Michael Muriuki Portfolio' }
     : null;
 }
 
@@ -150,6 +169,18 @@ export async function onRequestOptions(): Promise<Response> {
 }
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  try {
+    return await handleContactPost(context);
+  } catch (err) {
+    console.error('Unhandled error in /api/contact:', err instanceof Error ? err.message : 'unknown');
+    return jsonResponse(500, {
+      ok: false,
+      error: 'Unexpected server error while sending your message. Please email michaelmuriuki707@gmail.com directly.',
+    });
+  }
+}
+
+async function handleContactPost(context: PagesContext): Promise<Response> {
   const { request, env } = context;
 
   if (!isSameOriginRequest(request)) {
@@ -266,15 +297,22 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     });
   }
 
-  const brevoApiKey = env.BREVO_API_KEY?.trim() ?? '';
-  const recipientEmail = env.CONTACT_RECIPIENT?.trim() ?? '';
+  const brevoApiKey = cleanEnvValue(env.BREVO_API_KEY);
+  const recipientEmail = cleanEnvValue(env.CONTACT_RECIPIENT);
   const senderConfig = parseSenderConfig(env.CONTACT_SENDER);
 
   if (!brevoApiKey || !isValidEmail(recipientEmail) || !senderConfig) {
+    const missingOrInvalid: string[] = [];
+    if (!brevoApiKey) missingOrInvalid.push('BREVO_API_KEY');
+    if (!isValidEmail(recipientEmail)) missingOrInvalid.push('CONTACT_RECIPIENT');
+    if (!senderConfig) missingOrInvalid.push('CONTACT_SENDER');
+
+    console.error('Contact email configuration incomplete:', {
+      missingOrInvalid,
+    });
     return jsonResponse(503, {
       ok: false,
-      error:
-        'Contact email delivery is not configured on the server yet. Please email michaelmuriuki707@gmail.com directly.',
+      error: `Contact email delivery is not fully configured (${missingOrInvalid.join(', ')}). Please email michaelmuriuki707@gmail.com directly.`,
     });
   }
 
@@ -350,30 +388,46 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     });
 
     const responseText = await brevoResponse.text();
-    let providerBody: { messageId?: string; message?: string } | null = null;
+    let providerBody: {
+      messageId?: string;
+      messageIds?: string[];
+      message?: string;
+      code?: string;
+    } | null = null;
     if (responseText) {
       try {
         providerBody = JSON.parse(responseText) as {
           messageId?: string;
+          messageIds?: string[];
           message?: string;
+          code?: string;
         };
       } catch {
         providerBody = null;
       }
     }
 
-    if (!brevoResponse.ok || !providerBody?.messageId) {
-      console.error('Brevo delivery failed with status:', brevoResponse.status);
+    const confirmedId =
+      providerBody?.messageId ||
+      (Array.isArray(providerBody?.messageIds) ? providerBody.messageIds[0] : undefined);
+
+    if (!brevoResponse.ok || !confirmedId) {
+      console.error('Brevo delivery failed with status:', brevoResponse.status, providerBody?.code);
+      const detailHint =
+        brevoResponse.status === 401
+          ? 'Email provider authentication failed (check BREVO_API_KEY).'
+          : brevoResponse.status === 400
+            ? 'Email sender or recipient was rejected by provider (verify CONTACT_SENDER in Brevo).'
+            : `Email provider returned status ${brevoResponse.status}.`;
       return jsonResponse(502, {
         ok: false,
-        error:
-          'Unable to deliver your message right now. Please try again shortly or email michaelmuriuki707@gmail.com directly.',
+        error: `Unable to deliver your message (${detailHint}) Please email michaelmuriuki707@gmail.com directly.`,
       });
     }
 
     return jsonResponse(200, {
       ok: true,
-      messageId: providerBody.messageId,
+      messageId: confirmedId,
       receivedAt: sentAt,
       message: `Thank you, ${name}. Your message has been delivered to Michael Muriuki.`,
     });
