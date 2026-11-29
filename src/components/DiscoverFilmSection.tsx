@@ -120,7 +120,11 @@ export function DiscoverFilmSection() {
                   <video
                     ref={videoRef}
                     src={shouldAttachSource ? PORTFOLIO_FILM_URL : undefined}
-                    poster={posterFailed ? undefined : PORTFOLIO_FILM_POSTER_URL}
+                    poster={
+                      shouldAttachSource && !posterFailed
+                        ? PORTFOLIO_FILM_POSTER_URL
+                        : undefined
+                    }
                     controls
                     playsInline
                     preload="none"

@@ -102,14 +102,22 @@ export function ContactSection() {
         body: JSON.stringify(form),
       });
 
-      const data = (await response.json()) as {
+      const rawText = await response.text();
+      let data: {
         ok?: boolean;
         message?: string;
         error?: string;
         fieldErrors?: Record<string, string>;
-      };
+      } = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText) as typeof data;
+        } catch {
+          data = {};
+        }
+      }
 
-      if (!response.ok || !data.ok) {
+      if (!response.ok || data.ok !== true) {
         setFieldErrors(data.fieldErrors ?? {});
         setStatus('error');
         setFeedback(data.error || contact.form.errNetwork);
