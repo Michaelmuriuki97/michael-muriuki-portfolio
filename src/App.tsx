@@ -5,6 +5,7 @@ import { BeyondSection } from './components/BeyondSection';
 import { CodeShowcaseSection } from './components/CodeShowcaseSection';
 import { ContactSection } from './components/ContactSection';
 import { DesktopCursorGlow } from './components/DesktopCursorGlow';
+import { DiscoverFilmSection } from './components/DiscoverFilmSection';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -198,6 +199,7 @@ export default function App() {
 
             <main id="main-content" className="relative z-10">
               <HeroSection />
+              <DiscoverFilmSection />
               <AboutSection />
               <ExpertiseSection />
               <ProjectsSection />

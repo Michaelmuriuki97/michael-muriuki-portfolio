@@ -110,6 +110,17 @@ export interface LocalizedPortfolioContent {
     scrollLabel: string;
     pillars: { label: string; value: string }[];
   };
+  discoverFilm: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    playLabel: string;
+    captionLabel: string;
+    durationLabel: string;
+    videoAriaLabel: string;
+    errorFallback: string;
+    openDirectLabel: string;
+  };
   about: {
     sectionLabel: string;
     heading: string;
@@ -289,6 +300,17 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
         { label: 'Healthcare', value: 'Pharmaceutical Sciences' },
         { label: 'Direction', value: 'Human-Centered Impact' },
       ],
+    },
+    discoverFilm: {
+      eyebrow: 'Portfolio Walkthrough',
+      heading: 'Discover My Journey',
+      subtitle: 'Technology. Artificial Intelligence. Pharmaceutical Sciences.',
+      playLabel: 'Play portfolio film',
+      captionLabel: 'Cinematic Walkthrough',
+      durationLabel: '01:30 · 1080p',
+      videoAriaLabel: 'Discover My Journey — Michael Muriuki Portfolio Film',
+      errorFallback: 'Unable to stream inline right now. You can open the film directly below.',
+      openDirectLabel: 'Watch Film Directly',
     },
     about: {
       sectionLabel: '01. About Michael Muriuki',
@@ -1106,6 +1128,17 @@ export async function runGuardedSynthesis(
         { label: 'Mwelekeo', value: 'Matokeo Yenye Manufaa' },
       ],
     },
+    discoverFilm: {
+      eyebrow: 'Filamu ya Wasifu',
+      heading: 'Gundua Safari Yangu',
+      subtitle: 'Teknolojia. Akili Bandia. Sayansi ya Famasia.',
+      playLabel: 'Cheza filamu ya wasifu',
+      captionLabel: 'Mwonekano wa Kisinema',
+      durationLabel: '01:30 · 1080p',
+      videoAriaLabel: 'Gundua Safari Yangu — Filamu ya Wasifu wa Michael Muriuki',
+      errorFallback: 'Imeshindikana kucheza video moja kwa moja hapa. Fungua kiungo hapa chini.',
+      openDirectLabel: 'Tazama Filamu Moja kwa Moja',
+    },
     about: {
       sectionLabel: '01. Kuhusu Michael Muriuki',
       heading:
@@ -1922,6 +1955,17 @@ export async function runGuardedSynthesis(
         { label: 'Direction', value: 'Impact Centré sur l’Humain' },
       ],
     },
+    discoverFilm: {
+      eyebrow: 'Présentation Cinématique',
+      heading: 'Découvrir Mon Parcours',
+      subtitle: 'Technologie. Intelligence Artificielle. Sciences Pharmaceutiques.',
+      playLabel: 'Lire le film du portfolio',
+      captionLabel: 'Visite Guidée',
+      durationLabel: '01:30 · 1080p',
+      videoAriaLabel: 'Découvrir Mon Parcours — Film Portfolio de Michael Muriuki',
+      errorFallback: 'Lecture directe impossible pour le moment. Ouvrez la vidéo ci-dessous.',
+      openDirectLabel: 'Ouvrir le Film',
+    },
     about: {
       sectionLabel: '01. À propos de Michael Muriuki',
       heading:
@@ -2737,6 +2781,17 @@ export async function runGuardedSynthesis(
         { label: 'Salud', value: 'Ciencias Farmacéuticas' },
         { label: 'Dirección', value: 'Impacto Centrado en Personas' },
       ],
+    },
+    discoverFilm: {
+      eyebrow: 'Recorrido Cinematográfico',
+      heading: 'Descubre Mi Trayectoria',
+      subtitle: 'Tecnología. Inteligencia Artificial. Ciencias Farmacéuticas.',
+      playLabel: 'Reproducir video del portafolio',
+      captionLabel: 'Recorrido Visual',
+      durationLabel: '01:30 · 1080p',
+      videoAriaLabel: 'Descubre Mi Trayectoria — Video Portafolio de Michael Muriuki',
+      errorFallback: 'No se pudo reproducir directamente aquí. Abre el video abajo.',
+      openDirectLabel: 'Ver Video Directamente',
     },
     about: {
       sectionLabel: '01. Sobre Michael Muriuki',
