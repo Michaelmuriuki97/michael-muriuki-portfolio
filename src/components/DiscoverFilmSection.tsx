@@ -1,26 +1,62 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Film, Play } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 
 export const PORTFOLIO_FILM_URL =
-  'https://res.cloudinary.com/aqav879z/video/upload/v1795962404/Michael_Muriuki_Portfolio_Film_93.5_MB.mp4';
+  'https://res.cloudinary.com/aqav879z/video/upload/w_1280,c_limit/q_auto:good/f_auto/v1795962404/Michael_Muriuki_Portfolio_Film_93.5_MB.mp4';
 
 export const PORTFOLIO_FILM_POSTER_URL =
-  'https://res.cloudinary.com/aqav879z/video/upload/so_2/v1795962404/Michael_Muriuki_Portfolio_Film_93.5_MB.jpg';
+  'https://res.cloudinary.com/aqav879z/video/upload/so_2,w_1280,c_limit,q_auto:good,f_auto/v1795962404/Michael_Muriuki_Portfolio_Film_93.5_MB.jpg';
 
 export function DiscoverFilmSection() {
   const { language } = useLanguage();
   const film = PORTFOLIO_CONTENT[language].discoverFilm;
+  const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const [isNearViewport, setIsNearViewport] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || isNearViewport) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '240px 0px', threshold: 0.01 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isNearViewport]);
+
+  const shouldAttachSource = isNearViewport || hasStarted;
+
   const handleStartPlayback = () => {
+    setIsNearViewport(true);
     setHasStarted(true);
+
     const el = videoRef.current;
     if (!el) return;
+
+    if (!el.getAttribute('src')) {
+      el.src = PORTFOLIO_FILM_URL;
+      el.load();
+    }
+
     const playPromise = el.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
@@ -31,6 +67,7 @@ export function DiscoverFilmSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="discover-journey"
       aria-labelledby="discover-journey-heading"
       className="relative z-20 scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
@@ -82,18 +119,20 @@ export function DiscoverFilmSection() {
                 <>
                   <video
                     ref={videoRef}
-                    src={PORTFOLIO_FILM_URL}
+                    src={shouldAttachSource ? PORTFOLIO_FILM_URL : undefined}
                     poster={posterFailed ? undefined : PORTFOLIO_FILM_POSTER_URL}
                     controls
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     aria-label={film.videoAriaLabel}
                     onPlay={() => setHasStarted(true)}
-                    onError={() => setVideoError(true)}
-                    className="h-full w-full object-contain bg-[#09090D]"
+                    onError={() => {
+                      if (shouldAttachSource) setVideoError(true);
+                    }}
+                    className="h-full w-full bg-[#09090D] object-contain"
                   />
 
-                  {/* Premium Poster Overlay + Clear Centered Play Button prior to playback */}
+                  {/* Lightweight Lazy-Loaded Poster Overlay + Centered Play Button */}
                   {!hasStarted && (
                     <button
                       type="button"
@@ -105,8 +144,8 @@ export function DiscoverFilmSection() {
                         <img
                           src={PORTFOLIO_FILM_POSTER_URL}
                           alt={film.videoAriaLabel}
-                          width={1920}
-                          height={1080}
+                          width={1280}
+                          height={720}
                           loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
