@@ -41,16 +41,19 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
           Building Ideas. Engineering Possibilities. Creating Impact.
         </p>
 
-        {/* 6. Single Entry Action */}
+        {/* 6. Single Entry Action (crawlable anchor preserving SPA navigation) */}
         <div className="mt-9">
-          <button
-            type="button"
-            onClick={() => onEnterPortfolio()}
+          <a
+            href="/portfolio"
+            onClick={(e) => {
+              e.preventDefault();
+              onEnterPortfolio();
+            }}
             className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-[#8063B5]/45 bg-[#4A071F] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_14px_34px_-10px_rgba(74,7,31,0.85)] transition-colors duration-200 hover:border-[#B79CED]/65 hover:bg-[#5E0A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
           >
             <span>OPEN PORTFOLIO</span>
             <ArrowRight className="h-4 w-4 text-[#D9D9E0]" aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </div>
     </main>

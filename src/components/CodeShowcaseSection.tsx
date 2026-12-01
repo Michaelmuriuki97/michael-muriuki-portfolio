@@ -1,7 +1,16 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Code2, Copy, Terminal } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+  scheduleScrollTriggerRefresh,
+  ScrollTrigger,
+} from '../lib/gsap';
 
 const KEYWORD_SET = new Set([
   'from',
@@ -119,57 +128,79 @@ function renderHighlightedLine(line: string) {
 export function CodeShowcaseSection() {
   const { language } = useLanguage();
   const showcase = PORTFOLIO_CONTENT[language].codeShowcase;
+  const { reducedMotion } = useSpatialMotion();
   const [selectedSampleId, setSelectedSampleId] = useState<string>(
     showcase.samples[0].id,
   );
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [copied, setCopied] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hasSwitchedSampleRef = useRef(false);
 
   const activeSample =
     showcase.samples.find((s) => s.id === selectedSampleId) ??
     showcase.samples[0];
   const activeStep =
     activeSample.steps[activeStepIndex] ?? activeSample.steps[0];
-  const codeLines = activeSample.code.split('\n');
+  const highlightedLines = useMemo(
+    () => activeSample.code.split('\n').map((line) => renderHighlightedLine(line)),
+    [activeSample.code],
+  );
 
-  // Synchronize active code lines naturally as the user scrolls past each walkthrough step
+  // Lightweight staggered scroll-triggered reveals
   useEffect(() => {
-    let ticking = false;
+    if (reducedMotion || !sectionRef.current) return;
 
-    const updateActiveStepOnScroll = () => {
-      ticking = false;
-      const focalY = window.innerHeight * 0.44;
-      let closestIdx = -1;
-      let minDistance = Infinity;
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
 
-      stepRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        // Only activate scroll tracking while steps intersect the reading viewport
-        if (rect.bottom < 80 || rect.top > window.innerHeight - 60) return;
-        const centerY = rect.top + rect.height / 2;
-        const distance = Math.abs(centerY - focalY);
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestIdx = idx;
-        }
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.code-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
       });
 
-      if (closestIdx >= 0) {
-        setActiveStepIndex(closestIdx);
-      }
-    };
+      animateScrollReveal('.code-step-card', profile, {
+        trigger: '.code-steps-col',
+        y: Math.round(profile.yOffset * 0.7),
+        stagger: profile.isLowPower ? 0.04 : 0.06,
+      });
 
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateActiveStepOnScroll);
-      }
-    };
+      animateScrollReveal('.code-window-reveal', profile, {
+        trigger: '.code-window-reveal',
+        y: profile.yOffset,
+        scale: profile.scaleFrom,
+      });
+    }, sectionRef);
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  // Synchronize active code lines via ScrollTrigger instead of manual scroll event listeners
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      stepRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 52%',
+          end: 'bottom 42%',
+          onToggle: (self) => {
+            if (self.isActive) {
+              setActiveStepIndex((prev) => (prev === idx ? prev : idx));
+            }
+          },
+        });
+      });
+    }, sectionRef);
+
+    if (hasSwitchedSampleRef.current) {
+      scheduleScrollTriggerRefresh(80);
+    }
+    return () => ctx.revert();
   }, [selectedSampleId]);
 
   const handleCopyCode = async () => {
@@ -184,11 +215,12 @@ export function CodeShowcaseSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="code-architecture"
       className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="code-header flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {showcase.sectionLabel}
@@ -216,6 +248,7 @@ export function CodeShowcaseSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => {
+                    hasSwitchedSampleRef.current = true;
                     setSelectedSampleId(sample.id);
                     setActiveStepIndex(0);
                   }}
@@ -233,8 +266,8 @@ export function CodeShowcaseSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Scroll-Synced Step Cards (All text remains solid & static) */}
-          <div className="space-y-4 lg:col-span-5">
+          {/* Left: Scroll-Synced Step Cards */}
+          <div className="code-steps-col space-y-4 lg:col-span-5">
             <p className="flex items-center gap-2 text-xs text-[#D9D9E0]/75">
               <Terminal className="h-3.5 w-3.5 text-[#8063B5]" aria-hidden="true" />
               <span>{showcase.scrollCue}</span>
@@ -250,7 +283,7 @@ export function CodeShowcaseSection() {
                   }}
                   type="button"
                   onClick={() => setActiveStepIndex(idx)}
-                  className={`block w-full rounded-2xl border p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                  className={`code-step-card block w-full rounded-2xl border p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
                     isActive
                       ? 'border-[#8063B5]/70 bg-[#1A1523] shadow-[0_18px_45px_-16px_rgba(74,7,31,0.55)]'
                       : 'border-white/10 bg-[#121218] hover:border-white/25'
@@ -279,9 +312,9 @@ export function CodeShowcaseSection() {
             })}
           </div>
 
-          {/* Right: Sticky Obsidian Code Window with Scroll-Reactive Line Illumination */}
+          {/* Right: Sticky Obsidian Code Window (inner div animated so sticky stays intact) */}
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <div className="overflow-hidden rounded-3xl border border-white/14 bg-[#0B0B11] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)]">
+            <div className="code-window-reveal overflow-hidden rounded-3xl border border-white/14 bg-[#0B0B11] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)]">
               {/* IDE Header Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#13131B] px-5 py-3.5">
                 <div className="flex items-center gap-3 min-w-0">
@@ -324,7 +357,7 @@ export function CodeShowcaseSection() {
               <div className="overflow-x-auto py-4 font-mono text-xs leading-6 sm:text-[13px]">
                 <pre className="min-w-full">
                   <code>
-                    {codeLines.map((line, i) => {
+                    {highlightedLines.map((renderedLine, i) => {
                       const lineNumber = i + 1;
                       const isHighlighted =
                         lineNumber >= activeStep.startLine &&
@@ -346,9 +379,7 @@ export function CodeShowcaseSection() {
                           >
                             {lineNumber}
                           </span>
-                          <span className="whitespace-pre">
-                            {renderHighlightedLine(line)}
-                          </span>
+                          <span className="whitespace-pre">{renderedLine}</span>
                         </div>
                       );
                     })}

@@ -1,7 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Code2, Cpu, HeartPulse, Compass, Check } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { ExpertiseCategory, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+  scheduleScrollTriggerRefresh,
+} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 type FilterId = 'all' | ExpertiseCategory['id'];
@@ -162,6 +170,10 @@ function ExpertiseVisual({ categoryId }: { categoryId: ExpertiseCategory['id'] }
 export function ExpertiseSection() {
   const { language } = useLanguage();
   const expertise = PORTFOLIO_CONTENT[language].expertise;
+  const { reducedMotion } = useSpatialMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const hasInteractedRef = useRef(false);
   const [selectedFilter, setSelectedFilter] = useState<FilterId>('all');
 
   const filterOptions: { id: FilterId; label: string }[] = [
@@ -177,13 +189,66 @@ export function ExpertiseSection() {
       ? expertise.categories
       : expertise.categories.filter((c) => c.id === selectedFilter);
 
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.expertise-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+
+      animateScrollReveal('.expertise-card', profile, {
+        trigger: '.expertise-grid',
+        y: profile.yOffset,
+        scale: profile.scaleFrom,
+        stagger: profile.stagger,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    scheduleScrollTriggerRefresh(80);
+    if (reducedMotion || !gridRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>('.expertise-card');
+      if (cards.length === 0) return;
+      gsap.fromTo(
+        cards,
+        { opacity: 0.85, y: 10, scale: 0.992 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: profile.isLowPower ? 0.22 : 0.28,
+          stagger: profile.isLowPower ? 0.035 : 0.055,
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'transform,opacity,willChange',
+        },
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [selectedFilter, reducedMotion]);
+
   return (
     <section
+      ref={sectionRef}
       id="expertise"
       className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="expertise-header flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {expertise.sectionLabel}
@@ -208,7 +273,10 @@ export function ExpertiseSection() {
                   role="tab"
                   aria-selected={active}
                   aria-controls="expertise-tabpanel"
-                  onClick={() => setSelectedFilter(tab.id)}
+                  onClick={() => {
+                    hasInteractedRef.current = true;
+                    setSelectedFilter(tab.id);
+                  }}
                   className={`min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
                     active
                       ? 'bg-[#4A071F] text-white shadow-sm'
@@ -223,10 +291,11 @@ export function ExpertiseSection() {
         </div>
 
         <div
+          ref={gridRef}
           id="expertise-tabpanel"
           role="tabpanel"
           aria-labelledby={`expertise-tab-${selectedFilter}`}
-          className={`mt-10 grid grid-cols-1 gap-6 ${
+          className={`expertise-grid mt-10 grid grid-cols-1 gap-6 ${
             visibleCategories.length === 1 ? 'md:grid-cols-1 max-w-3xl' : 'md:grid-cols-2'
           }`}
         >
@@ -234,7 +303,7 @@ export function ExpertiseSection() {
             const Icon = CATEGORY_ICONS[category.id];
             const style = CATEGORY_STYLES[category.id];
             return (
-              <div key={category.id}>
+              <div key={category.id} className="expertise-card">
                 <TiltCard maxTiltDeg={3.5} className="h-full">
                   <article className="spatial-glass-elevated relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 transition-colors duration-200 hover:border-white/25 sm:p-8">
                     {/* Subtle category-specific top edge highlight */}

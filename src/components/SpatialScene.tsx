@@ -625,10 +625,14 @@ export function SpatialScene({
       }
     })();
 
+    const isCompactViewport =
+      window.innerWidth < 768 ||
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
+        antialias: !isSoftwareGl && !isCompactViewport,
         alpha: true,
         powerPreference: 'high-performance',
       });
@@ -637,17 +641,13 @@ export function SpatialScene({
       return;
     }
 
-    const isCompactViewport =
-      window.innerWidth < 768 ||
-      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     renderer.setPixelRatio(
       isSoftwareGl
         ? 1
-        : Math.min(window.devicePixelRatio, isCompactViewport ? 1.5 : 2),
+        : Math.min(window.devicePixelRatio, isCompactViewport ? 1.35 : 2),
     );
     renderer.setClearColor(0x000000, 0);
 
@@ -1073,6 +1073,9 @@ export function SpatialScene({
 
     let frameId = 0;
     let isDisposed = false;
+    let isLoopRunning = false;
+    let isInViewport = true;
+    let isPageVisible = typeof document !== 'undefined' ? !document.hidden : true;
     const clock = new THREE.Clock();
 
     function afterDraw(cb: () => void) {
@@ -1080,8 +1083,9 @@ export function SpatialScene({
       const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gl.flush();
       const poll = () => {
-        if (isDisposed) {
+        if (isDisposed || !isInViewport || !isPageVisible) {
           if (sync) gl.deleteSync(sync);
+          isLoopRunning = false;
           return;
         }
         const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
@@ -1137,29 +1141,77 @@ export function SpatialScene({
       });
     };
 
+    const tick = () => {
+      if (isDisposed || !isInViewport || !isPageVisible) {
+        isLoopRunning = false;
+        return;
+      }
+      const delta = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+      updateScene(delta, elapsed);
+      renderer.render(scene, camera);
+      if (isSoftwareGl) {
+        afterDraw(tick);
+      } else {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      cancelAnimationFrame(frameId);
+      clearTimeout(frameId);
+      isLoopRunning = false;
+    };
+
+    const startLoopIfActive = () => {
+      if (isDisposed || prefersReducedMotion || isLoopRunning) return;
+      if (!isInViewport || !isPageVisible) return;
+      clock.getDelta();
+      isLoopRunning = true;
+      tick();
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((entry) => entry.isIntersecting);
+          isInViewport = visible;
+          if (prefersReducedMotion) return;
+          if (visible) {
+            startLoopIfActive();
+          } else {
+            stopLoop();
+          }
+        },
+        { rootMargin: '120px 0px', threshold: 0.01 },
+      );
+      observer.observe(container);
+    }
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      if (prefersReducedMotion) return;
+      if (isPageVisible) {
+        startLoopIfActive();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     if (prefersReducedMotion) {
       updateScene(0.016, 0.5);
       renderer.render(scene, camera);
     } else {
-      const tick = () => {
-        if (isDisposed) return;
-        const delta = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.getElapsedTime();
-        updateScene(delta, elapsed);
-        renderer.render(scene, camera);
-        if (isSoftwareGl) {
-          afterDraw(tick);
-        } else {
-          frameId = requestAnimationFrame(tick);
-        }
-      };
-      tick();
+      startLoopIfActive();
     }
 
     return () => {
       isDisposed = true;
-      cancelAnimationFrame(frameId);
-      clearTimeout(frameId);
+      stopLoop();
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       canvas.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);

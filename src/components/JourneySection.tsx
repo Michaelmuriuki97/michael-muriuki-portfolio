@@ -1,8 +1,13 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 function JourneyMilestoneMotif({ milestoneId }: { milestoneId: string }) {
@@ -62,16 +67,84 @@ export function JourneySection() {
   const journey = PORTFOLIO_CONTENT[language].journey;
   const [activeIndex, setActiveIndex] = useState(0);
   const { reducedMotion } = useSpatialMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const progressRailRef = useRef<HTMLDivElement | null>(null);
+  const detailPanelRef = useRef<HTMLDivElement | null>(null);
+  const hasSelectedRef = useRef(false);
   const activeMilestone = journey.milestones[activeIndex];
   const progressRatio = (activeIndex + 1) / journey.milestones.length;
 
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.journey-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+
+      animateScrollReveal('.journey-milestone-item', profile, {
+        trigger: '.journey-timeline-list',
+        x: profile.isLowPower ? -8 : -14,
+        y: Math.round(profile.yOffset * 0.45),
+        stagger: profile.stagger,
+      });
+
+      animateScrollReveal('.journey-detail-reveal', profile, {
+        trigger: '.journey-detail-reveal',
+        y: profile.yOffset,
+        scale: profile.scaleFrom,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (!progressRailRef.current) return;
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      if (reducedMotion) {
+        gsap.set(progressRailRef.current, { scaleY: progressRatio });
+      } else {
+        gsap.to(progressRailRef.current, {
+          scaleY: progressRatio,
+          duration: 0.35,
+          ease: 'power3.out',
+          force3D: true,
+        });
+      }
+
+      if (hasSelectedRef.current && !reducedMotion && detailPanelRef.current) {
+        gsap.fromTo(
+          detailPanelRef.current,
+          { opacity: 0.85, x: 8 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.24,
+            ease: 'power2.out',
+            force3D: true,
+            clearProps: 'transform,opacity,willChange',
+          },
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [activeIndex, progressRatio, reducedMotion]);
+
   return (
     <section
+      ref={sectionRef}
       id="journey"
       className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="journey-header flex flex-col gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {journey.sectionLabel}
@@ -95,24 +168,20 @@ export function JourneySection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
-          {/* Interactive Vertical Timeline Selector with Animated Rail */}
+          {/* Interactive Vertical Timeline Selector with GSAP-Animated Rail */}
           <div className="relative lg:col-span-5">
             <div
               className="absolute bottom-5 left-[25px] top-5 w-px bg-white/10"
               aria-hidden="true"
             />
-            <motion.div
+            <div
+              ref={progressRailRef}
               aria-hidden="true"
-              animate={{ scaleY: progressRatio }}
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
-              }
+              style={{ transform: `scaleY(${progressRatio})` }}
               className="absolute bottom-5 left-[25px] top-5 w-px origin-top bg-gradient-to-b from-[#4A071F] via-[#8063B5] to-[#D9D9E0]"
             />
 
-            <div className="space-y-2.5" role="tablist" aria-label="Journey stages">
+            <div className="journey-timeline-list space-y-2.5" role="tablist" aria-label="Journey stages">
               {journey.milestones.map((milestone, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -123,8 +192,11 @@ export function JourneySection() {
                     role="tab"
                     aria-selected={isActive}
                     aria-controls="journey-tabpanel"
-                    onClick={() => setActiveIndex(idx)}
-                    className={`group relative flex min-h-[64px] w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                    onClick={() => {
+                      hasSelectedRef.current = true;
+                      setActiveIndex(idx);
+                    }}
+                    className={`journey-milestone-item group relative flex min-h-[64px] w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
                       isActive
                         ? 'spatial-glass-elevated border-white/25'
                         : 'border-transparent hover:border-white/10 hover:bg-white/[0.03]'
@@ -170,18 +242,11 @@ export function JourneySection() {
             id="journey-tabpanel"
             role="tabpanel"
             aria-labelledby={`journey-tab-${activeMilestone.id}`}
-            className="lg:col-span-7"
+            className="journey-detail-reveal lg:col-span-7"
           >
             <TiltCard maxTiltDeg={3} className="h-full">
-              <motion.div
-                key={`${language}-${activeMilestone.id}`}
-                initial={reducedMotion ? false : { x: 14 }}
-                animate={{ x: 0 }}
-                transition={
-                  reducedMotion
-                    ? { duration: 0 }
-                    : { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
-                }
+              <div
+                ref={detailPanelRef}
                 className="spatial-glass-elevated flex h-full flex-col justify-between rounded-3xl p-6 sm:p-10"
               >
                 <div>
@@ -224,7 +289,7 @@ export function JourneySection() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </TiltCard>
           </div>
         </div>

@@ -16,6 +16,11 @@ import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechStackSection } from './components/TechStackSection';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import {
+  ensureGsapRegistered,
+  scheduleScrollTriggerRefresh,
+  scrollToSectionById,
+} from './lib/gsap';
 
 type AppRoute = 'landing' | 'portfolio';
 
@@ -27,15 +32,26 @@ const PORTFOLIO_SECTION_IDS = new Set([
   'journey',
   'stack',
   'code',
+  'code-architecture',
   'beyond',
   'contact',
 ]);
+
+const CANONICAL_ORIGIN = 'https://michael-muriuki-portfolio.pages.dev';
+const CANONICAL_OG_IMAGE = `${CANONICAL_ORIGIN}/og-share.jpg`;
 
 const TITLE_BY_LANGUAGE = {
   en: 'Michael Muriuki — Technology, AI & Pharmaceutical Sciences',
   sw: 'Michael Muriuki — Teknolojia, Akili Bandia na Sayansi ya Famasia',
   fr: 'Michael Muriuki — Technologie, IA et Sciences Pharmaceutiques',
   es: 'Michael Muriuki — Tecnología, IA y Ciencias Farmacéuticas',
+} as const;
+
+const PORTFOLIO_TITLE_BY_LANGUAGE = {
+  en: 'Portfolio — Michael Muriuki | Software Engineering, AI & Clinical Pharmacy',
+  sw: 'Wasifu — Michael Muriuki | Uhandisi wa Programu, AI na Famasia ya Kliniki',
+  fr: 'Portfolio — Michael Muriuki | Génie Logiciel, IA et Pharmacie Clinique',
+  es: 'Portafolio — Michael Muriuki | Ingeniería de Software, IA y Farmacia Clínica',
 } as const;
 
 function resolveInitialRoute(): AppRoute {
@@ -55,16 +71,26 @@ function SeoMetadataSync({ route }: { route: AppRoute }) {
   const { language } = useLanguage();
 
   useEffect(() => {
-    document.title = TITLE_BY_LANGUAGE[language] ?? TITLE_BY_LANGUAGE.en;
+    document.documentElement.lang = language;
 
-    const absoluteUrl = `${window.location.origin}${window.location.pathname}`;
+    const pageTitle =
+      route === 'portfolio'
+        ? PORTFOLIO_TITLE_BY_LANGUAGE[language] ?? PORTFOLIO_TITLE_BY_LANGUAGE.en
+        : TITLE_BY_LANGUAGE[language] ?? TITLE_BY_LANGUAGE.en;
+    document.title = pageTitle;
+
+    const canonicalUrl =
+      route === 'portfolio'
+        ? `${CANONICAL_ORIGIN}/portfolio`
+        : `${CANONICAL_ORIGIN}/`;
+
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = absoluteUrl;
+    canonical.href = canonicalUrl;
 
     let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (!ogUrl) {
@@ -72,15 +98,25 @@ function SeoMetadataSync({ route }: { route: AppRoute }) {
       ogUrl.setAttribute('property', 'og:url');
       document.head.appendChild(ogUrl);
     }
-    ogUrl.content = absoluteUrl;
+    ogUrl.content = canonicalUrl;
+
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.content = pageTitle;
+    }
+
+    const twTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+    if (twTitle) {
+      twTitle.content = pageTitle;
+    }
 
     const ogImage = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
-    if (ogImage && ogImage.getAttribute('content')?.startsWith('/')) {
-      ogImage.content = `${window.location.origin}${ogImage.getAttribute('content')}`;
+    if (ogImage) {
+      ogImage.content = CANONICAL_OG_IMAGE;
     }
     const twImage = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]');
-    if (twImage && twImage.getAttribute('content')?.startsWith('/')) {
-      twImage.content = `${window.location.origin}${twImage.getAttribute('content')}`;
+    if (twImage) {
+      twImage.content = CANONICAL_OG_IMAGE;
     }
   }, [language, route]);
 
@@ -141,16 +177,33 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    ensureGsapRegistered();
+    let cancelled = false;
+    if (route === 'portfolio') {
+      scheduleScrollTriggerRefresh(150);
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+          if (!cancelled) {
+            scheduleScrollTriggerRefresh(80);
+          }
+        });
+      }
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [route]);
+
+  useEffect(() => {
     if (route !== 'portfolio' || !pendingSectionId) return;
 
     let attempts = 0;
     let rafId = 0;
 
     const scrollWhenReady = () => {
-      const target = document.getElementById(pendingSectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (scrollToSectionById(pendingSectionId, false)) {
         setPendingSectionId(null);
+        scheduleScrollTriggerRefresh(350);
         return;
       }
       attempts += 1;

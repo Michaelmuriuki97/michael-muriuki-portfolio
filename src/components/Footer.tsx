@@ -1,8 +1,11 @@
 import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { markProgrammaticScroll, scrollToSectionById } from '../lib/gsap';
 import { BrandLogo } from './BrandLogo';
 import { MagneticButton } from './MagneticButton';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FooterProps {
   onReturnHome?: () => void;
@@ -11,10 +14,18 @@ interface FooterProps {
 export function Footer({ onReturnHome }: FooterProps) {
   const { language } = useLanguage();
   const content = PORTFOLIO_CONTENT[language];
+  const reducedMotion = usePrefersReducedMotion();
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!reducedMotion) {
+      markProgrammaticScroll(950);
+    }
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
+  const handleNavigate = (id: string) => {
+    scrollToSectionById(id, reducedMotion);
   };
 
   return (
@@ -54,6 +65,10 @@ export function Footer({ onReturnHome }: FooterProps) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate(item.id);
+                }}
                 className="text-sm text-[#D9D9E0]/80 transition-colors hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] rounded"
               >
                 {item.label}
@@ -101,12 +116,14 @@ export function Footer({ onReturnHome }: FooterProps) {
               Instagram (@{CONTACT_INFO.instagramHandle})
             </a>
             <a
-              href={CONTACT_INFO.linkedinUrl}
+              href={CONTACT_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-white"
+              aria-label={`WhatsApp (${CONTACT_INFO.phoneDisplay})`}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
             >
-              LinkedIn
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#8063B5]" />
+              <span>WhatsApp</span>
             </a>
             <a
               href={CONTACT_INFO.githubUrl}

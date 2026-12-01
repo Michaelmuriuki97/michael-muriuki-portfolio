@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ArrowUpRight, Globe, ChevronDown, Check } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import {
+  ensureGsapRegistered,
+  gsap,
+  scrollToSectionById,
+  ScrollTrigger,
+} from '../lib/gsap';
 import { BrandLogo } from './BrandLogo';
 import { MagneticButton } from './MagneticButton';
 
@@ -20,34 +26,64 @@ export function Navbar({ onReturnHome }: NavbarProps) {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   const activeLanguageOption =
     options.find((opt) => opt.code === language) ?? options[0];
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      const scrollPos = window.scrollY + 140;
-      for (let i = content.navItems.length - 1; i >= 0; i -= 1) {
-        const el = document.getElementById(content.navItems[i].id);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveId(content.navItems[i].id);
-          break;
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        start: 24,
+        end: 'max',
+        onEnter: () => setScrolled((prev) => (prev ? prev : true)),
+        onLeaveBack: () => setScrolled((prev) => (prev ? false : prev)),
+        onRefresh: (self) => {
+          const next = self.scroll() > 24;
+          setScrolled((prev) => (prev === next ? prev : next));
+        },
+      });
+
+      content.navItems.forEach((item) => {
+        const sectionEl = document.getElementById(item.id);
+        if (!sectionEl) return;
+        ScrollTrigger.create({
+          trigger: sectionEl,
+          start: 'top 150px',
+          end: 'bottom 150px',
+          onToggle: (self) => {
+            if (self.isActive) {
+              setActiveId((prev) => (prev === item.id ? prev : item.id));
+            }
+          },
+        });
+      });
+
+      if (progressBarRef.current) {
+        if (reducedMotion) {
+          gsap.set(progressBarRef.current, { scaleX: 0 });
+        } else {
+          gsap.fromTo(
+            progressBarRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: 'none',
+              scrollTrigger: {
+                start: 0,
+                end: 'max',
+                scrub: true,
+              },
+            },
+          );
         }
       }
-    };
+    });
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [content.navItems]);
+    return () => ctx.revert();
+  }, [content.navItems, reducedMotion]);
 
   useEffect(() => {
     if (!mobileOpen && !langMenuOpen) return;
@@ -77,13 +113,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
   const handleNavigate = (id: string) => {
     setMobileOpen(false);
     setLangMenuOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
+    window.requestAnimationFrame(() => {
+      scrollToSectionById(id, reducedMotion);
+    });
   };
 
   const handleSelectLanguage = (code: Language) => {
@@ -93,15 +125,15 @@ export function Navbar({ onReturnHome }: NavbarProps) {
 
   return (
     <>
-      <motion.div
-        style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#4A071F] via-[#8063B5] to-[#D9D9E0]"
+      <div
+        ref={progressBarRef}
+        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#4A071F] via-[#8063B5] to-[#D9D9E0] pointer-events-none"
         aria-hidden="true"
       />
 
       <header className="fixed left-0 right-0 top-3 z-40 px-3 sm:px-6 lg:px-8">
         <div
-          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 transition-all duration-300 sm:gap-4 sm:px-5 lg:gap-6 lg:px-6 ${
+          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 transition-[background-color,box-shadow,border-color] duration-300 sm:gap-4 sm:px-5 lg:gap-6 lg:px-6 ${
             scrolled
               ? 'spatial-glass-elevated spatial-glass-blur bg-[#0F0F15]/88 shadow-2xl'
               : 'spatial-glass spatial-glass-blur bg-[#0F0F15]/65'
@@ -148,13 +180,12 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavUnderline"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-[#8063B5] to-[#D9D9E0]"
-                    />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-[#8063B5] to-[#D9D9E0] transition-opacity duration-200 ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
                 </a>
               );
             })}
@@ -275,75 +306,69 @@ export function Navbar({ onReturnHome }: NavbarProps) {
           </div>
         </div>
 
-        {/* Animated Mobile Drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              id="mobile-navigation-drawer"
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="spatial-glass-elevated spatial-glass-blur mx-auto mt-2 max-w-6xl rounded-2xl p-4 lg:hidden"
-            >
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-                {content.navItems.map((item) => {
-                  const isActive = activeId === item.id;
+        {/* Mobile Drawer */}
+        {mobileOpen && (
+          <div
+            id="mobile-navigation-drawer"
+            className="spatial-glass-elevated spatial-glass-blur mx-auto mt-2 max-w-6xl rounded-2xl p-4 lg:hidden"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {content.navItems.map((item) => {
+                const isActive = activeId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavigate(item.id);
+                    }}
+                    className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[#4A071F]/65 text-white border border-white/15'
+                        : 'text-[#D9D9E0]/85 hover:bg-white/[0.05] hover:text-white'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+
+              <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-3">
+                {options.map((opt) => {
+                  const selected = opt.code === language;
                   return (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigate(item.id);
-                      }}
-                      className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-[#4A071F]/65 text-white border border-white/15'
-                          : 'text-[#D9D9E0]/85 hover:bg-white/[0.05] hover:text-white'
+                    <button
+                      key={opt.code}
+                      type="button"
+                      onClick={() => handleSelectLanguage(opt.code)}
+                      aria-pressed={selected}
+                      className={`flex min-h-[42px] items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
+                        selected
+                          ? 'border-[#8063B5]/65 bg-[#4A071F]/75 text-white'
+                          : 'border-white/10 bg-white/[0.03] text-[#D9D9E0]/80 hover:text-white'
                       }`}
                     >
-                      <span>{item.label}</span>
-                    </a>
+                      <span>{opt.nativeName}</span>
+                      <span className="font-mono text-[11px] text-[#B79CED]">
+                        {opt.shortLabel}
+                      </span>
+                    </button>
                   );
                 })}
+              </div>
 
-                <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-3">
-                  {options.map((opt) => {
-                    const selected = opt.code === language;
-                    return (
-                      <button
-                        key={opt.code}
-                        type="button"
-                        onClick={() => handleSelectLanguage(opt.code)}
-                        aria-pressed={selected}
-                        className={`flex min-h-[42px] items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
-                          selected
-                            ? 'border-[#8063B5]/65 bg-[#4A071F]/75 text-white'
-                            : 'border-white/10 bg-white/[0.03] text-[#D9D9E0]/80 hover:text-white'
-                        }`}
-                      >
-                        <span>{opt.nativeName}</span>
-                        <span className="font-mono text-[11px] text-[#B79CED]">
-                          {opt.shortLabel}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleNavigate('contact')}
-                  className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4A071F] px-4 text-sm font-semibold text-white border border-white/20 transition-colors hover:bg-[#660c2c]"
-                >
-                  <span>{content.navCta}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => handleNavigate('contact')}
+                className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4A071F] px-4 text-sm font-semibold text-white border border-white/20 transition-colors hover:bg-[#660c2c]"
+              >
+                <span>{content.navCta}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </nav>
+          </div>
+        )}
       </header>
     </>
   );

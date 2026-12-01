@@ -1,7 +1,15 @@
+import { useEffect, useRef } from 'react';
 import { FileDown, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+  scrollToSectionById,
+} from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
 import { PortraitFrame } from './PortraitFrame';
 import { TiltCard } from './TiltCard';
@@ -10,6 +18,39 @@ export function AboutSection() {
   const { language } = useLanguage();
   const about = PORTFOLIO_CONTENT[language].about;
   const { reducedMotion } = useSpatialMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.about-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+
+      animateScrollReveal('.about-portrait-reveal', profile, {
+        y: profile.yOffset,
+        scale: profile.scaleFrom,
+      });
+
+      animateScrollReveal('.about-narrative-item', profile, {
+        trigger: '.about-narrative-col',
+        y: Math.round(profile.yOffset * 0.85),
+        stagger: profile.stagger,
+      });
+
+      animateScrollReveal('.about-discipline-card', profile, {
+        trigger: '.about-discipline-grid',
+        y: Math.round(profile.yOffset * 0.7),
+        stagger: profile.isLowPower ? 0.04 : 0.06,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   const handleRequestCv = () => {
     window.dispatchEvent(
@@ -17,22 +58,17 @@ export function AboutSection() {
         detail: { subject: about.cvPrefillSubject },
       }),
     );
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
+    scrollToSectionById('contact', reducedMotion);
   };
 
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 flex flex-col gap-3 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="about-header mb-12 flex flex-col gap-3 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {about.sectionLabel}
@@ -47,23 +83,27 @@ export function AboutSection() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Balanced Medium-Sized Portrait Frame */}
+          {/* Left Balanced Medium-Sized Portrait Frame (sticky wrapper stays untransformed) */}
           <div className="relative mx-auto w-full lg:col-span-5 lg:sticky lg:top-28">
-            <TiltCard maxTiltDeg={3}>
-              <PortraitFrame compact />
-            </TiltCard>
+            <div className="about-portrait-reveal">
+              <TiltCard maxTiltDeg={3}>
+                <PortraitFrame compact />
+              </TiltCard>
+            </div>
           </div>
 
           {/* Right Editorial Narrative + Floating Glass Philosophy */}
-          <div className="flex flex-col gap-8 lg:col-span-7">
+          <div className="about-narrative-col flex flex-col gap-8 lg:col-span-7">
             <div className="space-y-5 text-base leading-relaxed text-[#D9D9E0]/85 sm:text-[17px]">
               {about.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+                <p key={idx} className="about-narrative-item">
+                  {paragraph}
+                </p>
               ))}
             </div>
 
             {/* Downloadable CV / Request CV Action Bar */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="about-narrative-item flex flex-wrap items-center gap-4">
               {CONTACT_INFO.cvUrl ? (
                 <MagneticButton>
                   <a
@@ -94,26 +134,28 @@ export function AboutSection() {
               )}
             </div>
 
-            <TiltCard maxTiltDeg={2.5}>
-              <div className="spatial-glass-elevated rounded-3xl p-7 sm:p-8">
-                <p className="text-xs font-medium tracking-[0.16em] text-[#D9D9E0]/75 uppercase">
-                  {about.philosophyLabel}
-                </p>
-                <blockquote className="mt-3 font-editorial text-2xl italic leading-snug text-white sm:text-[26px]">
-                  “{about.philosophyQuote}”
-                </blockquote>
-              </div>
-            </TiltCard>
+            <div className="about-narrative-item">
+              <TiltCard maxTiltDeg={2.5}>
+                <div className="spatial-glass-elevated rounded-3xl p-7 sm:p-8">
+                  <p className="text-xs font-medium tracking-[0.16em] text-[#D9D9E0]/75 uppercase">
+                    {about.philosophyLabel}
+                  </p>
+                  <blockquote className="mt-3 font-editorial text-2xl italic leading-snug text-white sm:text-[26px]">
+                    “{about.philosophyQuote}”
+                  </blockquote>
+                </div>
+              </TiltCard>
+            </div>
 
             <div>
               <p className="mb-4 text-xs font-medium tracking-[0.16em] text-[#D9D9E0]/75 uppercase">
                 {about.explorationsLabel}
               </p>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="about-discipline-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {about.disciplines.map((item, index) => (
                   <div
                     key={item}
-                    className="spatial-glass flex items-center justify-between rounded-2xl px-4 py-3.5 transition-colors hover:border-[#8063B5]/45"
+                    className="about-discipline-card spatial-glass flex items-center justify-between rounded-2xl px-4 py-3.5 transition-colors hover:border-[#8063B5]/45"
                   >
                     <span className="text-sm font-medium text-white">{item}</span>
                     <span className="font-mono text-xs text-[#D9D9E0]/75 tabular-nums">

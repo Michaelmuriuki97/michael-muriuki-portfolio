@@ -13,8 +13,16 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+} from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
 import { TiltCard } from './TiltCard';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FormState {
   name: string;
@@ -35,12 +43,41 @@ const INITIAL_FORM: FormState = {
 export function ContactSection() {
   const { language } = useLanguage();
   const contact = PORTFOLIO_CONTENT[language].contact;
+  const { reducedMotion } = useSpatialMotion();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState<string>('');
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.contact-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+
+      animateScrollReveal('.contact-info-card', profile, {
+        trigger: '.contact-info-col',
+        y: Math.round(profile.yOffset * 0.8),
+        stagger: profile.stagger,
+      });
+
+      animateScrollReveal('.contact-form-card', profile, {
+        trigger: '.contact-form-card',
+        y: profile.yOffset,
+        scale: profile.scaleFrom,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   useEffect(() => {
     const onPrefill = (event: Event) => {
@@ -138,11 +175,12 @@ export function ContactSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="border-b border-white/10 pb-8">
+        <div className="contact-header border-b border-white/10 pb-8">
           <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
             {contact.sectionLabel}
           </p>
@@ -152,101 +190,105 @@ export function ContactSection() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+          <div className="contact-info-col flex flex-col justify-between gap-6 lg:col-span-5">
             <div className="space-y-4">
-              <p className="text-base leading-relaxed text-[#D9D9E0]/85">
+              <p className="contact-info-card text-base leading-relaxed text-[#D9D9E0]/85">
                 {contact.intro}
               </p>
 
-              <TiltCard maxTiltDeg={3}>
-                <div className="spatial-glass-elevated rounded-2xl p-5">
-                  <p className="text-xs font-medium tracking-[0.14em] text-[#D9D9E0]/75 uppercase">
-                    {contact.phoneLabel}
-                  </p>
-                  <a
-                    href={CONTACT_INFO.phoneHref}
-                    className="mt-2 inline-flex items-center gap-2 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] tabular-nums"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
-                    <span>{CONTACT_INFO.phoneDisplay}</span>
-                  </a>
-
-                  <div className="mt-3.5 flex flex-wrap gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => copyText(CONTACT_INFO.phoneDisplay, 'phone')}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
-                    >
-                      {copiedField === 'phone' ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                          <span>{contact.copiedBtn}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{contact.copyBtn}</span>
-                        </>
-                      )}
-                    </button>
+              <div className="contact-info-card">
+                <TiltCard maxTiltDeg={3}>
+                  <div className="spatial-glass-elevated rounded-2xl p-5">
+                    <p className="text-xs font-medium tracking-[0.14em] text-[#D9D9E0]/75 uppercase">
+                      {contact.phoneLabel}
+                    </p>
                     <a
                       href={CONTACT_INFO.phoneHref}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="mt-2 inline-flex items-center gap-2 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] tabular-nums"
                     >
-                      <span>{contact.callBtn}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Phone className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
+                      <span>{CONTACT_INFO.phoneDisplay}</span>
                     </a>
+
+                    <div className="mt-3.5 flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => copyText(CONTACT_INFO.phoneDisplay, 'phone')}
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      >
+                        {copiedField === 'phone' ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                            <span>{contact.copiedBtn}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{contact.copyBtn}</span>
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={CONTACT_INFO.phoneHref}
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      >
+                        <span>{contact.callBtn}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </TiltCard>
+                </TiltCard>
+              </div>
 
-              <TiltCard maxTiltDeg={3}>
-                <div className="spatial-glass-elevated rounded-2xl p-5">
-                  <p className="text-xs font-medium tracking-[0.14em] text-[#D9D9E0]/75 uppercase">
-                    {contact.emailLabel}
-                  </p>
-                  <a
-                    href={`mailto:${CONTACT_INFO.email}`}
-                    className="mt-2 inline-flex items-center gap-2 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] break-all"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
-                    <span>{CONTACT_INFO.email}</span>
-                  </a>
-
-                  <div className="mt-3.5 flex flex-wrap gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => copyText(CONTACT_INFO.email, 'email')}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
-                    >
-                      {copiedField === 'email' ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                          <span>{contact.copiedBtn}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{contact.copyBtn}</span>
-                        </>
-                      )}
-                    </button>
+              <div className="contact-info-card">
+                <TiltCard maxTiltDeg={3}>
+                  <div className="spatial-glass-elevated rounded-2xl p-5">
+                    <p className="text-xs font-medium tracking-[0.14em] text-[#D9D9E0]/75 uppercase">
+                      {contact.emailLabel}
+                    </p>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="mt-2 inline-flex items-center gap-2 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] break-all"
                     >
-                      <span>{contact.openMailBtn}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Mail className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
+                      <span>{CONTACT_INFO.email}</span>
                     </a>
+
+                    <div className="mt-3.5 flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => copyText(CONTACT_INFO.email, 'email')}
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      >
+                        {copiedField === 'email' ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                            <span>{contact.copiedBtn}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{contact.copyBtn}</span>
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={`mailto:${CONTACT_INFO.email}`}
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      >
+                        <span>{contact.openMailBtn}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </TiltCard>
+                </TiltCard>
+              </div>
 
               <a
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="spatial-glass flex min-h-[58px] items-center justify-between rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                className="contact-info-card spatial-glass flex min-h-[58px] items-center justify-between rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Instagram className="h-4 w-4 text-[#8063B5]" aria-hidden="true" />
@@ -259,15 +301,22 @@ export function ContactSection() {
                 <ArrowUpRight className="h-4 w-4 text-[#D9D9E0]/75" aria-hidden="true" />
               </a>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="contact-info-card grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <a
-                  href={CONTACT_INFO.linkedinUrl}
+                  href={CONTACT_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="spatial-glass flex min-h-[52px] items-center justify-between rounded-2xl px-5 py-3 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                  aria-label={`${contact.whatsappLabel} (${CONTACT_INFO.phoneDisplay})`}
+                  className="spatial-glass flex min-h-[52px] items-center justify-between gap-2 rounded-2xl px-5 py-3 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                 >
-                  <span>{contact.linkedinLabel}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#D9D9E0]/75" aria-hidden="true" />
+                  <span className="inline-flex min-w-0 items-center gap-2.5">
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#8063B5]" />
+                    <span className="shrink-0">{contact.whatsappLabel}</span>
+                    <span className="hidden font-mono text-[11px] text-[#D9D9E0]/75 tabular-nums xl:inline truncate">
+                      {CONTACT_INFO.whatsappNumber}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#D9D9E0]/75" aria-hidden="true" />
                 </a>
                 <a
                   href={CONTACT_INFO.githubUrl}
@@ -282,11 +331,10 @@ export function ContactSection() {
                   <ArrowUpRight className="h-4 w-4 text-[#D9D9E0]/75" aria-hidden="true" />
                 </a>
               </div>
-              <p className="text-xs text-[#D9D9E0]/70">{contact.linksLaterNote}</p>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="contact-form-card lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate

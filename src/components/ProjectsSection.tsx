@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   ArrowUpRight,
@@ -10,10 +10,16 @@ import {
   Smartphone,
   Sparkles,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+  scheduleScrollTriggerRefresh,
+} from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
 import { TiltCard } from './TiltCard';
 
@@ -66,7 +72,11 @@ export function ProjectsSection() {
   const [previewMode, setPreviewMode] = useState<'app' | 'concept'>('app');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [failedScreenshots, setFailedScreenshots] = useState<Record<string, boolean>>({});
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const spotlightRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
+  const hasSwitchedRef = useRef(false);
+  const slideDirRef = useRef(1);
   const { reducedMotion } = useSpatialMotion();
 
   const modalProject =
@@ -80,9 +90,64 @@ export function ProjectsSection() {
   const isPolypharm = spotlightProject.id === 'polypharm-ade';
   const isOpportunityBridge = spotlightProject.id === 'opportunity-bridge';
 
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.projects-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+
+      animateScrollReveal('.projects-spotlight', profile, {
+        y: Math.round(profile.yOffset * 0.85),
+        scale: profile.scaleFrom,
+      });
+
+      animateScrollReveal('.project-rail-card', profile, {
+        trigger: '.projects-rail-grid',
+        y: Math.round(profile.yOffset * 0.75),
+        scale: profile.scaleFrom,
+        stagger: profile.stagger,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (!hasSwitchedRef.current || reducedMotion || !spotlightRef.current) return;
+
+    ensureGsapRegistered();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        spotlightRef.current,
+        { opacity: 0.72, x: slideDirRef.current * 14, scale: 0.992 },
+        {
+          opacity: 1,
+          x: 0,
+          scale: 1,
+          duration: 0.28,
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'transform,opacity,willChange',
+        },
+      );
+    }, spotlightRef);
+
+    return () => ctx.revert();
+  }, [activeIndex, reducedMotion]);
+
   const selectSlide = (index: number) => {
     const clamped = Math.max(0, Math.min(index, projectsCopy.items.length - 1));
+    if (clamped !== activeIndex) {
+      hasSwitchedRef.current = true;
+      slideDirRef.current = clamped > activeIndex ? 1 : -1;
+    }
     setActiveIndex(clamped);
+    scheduleScrollTriggerRefresh(120);
     const container = railRef.current;
     if (!container) return;
     const card = container.children[clamped] as HTMLElement | undefined;
@@ -97,11 +162,12 @@ export function ProjectsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="projects-header flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {projectsCopy.sectionLabel}
@@ -136,17 +202,10 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Active Project Spotlight Stage (single active surface for solid mobile compositing) */}
-        <div className="mt-10 overflow-hidden rounded-3xl">
-          <motion.div
-            key={`${language}-${spotlightProject.id}`}
-            initial={reducedMotion ? false : { x: 18 }}
-            animate={{ x: 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0 }
-                : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
-            }
+        {/* Active Project Spotlight Stage */}
+        <div className="projects-spotlight mt-10 overflow-hidden rounded-3xl">
+          <div
+            ref={spotlightRef}
             className={`spatial-glass-elevated relative overflow-hidden rounded-3xl bg-gradient-to-br ${
               PROJECT_ACCENT_GRADIENT[spotlightProject.id] ?? ''
             }`}
@@ -373,13 +432,13 @@ export function ProjectsSection() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Horizontal Sliding Spatial Project Gallery Rail (native horizontal swipe on mobile, 3-column grid on desktop) */}
         <div
           ref={railRef}
-          className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0"
+          className="projects-rail-grid mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0"
         >
           {projectsCopy.items.map((project, idx) => {
             const isSelected = idx === activeIndex;
@@ -387,7 +446,7 @@ export function ProjectsSection() {
             return (
               <div
                 key={project.id}
-                className="w-[86vw] shrink-0 snap-start sm:w-[64vw] lg:w-auto"
+                className="project-rail-card w-[86vw] shrink-0 snap-start sm:w-[64vw] lg:w-auto"
               >
                 <TiltCard maxTiltDeg={3.5} className="h-full">
                   <article

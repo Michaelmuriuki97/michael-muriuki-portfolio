@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 function LoopingGalleryMedia({
@@ -9,42 +15,70 @@ function LoopingGalleryMedia({
   posterSrc,
   alt,
   reducedMotion,
+  enableVideoLoop,
 }: {
   videoSrc: string;
   posterSrc: string;
   alt: string;
   reducedMotion: boolean;
+  enableVideoLoop: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
+  const shouldRenderVideo = enableVideoLoop && !reducedMotion && !videoFailed;
+
   useEffect(() => {
     const el = videoRef.current;
-    if (!el || reducedMotion || videoFailed) return;
+    if (!el || !shouldRenderVideo) return;
 
-    // Ensure muted attribute is strictly synced in DOM for reliable mobile autoplay
     el.muted = true;
     el.defaultMuted = true;
-    const playPromise = el.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Browser autoplay policy blocked; keep poster/frame visible gracefully
-      });
-    }
-  }, [videoSrc, reducedMotion, videoFailed]);
 
-  if (!reducedMotion && !videoFailed) {
+    const tryPlay = () => {
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Browser autoplay policy blocked; poster remains visible gracefully
+        });
+      }
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      tryPlay();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (visible) {
+          tryPlay();
+        } else {
+          el.pause();
+        }
+      },
+      { rootMargin: '140px 0px', threshold: 0.05 },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      el.pause();
+    };
+  }, [videoSrc, shouldRenderVideo]);
+
+  if (shouldRenderVideo) {
     return (
       <video
         ref={videoRef}
         src={videoSrc}
         poster={posterSrc}
-        autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         disablePictureInPicture
         aria-label={alt}
         onError={() => setVideoFailed(true)}
@@ -77,12 +111,42 @@ function LoopingGalleryMedia({
 export function BeyondSection() {
   const { language } = useLanguage();
   const beyond = PORTFOLIO_CONTENT[language].beyond;
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, isDesktopFinePointer } = useSpatialMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   const gallery = beyond.gallery;
 
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.beyond-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+
+      animateScrollReveal('.beyond-gallery-card', profile, {
+        trigger: '.beyond-gallery-grid',
+        y: Math.round(profile.yOffset * 0.8),
+        scale: profile.scaleFrom,
+        stagger: profile.stagger,
+      });
+
+      animateScrollReveal('.beyond-note-card', profile, {
+        trigger: '.beyond-notes-col',
+        y: Math.round(profile.yOffset * 0.8),
+        stagger: profile.stagger,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   return (
     <section
+      ref={sectionRef}
       id="beyond"
       className="relative z-20 scroll-mt-24 overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
@@ -104,7 +168,7 @@ export function BeyondSection() {
       </div>
 
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-3 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="beyond-header flex flex-col gap-3 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {beyond.sectionLabel}
@@ -119,9 +183,9 @@ export function BeyondSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Compact Asymmetric Looping Motion Study Gallery (4 controlled-size video cards) */}
+          {/* Left: Compact Asymmetric Looping Motion Study Gallery */}
           <div className="space-y-4 lg:col-span-6">
-            <div className="grid grid-cols-12 gap-4">
+            <div className="beyond-gallery-grid grid grid-cols-12 gap-4">
               {gallery.map((item, idx) => {
                 const spanClass =
                   idx === 0
@@ -143,7 +207,7 @@ export function BeyondSection() {
                 return (
                   <figure
                     key={item.id}
-                    className={`spatial-glass-elevated group overflow-hidden rounded-2xl p-1.5 transition-colors hover:border-white/25 ${spanClass}`}
+                    className={`beyond-gallery-card spatial-glass-elevated group overflow-hidden rounded-2xl p-1.5 transition-colors hover:border-white/25 ${spanClass}`}
                   >
                     <div
                       className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#121218] ${aspectClass}`}
@@ -153,6 +217,7 @@ export function BeyondSection() {
                         posterSrc={item.image}
                         alt={item.imageAlt}
                         reducedMotion={reducedMotion}
+                        enableVideoLoop={isDesktopFinePointer}
                       />
                       <div
                         aria-hidden="true"
@@ -183,9 +248,9 @@ export function BeyondSection() {
           </div>
 
           {/* Right: Editorial Inquiry & Synthesis Notes */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+          <div className="beyond-notes-col flex flex-col justify-between gap-4 lg:col-span-6">
             {beyond.notes.map((note, idx) => (
-              <div key={note.id}>
+              <div key={note.id} className="beyond-note-card">
                 <TiltCard maxTiltDeg={3}>
                   <div className="spatial-glass-elevated rounded-2xl p-6 transition-colors hover:border-white/25">
                     <div className="flex items-center justify-between text-xs text-[#D9D9E0]/75">
@@ -203,7 +268,7 @@ export function BeyondSection() {
               </div>
             ))}
 
-            <div className="spatial-glass flex items-center justify-between rounded-2xl px-6 py-4">
+            <div className="beyond-note-card spatial-glass flex items-center justify-between rounded-2xl px-6 py-4">
               <div>
                 <p className="text-[11px] font-medium tracking-[0.14em] text-[#D9D9E0]/70 uppercase">
                   {beyond.studioLabel}

@@ -1,9 +1,14 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, Compass, Globe2, Mail, MapPin } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+  scrollToSectionById,
+} from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
 import { GLOBAL_OPPORTUNITY_HUBS, OpportunityHub } from './SpatialScene';
 
@@ -20,6 +25,8 @@ export function HeroSection() {
   const hero = PORTFOLIO_CONTENT[language].hero;
   const about = PORTFOLIO_CONTENT[language].about;
   const { reducedMotion } = useSpatialMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const scrollArrowRef = useRef<HTMLSpanElement | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [kenyaImgFailed, setKenyaImgFailed] = useState(false);
   const [selectedHub, setSelectedHub] = useState<OpportunityHub>(
@@ -31,31 +38,102 @@ export function HeroSection() {
     FEATURED_HUB_IDS.includes(hub.id),
   );
 
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      const revealEls = gsap.utils.toArray<HTMLElement>('.hero-reveal');
+      const stageEl = sectionRef.current?.querySelector<HTMLElement>('.hero-stage');
+      const pillarEls = gsap.utils.toArray<HTMLElement>('.hero-pillar');
+
+      if (revealEls.length > 0) {
+        gsap.fromTo(
+          revealEls,
+          { opacity: 0.9, y: Math.min(profile.yOffset, 10) },
+          {
+            opacity: 1,
+            y: 0,
+            duration: Math.min(profile.duration, 0.34),
+            stagger: Math.min(profile.stagger, 0.03),
+            ease: profile.ease,
+            force3D: true,
+            clearProps: 'transform,opacity,willChange',
+          },
+        );
+      }
+
+      if (stageEl) {
+        gsap.fromTo(
+          stageEl,
+          { opacity: 0.9, y: Math.min(profile.yOffset, 12), scale: profile.scaleFrom },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: Math.min(profile.duration + 0.04, 0.38),
+            delay: 0.04,
+            ease: profile.ease,
+            force3D: true,
+            clearProps: 'transform,opacity,willChange',
+          },
+        );
+      }
+
+      if (pillarEls.length > 0) {
+        gsap.fromTo(
+          pillarEls,
+          { opacity: 0.9, y: Math.min(profile.yOffset, 8) },
+          {
+            opacity: 1,
+            y: 0,
+            duration: Math.min(profile.duration, 0.3),
+            stagger: profile.isLowPower ? 0.02 : 0.035,
+            delay: 0.08,
+            ease: profile.ease,
+            force3D: true,
+            clearProps: 'transform,opacity,willChange',
+          },
+        );
+      }
+
+      if (scrollArrowRef.current) {
+        gsap.to(scrollArrowRef.current, {
+          y: 5,
+          duration: 1.15,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          force3D: true,
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   const handleFocusKenya = () => {
     setSelectedHub(GLOBAL_OPPORTUNITY_HUBS[0]);
     setFocusKenyaSignal((prev) => prev + 1);
   };
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
+    scrollToSectionById(id, reducedMotion);
   };
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pb-16 pt-24 sm:px-6 sm:pt-32 lg:px-8 lg:pb-20 lg:pt-36"
     >
       <div className="relative z-20 mx-auto w-full max-w-6xl">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Typographic Identity Column (Static, solid, never fades or jumps) */}
+          {/* Left Typographic Identity Column */}
           <div className="lg:col-span-7">
-            <div className="mb-4 flex items-center gap-3 sm:mb-5">
+            <div className="hero-reveal mb-4 flex items-center gap-3 sm:mb-5">
               <span
                 aria-hidden="true"
                 className="h-px w-8 bg-gradient-to-r from-[#8063B5] to-transparent"
@@ -65,7 +143,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            <h1 className="font-display text-[2.75rem] font-extrabold leading-[0.96] tracking-[-0.025em] sm:text-6xl xl:text-[4.85rem] [text-wrap:balance]">
+            <h1 className="hero-reveal font-display text-[2.75rem] font-extrabold leading-[0.96] tracking-[-0.025em] sm:text-6xl xl:text-[4.85rem] [text-wrap:balance]">
               <span className="block text-white">
                 {CONTACT_INFO.firstName.toUpperCase()}
               </span>
@@ -74,21 +152,21 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <h2 className="mt-5 max-w-2xl font-editorial text-[1.5rem] font-medium italic leading-snug text-[#D9D9E0] sm:mt-6 sm:text-3xl lg:text-[2.15rem] [text-wrap:balance]">
+            <h2 className="hero-reveal mt-5 max-w-2xl font-editorial text-[1.5rem] font-medium italic leading-snug text-[#D9D9E0] sm:mt-6 sm:text-3xl lg:text-[2.15rem] [text-wrap:balance]">
               {hero.headline}
             </h2>
 
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D9D9E0]/85 sm:mt-5 sm:text-[17px]">
+            <p className="hero-reveal mt-4 max-w-xl text-sm leading-relaxed text-[#D9D9E0]/85 sm:mt-5 sm:text-[17px]">
               {hero.subheadline}
             </p>
 
             {/* Unboxed Interest Line separating personal domain focus cleanly */}
-            <p className="mt-4 text-xs font-medium tracking-[0.07em] text-[#D9D9E0]/75 sm:text-[13px]">
+            <p className="hero-reveal mt-4 text-xs font-medium tracking-[0.07em] text-[#D9D9E0]/75 sm:text-[13px]">
               {hero.pillars.map((p) => p.label).join('  ·  ')}
             </p>
 
             {/* Magnetic Call-to-Action Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10 sm:gap-4">
+            <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10 sm:gap-4">
               <MagneticButton>
                 <button
                   type="button"
@@ -114,7 +192,7 @@ export function HeroSection() {
           </div>
 
           {/* Right Global Opportunities 3D Globe + Blended Kenya Showcase */}
-          <div className="relative lg:col-span-5">
+          <div className="hero-stage relative lg:col-span-5">
             {/* Subtle floating architectural glass accent frame behind right corner */}
             <div
               aria-hidden="true"
@@ -273,7 +351,7 @@ export function HeroSection() {
                         {!portraitFailed ? (
                           <img
                             src={CONTACT_INFO.portraitSrc}
-                            alt={`${CONTACT_INFO.firstName} ${CONTACT_INFO.lastName}`}
+                            alt="Portrait of Michael Muriuki — Technology, AI & Pharmaceutical Sciences"
                             width={80}
                             height={80}
                             decoding="async"
@@ -303,7 +381,7 @@ export function HeroSection() {
         {/* Full-Width Discipline Anchor Strip Below Hero Split */}
         <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-7 sm:mt-14 sm:grid-cols-4 sm:pt-8">
           {hero.pillars.map((pillar) => (
-            <div key={pillar.label} className="space-y-1">
+            <div key={pillar.label} className="hero-pillar space-y-1">
               <p className="text-xs text-[#D9D9E0]/75">{pillar.label}</p>
               <p className="text-sm font-medium text-white">{pillar.value}</p>
             </div>
@@ -319,12 +397,9 @@ export function HeroSection() {
             className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-2 rounded-lg px-3 py-1 text-xs text-[#D9D9E0]/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
           >
             <span>{hero.scrollLabel}</span>
-            <motion.span
-              animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <span ref={scrollArrowRef} className="inline-flex">
               <ArrowDown className="h-4 w-4 text-[#8063B5] group-hover:text-white" aria-hidden="true" />
-            </motion.span>
+            </span>
           </button>
         </div>
       </div>

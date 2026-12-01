@@ -2,6 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Film, Play } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+} from '../lib/gsap';
 
 export const PORTFOLIO_FILM_URL =
   'https://res.cloudinary.com/aqav879z/video/upload/w_1280,c_limit/q_auto:good/f_auto/v1795962404/Michael_Muriuki_Portfolio_Film_93.5_MB.mp4';
@@ -12,6 +19,7 @@ export const PORTFOLIO_FILM_POSTER_URL =
 export function DiscoverFilmSection() {
   const { language } = useLanguage();
   const film = PORTFOLIO_CONTENT[language].discoverFilm;
+  const { reducedMotion } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -19,6 +27,26 @@ export function DiscoverFilmSection() {
   const [hasStarted, setHasStarted] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoError, setVideoError] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.film-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+      animateScrollReveal('.film-frame', profile, {
+        y: profile.yOffset,
+        scale: profile.scaleFrom,
+        delay: 0.06,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -74,7 +102,7 @@ export function DiscoverFilmSection() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-10 flex flex-col gap-3 border-b border-white/10 pb-7 md:mb-12 md:flex-row md:items-end md:justify-between">
+        <div className="film-header mb-10 flex flex-col gap-3 border-b border-white/10 pb-7 md:mb-12 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               <Film className="h-3.5 w-3.5" aria-hidden="true" />
@@ -94,7 +122,7 @@ export function DiscoverFilmSection() {
         </div>
 
         {/* Cinematic Glass Frame Container */}
-        <div className="relative mx-auto max-w-5xl">
+        <div className="film-frame relative mx-auto max-w-5xl">
           {/* Subtle Cinematic Burgundy + Violet Ambient Glow */}
           <div
             aria-hidden="true"

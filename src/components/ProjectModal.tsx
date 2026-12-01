@@ -14,6 +14,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT, ProjectItem } from '../data/portfolio';
+import { scrollToSectionById } from '../lib/gsap';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -66,10 +67,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       window.dispatchEvent(
         new CustomEvent('mm:prefill-contact', { detail: { subject } }),
       );
-      const contactEl = document.getElementById('contact');
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      scrollToSectionById('contact', false);
     }, 80);
   };
 

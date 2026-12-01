@@ -1,6 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT, TechStackItem } from '../data/portfolio';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import {
+  animateScrollReveal,
+  ensureGsapRegistered,
+  getGsapMotionProfile,
+  gsap,
+  scheduleScrollTriggerRefresh,
+} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 type StackCategory = 'All' | TechStackItem['category'];
@@ -205,6 +213,10 @@ function TechGlyph({ id }: { id: string }) {
 export function TechStackSection() {
   const { language } = useLanguage();
   const stack = PORTFOLIO_CONTENT[language].stack;
+  const { reducedMotion } = useSpatialMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const hasInteractedRef = useRef(false);
   const [filter, setFilter] = useState<StackCategory>('All');
 
   const items =
@@ -212,13 +224,66 @@ export function TechStackSection() {
       ? stack.items
       : stack.items.filter((item) => item.category === filter);
 
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      animateScrollReveal('.stack-header', profile, {
+        y: Math.round(profile.yOffset * 0.8),
+      });
+
+      animateScrollReveal('.tech-stack-card', profile, {
+        trigger: '.tech-stack-grid',
+        y: Math.round(profile.yOffset * 0.7),
+        scale: profile.scaleFrom,
+        stagger: profile.isLowPower ? 0.03 : 0.045,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    scheduleScrollTriggerRefresh(80);
+    if (reducedMotion || !gridRef.current) return;
+
+    ensureGsapRegistered();
+    const profile = getGsapMotionProfile(reducedMotion);
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>('.tech-stack-card');
+      if (cards.length === 0) return;
+      gsap.fromTo(
+        cards,
+        { opacity: 0.85, y: 8, scale: 0.992 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: profile.isLowPower ? 0.2 : 0.28,
+          stagger: profile.isLowPower ? 0.025 : 0.04,
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'transform,opacity,willChange',
+        },
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [filter, reducedMotion]);
+
   return (
     <section
+      ref={sectionRef}
       id="stack"
       className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="stack-header flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {stack.sectionLabel}
@@ -244,7 +309,10 @@ export function TechStackSection() {
                   role="tab"
                   aria-selected={active}
                   aria-controls="stack-tabpanel"
-                  onClick={() => setFilter(cat.id)}
+                  onClick={() => {
+                    hasInteractedRef.current = true;
+                    setFilter(cat.id);
+                  }}
                   className={`min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
                     active
                       ? 'bg-[#4A071F] text-white'
@@ -259,13 +327,14 @@ export function TechStackSection() {
         </div>
 
         <div
+          ref={gridRef}
           id="stack-tabpanel"
           role="tabpanel"
           aria-labelledby={`stack-tab-${filter.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-          className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+          className="tech-stack-grid mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
         >
           {items.map((tech) => (
-            <div key={tech.id}>
+            <div key={tech.id} className="tech-stack-card">
               <TiltCard maxTiltDeg={6} className="h-full">
                 <div className="spatial-glass group flex h-full flex-col justify-between rounded-2xl p-5 transition-colors duration-200 hover:border-[#8063B5]/45 hover:bg-[#191520]">
                   <div className="flex items-center justify-between gap-2">

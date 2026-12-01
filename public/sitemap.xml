@@ -2,14 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://michael-muriuki-portfolio.pages.dev/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://michael-muriuki-portfolio.pages.dev/portfolio</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-01</lastmod>
   </url>
+  <!-- Future dedicated project or article pages should be appended below only once published as real canonical routes. -->
 </urlset>

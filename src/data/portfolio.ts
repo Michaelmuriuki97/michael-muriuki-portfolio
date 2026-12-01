@@ -77,10 +77,11 @@ export const CONTACT_INFO = {
   lastName: 'Muriuki',
   phoneDisplay: '+254 797 746 839',
   phoneHref: 'tel:+254797746839',
+  whatsappNumber: '+254797746839',
+  whatsappUrl: 'https://wa.me/254797746839',
   email: 'michaelmuriuki707@gmail.com',
   instagramHandle: '_the._michaels',
   instagramUrl: 'https://www.instagram.com/_the._michaels/?next=%2Fusers%2Fself',
-  linkedinUrl: 'https://www.linkedin.com/in/michaelmuriuki',
   githubUrl: 'https://github.com/',
   portraitSrc: '/assets/aistudio/1795952125785_35e909a1.jpg',
   /**
@@ -221,9 +222,8 @@ export interface LocalizedPortfolioContent {
     copiedBtn: string;
     openMailBtn: string;
     instagramLabel: string;
-    linkedinLabel: string;
+    whatsappLabel: string;
     githubLabel: string;
-    linksLaterNote: string;
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -1038,9 +1038,8 @@ export async function runGuardedSynthesis(
       copiedBtn: 'Copied',
       openMailBtn: 'Open Mail App',
       instagramLabel: 'Instagram',
-      linkedinLabel: 'LinkedIn',
+      whatsappLabel: 'WhatsApp',
       githubLabel: 'GitHub',
-      linksLaterNote: 'External LinkedIn URL can be updated anytime.',
       form: {
         nameLabel: 'Full Name',
         namePlaceholder: 'Your name',
@@ -1865,9 +1864,8 @@ export async function runGuardedSynthesis(
       copiedBtn: 'Imenakiliwa',
       openMailBtn: 'Fungua Barua Pepe',
       instagramLabel: 'Instagram',
-      linkedinLabel: 'LinkedIn',
+      whatsappLabel: 'WhatsApp',
       githubLabel: 'GitHub',
-      linksLaterNote: 'Kiungo cha LinkedIn kinaweza kusasishwa baadaye.',
       form: {
         nameLabel: 'Jina Kamili',
         namePlaceholder: 'Jina lako',
@@ -2692,9 +2690,8 @@ export async function runGuardedSynthesis(
       copiedBtn: 'Copié',
       openMailBtn: 'Ouvrir Messagerie',
       instagramLabel: 'Instagram',
-      linkedinLabel: 'LinkedIn',
+      whatsappLabel: 'WhatsApp',
       githubLabel: 'GitHub',
-      linksLaterNote: 'Le lien LinkedIn externe peut être mis à jour à tout moment.',
       form: {
         nameLabel: 'Nom Complet',
         namePlaceholder: 'Votre nom',
@@ -3519,9 +3516,8 @@ export async function runGuardedSynthesis(
       copiedBtn: 'Copiado',
       openMailBtn: 'Abrir Correo',
       instagramLabel: 'Instagram',
-      linkedinLabel: 'LinkedIn',
+      whatsappLabel: 'WhatsApp',
       githubLabel: 'GitHub',
-      linksLaterNote: 'El enlace externo de LinkedIn puede actualizarse en cualquier momento.',
       form: {
         nameLabel: 'Nombre Completo',
         namePlaceholder: 'Tu nombre',
