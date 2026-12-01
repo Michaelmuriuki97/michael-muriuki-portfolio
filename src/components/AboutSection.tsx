@@ -17,11 +17,11 @@ import { TiltCard } from './TiltCard';
 export function AboutSection() {
   const { language } = useLanguage();
   const about = PORTFOLIO_CONTENT[language].about;
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -45,12 +45,12 @@ export function AboutSection() {
       animateScrollReveal('.about-discipline-card', profile, {
         trigger: '.about-discipline-grid',
         y: Math.round(profile.yOffset * 0.7),
-        stagger: profile.isLowPower ? 0.04 : 0.06,
+        stagger: 0.06,
       });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
   const handleRequestCv = () => {
     window.dispatchEvent(
@@ -65,10 +65,10 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="about-header mb-12 flex flex-col gap-3 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="about-header mb-8 flex flex-col gap-3 border-b border-white/10 pb-6 md:mb-12 md:flex-row md:items-end md:justify-between md:pb-8">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {about.sectionLabel}
@@ -82,7 +82,7 @@ export function AboutSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
           {/* Left Balanced Medium-Sized Portrait Frame (sticky wrapper stays untransformed) */}
           <div className="relative mx-auto w-full lg:col-span-5 lg:sticky lg:top-28">
             <div className="about-portrait-reveal">

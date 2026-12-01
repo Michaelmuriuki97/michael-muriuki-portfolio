@@ -44,14 +44,18 @@ export function TiltCard({
     }
   };
 
+  if (!enableParallax) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <div
       ref={cardRef}
-      onMouseMove={enableParallax ? handleMouseMove : undefined}
-      onMouseLeave={enableParallax ? handleMouseLeave : undefined}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       style={hoverTransform ? { transform: hoverTransform } : undefined}
       className={`transition-transform duration-200 ease-out ${
-        specular && enableParallax ? 'specular-surface' : ''
+        specular ? 'specular-surface' : ''
       } ${className}`}
     >
       {children}

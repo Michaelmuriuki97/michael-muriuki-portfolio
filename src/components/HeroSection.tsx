@@ -24,7 +24,7 @@ export function HeroSection() {
   const { language } = useLanguage();
   const hero = PORTFOLIO_CONTENT[language].hero;
   const about = PORTFOLIO_CONTENT[language].about;
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const scrollArrowRef = useRef<HTMLSpanElement | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
@@ -39,7 +39,7 @@ export function HeroSection() {
   );
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -112,7 +112,7 @@ export function HeroSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
   const handleFocusKenya = () => {
     setSelectedHub(GLOBAL_OPPORTUNITY_HUBS[0]);
@@ -127,10 +127,19 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pb-16 pt-24 sm:px-6 sm:pt-32 lg:px-8 lg:pb-20 lg:pt-36"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip px-4 pb-10 pt-20 sm:px-6 sm:pb-14 sm:pt-28 lg:min-h-screen lg:px-8 lg:pb-20 lg:pt-36"
     >
+      {/* Lightweight non-fixed atmospheric backdrop for mobile (desktop uses AmbientMotionLayer) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[380px] -translate-x-1/2 rounded-full opacity-55 md:hidden"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(74, 7, 31, 0.48) 0%, rgba(41, 8, 19, 0.18) 48%, transparent 74%)',
+        }}
+      />
       <div className="relative z-20 mx-auto w-full max-w-6xl">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Typographic Identity Column */}
           <div className="lg:col-span-7">
             <div className="hero-reveal mb-4 flex items-center gap-3 sm:mb-5">
@@ -379,7 +388,7 @@ export function HeroSection() {
         </div>
 
         {/* Full-Width Discipline Anchor Strip Below Hero Split */}
-        <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-7 sm:mt-14 sm:grid-cols-4 sm:pt-8">
+        <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-5 sm:mt-12 sm:grid-cols-4 sm:pt-7 lg:mt-14 lg:pt-8">
           {hero.pillars.map((pillar) => (
             <div key={pillar.label} className="hero-pillar space-y-1">
               <p className="text-xs text-[#D9D9E0]/75">{pillar.label}</p>
@@ -389,7 +398,7 @@ export function HeroSection() {
         </div>
 
         {/* Scroll Indicator */}
-        <div className="mt-8 flex justify-center sm:mt-10">
+        <div className="mt-6 flex justify-center sm:mt-8 lg:mt-10">
           <button
             type="button"
             onClick={() => scrollToSection('about')}

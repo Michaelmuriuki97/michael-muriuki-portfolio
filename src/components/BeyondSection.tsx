@@ -111,13 +111,13 @@ function LoopingGalleryMedia({
 export function BeyondSection() {
   const { language } = useLanguage();
   const beyond = PORTFOLIO_CONTENT[language].beyond;
-  const { reducedMotion, isDesktopFinePointer } = useSpatialMotion();
+  const { reducedMotion, isDesktopFinePointer, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const gallery = beyond.gallery;
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -142,16 +142,17 @@ export function BeyondSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
   return (
     <section
       ref={sectionRef}
       id="beyond"
-      className="relative z-20 scroll-mt-24 overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 overflow-x-clip px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div
-        className="mb-16 overflow-hidden border-y border-white/10 py-3.5 sm:mb-20"
+        style={{ contain: 'layout paint' }}
+        className="mb-8 overflow-hidden border-y border-white/10 py-3.5 sm:mb-14 lg:mb-20"
         aria-hidden="true"
       >
         <div
@@ -168,7 +169,7 @@ export function BeyondSection() {
       </div>
 
       <div className="mx-auto max-w-6xl">
-        <div className="beyond-header flex flex-col gap-3 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="beyond-header flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between md:pb-8">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {beyond.sectionLabel}

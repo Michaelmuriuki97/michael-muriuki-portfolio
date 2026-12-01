@@ -29,7 +29,7 @@ export function Footer({ onReturnHome }: FooterProps) {
   };
 
   return (
-    <footer className="relative z-20 border-t border-white/10 bg-[#08080B] px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="relative z-20 border-t border-white/10 bg-[#08080B] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9E1946]/65 to-transparent"

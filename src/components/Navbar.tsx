@@ -3,7 +3,7 @@ import { Menu, X, ArrowUpRight, Globe, ChevronDown, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import {
   ensureGsapRegistered,
   gsap,
@@ -20,7 +20,7 @@ interface NavbarProps {
 export function Navbar({ onReturnHome }: NavbarProps) {
   const { language, setLanguage, options } = useLanguage();
   const content = PORTFOLIO_CONTENT[language];
-  const reducedMotion = usePrefersReducedMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [activeId, setActiveId] = useState<string>('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -32,6 +32,11 @@ export function Navbar({ onReturnHome }: NavbarProps) {
     options.find((opt) => opt.code === language) ?? options[0];
 
   useEffect(() => {
+    if (!enableScrollReveal) {
+      setScrolled(false);
+      return;
+    }
+
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
@@ -62,28 +67,24 @@ export function Navbar({ onReturnHome }: NavbarProps) {
       });
 
       if (progressBarRef.current) {
-        if (reducedMotion) {
-          gsap.set(progressBarRef.current, { scaleX: 0 });
-        } else {
-          gsap.fromTo(
-            progressBarRef.current,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              ease: 'none',
-              scrollTrigger: {
-                start: 0,
-                end: 'max',
-                scrub: true,
-              },
+        gsap.fromTo(
+          progressBarRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              start: 0,
+              end: 'max',
+              scrub: true,
             },
-          );
-        }
+          },
+        );
       }
     });
 
     return () => ctx.revert();
-  }, [content.navItems, reducedMotion]);
+  }, [content.navItems, enableScrollReveal]);
 
   useEffect(() => {
     if (!mobileOpen && !langMenuOpen) return;
@@ -110,12 +111,27 @@ export function Navbar({ onReturnHome }: NavbarProps) {
     };
   }, [mobileOpen, langMenuOpen]);
 
+  const syncActiveSectionSnapshot = () => {
+    let current = content.navItems[0]?.id ?? 'home';
+    for (const item of content.navItems) {
+      const el = document.getElementById(item.id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= 180) {
+        current = item.id;
+      }
+    }
+    setActiveId(current);
+  };
+
   const handleNavigate = (id: string) => {
     setMobileOpen(false);
     setLangMenuOpen(false);
-    window.requestAnimationFrame(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    window.setTimeout(() => {
       scrollToSectionById(id, reducedMotion);
-    });
+    }, 16);
   };
 
   const handleSelectLanguage = (code: Language) => {
@@ -125,18 +141,20 @@ export function Navbar({ onReturnHome }: NavbarProps) {
 
   return (
     <>
-      <div
-        ref={progressBarRef}
-        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#4A071F] via-[#8063B5] to-[#D9D9E0] pointer-events-none"
-        aria-hidden="true"
-      />
+      {enableScrollReveal && (
+        <div
+          ref={progressBarRef}
+          className="fixed left-0 right-0 top-0 z-50 hidden h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#4A071F] via-[#8063B5] to-[#D9D9E0] pointer-events-none lg:block"
+          aria-hidden="true"
+        />
+      )}
 
       <header className="fixed left-0 right-0 top-3 z-40 px-3 sm:px-6 lg:px-8">
         <div
-          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 transition-[background-color,box-shadow,border-color] duration-300 sm:gap-4 sm:px-5 lg:gap-6 lg:px-6 ${
+          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 sm:gap-4 sm:px-5 lg:gap-6 lg:px-6 lg:transition-[background-color,box-shadow,border-color] lg:duration-300 ${
             scrolled
-              ? 'spatial-glass-elevated spatial-glass-blur bg-[#0F0F15]/88 shadow-2xl'
-              : 'spatial-glass spatial-glass-blur bg-[#0F0F15]/65'
+              ? 'spatial-glass-elevated spatial-glass-blur bg-[#0F0F15]/92 shadow-2xl'
+              : 'spatial-glass-elevated lg:spatial-glass spatial-glass-blur bg-[#0F0F15]/92 lg:bg-[#0F0F15]/65'
           }`}
         >
           {/* Zone 1: Custom SVG Brand Logo */}
@@ -290,6 +308,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               type="button"
               onClick={() => {
                 setLangMenuOpen(false);
+                if (!mobileOpen) {
+                  syncActiveSectionSnapshot();
+                }
                 setMobileOpen((prev) => !prev);
               }}
               aria-expanded={mobileOpen}

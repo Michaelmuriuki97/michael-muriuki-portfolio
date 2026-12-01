@@ -170,7 +170,7 @@ function ExpertiseVisual({ categoryId }: { categoryId: ExpertiseCategory['id'] }
 export function ExpertiseSection() {
   const { language } = useLanguage();
   const expertise = PORTFOLIO_CONTENT[language].expertise;
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const hasInteractedRef = useRef(false);
@@ -190,7 +190,7 @@ export function ExpertiseSection() {
       : expertise.categories.filter((c) => c.id === selectedFilter);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -209,46 +209,45 @@ export function ExpertiseSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
+    if (!enableScrollReveal || !gridRef.current) return;
     scheduleScrollTriggerRefresh(80);
-    if (reducedMotion || !gridRef.current) return;
 
     ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.expertise-card');
       if (cards.length === 0) return;
       gsap.fromTo(
         cards,
-        { opacity: 0.85, y: 10, scale: 0.992 },
+        { opacity: 0.88, y: 10, scale: 0.992 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: profile.isLowPower ? 0.22 : 0.28,
-          stagger: profile.isLowPower ? 0.035 : 0.055,
+          duration: 0.28,
+          stagger: 0.05,
           ease: 'power2.out',
           force3D: true,
-          clearProps: 'transform,opacity,willChange',
+          clearProps: 'transform,opacity',
         },
       );
     }, gridRef);
 
     return () => ctx.revert();
-  }, [selectedFilter, reducedMotion]);
+  }, [selectedFilter, enableScrollReveal]);
 
   return (
     <section
       ref={sectionRef}
       id="expertise"
-      className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="expertise-header flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="expertise-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {expertise.sectionLabel}

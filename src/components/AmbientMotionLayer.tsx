@@ -61,11 +61,11 @@ export function AmbientMotionLayer() {
     <div
       ref={layerRef}
       style={{ contain: 'strict' }}
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden md:block"
       aria-hidden="true"
     >
       {/* Subtle static architectural perspective grid (masked cleanly on desktop/tablet) */}
-      <div className="spatial-grid-overlay absolute inset-0 opacity-45 md:opacity-60 md:[mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
+      <div className="spatial-grid-overlay absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
 
       {/* Refined obsidian-burgundy atmospheric background */}
       <div

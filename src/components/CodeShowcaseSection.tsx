@@ -128,7 +128,7 @@ function renderHighlightedLine(line: string) {
 export function CodeShowcaseSection() {
   const { language } = useLanguage();
   const showcase = PORTFOLIO_CONTENT[language].codeShowcase;
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [selectedSampleId, setSelectedSampleId] = useState<string>(
     showcase.samples[0].id,
   );
@@ -148,9 +148,9 @@ export function CodeShowcaseSection() {
     [activeSample.code],
   );
 
-  // Lightweight staggered scroll-triggered reveals
+  // Desktop-only staggered scroll-triggered reveals
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -163,7 +163,7 @@ export function CodeShowcaseSection() {
       animateScrollReveal('.code-step-card', profile, {
         trigger: '.code-steps-col',
         y: Math.round(profile.yOffset * 0.7),
-        stagger: profile.isLowPower ? 0.04 : 0.06,
+        stagger: 0.06,
       });
 
       animateScrollReveal('.code-window-reveal', profile, {
@@ -174,11 +174,11 @@ export function CodeShowcaseSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
-  // Synchronize active code lines via ScrollTrigger instead of manual scroll event listeners
+  // Synchronize active code lines via ScrollTrigger on desktop sticky split layout only
   useEffect(() => {
-    if (!sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
@@ -201,7 +201,7 @@ export function CodeShowcaseSection() {
       scheduleScrollTriggerRefresh(80);
     }
     return () => ctx.revert();
-  }, [selectedSampleId]);
+  }, [selectedSampleId, enableScrollReveal]);
 
   const handleCopyCode = async () => {
     try {
@@ -217,10 +217,10 @@ export function CodeShowcaseSection() {
     <section
       ref={sectionRef}
       id="code-architecture"
-      className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="code-header flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="code-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {showcase.sectionLabel}

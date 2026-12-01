@@ -130,6 +130,11 @@ export default function App() {
     const hashId = window.location.hash.replace('#', '');
     return PORTFOLIO_SECTION_IDS.has(hashId) ? hashId : null;
   });
+  const [instantSectionScroll, setInstantSectionScroll] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const hashId = window.location.hash.replace('#', '');
+    return PORTFOLIO_SECTION_IDS.has(hashId);
+  });
 
   const navigateTo = useCallback((targetRoute: AppRoute, sectionId?: string) => {
     const cleanSection =
@@ -152,8 +157,10 @@ export default function App() {
 
     setRoute(targetRoute);
     if (targetRoute === 'portfolio' && cleanSection) {
+      setInstantSectionScroll(false);
       setPendingSectionId(cleanSection);
     } else {
+      setInstantSectionScroll(false);
       setPendingSectionId(null);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -165,8 +172,10 @@ export default function App() {
       const hashId = window.location.hash.replace('#', '');
       setRoute(nextRoute);
       if (nextRoute === 'portfolio' && PORTFOLIO_SECTION_IDS.has(hashId)) {
+        setInstantSectionScroll(true);
         setPendingSectionId(hashId);
       } else {
+        setInstantSectionScroll(false);
         setPendingSectionId(null);
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -179,6 +188,20 @@ export default function App() {
   useEffect(() => {
     ensureGsapRegistered();
     let cancelled = false;
+    let lastWidth = window.innerWidth;
+
+    const onResize = () => {
+      const nextWidth = window.innerWidth;
+      if (nextWidth !== lastWidth) {
+        lastWidth = nextWidth;
+        if (route === 'portfolio') {
+          scheduleScrollTriggerRefresh(160);
+        }
+      }
+    };
+
+    window.addEventListener('resize', onResize, { passive: true });
+
     if (route === 'portfolio') {
       scheduleScrollTriggerRefresh(150);
       if (document.fonts?.ready) {
@@ -189,8 +212,10 @@ export default function App() {
         });
       }
     }
+
     return () => {
       cancelled = true;
+      window.removeEventListener('resize', onResize);
     };
   }, [route]);
 
@@ -199,24 +224,45 @@ export default function App() {
 
     let attempts = 0;
     let rafId = 0;
+    let cancelled = false;
+    const sectionToLand = pendingSectionId;
+    const useInstant = instantSectionScroll;
 
     const scrollWhenReady = () => {
-      if (scrollToSectionById(pendingSectionId, false)) {
+      if (cancelled) return;
+      if (scrollToSectionById(sectionToLand, useInstant)) {
         setPendingSectionId(null);
-        scheduleScrollTriggerRefresh(350);
+        setInstantSectionScroll(false);
+        if (useInstant && document.fonts?.ready) {
+          const initialScrollY = window.scrollY;
+          document.fonts.ready.then(() => {
+            if (cancelled) return;
+            // Re-align after fonts finish loading only if user has not scrolled manually
+            if (Math.abs(window.scrollY - initialScrollY) < 4) {
+              scrollToSectionById(sectionToLand, true);
+            }
+            scheduleScrollTriggerRefresh(120);
+          });
+        } else {
+          scheduleScrollTriggerRefresh(300);
+        }
         return;
       }
       attempts += 1;
-      if (attempts < 15) {
+      if (attempts < 20) {
         rafId = requestAnimationFrame(scrollWhenReady);
       } else {
         setPendingSectionId(null);
+        setInstantSectionScroll(false);
       }
     };
 
     rafId = requestAnimationFrame(scrollWhenReady);
-    return () => cancelAnimationFrame(rafId);
-  }, [route, pendingSectionId]);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+    };
+  }, [route, pendingSectionId, instantSectionScroll]);
 
   const handleEnterPortfolio = useCallback(
     (sectionId?: string) => {

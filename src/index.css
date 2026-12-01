@@ -101,29 +101,30 @@
   color: transparent;
 }
 
-/* Specular Cursor Highlight Overlay (driven by --mx, --my on TiltCard) */
-.specular-surface {
-  position: relative;
-}
+@media (min-width: 1024px) and (pointer: fine) {
+  .specular-surface {
+    position: relative;
+  }
 
-.specular-surface::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 220ms ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(217, 217, 224, 0.09),
-    rgba(128, 99, 181, 0.05) 36%,
-    transparent 68%
-  );
-}
+  .specular-surface::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(217, 217, 224, 0.09),
+      rgba(128, 99, 181, 0.05) 36%,
+      transparent 68%
+    );
+  }
 
-.specular-surface:hover::after {
-  opacity: 1;
+  .specular-surface:hover::after {
+    opacity: 1;
+  }
 }
 
 /* Subtle architectural grid background */
@@ -142,23 +143,6 @@
   }
   50% {
     transform: translate3d(8px, -16px, 0) rotate(2.5deg);
-  }
-}
-
-@keyframes gentle-fall {
-  0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.72;
-  }
-  88% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translate3d(28px, 110vh, 0) rotate(175deg);
-    opacity: 0;
   }
 }
 
@@ -181,8 +165,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float-drift,
-  .animate-marquee,
-  .ambient-falling-shard {
+  .animate-marquee {
     animation: none !important;
   }
   .specular-surface::after {

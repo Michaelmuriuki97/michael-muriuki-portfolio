@@ -1,25 +1,25 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
 
 /**
- * Non-obscuring top spatial horizon light sweep on initial page load.
- * Never covers hero typography or fades text out.
+ * Non-obscuring top spatial horizon light sweep on initial desktop page load.
+ * Never covers hero typography or fades text out, and skips mobile touch load.
  */
 export function IntroReveal() {
-  const reducedMotion = usePrefersReducedMotion();
-  const [done, setDone] = useState(reducedMotion);
+  const { enableScrollReveal } = useSpatialMotion();
+  const [done, setDone] = useState(!enableScrollReveal);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (!enableScrollReveal) {
       setDone(true);
       return;
     }
     const timer = window.setTimeout(() => setDone(true), 800);
     return () => window.clearTimeout(timer);
-  }, [reducedMotion]);
+  }, [enableScrollReveal]);
 
-  if (reducedMotion || done) return null;
+  if (!enableScrollReveal || done) return null;
 
   return (
     <motion.div

@@ -43,7 +43,7 @@ const INITIAL_FORM: FormState = {
 export function ContactSection() {
   const { language } = useLanguage();
   const contact = PORTFOLIO_CONTENT[language].contact;
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -53,7 +53,7 @@ export function ContactSection() {
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -77,7 +77,7 @@ export function ContactSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
     const onPrefill = (event: Event) => {
@@ -177,10 +177,10 @@ export function ContactSection() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="contact-header border-b border-white/10 pb-8">
+        <div className="contact-header border-b border-white/10 pb-6 sm:pb-8">
           <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
             {contact.sectionLabel}
           </p>
@@ -189,7 +189,7 @@ export function ContactSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-12 lg:gap-12">
           <div className="contact-info-col flex flex-col justify-between gap-6 lg:col-span-5">
             <div className="space-y-4">
               <p className="contact-info-card text-base leading-relaxed text-[#D9D9E0]/85">

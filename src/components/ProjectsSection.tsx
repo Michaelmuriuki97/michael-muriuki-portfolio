@@ -77,7 +77,7 @@ export function ProjectsSection() {
   const railRef = useRef<HTMLDivElement | null>(null);
   const hasSwitchedRef = useRef(false);
   const slideDirRef = useRef(1);
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
 
   const modalProject =
     projectsCopy.items.find((item) => item.id === selectedProjectId) ?? null;
@@ -91,7 +91,7 @@ export function ProjectsSection() {
   const isOpportunityBridge = spotlightProject.id === 'opportunity-bridge';
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -115,10 +115,10 @@ export function ProjectsSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
-    if (!hasSwitchedRef.current || reducedMotion || !spotlightRef.current) return;
+    if (!hasSwitchedRef.current || !enableScrollReveal || !spotlightRef.current) return;
 
     ensureGsapRegistered();
     const ctx = gsap.context(() => {
@@ -132,13 +132,13 @@ export function ProjectsSection() {
           duration: 0.28,
           ease: 'power2.out',
           force3D: true,
-          clearProps: 'transform,opacity,willChange',
+          clearProps: 'transform,opacity',
         },
       );
     }, spotlightRef);
 
     return () => ctx.revert();
-  }, [activeIndex, reducedMotion]);
+  }, [activeIndex, enableScrollReveal]);
 
   const selectSlide = (index: number) => {
     const clamped = Math.max(0, Math.min(index, projectsCopy.items.length - 1));
@@ -147,7 +147,9 @@ export function ProjectsSection() {
       slideDirRef.current = clamped > activeIndex ? 1 : -1;
     }
     setActiveIndex(clamped);
-    scheduleScrollTriggerRefresh(120);
+    if (enableScrollReveal) {
+      scheduleScrollTriggerRefresh(120);
+    }
     const container = railRef.current;
     if (!container) return;
     const card = container.children[clamped] as HTMLElement | undefined;
@@ -164,10 +166,10 @@ export function ProjectsSection() {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="projects-header flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="projects-header flex flex-col gap-5 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-8">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {projectsCopy.sectionLabel}
@@ -203,7 +205,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Active Project Spotlight Stage */}
-        <div className="projects-spotlight mt-10 overflow-hidden rounded-3xl">
+        <div className="projects-spotlight mt-7 overflow-hidden rounded-3xl sm:mt-10">
           <div
             ref={spotlightRef}
             className={`spatial-glass-elevated relative overflow-hidden rounded-3xl bg-gradient-to-br ${

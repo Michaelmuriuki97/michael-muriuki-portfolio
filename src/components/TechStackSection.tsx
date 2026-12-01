@@ -213,7 +213,7 @@ function TechGlyph({ id }: { id: string }) {
 export function TechStackSection() {
   const { language } = useLanguage();
   const stack = PORTFOLIO_CONTENT[language].stack;
-  const { reducedMotion } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const hasInteractedRef = useRef(false);
@@ -225,7 +225,7 @@ export function TechStackSection() {
       : stack.items.filter((item) => item.category === filter);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (!enableScrollReveal || !sectionRef.current) return;
 
     ensureGsapRegistered();
     const profile = getGsapMotionProfile(reducedMotion);
@@ -239,51 +239,50 @@ export function TechStackSection() {
         trigger: '.tech-stack-grid',
         y: Math.round(profile.yOffset * 0.7),
         scale: profile.scaleFrom,
-        stagger: profile.isLowPower ? 0.03 : 0.045,
+        stagger: 0.04,
       });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
+    if (!enableScrollReveal || !gridRef.current) return;
     scheduleScrollTriggerRefresh(80);
-    if (reducedMotion || !gridRef.current) return;
 
     ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.tech-stack-card');
       if (cards.length === 0) return;
       gsap.fromTo(
         cards,
-        { opacity: 0.85, y: 8, scale: 0.992 },
+        { opacity: 0.88, y: 8, scale: 0.992 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: profile.isLowPower ? 0.2 : 0.28,
-          stagger: profile.isLowPower ? 0.025 : 0.04,
+          duration: 0.28,
+          stagger: 0.04,
           ease: 'power2.out',
           force3D: true,
-          clearProps: 'transform,opacity,willChange',
+          clearProps: 'transform,opacity',
         },
       );
     }, gridRef);
 
     return () => ctx.revert();
-  }, [filter, reducedMotion]);
+  }, [filter, enableScrollReveal]);
 
   return (
     <section
       ref={sectionRef}
       id="stack"
-      className="relative z-20 scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="stack-header flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="stack-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
               {stack.sectionLabel}
