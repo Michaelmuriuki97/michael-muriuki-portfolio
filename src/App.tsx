@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AmbientMotionLayer } from './components/AmbientMotionLayer';
 import { BeyondSection } from './components/BeyondSection';
@@ -72,15 +72,27 @@ function resolveInitialRoute(): AppRoute {
 function SeoAndAnalyticsSync({ route }: { route: AppRoute }) {
   const { language } = useLanguage();
   const { analyticsConsent } = useConsent();
+  const lastTrackedPathRef = useRef<string | null>(null);
 
   useEffect(() => {
     applyRouteSeoMetadata(route, language);
   }, [language, route]);
 
   useEffect(() => {
-    if (!analyticsConsent) return;
+    if (!analyticsConsent) {
+      lastTrackedPathRef.current = null;
+      return;
+    }
+
+    const pagePath = ROUTE_PATHS[route];
+    if (lastTrackedPathRef.current === pagePath) {
+      return;
+    }
+
     const meta = getRouteSeoMeta(route, language);
-    trackPageView(ROUTE_PATHS[route], meta.title, analyticsConsent);
+    if (trackPageView(pagePath, meta.title, analyticsConsent)) {
+      lastTrackedPathRef.current = pagePath;
+    }
   }, [analyticsConsent, language, route]);
 
   return null;

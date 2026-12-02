@@ -69,7 +69,9 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                 </div>
                 <p className="text-xs leading-relaxed text-[#D9D9E0]/90 sm:text-[13px]">
                   Essential storage keeps language and privacy settings working. Optional
-                  analytics (Google Analytics, once enabled) stays off unless you accept.{' '}
+                  analytics (Google Analytics
+                  {analyticsConfigured ? '' : ', when configured'}) stays off unless you
+                  accept.{' '}
                   <a
                     href={ROUTE_PATHS['privacy-policy']}
                     onClick={(e) => handleLinkClick(e, 'privacy-policy')}

@@ -103,23 +103,30 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          02. Optional Analytics Cookies &amp; Google Analytics Readiness
+          02. Optional Analytics Cookies &amp; Google Analytics 4
         </h2>
+        {analyticsConfigured ? (
+          <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+            Google Analytics 4 is configured on this website strictly behind explicit
+            visitor consent. Optional analytics cookies remain{' '}
+            <strong>disabled by default</strong> and are not loaded unless you select{' '}
+            <strong>Accept All</strong> or switch on <strong>Optional Analytics</strong>{' '}
+            in Cookie Settings.
+          </p>
+        ) : (
+          <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+            <strong>Important status notice:</strong> Google Analytics is{' '}
+            <strong>not active</strong> in this build because the measurement identifier
+            (<span className="font-mono text-xs">VITE_GA_MEASUREMENT_ID</span>) is not
+            set here. No optional analytics cookies are set before configuration and
+            explicit visitor consent.
+          </p>
+        )}
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
-          <strong>Important status notice:</strong> Google Analytics is{' '}
-          <strong>not active</strong> on this website at this time because the
-          measurement identifier (<span className="font-mono text-xs">VITE_GA_MEASUREMENT_ID</span>)
-          has not yet been configured. No optional analytics cookies are set before
-          configuration and explicit visitor consent.
-        </p>
-        <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
-          When Google Analytics 4 is configured in a future update, it will remain
-          disabled by default and will only initialize if you affirmatively select{' '}
-          <strong>Accept All</strong> or switch on <strong>Optional Analytics</strong>{' '}
-          in Cookie Settings. Once enabled with your consent, Google Analytics may use
-          identifiers such as <span className="font-mono text-xs">_ga</span> and{' '}
+          When Google Analytics 4 is active and you grant consent, it uses identifiers
+          such as <span className="font-mono text-xs">_ga</span> and{' '}
           <span className="font-mono text-xs">_ga_*</span> solely to measure aggregate
-          page visits and performance.
+          page visits and device performance without advertising profiling.
         </p>
       </section>
 

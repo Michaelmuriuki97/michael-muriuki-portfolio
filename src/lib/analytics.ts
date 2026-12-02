@@ -11,9 +11,9 @@ declare global {
 export function getGaMeasurementId(): string {
   const raw = import.meta.env.VITE_GA_MEASUREMENT_ID;
   if (typeof raw !== 'string') return '';
-  const trimmed = raw.trim();
-  if (!trimmed) return '';
-  return /^G-[A-Z0-9]{4,20}$/i.test(trimmed) ? trimmed : '';
+  const cleaned = raw.trim().replace(/^["']+/, '').replace(/["']+$/, '').trim();
+  if (!cleaned) return '';
+  return /^G-[A-Z0-9]{4,20}$/i.test(cleaned) ? cleaned : '';
 }
 
 export function isAnalyticsConfigured(): boolean {
@@ -78,8 +78,10 @@ export function initializeAnalyticsIfConsented(analyticsConsent: boolean): boole
   window[`ga-disable-${measurementId}`] = false;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    window.gtag = function gtag() {
+      // Google gtag.js requires pushing the native `arguments` (IArguments) object
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
   }
 
@@ -90,10 +92,12 @@ export function initializeAnalyticsIfConsented(analyticsConsent: boolean): boole
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
     document.head.appendChild(script);
 
+    const isHttps = window.location.protocol === 'https:';
     window.gtag('js', new Date());
     window.gtag('config', measurementId, {
       anonymize_ip: true,
       send_page_view: false,
+      ...(isHttps ? { cookie_flags: 'SameSite=Lax;Secure' } : {}),
     });
   }
 
@@ -104,11 +108,13 @@ export function trackPageView(
   pagePath: string,
   pageTitle: string,
   analyticsConsent: boolean,
-) {
-  if (typeof window === 'undefined') return;
-  const measurementId = getGaMeasurementId();
-  if (!analyticsConsent || !measurementId || typeof window.gtag !== 'function') {
-    return;
+): boolean {
+  if (typeof window === 'undefined') return false;
+  if (!initializeAnalyticsIfConsented(analyticsConsent)) {
+    return false;
+  }
+  if (typeof window.gtag !== 'function') {
+    return false;
   }
 
   window.gtag('event', 'page_view', {
@@ -116,4 +122,5 @@ export function trackPageView(
     page_title: pageTitle,
     page_location: window.location.href,
   });
+  return true;
 }

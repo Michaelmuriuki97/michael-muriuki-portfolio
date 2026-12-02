@@ -117,7 +117,9 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     persistConsent(nextState);
     setConsent(nextState);
     setPreferencesOpen(false);
-    if (!analytics) {
+    if (analytics) {
+      initializeAnalyticsIfConsented(true);
+    } else {
       disableAnalytics();
     }
   }, []);

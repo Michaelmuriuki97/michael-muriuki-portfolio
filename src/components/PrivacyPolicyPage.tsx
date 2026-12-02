@@ -1,3 +1,4 @@
+import { useConsent } from '../context/ConsentContext';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
 import { LegalPageLayout } from './LegalPageLayout';
 
@@ -6,6 +7,8 @@ interface PrivacyPolicyPageProps {
 }
 
 export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
+  const { analyticsConfigured } = useConsent();
+
   return (
     <LegalPageLayout
       activeRoute="privacy-policy"
@@ -61,10 +64,16 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
             and <span className="font-mono text-xs text-white">mm_portfolio_cookie_consent_v1</span>).
           </li>
           <li>
-            <strong>Optional usage analytics (currently inactive):</strong> Aggregate
-            page-view and device metrics via Google Analytics, which are disabled by
-            default and will only operate if Google Analytics is configured in a future
-            update and you grant explicit consent.
+            <strong>
+              Optional usage analytics (
+              {analyticsConfigured ? 'consent-gated, off by default' : 'currently inactive'}
+              ):
+            </strong>{' '}
+            Aggregate page-view and device interaction metrics via Google Analytics 4,
+            which remain disabled by default and load only if{' '}
+            {analyticsConfigured
+              ? 'you grant explicit consent.'
+              : 'configured and consented to.'}
           </li>
         </ul>
       </section>
@@ -85,9 +94,9 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
             preferences, and responding to professional inquiries you initiate.
           </li>
           <li>
-            <strong>Consent:</strong> Loading optional analytics (Google Analytics, once
-            configured) strictly after you affirmatively choose “Accept All” or enable
-            optional analytics in Cookie Settings.
+            <strong>Consent:</strong> Loading optional analytics (Google Analytics 4)
+            strictly after you affirmatively choose “Accept All” or enable optional
+            analytics in Cookie Settings.
           </li>
           <li>
             <strong>Steps Prior to Entering a Contract or Collaboration:</strong>{' '}
@@ -99,7 +108,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          04. Active Services vs. Services Prepared for Future Activation
+          04. Active Services vs. Optional &amp; Inactive Services
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="spatial-glass rounded-2xl p-5 space-y-2">
@@ -133,15 +142,17 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
           <div className="spatial-glass rounded-2xl p-5 space-y-2">
             <p className="font-mono text-xs font-semibold text-[#B79CED] uppercase tracking-wider">
-              Prepared · Not Currently Active
+              {analyticsConfigured
+                ? 'Configured · Consent-Gated'
+                : 'Prepared · Not Currently Active'}
             </p>
             <h3 className="font-display text-base font-bold text-white">
-              Google Analytics 4 (Future Activation)
+              Google Analytics 4
             </h3>
             <p className="text-xs leading-relaxed text-[#D9D9E0]/85 sm:text-sm">
-              Consent-gated integration is built using <span className="font-mono text-xs">VITE_GA_MEASUREMENT_ID</span>,
-              which is currently unconfigured. No Google Analytics script or tracking runs
-              now, and even once configured, it will only load after your explicit consent.
+              {analyticsConfigured
+                ? 'Google Analytics 4 is configured behind explicit visitor consent. It remains off by default and loads only after you select “Accept All” or enable Optional Analytics in Cookie Settings.'
+                : 'Consent-gated integration is built using VITE_GA_MEASUREMENT_ID, which is not configured in this build. No Google Analytics script or tracking runs unless configured and consented to.'}
             </p>
           </div>
 
