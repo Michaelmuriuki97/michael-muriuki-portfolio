@@ -1,0 +1,119 @@
+const GA_SCRIPT_ID = 'mm-ga-gtag-script';
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    [key: string]: unknown;
+  }
+}
+
+export function getGaMeasurementId(): string {
+  const raw = import.meta.env.VITE_GA_MEASUREMENT_ID;
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  return /^G-[A-Z0-9]{4,20}$/i.test(trimmed) ? trimmed : '';
+}
+
+export function isAnalyticsConfigured(): boolean {
+  return Boolean(getGaMeasurementId());
+}
+
+function expireCookie(name: string) {
+  const host = window.location.hostname;
+  const domainParts = host.split('.');
+  const candidateDomains = new Set<string>(['', host, `.${host}`]);
+  if (domainParts.length >= 2) {
+    candidateDomains.add(`.${domainParts.slice(-2).join('.')}`);
+  }
+
+  for (const domain of candidateDomains) {
+    const domainAttr = domain ? `; domain=${domain}` : '';
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domainAttr}; SameSite=Lax`;
+  }
+}
+
+export function clearAnalyticsCookies() {
+  if (typeof document === 'undefined') return;
+  const cookies = document.cookie ? document.cookie.split(';') : [];
+  for (const entry of cookies) {
+    const eqIdx = entry.indexOf('=');
+    const name = (eqIdx >= 0 ? entry.slice(0, eqIdx) : entry).trim();
+    if (
+      name === '_ga' ||
+      name === '_gid' ||
+      name.startsWith('_ga_') ||
+      name.startsWith('_gat')
+    ) {
+      expireCookie(name);
+    }
+  }
+}
+
+export function disableAnalytics() {
+  if (typeof window === 'undefined') return;
+  const measurementId = getGaMeasurementId();
+  if (measurementId) {
+    window[`ga-disable-${measurementId}`] = true;
+  }
+  const existingScript = document.getElementById(GA_SCRIPT_ID);
+  if (existingScript) {
+    existingScript.remove();
+  }
+  clearAnalyticsCookies();
+}
+
+export function initializeAnalyticsIfConsented(analyticsConsent: boolean): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return false;
+  }
+
+  const measurementId = getGaMeasurementId();
+  if (!analyticsConsent || !measurementId) {
+    disableAnalytics();
+    return false;
+  }
+
+  window[`ga-disable-${measurementId}`] = false;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag(...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
+
+  if (!document.getElementById(GA_SCRIPT_ID)) {
+    const script = document.createElement('script');
+    script.id = GA_SCRIPT_ID;
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    document.head.appendChild(script);
+
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId, {
+      anonymize_ip: true,
+      send_page_view: false,
+    });
+  }
+
+  return true;
+}
+
+export function trackPageView(
+  pagePath: string,
+  pageTitle: string,
+  analyticsConsent: boolean,
+) {
+  if (typeof window === 'undefined') return;
+  const measurementId = getGaMeasurementId();
+  if (!analyticsConsent || !measurementId || typeof window.gtag !== 'function') {
+    return;
+  }
+
+  window.gtag('event', 'page_view', {
+    page_path: pagePath,
+    page_title: pageTitle,
+    page_location: window.location.href,
+  });
+}

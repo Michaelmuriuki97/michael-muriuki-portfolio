@@ -6,7 +6,19 @@
   </url>
   <url>
     <loc>https://michael-muriuki-portfolio.pages.dev/portfolio</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
-  <!-- Future dedicated project or article pages should be appended below only once published as real canonical routes. -->
+  <url>
+    <loc>https://michael-muriuki-portfolio.pages.dev/privacy-policy</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-muriuki-portfolio.pages.dev/terms-and-conditions</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-muriuki-portfolio.pages.dev/cookie-policy</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
 </urlset>
+
