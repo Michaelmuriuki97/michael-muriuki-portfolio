@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Code2, Copy, Terminal } from 'lucide-react';
+import { Check, Code2, Copy } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
@@ -236,7 +236,7 @@ export function CodeShowcaseSection() {
           <div
             role="tablist"
             aria-label="Select code sample"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#15151B]/95 p-1.5 shrink-0"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1 shrink-0"
           >
             {showcase.samples.map((sample) => {
               const active = sample.id === activeSample.id;
@@ -252,11 +252,7 @@ export function CodeShowcaseSection() {
                     setSelectedSampleId(sample.id);
                     setActiveStepIndex(0);
                   }}
-                  className={`btn-base min-h-[44px] px-4 py-2 font-mono text-xs font-medium ${
-                    active
-                      ? 'btn-primary'
-                      : 'btn-text hover:bg-white/[0.07]'
-                  }`}
+                  className="action-link action-subtle font-mono text-xs font-medium"
                 >
                   {sample.filename}
                 </button>
@@ -266,13 +262,8 @@ export function CodeShowcaseSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Scroll-Synced Step Cards */}
+          {/* Left: Interactive Architecture Step Cards */}
           <div className="code-steps-col space-y-4 lg:col-span-5">
-            <p className="flex items-center gap-2 text-xs text-[#D9D9E0]/75">
-              <Terminal className="h-3.5 w-3.5 text-[#8063B5]" aria-hidden="true" />
-              <span>{showcase.scrollCue}</span>
-            </p>
-
             {activeSample.steps.map((step, idx) => {
               const isActive = idx === activeStepIndex;
               return (
@@ -285,25 +276,18 @@ export function CodeShowcaseSection() {
                   onClick={() => setActiveStepIndex(idx)}
                   className={`code-step-card block w-full rounded-2xl p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
                     isActive
-                      ? 'bg-[#1D1627] shadow-md'
+                      ? 'bg-[#1D1627]'
                       : 'bg-[#121218] hover:bg-[#171620]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span
-                      className={`font-mono font-semibold tabular-nums ${
-                        isActive ? 'text-[#D9D9E0]' : 'text-[#D9D9E0]/65'
-                      }`}
-                    >
-                      {step.stepLabel}
-                    </span>
-                    <span className="font-mono text-[13px] text-[#8063B5] tabular-nums">
+                    <h3 className="font-display text-lg font-bold text-white">
+                      {step.title}
+                    </h3>
+                    <span className="font-mono text-[13px] text-[#8063B5] tabular-nums shrink-0">
                       L{step.startLine} to L{step.endLine}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-display text-lg font-bold text-white">
-                    {step.title}
-                  </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#D9D9E0]/85">
                     {step.description}
                   </p>
@@ -336,7 +320,7 @@ export function CodeShowcaseSection() {
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="btn-base btn-secondary min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-medium whitespace-nowrap"
+                    className="action-link action-subtle text-xs font-medium whitespace-nowrap"
                   >
                     {copied ? (
                       <>
@@ -389,7 +373,7 @@ export function CodeShowcaseSection() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#121219] px-5 py-3 text-xs text-[#D9D9E0]/80">
                 <span className="truncate font-medium text-white">
-                  {activeStep.stepLabel}: {activeStep.title}
+                  {activeStep.title}
                 </span>
                 <span className="font-mono text-[13px] text-[#8063B5] tabular-nums">
                   {showcase.activeLinePrefix}: {activeStep.startLine} to {activeStep.endLine}

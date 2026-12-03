@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { FileDown, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
@@ -102,35 +101,28 @@ export function AboutSection() {
               ))}
             </div>
 
-            {/* Downloadable CV / Request CV Action Bar */}
-            <div className="about-narrative-item flex flex-wrap items-center gap-4">
+            {/* Minimalist CV Action */}
+            <div className="about-narrative-item flex flex-wrap items-center gap-6">
               {CONTACT_INFO.cvUrl ? (
                 <MagneticButton>
                   <a
                     href={CONTACT_INFO.cvUrl}
                     download
-                    className="btn-base btn-primary min-h-[46px] px-6 py-2.5 text-sm sm:whitespace-nowrap"
+                    className="action-link action-primary text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
                   >
-                    <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{about.cvDownloadBtn}</span>
                   </a>
                 </MagneticButton>
               ) : (
-                <>
-                  <MagneticButton>
-                    <button
-                      type="button"
-                      onClick={handleRequestCv}
-                      className="btn-base btn-secondary min-h-[46px] px-6 py-2.5 text-sm sm:whitespace-nowrap"
-                    >
-                      <Mail className="h-4 w-4 shrink-0 text-[#B79CED]" aria-hidden="true" />
-                      <span>{about.cvRequestBtn}</span>
-                    </button>
-                  </MagneticButton>
-                  <p className="text-xs text-[#D9D9E0]/75">
-                    {about.cvPendingNote}
-                  </p>
-                </>
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={handleRequestCv}
+                    className="action-link action-primary text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
+                  >
+                    <span>{about.cvRequestBtn}</span>
+                  </button>
+                </MagneticButton>
               )}
             </div>
 
@@ -152,15 +144,12 @@ export function AboutSection() {
                 {about.explorationsLabel}
               </p>
               <div className="about-discipline-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {about.disciplines.map((item, index) => (
+                {about.disciplines.map((item) => (
                   <div
                     key={item}
-                    className="about-discipline-card spatial-glass flex items-center justify-between rounded-2xl px-4 py-3.5 transition-colors hover:border-[#8063B5]/45"
+                    className="about-discipline-card spatial-glass flex items-center rounded-2xl px-4 py-3.5 transition-colors hover:border-[#8063B5]/45"
                   >
                     <span className="text-sm font-medium text-white">{item}</span>
-                    <span className="font-mono text-xs text-[#D9D9E0]/75 tabular-nums">
-                      0{index + 1}
-                    </span>
                   </div>
                 ))}
               </div>

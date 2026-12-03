@@ -40,7 +40,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
           Building Ideas. Engineering Possibilities. Creating Impact.
         </p>
 
-        {/* 6. Single Entry Action (crawlable anchor preserving SPA navigation) */}
+        {/* Entry Action (crawlable anchor preserving SPA navigation) */}
         <div className="mt-9">
           <a
             href="/portfolio"
@@ -48,7 +48,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
               e.preventDefault();
               onEnterPortfolio();
             }}
-            className="btn-base btn-primary min-h-[48px] px-8 py-3.5 text-xs tracking-[0.18em] uppercase"
+            className="action-link action-primary text-xs font-semibold tracking-[0.2em] uppercase"
           >
             <span>OPEN PORTFOLIO</span>
           </a>

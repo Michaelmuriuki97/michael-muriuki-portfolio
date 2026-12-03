@@ -143,16 +143,13 @@ export function JourneySection() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden h-1 w-24 overflow-hidden rounded-full bg-white/10 sm:block" aria-hidden="true">
+          <div className="hidden items-center shrink-0 sm:flex">
+            <div className="h-1 w-24 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#8063B5] to-[#D9D9E0] transition-all duration-300"
                 style={{ width: `${progressRatio * 100}%` }}
               />
             </div>
-            <p className="font-mono text-xs text-[#D9D9E0]/75 tabular-nums">
-              0{activeIndex + 1} / 0{journey.milestones.length}
-            </p>
           </div>
         </div>
 
@@ -206,11 +203,8 @@ export function JourneySection() {
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[#D9D9E0]/75">
-                        <span className="font-mono tabular-nums">{milestone.phase}</span>
-                        <span className={isActive ? 'text-[#B79CED]' : ''}>
-                          {milestone.discipline}
-                        </span>
+                      <p className={`text-xs font-medium ${isActive ? 'text-[#B79CED]' : 'text-[#D9D9E0]/70'}`}>
+                        {milestone.discipline}
                       </p>
                       <p
                         className={`mt-1 font-display text-base font-semibold transition-colors ${
@@ -240,10 +234,7 @@ export function JourneySection() {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="font-mono text-xs text-[#D9D9E0]/80 tabular-nums">
-                        {activeMilestone.phase}
-                      </span>
-                      <span className="text-xs font-medium text-[#B79CED]">
+                      <span className="text-xs font-medium tracking-[0.12em] text-[#B79CED] uppercase">
                         {activeMilestone.discipline}
                       </span>
                     </div>

@@ -102,13 +102,11 @@ export interface LocalizedPortfolioContent {
     secondaryCta: string;
     stageLabel: string;
     stageAction: string;
-    globeHint: string;
     globeResetKenyaBtn: string;
     kenyaRegionTag: string;
     kenyaTitle: string;
     kenyaLocation: string;
     kenyaCaption: string;
-    scrollLabel: string;
     pillars: { label: string; value: string }[];
   };
   discoverFilm: {
@@ -134,7 +132,6 @@ export interface LocalizedPortfolioContent {
     portraitCaptionRole: string;
     cvDownloadBtn: string;
     cvRequestBtn: string;
-    cvPendingNote: string;
     cvPrefillSubject: string;
   };
   expertise: {
@@ -178,7 +175,6 @@ export interface LocalizedPortfolioContent {
     sectionLabel: string;
     heading: string;
     subheading: string;
-    scrollCue: string;
     copyBtn: string;
     copiedBtn: string;
     activeLinePrefix: string;
@@ -255,14 +251,12 @@ export interface LocalizedPortfolioContent {
     secondaryCta: string;
     visualTitle: string;
     visualCaption: string;
-    visualHint: string;
     pillars: string[];
     footerNote: string;
     rightsReserved: string;
   };
   footer: {
     tagline: string;
-    backToTop: string;
     rightsReserved: string;
   };
 }
@@ -287,13 +281,11 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       secondaryCta: 'Contact Michael',
       stageLabel: 'Global Opportunities across 20 Hubs',
       stageAction: 'Focus Kenya',
-      globeHint: 'Drag to rotate, click any hub',
       globeResetKenyaBtn: 'Center Kenya',
       kenyaRegionTag: 'Origin & Home Base, East Africa',
       kenyaTitle: 'Kenya',
       kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
       kenyaCaption: 'Rooted in Kenya, connecting local talent and clinical innovation with global opportunities.',
-      scrollLabel: 'Scroll to explore',
       pillars: [
         { label: 'Engineering', value: 'Full-Stack Architecture' },
         { label: 'Intelligence', value: 'AI & Automation Systems' },
@@ -336,7 +328,6 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       portraitCaptionRole: 'Pharmaceutical Sciences, Software & AI',
       cvDownloadBtn: 'Download CV (PDF)',
       cvRequestBtn: 'Request CV',
-      cvPendingNote: 'Direct PDF download activates once the CV file is attached.',
       cvPrefillSubject: 'CV Request: Michael Muriuki',
     },
     expertise: {
@@ -733,10 +724,9 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
     },
     codeShowcase: {
       sectionLabel: 'Architecture in Code',
-      heading: 'Engineering patterns revealed as you scroll.',
+      heading: 'Structured engineering across clinical and intelligent systems.',
       subheading:
         'Representative modules across clinical decision support, global opportunity discovery and schema-safe AI orchestration.',
-      scrollCue: 'Scroll through steps to highlight execution lines',
       copyBtn: 'Copy Snippet',
       copiedBtn: 'Copied',
       activeLinePrefix: 'Active Lines',
@@ -1078,7 +1068,6 @@ export async function runGuardedSynthesis(
       visualTitle: 'Global Spatial Identity',
       visualCaption:
         'Nairobi origin connected to global technology and clinical research hubs',
-      visualHint: 'Drag to orbit',
       pillars: [
         'Technology',
         'Artificial Intelligence',
@@ -1090,7 +1079,6 @@ export async function runGuardedSynthesis(
     },
     footer: {
       tagline: 'Building Ideas. Engineering Possibilities. Creating Impact.',
-      backToTop: 'Back to top',
       rightsReserved: 'All rights reserved.',
     },
   },
@@ -1113,13 +1101,11 @@ export async function runGuardedSynthesis(
       secondaryCta: 'Wasiliana na Michael',
       stageLabel: 'Fursa za Kimataifa katika Vituo 20',
       stageAction: 'Lenga Kenya',
-      globeHint: 'Buruta kuzungusha, gusa kituo chochote',
       globeResetKenyaBtn: 'Onyesha Kenya',
       kenyaRegionTag: 'Asili na Makazi, Afrika Mashariki',
       kenyaTitle: 'Kenya',
       kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
       kenyaCaption: 'Kutoka Kenya, tukiunganisha vipaji vya nyumbani na ubunifu wa kliniki na fursa za kimataifa.',
-      scrollLabel: 'Sogeza chini kuchunguza',
       pillars: [
         { label: 'Uhandisi', value: 'Mifumo Kamili ya Programu' },
         { label: 'Akili Bandia', value: 'AI na Mifumo ya Kiotomatiki' },
@@ -1162,7 +1148,6 @@ export async function runGuardedSynthesis(
       portraitCaptionRole: 'Sayansi ya Famasia, Programu na AI',
       cvDownloadBtn: 'Pakua Wasifu (CV)',
       cvRequestBtn: 'Omba Wasifu (CV)',
-      cvPendingNote: 'Upakuaji wa PDF utawashwa mara tu faili ya CV itakapowekwa.',
       cvPrefillSubject: 'Ombi la Wasifu (CV): Michael Muriuki',
     },
     expertise: {
@@ -1559,10 +1544,9 @@ export async function runGuardedSynthesis(
     },
     codeShowcase: {
       sectionLabel: 'Usanifu wa Msimbo',
-      heading: 'Mifano halisi ya msimbo inayoangaziwa unaposogeza chini.',
+      heading: 'Mifano halisi ya msimbo kwa mifumo ya kliniki na akili bandia.',
       subheading:
         'Sehemu halisi za msimbo zinazoonyesha usalama wa dawa kliniki, ugunduzi wa fursa duniani na mifumo ya AI yenye uthibitisho.',
-      scrollCue: 'Sogeza chini kuona mistari husika ikiangaziwa',
       copyBtn: 'Nakili Msimbo',
       copiedBtn: 'Imenakiliwa',
       activeLinePrefix: 'Mistari Hai',
@@ -1904,7 +1888,6 @@ export async function runGuardedSynthesis(
       visualTitle: 'Utambulisho wa Anga wa Kimataifa',
       visualCaption:
         'Asili ya Nairobi ikiunganishwa na vituo vya teknolojia na utafiti wa kliniki duniani',
-      visualHint: 'Buruta kuzungusha',
       pillars: [
         'Teknolojia',
         'Akili Bandia',
@@ -1916,7 +1899,6 @@ export async function runGuardedSynthesis(
     },
     footer: {
       tagline: 'Kujenga Mawazo. Kuunda Uwezekano. Kuleta Matokeo.',
-      backToTop: 'Rudi juu',
       rightsReserved: 'Haki zote zimehifadhiwa.',
     },
   },
@@ -1939,13 +1921,11 @@ export async function runGuardedSynthesis(
       secondaryCta: 'Contacter Michael',
       stageLabel: 'Opportunités Mondiales, 20 Pôles',
       stageAction: 'Centrer le Kenya',
-      globeHint: 'Glisser pour pivoter, cliquer un pôle',
       globeResetKenyaBtn: 'Centrer Kenya',
       kenyaRegionTag: 'Origine et Base, Afrique de l’Est',
       kenyaTitle: 'Kenya',
       kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
       kenyaCaption: 'Ancré au Kenya, reliant les talents locaux et l’innovation clinique aux opportunités mondiales.',
-      scrollLabel: 'Faites défiler pour explorer',
       pillars: [
         { label: 'Ingénierie', value: 'Architecture Full-Stack' },
         { label: 'Intelligence', value: 'Systèmes IA et Automatisation' },
@@ -1988,7 +1968,6 @@ export async function runGuardedSynthesis(
       portraitCaptionRole: 'Sciences Pharmaceutiques, Logiciel et IA',
       cvDownloadBtn: 'Télécharger le CV (PDF)',
       cvRequestBtn: 'Demander le CV',
-      cvPendingNote: 'Le téléchargement direct du PDF sera activé dès l’ajout du fichier CV.',
       cvPrefillSubject: 'Demande de CV : Michael Muriuki',
     },
     expertise: {
@@ -2385,10 +2364,9 @@ export async function runGuardedSynthesis(
     },
     codeShowcase: {
       sectionLabel: 'Architecture en Code',
-      heading: 'Des modèles d’ingénierie révélés au fil du défilement.',
+      heading: 'Modèles d’ingénierie entre clinique, IA et systèmes numériques.',
       subheading:
         'Modules représentatifs couvrant l’aide à la décision clinique, la découverte mondiale d’opportunités et l’orchestration IA sécurisée.',
-      scrollCue: 'Faites défiler les étapes pour illuminer les lignes exécutées',
       copyBtn: 'Copier l’Extrait',
       copiedBtn: 'Copié',
       activeLinePrefix: 'Lignes Actives',
@@ -2730,7 +2708,6 @@ export async function runGuardedSynthesis(
       visualTitle: 'Identité Spatiale Mondiale',
       visualCaption:
         'Origine de Nairobi reliée aux pôles mondiaux de technologie et de recherche clinique',
-      visualHint: 'Glisser pour pivoter',
       pillars: [
         'Technologie',
         'Intelligence Artificielle',
@@ -2742,7 +2719,6 @@ export async function runGuardedSynthesis(
     },
     footer: {
       tagline: 'Bâtir des Idées. Concevoir des Possibilités. Créer un Impact.',
-      backToTop: 'Haut de page',
       rightsReserved: 'Tous droits réservés.',
     },
   },
@@ -2765,13 +2741,11 @@ export async function runGuardedSynthesis(
       secondaryCta: 'Contactar a Michael',
       stageLabel: 'Oportunidades Globales, 20 Centros',
       stageAction: 'Enfocar Kenia',
-      globeHint: 'Arrastra para girar, toca cualquier centro',
       globeResetKenyaBtn: 'Centrar Kenia',
       kenyaRegionTag: 'Origen y Base, África Oriental',
       kenyaTitle: 'Kenia',
       kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
       kenyaCaption: 'Arraigado en Kenia, conectando el talento local y la innovación clínica con oportunidades globales.',
-      scrollLabel: 'Desplázate para explorar',
       pillars: [
         { label: 'Ingeniería', value: 'Arquitectura Full-Stack' },
         { label: 'Inteligencia', value: 'IA y Sistemas de Automatización' },
@@ -2814,7 +2788,6 @@ export async function runGuardedSynthesis(
       portraitCaptionRole: 'Ciencias Farmacéuticas, Software e IA',
       cvDownloadBtn: 'Descargar CV (PDF)',
       cvRequestBtn: 'Solicitar CV',
-      cvPendingNote: 'La descarga directa en PDF se activará cuando se adjunte el archivo del CV.',
       cvPrefillSubject: 'Solicitud de CV: Michael Muriuki',
     },
     expertise: {
@@ -3211,10 +3184,9 @@ export async function runGuardedSynthesis(
     },
     codeShowcase: {
       sectionLabel: 'Arquitectura en Código',
-      heading: 'Patrones de ingeniería revelados al desplazarte.',
+      heading: 'Patrones de ingeniería entre sistemas clínicos e inteligencia aplicada.',
       subheading:
         'Módulos representativos en soporte clínico, descubrimiento global de oportunidades y orquestación de IA validada.',
-      scrollCue: 'Desplázate por los pasos para resaltar las líneas ejecutadas',
       copyBtn: 'Copiar Código',
       copiedBtn: 'Copiado',
       activeLinePrefix: 'Líneas Activas',
@@ -3556,7 +3528,6 @@ export async function runGuardedSynthesis(
       visualTitle: 'Identidad Espacial Global',
       visualCaption:
         'Origen en Nairobi conectado con centros globales de tecnología e investigación clínica',
-      visualHint: 'Arrastra para girar',
       pillars: [
         'Tecnología',
         'Inteligencia Artificial',
@@ -3568,7 +3539,6 @@ export async function runGuardedSynthesis(
     },
     footer: {
       tagline: 'Construyendo Ideas. Diseñando Posibilidades. Creando Impacto.',
-      backToTop: 'Volver arriba',
       rightsReserved: 'Todos los derechos reservados.',
     },
   },

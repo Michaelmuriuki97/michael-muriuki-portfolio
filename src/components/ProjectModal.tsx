@@ -6,7 +6,6 @@ import {
   Target,
   GitBranch,
   Award,
-  MessageSquare,
   AlertTriangle,
   Activity,
 } from 'lucide-react';
@@ -118,7 +117,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close project case study"
-                className="btn-base absolute right-4 top-4 h-11 w-11 p-0 bg-[#09090D]/85 text-white hover:bg-[#4A071F]"
+                className="action-icon absolute right-4 top-4 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -143,7 +142,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${project.title} ${projectsCopy.liveWebsiteBtn} in a new tab`}
-                    className="btn-base btn-primary min-h-[44px] w-fit px-5 py-2 text-xs whitespace-nowrap"
+                    className="action-link action-primary w-fit text-xs tracking-[0.08em] uppercase whitespace-nowrap"
                   >
                     <span>{projectsCopy.liveWebsiteBtn}</span>
                   </a>
@@ -230,19 +229,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <GitBranch className="h-4 w-4 text-[#8063B5]" aria-hidden="true" />
                     <h4>{projectsCopy.modalProcessHeading}</h4>
                   </div>
-                  <ol className="mt-3.5 space-y-3">
-                    {project.developmentProcess.map((step, idx) => (
+                  <ul className="mt-3.5 space-y-3">
+                    {project.developmentProcess.map((step) => (
                       <li
                         key={step}
-                        className="flex items-start gap-3 text-sm leading-relaxed text-[#D9D9E0]/85"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D9D9E0]/85"
                       >
-                        <span className="mt-0.5 font-mono text-xs text-[#8063B5] tabular-nums">
-                          0{idx + 1}
-                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8063B5]"
+                        />
                         <span>{step}</span>
                       </li>
                     ))}
-                  </ol>
+                  </ul>
                 </div>
 
                 <div>
@@ -333,13 +333,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-1">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-base btn-primary min-h-[44px] px-5 py-2.5 text-xs whitespace-nowrap"
+                        className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
                       >
                         <span>{projectsCopy.liveWebsiteBtn}</span>
                       </a>
@@ -347,11 +347,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <button
                       type="button"
                       onClick={handleDiscussProject}
-                      className={`btn-base min-h-[44px] px-5 py-2.5 text-xs sm:whitespace-nowrap ${
-                        project.liveUrl ? 'btn-secondary' : 'btn-primary'
+                      className={`action-link text-xs tracking-[0.08em] uppercase sm:whitespace-nowrap ${
+                        project.liveUrl ? 'action-secondary' : 'action-primary'
                       }`}
                     >
-                      <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[#B79CED]" aria-hidden="true" />
                       <span>{projectsCopy.modalDiscussBtn}</span>
                     </button>
                   </div>

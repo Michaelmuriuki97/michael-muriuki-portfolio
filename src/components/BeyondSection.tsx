@@ -255,14 +255,13 @@ export function BeyondSection() {
 
           {/* Right: Editorial Inquiry & Synthesis Notes */}
           <div className="beyond-notes-col flex flex-col justify-between gap-4 lg:col-span-6">
-            {beyond.notes.map((note, idx) => (
+            {beyond.notes.map((note) => (
               <div key={note.id} className="beyond-note-card">
                 <TiltCard maxTiltDeg={3}>
                   <div className="spatial-glass-elevated rounded-2xl p-6 transition-colors hover:border-white/25">
-                    <div className="flex items-center justify-between text-xs text-[#D9D9E0]/75">
-                      <span>{note.discipline}</span>
-                      <span className="font-mono tabular-nums">0{idx + 1}</span>
-                    </div>
+                    <p className="text-xs font-medium text-[#B79CED]">
+                      {note.discipline}
+                    </p>
                     <h3 className="mt-2 font-display text-xl font-bold text-white">
                       {note.title}
                     </h3>

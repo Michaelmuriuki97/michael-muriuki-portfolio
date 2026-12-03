@@ -57,7 +57,7 @@ export function LegalPageLayout({
 
           <nav
             aria-label="Legal navigation"
-            className="flex flex-wrap items-center gap-2 sm:gap-3"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1"
           >
             <a
               href={ROUTE_PATHS.portfolio}
@@ -65,12 +65,12 @@ export function LegalPageLayout({
                 e.preventDefault();
                 onNavigateRoute('portfolio');
               }}
-              className="btn-base btn-secondary min-h-[44px] px-4 py-2 text-xs whitespace-nowrap"
+              className="action-link action-secondary text-xs tracking-[0.06em] uppercase whitespace-nowrap"
             >
               <span>Portfolio</span>
             </a>
 
-            <div className="hidden items-center gap-1 sm:flex">
+            <div className="hidden items-center gap-5 sm:flex">
               {LEGAL_NAV_LINKS.map((item) => {
                 const isActive = item.route === activeRoute;
                 return (
@@ -82,10 +82,8 @@ export function LegalPageLayout({
                       onNavigateRoute(item.route);
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`btn-base min-h-[40px] px-3.5 py-2 text-xs font-medium whitespace-nowrap ${
-                      isActive
-                        ? 'btn-primary'
-                        : 'btn-text hover:bg-white/[0.06]'
+                    className={`action-link action-subtle text-xs font-medium whitespace-nowrap ${
+                      isActive ? 'is-active' : ''
                     }`}
                   >
                     {item.label}
@@ -98,7 +96,7 @@ export function LegalPageLayout({
 
         <nav
           aria-label="Legal documents"
-          className="mx-auto flex w-full max-w-6xl items-center gap-2 overflow-x-auto border-t border-white/[0.06] px-4 py-2 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mx-auto flex w-full max-w-6xl items-center gap-5 overflow-x-auto border-t border-white/[0.06] px-4 py-1 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {LEGAL_NAV_LINKS.map((item) => {
             const isActive = item.route === activeRoute;
@@ -111,10 +109,8 @@ export function LegalPageLayout({
                   onNavigateRoute(item.route);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`btn-base min-h-[42px] px-3.5 py-1.5 text-xs font-medium whitespace-nowrap ${
-                  isActive
-                    ? 'btn-primary'
-                    : 'btn-text hover:bg-white/[0.06]'
+                className={`action-link action-subtle text-xs font-medium whitespace-nowrap ${
+                  isActive ? 'is-active' : ''
                 }`}
               >
                 {item.label}

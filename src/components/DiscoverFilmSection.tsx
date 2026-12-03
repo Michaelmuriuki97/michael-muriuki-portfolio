@@ -161,10 +161,10 @@ export function DiscoverFilmSection() {
                         className="absolute inset-0 bg-gradient-to-t from-[#09090D]/85 via-[#290813]/25 to-[#09090D]/35 transition-opacity duration-300 group-hover:opacity-90"
                       />
 
-                      {/* Centered Burgundy Play Button */}
-                      <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[#4A071F]/95 text-white shadow-lg transition-all duration-200 group-hover:scale-105 group-hover:bg-[#610B29] group-active:scale-95 sm:h-20 sm:w-20">
+                      {/* Minimalist Unboxed Play Control */}
+                      <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(9,9,13,0.62)_0%,transparent_72%)] text-white transition-transform duration-200 group-hover:scale-110 group-active:scale-95 sm:h-20 sm:w-20">
                         <Play
-                          className="ml-1 h-7 w-7 fill-white text-white sm:h-8 sm:w-8"
+                          className="ml-1 h-9 w-9 fill-white text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:h-11 sm:w-11"
                           aria-hidden="true"
                         />
                       </span>
@@ -190,7 +190,7 @@ export function DiscoverFilmSection() {
                     href={PORTFOLIO_FILM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-base btn-primary min-h-[44px] px-5 py-2.5 text-xs tracking-wide"
+                    className="action-link action-primary text-xs tracking-[0.08em] uppercase"
                   >
                     <span>{film.openDirectLabel}</span>
                   </a>

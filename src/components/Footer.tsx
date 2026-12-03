@@ -2,10 +2,9 @@ import { useConsent } from '../context/ConsentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { markProgrammaticScroll, scrollToSectionById } from '../lib/gsap';
+import { scrollToSectionById } from '../lib/gsap';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
 import { BrandLogo } from './BrandLogo';
-import { MagneticButton } from './MagneticButton';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FooterProps {
@@ -24,13 +23,6 @@ export function Footer({
   const content = PORTFOLIO_CONTENT[language];
   const reducedMotion = usePrefersReducedMotion();
   const currentYear = new Date().getFullYear();
-
-  const scrollToTop = () => {
-    if (!reducedMotion) {
-      markProgrammaticScroll(950);
-    }
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
-  };
 
   const handleNavigateSection = (id: string) => {
     if (isLegalPage && onNavigateRoute) {
@@ -56,7 +48,7 @@ export function Footer({
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9E1946]/65 to-transparent"
       />
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             {onReturnHome || onNavigateRoute ? (
               <a
@@ -100,17 +92,6 @@ export function Footer({
               </a>
             ))}
           </nav>
-
-          <MagneticButton>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label={content.footer.backToTop}
-              className="btn-base btn-secondary min-h-[44px] w-fit px-5 py-2 text-xs font-medium whitespace-nowrap"
-            >
-              <span>{content.footer.backToTop}</span>
-            </button>
-          </MagneticButton>
         </div>
 
         <div className="mt-10 flex flex-col gap-5 border-t border-white/[0.07] pt-6 text-xs text-[#D9D9E0]/75">
@@ -189,7 +170,7 @@ export function Footer({
             <button
               type="button"
               onClick={openPreferences}
-              className="btn-base btn-text min-h-[44px] px-1 text-left text-xs font-medium text-[#B79CED] hover:text-white"
+              className="action-link action-subtle text-left text-xs font-medium text-[#B79CED] hover:text-white"
             >
               Cookie Settings
             </button>

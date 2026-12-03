@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Globe, ChevronDown, Check } from 'lucide-react';
+import { Menu, X, Globe, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
@@ -219,10 +219,8 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 aria-expanded={langMenuOpen}
                 aria-controls="navbar-language-menu"
                 aria-label={`Select language: ${activeLanguageOption.nativeName}`}
-                className={`btn-base min-h-[44px] px-2.5 py-1.5 text-xs sm:min-h-[42px] sm:gap-2 sm:px-3.5 whitespace-nowrap ${
-                  langMenuOpen
-                    ? 'btn-primary'
-                    : 'btn-secondary'
+                className={`action-link action-subtle min-h-[44px] px-1 text-xs sm:gap-2 whitespace-nowrap ${
+                  langMenuOpen ? 'is-active' : ''
                 }`}
               >
                 <Globe className="h-3.5 w-3.5 text-[#B79CED]" aria-hidden="true" />
@@ -232,12 +230,6 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 <span className="hidden text-[#D9D9E0]/80 sm:inline">
                   {activeLanguageOption.nativeName}
                 </span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 text-[#D9D9E0]/75 transition-transform duration-200 ${
-                    langMenuOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
               </button>
 
               <AnimatePresence>
@@ -261,10 +253,10 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                           role="option"
                           aria-selected={selected}
                           onClick={() => handleSelectLanguage(opt.code)}
-                          className={`flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
+                          className={`flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
                             selected
-                              ? 'bg-[#4A071F] text-white'
-                              : 'text-[#D9D9E0]/85 hover:bg-white/[0.08] hover:text-white'
+                              ? 'font-semibold text-white'
+                              : 'text-[#D9D9E0]/80 hover:text-white'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -297,7 +289,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('contact')}
-                className="btn-base btn-primary min-h-[44px] px-5 py-2 text-xs whitespace-nowrap"
+                className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
               >
                 <span>{content.navCta}</span>
               </button>
@@ -315,7 +307,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="btn-base btn-secondary h-11 w-11 p-0 lg:hidden"
+              className="action-icon lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -330,7 +322,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
         {mobileOpen && (
           <div
             id="mobile-navigation-drawer"
-            className="spatial-glass-elevated spatial-glass-blur mx-auto mt-2 max-w-6xl rounded-2xl p-4 lg:hidden"
+            className="spatial-glass-elevated spatial-glass-blur mx-auto mt-2 max-w-6xl rounded-2xl p-5 lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {content.navItems.map((item) => {
@@ -343,10 +335,10 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                       e.preventDefault();
                       handleNavigate(item.id);
                     }}
-                    className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
+                    className={`flex min-h-[44px] items-center justify-between border-b border-white/[0.05] px-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] rounded ${
                       isActive
-                        ? 'bg-[#4A071F] text-white'
-                        : 'text-[#D9D9E0]/85 hover:bg-white/[0.06] hover:text-white'
+                        ? 'text-white font-semibold'
+                        : 'text-[#D9D9E0]/75 hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -354,7 +346,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 );
               })}
 
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+              <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 border-t border-white/10 pt-3">
                 {options.map((opt) => {
                   const selected = opt.code === language;
                   return (
@@ -363,14 +355,10 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                       type="button"
                       onClick={() => handleSelectLanguage(opt.code)}
                       aria-pressed={selected}
-                      className={`btn-base min-h-[44px] w-full justify-between px-3 py-2 text-xs font-medium ${
-                        selected
-                          ? 'btn-primary'
-                          : 'btn-secondary'
-                      }`}
+                      className="action-link action-subtle min-h-[44px] w-full justify-between px-1 text-xs font-medium"
                     >
                       <span>{opt.nativeName}</span>
-                      <span className={`font-mono text-[13px] ${selected ? 'text-white/90' : 'text-[#B79CED]'}`}>
+                      <span className={`font-mono text-[13px] ${selected ? 'text-white' : 'text-[#B79CED]'}`}>
                         {opt.shortLabel}
                       </span>
                     </button>
@@ -378,13 +366,15 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 })}
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleNavigate('contact')}
-                className="btn-base btn-primary mt-2 min-h-[46px] w-full px-5 py-2.5 text-sm"
-              >
-                <span>{content.navCta}</span>
-              </button>
+              <div className="mt-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleNavigate('contact')}
+                  className="action-link action-primary text-xs tracking-[0.12em] uppercase"
+                >
+                  <span>{content.navCta}</span>
+                </button>
+              </div>
             </nav>
           </div>
         )}

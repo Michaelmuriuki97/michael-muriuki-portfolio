@@ -295,7 +295,7 @@ export function TechStackSection() {
           <div
             role="tablist"
             aria-label="Filter technology stack"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#15151B]/95 p-1.5"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1"
           >
             {stack.filters.map((cat) => {
               const active = filter === cat.id;
@@ -312,11 +312,7 @@ export function TechStackSection() {
                     hasInteractedRef.current = true;
                     setFilter(cat.id);
                   }}
-                  className={`btn-base min-h-[44px] px-4 py-2 text-xs font-medium ${
-                    active
-                      ? 'btn-primary'
-                      : 'btn-text hover:bg-white/[0.07]'
-                  }`}
+                  className="action-link action-subtle text-xs font-medium"
                 >
                   {cat.label}
                 </button>

@@ -109,11 +109,11 @@ export function ContactSection() {
                     </a>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2.5">
+                  <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
                     <button
                       type="button"
                       onClick={() => copyText(CONTACT_INFO.phoneDisplay, 'phone')}
-                      className="btn-base btn-secondary min-h-[44px] px-4 py-2 text-xs font-medium whitespace-nowrap"
+                      className="action-link action-subtle text-xs font-medium whitespace-nowrap"
                     >
                       {copiedField === 'phone' ? (
                         <>
@@ -129,7 +129,7 @@ export function ContactSection() {
                     </button>
                     <a
                       href={CONTACT_INFO.phoneHref}
-                      className="btn-base btn-primary min-h-[44px] px-5 py-2 text-xs whitespace-nowrap"
+                      className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
                     >
                       <span>{contact.callBtn}</span>
                     </a>
@@ -154,11 +154,11 @@ export function ContactSection() {
                     </a>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2.5">
+                  <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
                     <button
                       type="button"
                       onClick={() => copyText(CONTACT_INFO.email, 'email')}
-                      className="btn-base btn-secondary min-h-[44px] px-4 py-2 text-xs font-medium whitespace-nowrap"
+                      className="action-link action-subtle text-xs font-medium whitespace-nowrap"
                     >
                       {copiedField === 'email' ? (
                         <>
@@ -174,7 +174,7 @@ export function ContactSection() {
                     </button>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="btn-base btn-primary min-h-[44px] px-5 py-2 text-xs whitespace-nowrap"
+                      className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
                     >
                       <span>{contact.openMailBtn}</span>
                     </a>
@@ -184,17 +184,17 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-3">
             <a
               href={CONTACT_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-info-card btn-base btn-secondary min-h-[60px] w-full justify-start rounded-2xl bg-[#15141D] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#1E1B2A]"
+              className="contact-info-card action-link action-subtle w-full justify-start text-sm font-medium text-white"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <Instagram className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
                 <span className="shrink-0">{contact.instagramLabel}</span>
-                <span className="truncate font-mono text-xs text-[#D9D9E0]/85">
+                <span className="truncate font-mono text-xs text-[#D9D9E0]/80">
                   @{CONTACT_INFO.instagramHandle}
                 </span>
               </span>
@@ -205,12 +205,12 @@ export function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${contact.whatsappLabel} (${CONTACT_INFO.phoneDisplay})`}
-              className="contact-info-card btn-base btn-secondary min-h-[60px] w-full justify-start rounded-2xl bg-[#15141D] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#1E1B2A]"
+              className="contact-info-card action-link action-subtle w-full justify-start text-sm font-medium text-white"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#8063B5]" />
                 <span className="shrink-0">{contact.whatsappLabel}</span>
-                <span className="truncate font-mono text-xs text-[#D9D9E0]/85 tabular-nums">
+                <span className="truncate font-mono text-xs text-[#D9D9E0]/80 tabular-nums">
                   {CONTACT_INFO.whatsappNumber}
                 </span>
               </span>
@@ -220,7 +220,7 @@ export function ContactSection() {
               href={CONTACT_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-info-card btn-base btn-secondary min-h-[60px] w-full justify-start rounded-2xl bg-[#15141D] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#1E1B2A] sm:col-span-2 lg:col-span-1"
+              className="contact-info-card action-link action-subtle w-full justify-start text-sm font-medium text-white sm:col-span-2 lg:col-span-1"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <Github className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />

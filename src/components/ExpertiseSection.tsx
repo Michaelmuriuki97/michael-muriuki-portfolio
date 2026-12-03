@@ -260,7 +260,7 @@ export function ExpertiseSection() {
           <div
             role="tablist"
             aria-label="Filter expertise categories"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#15151B]/95 p-1.5"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1"
           >
             {filterOptions.map((tab) => {
               const active = selectedFilter === tab.id;
@@ -276,11 +276,7 @@ export function ExpertiseSection() {
                     hasInteractedRef.current = true;
                     setSelectedFilter(tab.id);
                   }}
-                  className={`btn-base min-h-[44px] px-4 py-2 text-xs font-medium ${
-                    active
-                      ? 'btn-primary'
-                      : 'btn-text hover:bg-white/[0.07]'
-                  }`}
+                  className="action-link action-subtle text-xs font-medium"
                 >
                   {tab.label}
                 </button>
@@ -298,7 +294,7 @@ export function ExpertiseSection() {
             visibleCategories.length === 1 ? 'md:grid-cols-1 max-w-3xl' : 'md:grid-cols-2'
           }`}
         >
-          {visibleCategories.map((category, index) => {
+          {visibleCategories.map((category) => {
             const Icon = CATEGORY_ICONS[category.id];
             const style = CATEGORY_STYLES[category.id];
             return (
@@ -324,9 +320,6 @@ export function ExpertiseSection() {
                           <div className="text-right">
                             <span className={`block text-xs font-medium ${style.focusTint}`}>
                               {category.focusArea}
-                            </span>
-                            <span className="font-mono text-[13px] text-[#D9D9E0]/55 tabular-nums">
-                              0{index + 1}
                             </span>
                           </div>
                         </div>

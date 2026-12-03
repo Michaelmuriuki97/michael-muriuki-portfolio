@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Compass, Globe2, Mail, MapPin } from 'lucide-react';
+import { Globe2, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
@@ -164,13 +164,13 @@ export function HeroSection() {
               ))}
             </div>
 
-            {/* Magnetic Call-to-Action Buttons */}
-            <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10 sm:gap-4">
+            {/* Minimalist Text-Based Actions */}
+            <div className="hero-reveal mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 sm:mt-10">
               <MagneticButton>
                 <button
                   type="button"
                   onClick={() => scrollToSection('projects')}
-                  className="btn-base btn-primary min-h-[48px] px-6 py-3 text-sm sm:whitespace-nowrap"
+                  className="action-link action-primary text-sm tracking-[0.08em] uppercase sm:whitespace-nowrap"
                 >
                   <span>{hero.primaryCta}</span>
                 </button>
@@ -180,9 +180,8 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('contact')}
-                  className="btn-base btn-secondary min-h-[48px] gap-2.5 px-6 py-3 text-sm font-medium sm:whitespace-nowrap"
+                  className="action-link action-secondary text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
                 >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{hero.secondaryCta}</span>
                 </button>
               </MagneticButton>
@@ -212,12 +211,11 @@ export function HeroSection() {
                   }}
                 />
 
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 pt-3.5 text-[13px] text-[#D9D9E0]/80 sm:px-5 sm:pt-4">
+                <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-3.5 text-[13px] text-[#D9D9E0]/80 sm:px-5 sm:pt-4">
                   <span className="inline-flex items-center gap-1.5 font-medium text-white">
                     <Globe2 className="h-3.5 w-3.5 text-[#8063B5]" aria-hidden="true" />
                     <span>{hero.stageLabel}</span>
                   </span>
-                  <span className="text-[#D9D9E0]/65">{hero.globeHint}</span>
                 </div>
 
                 <Suspense
@@ -251,14 +249,13 @@ export function HeroSection() {
                     <button
                       type="button"
                       onClick={handleFocusKenya}
-                      className="btn-base btn-primary min-h-[44px] gap-1.5 px-3.5 py-2 text-[13px] font-medium sm:whitespace-nowrap"
+                      className="action-link action-subtle text-[13px] font-medium sm:whitespace-nowrap"
                     >
-                      <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{hero.globeResetKenyaBtn}</span>
                     </button>
                   </div>
 
-                  <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  <div className="mt-2 flex items-center gap-4 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {featuredHubs.map((hub) => {
                       const active = selectedHub.id === hub.id;
                       return (
@@ -271,11 +268,8 @@ export function HeroSection() {
                               setFocusKenyaSignal((prev) => prev + 1);
                             }
                           }}
-                          className={`btn-base min-h-[44px] rounded-lg px-3 py-1.5 text-[13px] font-medium sm:min-h-[38px] whitespace-nowrap ${
-                            active
-                              ? 'bg-[#4A071F] text-white'
-                              : 'btn-text hover:bg-white/[0.07]'
-                          }`}
+                          aria-pressed={active}
+                          className="action-link action-subtle text-[13px] font-medium whitespace-nowrap"
                         >
                           {hub.country}
                         </button>
@@ -384,18 +378,6 @@ export function HeroSection() {
               <p className="text-sm font-medium text-white">{pillar.value}</p>
             </div>
           ))}
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="mt-6 flex justify-center sm:mt-8 lg:mt-10">
-          <button
-            type="button"
-            onClick={() => scrollToSection('about')}
-            aria-label={hero.scrollLabel}
-            className="btn-base btn-text min-h-[44px] px-4 py-2 text-xs font-medium"
-          >
-            <span>{hero.scrollLabel}</span>
-          </button>
         </div>
       </div>
     </section>

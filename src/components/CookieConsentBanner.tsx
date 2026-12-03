@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
+import { ShieldCheck, X } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
 
@@ -90,28 +90,27 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end shrink-0">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:justify-end shrink-0">
+                <button
+                  type="button"
+                  onClick={openPreferences}
+                  className="action-link action-subtle text-xs font-medium text-[#B79CED] hover:text-white"
+                >
+                  <span>Manage Preferences</span>
+                </button>
                 <button
                   type="button"
                   onClick={rejectOptional}
-                  className="btn-base min-h-[44px] bg-white/[0.12] px-4 py-2 text-xs text-white hover:bg-white/[0.19] active:scale-[0.985]"
+                  className="action-link action-secondary text-xs font-semibold"
                 >
                   Reject Optional
                 </button>
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="btn-base btn-primary min-h-[44px] px-4 py-2 text-xs"
+                  className="action-link action-primary text-xs tracking-[0.06em] uppercase"
                 >
                   Accept All
-                </button>
-                <button
-                  type="button"
-                  onClick={openPreferences}
-                  className="btn-base btn-secondary col-span-2 min-h-[44px] px-4 py-2 text-xs font-medium sm:col-span-1 sm:order-first"
-                >
-                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Manage Preferences</span>
                 </button>
               </div>
             </div>
@@ -151,9 +150,9 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                 type="button"
                 onClick={closePreferences}
                 aria-label="Close cookie settings"
-                className="btn-base btn-secondary h-11 w-11 p-0"
+                className="action-icon"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -240,25 +239,25 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
               .
             </p>
 
-            <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-5 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-x-7 gap-y-2 border-t border-white/10 pt-5">
               <button
                 type="button"
                 onClick={rejectOptional}
-                className="btn-base min-h-[44px] bg-white/[0.12] px-4 py-2 text-xs text-white hover:bg-white/[0.19] active:scale-[0.985]"
+                className="action-link action-secondary text-xs font-semibold"
               >
                 Reject Optional
               </button>
               <button
                 type="button"
                 onClick={() => savePreferences(draftAnalytics)}
-                className="btn-base btn-secondary min-h-[44px] bg-[#241E33] px-4 py-2 text-xs text-white hover:bg-[#312945]"
+                className="action-link action-secondary text-xs font-semibold text-white"
               >
                 Save Preferences
               </button>
               <button
                 type="button"
                 onClick={acceptAll}
-                className="btn-base btn-primary min-h-[44px] px-5 py-2 text-xs"
+                className="action-link action-primary text-xs tracking-[0.06em] uppercase"
               >
                 Accept All
               </button>

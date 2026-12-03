@@ -1,4 +1,3 @@
-import { SlidersHorizontal } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
 import { LegalPageLayout } from './LegalPageLayout';
@@ -40,9 +39,8 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
           <button
             type="button"
             onClick={openPreferences}
-            className="btn-base btn-primary min-h-[44px] w-fit px-5 py-2.5 text-xs whitespace-nowrap"
+            className="action-link action-primary w-fit text-xs tracking-[0.08em] uppercase whitespace-nowrap"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Manage Cookie Settings</span>
           </button>
         </div>
@@ -136,9 +134,9 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
         </h2>
         <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           <li>
-            <strong>On-site controls:</strong> Click <strong>Manage Cookie Settings</strong>{' '}
+            <strong>On-site controls:</strong> Select <strong>Manage Cookie Settings</strong>{' '}
             above or <strong>Cookie Settings</strong> in the website footer at any time
-            to switch optional analytics on or off, or select <strong>Reject Optional</strong>.
+            to switch optional analytics on or off, or choose <strong>Reject Optional</strong>.
           </li>
           <li>
             <strong>Immediate withdrawal effect:</strong> Switching off or rejecting
