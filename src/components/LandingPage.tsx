@@ -48,7 +48,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
               e.preventDefault();
               onEnterPortfolio();
             }}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#8063B5]/45 bg-[#4A071F] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_14px_34px_-10px_rgba(74,7,31,0.85)] transition-colors duration-200 hover:border-[#B79CED]/65 hover:bg-[#5E0A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+            className="btn-base btn-primary min-h-[48px] px-8 py-3.5 text-xs tracking-[0.18em] uppercase"
           >
             <span>OPEN PORTFOLIO</span>
           </a>

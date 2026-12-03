@@ -295,7 +295,7 @@ export function TechStackSection() {
           <div
             role="tablist"
             aria-label="Filter technology stack"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#15151B]/80 p-1.5"
+            className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#15151B]/95 p-1.5"
           >
             {stack.filters.map((cat) => {
               const active = filter === cat.id;
@@ -312,10 +312,10 @@ export function TechStackSection() {
                     hasInteractedRef.current = true;
                     setFilter(cat.id);
                   }}
-                  className={`min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                  className={`btn-base min-h-[44px] px-4 py-2 text-xs font-medium ${
                     active
-                      ? 'bg-[#4A071F] text-white'
-                      : 'text-[#D9D9E0]/80 hover:bg-white/[0.05] hover:text-white'
+                      ? 'btn-primary'
+                      : 'btn-text hover:bg-white/[0.07]'
                   }`}
                 >
                   {cat.label}

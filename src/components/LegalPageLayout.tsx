@@ -65,7 +65,7 @@ export function LegalPageLayout({
                 e.preventDefault();
                 onNavigateRoute('portfolio');
               }}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8063B5]/60 hover:bg-[#4A071F]/70 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="btn-base btn-secondary min-h-[44px] px-4 py-2 text-xs whitespace-nowrap"
             >
               <span>Portfolio</span>
             </a>
@@ -82,10 +82,10 @@ export function LegalPageLayout({
                       onNavigateRoute(item.route);
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                    className={`btn-base min-h-[40px] px-3.5 py-2 text-xs font-medium whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#4A071F]/75 text-white border border-white/15'
-                        : 'text-[#D9D9E0]/78 hover:bg-white/[0.05] hover:text-white'
+                        ? 'btn-primary'
+                        : 'btn-text hover:bg-white/[0.06]'
                     }`}
                   >
                     {item.label}
@@ -111,10 +111,10 @@ export function LegalPageLayout({
                   onNavigateRoute(item.route);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex min-h-[36px] shrink-0 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                className={`btn-base min-h-[42px] px-3.5 py-1.5 text-xs font-medium whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#4A071F]/80 text-white border border-white/15'
-                    : 'text-[#D9D9E0]/80 hover:text-white'
+                    ? 'btn-primary'
+                    : 'btn-text hover:bg-white/[0.06]'
                 }`}
               >
                 {item.label}

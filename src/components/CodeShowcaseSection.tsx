@@ -236,7 +236,7 @@ export function CodeShowcaseSection() {
           <div
             role="tablist"
             aria-label="Select code sample"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#15151B]/95 p-1.5 shrink-0"
+            className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#15151B]/95 p-1.5 shrink-0"
           >
             {showcase.samples.map((sample) => {
               const active = sample.id === activeSample.id;
@@ -252,10 +252,10 @@ export function CodeShowcaseSection() {
                     setSelectedSampleId(sample.id);
                     setActiveStepIndex(0);
                   }}
-                  className={`min-h-[42px] rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                  className={`btn-base min-h-[44px] px-4 py-2 font-mono text-xs font-medium ${
                     active
-                      ? 'bg-[#4A071F] text-white'
-                      : 'text-[#D9D9E0]/80 hover:bg-white/[0.05] hover:text-white'
+                      ? 'btn-primary'
+                      : 'btn-text hover:bg-white/[0.07]'
                   }`}
                 >
                   {sample.filename}
@@ -283,10 +283,10 @@ export function CodeShowcaseSection() {
                   }}
                   type="button"
                   onClick={() => setActiveStepIndex(idx)}
-                  className={`code-step-card block w-full rounded-2xl border p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                  className={`code-step-card block w-full rounded-2xl p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
                     isActive
-                      ? 'border-[#8063B5]/70 bg-[#1A1523] shadow-[0_18px_45px_-16px_rgba(74,7,31,0.55)]'
-                      : 'border-white/10 bg-[#121218] hover:border-white/25'
+                      ? 'bg-[#1D1627] shadow-md'
+                      : 'bg-[#121218] hover:bg-[#171620]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
@@ -336,7 +336,7 @@ export function CodeShowcaseSection() {
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#D9D9E0] transition-colors hover:bg-white/[0.1] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                    className="btn-base btn-secondary min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-medium whitespace-nowrap"
                   >
                     {copied ? (
                       <>

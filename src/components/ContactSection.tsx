@@ -113,7 +113,7 @@ export function ContactSection() {
                     <button
                       type="button"
                       onClick={() => copyText(CONTACT_INFO.phoneDisplay, 'phone')}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="btn-base btn-secondary min-h-[44px] px-4 py-2 text-xs font-medium whitespace-nowrap"
                     >
                       {copiedField === 'phone' ? (
                         <>
@@ -129,7 +129,7 @@ export function ContactSection() {
                     </button>
                     <a
                       href={CONTACT_INFO.phoneHref}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="btn-base btn-primary min-h-[44px] px-5 py-2 text-xs whitespace-nowrap"
                     >
                       <span>{contact.callBtn}</span>
                     </a>
@@ -158,7 +158,7 @@ export function ContactSection() {
                     <button
                       type="button"
                       onClick={() => copyText(CONTACT_INFO.email, 'email')}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="btn-base btn-secondary min-h-[44px] px-4 py-2 text-xs font-medium whitespace-nowrap"
                     >
                       {copiedField === 'email' ? (
                         <>
@@ -174,7 +174,7 @@ export function ContactSection() {
                     </button>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="btn-base btn-primary min-h-[44px] px-5 py-2 text-xs whitespace-nowrap"
                     >
                       <span>{contact.openMailBtn}</span>
                     </a>
@@ -189,7 +189,7 @@ export function ContactSection() {
               href={CONTACT_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-info-card spatial-glass flex min-h-[60px] items-center gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="contact-info-card btn-base btn-secondary min-h-[60px] w-full justify-start rounded-2xl bg-[#15141D] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#1E1B2A]"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <Instagram className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
@@ -205,7 +205,7 @@ export function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${contact.whatsappLabel} (${CONTACT_INFO.phoneDisplay})`}
-              className="contact-info-card spatial-glass flex min-h-[60px] items-center gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="contact-info-card btn-base btn-secondary min-h-[60px] w-full justify-start rounded-2xl bg-[#15141D] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#1E1B2A]"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#8063B5]" />
@@ -220,7 +220,7 @@ export function ContactSection() {
               href={CONTACT_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-info-card spatial-glass flex min-h-[60px] items-center gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] sm:col-span-2 lg:col-span-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="contact-info-card btn-base btn-secondary min-h-[60px] w-full justify-start rounded-2xl bg-[#15141D] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#1E1B2A] sm:col-span-2 lg:col-span-1"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <Github className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />

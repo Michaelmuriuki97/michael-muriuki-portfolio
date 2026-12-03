@@ -185,10 +185,10 @@ export function JourneySection() {
                       hasSelectedRef.current = true;
                       setActiveIndex(idx);
                     }}
-                    className={`journey-milestone-item group relative flex min-h-[64px] w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                    className={`journey-milestone-item group relative flex min-h-[64px] w-full items-start gap-4 rounded-2xl p-4 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
                       isActive
-                        ? 'spatial-glass-elevated border-white/25'
-                        : 'border-transparent hover:border-white/10 hover:bg-white/[0.03]'
+                        ? 'bg-[#191522] shadow-md'
+                        : 'bg-transparent hover:bg-white/[0.05]'
                     }`}
                   >
                     <span

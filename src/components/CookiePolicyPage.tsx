@@ -40,9 +40,9 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
           <button
             type="button"
             onClick={openPreferences}
-            className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl border border-[#8063B5]/55 bg-[#4A071F] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+            className="btn-base btn-primary min-h-[44px] w-fit px-5 py-2.5 text-xs whitespace-nowrap"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Manage Cookie Settings</span>
           </button>
         </div>

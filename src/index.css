@@ -53,6 +53,103 @@
   }
 }
 
+@layer components {
+  .btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    border: 0;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 180ms ease;
+  }
+
+  .btn-base:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #09090D, 0 0 0 4px #B79CED;
+  }
+
+  .btn-base:disabled {
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    background-color: #4A071F;
+    color: #FFFFFF;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background-color: #610B29;
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn-primary:active {
+    background-color: #380416;
+    transform: scale(0.985);
+  }
+
+  .btn-secondary {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #E4E4EC;
+  }
+
+  @media (hover: hover) {
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.13);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn-secondary:active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    transform: scale(0.985);
+  }
+
+  .btn-text {
+    background-color: transparent;
+    color: #D9D9E0;
+  }
+
+  @media (hover: hover) {
+    .btn-text:hover {
+      background-color: transparent;
+      color: #FFFFFF;
+    }
+  }
+
+  .btn-text:active {
+    color: #B79CED;
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-base,
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-secondary:hover,
+  .btn-secondary:active,
+  .btn-text:active {
+    transform: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Spatial OS Glass Surface System (compositor-safe for smooth mobile & desktop scrolling) */
 .spatial-glass {
   background: linear-gradient(

@@ -183,7 +183,7 @@ export function ProjectsSection() {
               onClick={() => selectSlide(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label="Previous project"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.1] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="btn-base btn-secondary h-11 w-11 p-0"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -195,7 +195,7 @@ export function ProjectsSection() {
               onClick={() => selectSlide(activeIndex + 1)}
               disabled={activeIndex === projectsCopy.items.length - 1}
               aria-label="Next project"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.1] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="btn-base btn-secondary h-11 w-11 p-0"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -312,29 +312,29 @@ export function ProjectsSection() {
                 )}
 
                 {hasScreenshot && (
-                  <div className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-1 rounded-xl border border-white/15 bg-[#09090D]/92 p-1">
+                  <div className="absolute bottom-4 left-4 z-20 inline-flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-1 rounded-xl bg-[#09090D]/92 p-1">
                     <button
                       type="button"
                       onClick={() => setPreviewMode('app')}
-                      className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                      className={`btn-base min-h-[42px] rounded-lg px-3 py-1.5 text-xs font-medium sm:min-h-[38px] sm:whitespace-nowrap ${
                         previewMode === 'app'
-                          ? 'bg-[#4A071F] text-white'
-                          : 'text-[#D9D9E0]/80 hover:text-white'
+                          ? 'btn-primary'
+                          : 'btn-text hover:bg-white/[0.08]'
                       }`}
                     >
-                      <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{projectsCopy.livePreviewLabel}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setPreviewMode('concept')}
-                      className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                      className={`btn-base min-h-[42px] rounded-lg px-3 py-1.5 text-xs font-medium sm:min-h-[38px] sm:whitespace-nowrap ${
                         previewMode === 'concept'
-                          ? 'bg-[#4A071F] text-white'
-                          : 'text-[#D9D9E0]/80 hover:text-white'
+                          ? 'btn-primary'
+                          : 'btn-text hover:bg-white/[0.08]'
                       }`}
                     >
-                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{projectsCopy.spatialConceptLabel}</span>
                     </button>
                   </div>
@@ -394,7 +394,7 @@ export function ProjectsSection() {
                   </p>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
                   {spotlightProject.liveUrl && (
                     <MagneticButton>
                       <a
@@ -402,7 +402,7 @@ export function ProjectsSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${spotlightProject.title} ${projectsCopy.liveWebsiteBtn} in a new tab`}
-                        className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#4A071F] px-5 py-2.5 text-sm font-semibold text-white border border-white/25 shadow-lg shadow-[#4A071F]/35 transition-all duration-200 hover:bg-[#660c2c] hover:border-white/40 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                        className="btn-base btn-primary min-h-[46px] px-6 py-2.5 text-sm sm:whitespace-nowrap"
                       >
                         <span>{projectsCopy.liveWebsiteBtn}</span>
                       </a>
@@ -413,10 +413,10 @@ export function ProjectsSection() {
                     <button
                       type="button"
                       onClick={() => setSelectedProjectId(spotlightProject.id)}
-                      className={`inline-flex min-h-[46px] items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                      className={`btn-base min-h-[46px] px-6 py-2.5 text-sm sm:whitespace-nowrap ${
                         spotlightProject.liveUrl
-                          ? 'border border-white/18 bg-white/[0.05] text-white hover:border-white/35 hover:bg-white/[0.1]'
-                          : 'bg-[#4A071F] text-white border border-white/20 hover:bg-[#660c2c]'
+                          ? 'btn-secondary'
+                          : 'btn-primary'
                       }`}
                     >
                       <span>{projectsCopy.viewProjectBtn}</span>
@@ -506,7 +506,7 @@ export function ProjectsSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open ${project.title} ${projectsCopy.liveWebsiteBtn} in a new tab`}
-                          className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#4A071F]/90 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0"
+                          className="btn-base btn-primary min-h-[44px] rounded-lg px-4 py-2 text-xs sm:whitespace-nowrap"
                         >
                           <span>{projectsCopy.liveWebsiteBtn}</span>
                         </a>
@@ -519,7 +519,7 @@ export function ProjectsSection() {
                       <button
                         type="button"
                         onClick={() => setSelectedProjectId(project.id)}
-                        className="inline-flex min-h-[42px] items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-[#D9D9E0] transition-colors hover:text-white whitespace-nowrap shrink-0"
+                        className="btn-base btn-text min-h-[44px] rounded-lg px-3 py-2 text-xs font-medium sm:whitespace-nowrap"
                       >
                         <span>{projectsCopy.viewProjectBtn}</span>
                       </button>

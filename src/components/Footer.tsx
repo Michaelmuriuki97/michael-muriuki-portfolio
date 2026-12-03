@@ -106,7 +106,7 @@ export function Footer({
               type="button"
               onClick={scrollToTop}
               aria-label={content.footer.backToTop}
-              className="inline-flex min-h-[42px] w-fit items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#D9D9E0] transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.08] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="btn-base btn-secondary min-h-[44px] w-fit px-5 py-2 text-xs font-medium whitespace-nowrap"
             >
               <span>{content.footer.backToTop}</span>
             </button>
@@ -189,7 +189,7 @@ export function Footer({
             <button
               type="button"
               onClick={openPreferences}
-              className="inline-flex min-h-[36px] cursor-pointer items-center rounded text-left text-[#B79CED] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="btn-base btn-text min-h-[44px] px-1 text-left text-xs font-medium text-[#B79CED] hover:text-white"
             >
               Cookie Settings
             </button>

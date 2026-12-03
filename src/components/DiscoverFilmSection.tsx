@@ -161,8 +161,8 @@ export function DiscoverFilmSection() {
                         className="absolute inset-0 bg-gradient-to-t from-[#09090D]/85 via-[#290813]/25 to-[#09090D]/35 transition-opacity duration-300 group-hover:opacity-90"
                       />
 
-                      {/* Centered Glass & Burgundy Play Button */}
-                      <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-white/35 bg-[#4A071F]/90 text-white shadow-[0_0_45px_rgba(128,99,181,0.45)] transition-all duration-300 group-hover:scale-105 group-hover:border-white/60 group-hover:bg-[#660c2c] sm:h-20 sm:w-20">
+                      {/* Centered Burgundy Play Button */}
+                      <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[#4A071F]/95 text-white shadow-lg transition-all duration-200 group-hover:scale-105 group-hover:bg-[#610B29] group-active:scale-95 sm:h-20 sm:w-20">
                         <Play
                           className="ml-1 h-7 w-7 fill-white text-white sm:h-8 sm:w-8"
                           aria-hidden="true"
@@ -190,7 +190,7 @@ export function DiscoverFilmSection() {
                     href={PORTFOLIO_FILM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/20 bg-[#4A071F] px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#660c2c]"
+                    className="btn-base btn-primary min-h-[44px] px-5 py-2.5 text-xs tracking-wide"
                   >
                     <span>{film.openDirectLabel}</span>
                   </a>

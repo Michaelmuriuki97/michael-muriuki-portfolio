@@ -219,10 +219,10 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 aria-expanded={langMenuOpen}
                 aria-controls="navbar-language-menu"
                 aria-label={`Select language: ${activeLanguageOption.nativeName}`}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 sm:min-h-[40px] sm:gap-2 sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                className={`btn-base min-h-[44px] px-2.5 py-1.5 text-xs sm:min-h-[42px] sm:gap-2 sm:px-3.5 whitespace-nowrap ${
                   langMenuOpen
-                    ? 'border-[#8063B5]/70 bg-[#4A071F]/80 text-white shadow-lg shadow-[#4A071F]/35'
-                    : 'border-white/16 bg-white/[0.05] text-white hover:border-white/30 hover:bg-white/[0.09]'
+                    ? 'btn-primary'
+                    : 'btn-secondary'
                 }`}
               >
                 <Globe className="h-3.5 w-3.5 text-[#B79CED]" aria-hidden="true" />
@@ -261,10 +261,10 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                           role="option"
                           aria-selected={selected}
                           onClick={() => handleSelectLanguage(opt.code)}
-                          className={`flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                          className={`flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
                             selected
-                              ? 'bg-[#4A071F]/85 text-white border border-white/15'
-                              : 'text-[#D9D9E0]/85 hover:bg-white/[0.06] hover:text-white'
+                              ? 'bg-[#4A071F] text-white'
+                              : 'text-[#D9D9E0]/85 hover:bg-white/[0.08] hover:text-white'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -297,7 +297,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('contact')}
-                className="inline-flex min-h-[40px] items-center rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-semibold text-white border border-white/18 shadow-lg shadow-[#4A071F]/30 transition-all duration-200 hover:bg-[#640b2b] hover:border-white/35 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                className="btn-base btn-primary min-h-[44px] px-5 py-2 text-xs whitespace-nowrap"
               >
                 <span>{content.navCta}</span>
               </button>
@@ -315,7 +315,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-[#D9D9E0] transition-colors hover:bg-white/[0.1] hover:text-white sm:h-11 sm:w-11 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="btn-base btn-secondary h-11 w-11 p-0 lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -343,10 +343,10 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                       e.preventDefault();
                       handleNavigate(item.id);
                     }}
-                    className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 text-sm font-medium transition-colors ${
+                    className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
                       isActive
-                        ? 'bg-[#4A071F]/65 text-white border border-white/15'
-                        : 'text-[#D9D9E0]/85 hover:bg-white/[0.05] hover:text-white'
+                        ? 'bg-[#4A071F] text-white'
+                        : 'text-[#D9D9E0]/85 hover:bg-white/[0.06] hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -354,7 +354,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 );
               })}
 
-              <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-3">
+              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
                 {options.map((opt) => {
                   const selected = opt.code === language;
                   return (
@@ -363,14 +363,14 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                       type="button"
                       onClick={() => handleSelectLanguage(opt.code)}
                       aria-pressed={selected}
-                      className={`flex min-h-[42px] items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
+                      className={`btn-base min-h-[44px] w-full justify-between px-3 py-2 text-xs font-medium ${
                         selected
-                          ? 'border-[#8063B5]/65 bg-[#4A071F]/75 text-white'
-                          : 'border-white/10 bg-white/[0.03] text-[#D9D9E0]/80 hover:text-white'
+                          ? 'btn-primary'
+                          : 'btn-secondary'
                       }`}
                     >
                       <span>{opt.nativeName}</span>
-                      <span className="font-mono text-[13px] text-[#B79CED]">
+                      <span className={`font-mono text-[13px] ${selected ? 'text-white/90' : 'text-[#B79CED]'}`}>
                         {opt.shortLabel}
                       </span>
                     </button>
@@ -381,7 +381,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('contact')}
-                className="mt-2 flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#4A071F] px-4 text-sm font-semibold text-white border border-white/20 transition-colors hover:bg-[#660c2c]"
+                className="btn-base btn-primary mt-2 min-h-[46px] w-full px-5 py-2.5 text-sm"
               >
                 <span>{content.navCta}</span>
               </button>

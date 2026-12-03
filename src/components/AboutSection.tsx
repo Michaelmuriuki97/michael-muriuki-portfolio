@@ -109,9 +109,9 @@ export function AboutSection() {
                   <a
                     href={CONTACT_INFO.cvUrl}
                     download
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4A071F] px-5 py-2.5 text-sm font-semibold text-white border border-white/22 shadow-lg shadow-[#4A071F]/35 transition-all duration-200 hover:bg-[#660c2c] hover:border-white/40 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                    className="btn-base btn-primary min-h-[46px] px-6 py-2.5 text-sm sm:whitespace-nowrap"
                   >
-                    <FileDown className="h-4 w-4" aria-hidden="true" />
+                    <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{about.cvDownloadBtn}</span>
                   </a>
                 </MagneticButton>
@@ -121,9 +121,9 @@ export function AboutSection() {
                     <button
                       type="button"
                       onClick={handleRequestCv}
-                      className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-white/18 bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:border-[#8063B5]/60 hover:bg-[#4A071F]/70 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="btn-base btn-secondary min-h-[46px] px-6 py-2.5 text-sm sm:whitespace-nowrap"
                     >
-                      <Mail className="h-4 w-4 text-[#8063B5]" aria-hidden="true" />
+                      <Mail className="h-4 w-4 shrink-0 text-[#B79CED]" aria-hidden="true" />
                       <span>{about.cvRequestBtn}</span>
                     </button>
                   </MagneticButton>

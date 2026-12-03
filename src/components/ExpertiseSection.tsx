@@ -260,7 +260,7 @@ export function ExpertiseSection() {
           <div
             role="tablist"
             aria-label="Filter expertise categories"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/12 bg-[#15151B]/95 p-1.5"
+            className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#15151B]/95 p-1.5"
           >
             {filterOptions.map((tab) => {
               const active = selectedFilter === tab.id;
@@ -276,10 +276,10 @@ export function ExpertiseSection() {
                     hasInteractedRef.current = true;
                     setSelectedFilter(tab.id);
                   }}
-                  className={`min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                  className={`btn-base min-h-[44px] px-4 py-2 text-xs font-medium ${
                     active
-                      ? 'bg-[#4A071F] text-white shadow-sm'
-                      : 'text-[#D9D9E0]/80 hover:bg-white/[0.06] hover:text-white'
+                      ? 'btn-primary'
+                      : 'btn-text hover:bg-white/[0.07]'
                   }`}
                 >
                   {tab.label}

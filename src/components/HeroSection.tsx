@@ -170,7 +170,7 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('projects')}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#4A071F] px-6 py-3 text-sm font-semibold text-white border border-white/25 shadow-xl shadow-[#4A071F]/40 transition-all duration-200 hover:bg-[#660c2c] hover:border-white/40 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                  className="btn-base btn-primary min-h-[48px] px-6 py-3 text-sm sm:whitespace-nowrap"
                 >
                   <span>{hero.primaryCta}</span>
                 </button>
@@ -180,9 +180,9 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('contact')}
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl border border-white/18 bg-white/[0.04] px-6 py-3 text-sm font-medium text-[#D9D9E0] transition-all duration-200 hover:border-white/35 hover:bg-white/[0.09] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                  className="btn-base btn-secondary min-h-[48px] gap-2.5 px-6 py-3 text-sm font-medium sm:whitespace-nowrap"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{hero.secondaryCta}</span>
                 </button>
               </MagneticButton>
@@ -239,8 +239,8 @@ export function HeroSection() {
 
                 {/* Active Country Opportunity Readout + Quick Country Switcher */}
                 <div className="relative z-10 border-t border-white/10 bg-[#0D0D13]/95 px-4 py-3 sm:px-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
+                    <div className="min-w-0 flex-1">
                       <p className="font-display text-xs font-semibold text-white truncate">
                         {selectedHub.city}, {selectedHub.country}
                       </p>
@@ -251,9 +251,9 @@ export function HeroSection() {
                     <button
                       type="button"
                       onClick={handleFocusKenya}
-                      className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-white/15 bg-[#4A071F]/70 px-2.5 py-1 text-[13px] font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="btn-base btn-primary min-h-[44px] gap-1.5 px-3.5 py-2 text-[13px] font-medium sm:whitespace-nowrap"
                     >
-                      <Compass className="h-3 w-3" aria-hidden="true" />
+                      <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{hero.globeResetKenyaBtn}</span>
                     </button>
                   </div>
@@ -271,10 +271,10 @@ export function HeroSection() {
                               setFocusKenyaSignal((prev) => prev + 1);
                             }
                           }}
-                          className={`min-h-[30px] rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                          className={`btn-base min-h-[44px] rounded-lg px-3 py-1.5 text-[13px] font-medium sm:min-h-[38px] whitespace-nowrap ${
                             active
-                              ? 'bg-white/15 text-white'
-                              : 'text-[#D9D9E0]/65 hover:bg-white/[0.06] hover:text-white'
+                              ? 'bg-[#4A071F] text-white'
+                              : 'btn-text hover:bg-white/[0.07]'
                           }`}
                         >
                           {hub.country}
@@ -343,7 +343,7 @@ export function HeroSection() {
                       type="button"
                       onClick={() => scrollToSection('about')}
                       aria-label={`${CONTACT_INFO.firstName} ${CONTACT_INFO.lastName}, ${about.portraitCaptionRole}`}
-                      className="group relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl border border-white/25 bg-[#14131B] p-0.5 shadow-lg transition-transform duration-200 hover:scale-105 sm:h-20 sm:w-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="group relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-[#14131B] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.985] sm:h-20 sm:w-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED]"
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-[13px]">
                         {!portraitFailed ? (
@@ -392,7 +392,7 @@ export function HeroSection() {
             type="button"
             onClick={() => scrollToSection('about')}
             aria-label={hero.scrollLabel}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 py-1 text-xs text-[#D9D9E0]/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+            className="btn-base btn-text min-h-[44px] px-4 py-2 text-xs font-medium"
           >
             <span>{hero.scrollLabel}</span>
           </button>
