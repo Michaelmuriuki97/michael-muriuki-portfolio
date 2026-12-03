@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface LandingPageProps {
@@ -16,7 +15,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
         <BrandLogo variant="mark" size="lg" />
 
         {/* 2. Small Uppercase Eyebrow */}
-        <p className="mt-7 text-[11px] font-medium tracking-[0.3em] text-[#B79CED] uppercase sm:text-xs">
+        <p className="mt-7 text-[13px] font-medium tracking-[0.3em] text-[#B79CED] uppercase sm:text-xs">
           PERSONAL PORTFOLIO
         </p>
 
@@ -26,8 +25,8 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
         </h1>
 
         {/* 4. Subtitle */}
-        <p className="mt-4 text-[11px] font-medium tracking-[0.2em] text-[#D9D9E0]/80 uppercase sm:text-xs sm:tracking-[0.24em]">
-          TECHNOLOGY • AI • PHARMACEUTICAL SCIENCES
+        <p className="mt-4 text-[13px] font-medium tracking-[0.18em] text-[#D9D9E0]/80 uppercase sm:text-xs sm:tracking-[0.22em]">
+          TECHNOLOGY, AI &amp; PHARMACEUTICAL SCIENCES
         </p>
 
         {/* Restrained Hairline Divider */}
@@ -49,10 +48,9 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
               e.preventDefault();
               onEnterPortfolio();
             }}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-[#8063B5]/45 bg-[#4A071F] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_14px_34px_-10px_rgba(74,7,31,0.85)] transition-colors duration-200 hover:border-[#B79CED]/65 hover:bg-[#5E0A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#8063B5]/45 bg-[#4A071F] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_14px_34px_-10px_rgba(74,7,31,0.85)] transition-colors duration-200 hover:border-[#B79CED]/65 hover:bg-[#5E0A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
           >
             <span>OPEN PORTFOLIO</span>
-            <ArrowRight className="h-4 w-4 text-[#D9D9E0]" aria-hidden="true" />
           </a>
         </div>
       </div>

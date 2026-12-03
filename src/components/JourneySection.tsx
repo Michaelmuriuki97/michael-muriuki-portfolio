@@ -206,9 +206,8 @@ export function JourneySection() {
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-[#D9D9E0]/75">
+                      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[#D9D9E0]/75">
                         <span className="font-mono tabular-nums">{milestone.phase}</span>
-                        <span aria-hidden="true"> · </span>
                         <span className={isActive ? 'text-[#B79CED]' : ''}>
                           {milestone.discipline}
                         </span>
@@ -240,11 +239,10 @@ export function JourneySection() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
-                    <div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="font-mono text-xs text-[#D9D9E0]/80 tabular-nums">
                         {activeMilestone.phase}
                       </span>
-                      <span className="mx-2 text-[#D9D9E0]/40" aria-hidden="true">·</span>
                       <span className="text-xs font-medium text-[#B79CED]">
                         {activeMilestone.discipline}
                       </span>
@@ -256,7 +254,7 @@ export function JourneySection() {
                     {activeMilestone.title}
                   </h3>
 
-                  <p className="mt-4 text-base leading-relaxed text-[#D9D9E0]/85 sm:text-[17px]">
+                  <p className="mt-4 text-base leading-relaxed text-[#D9D9E0]/85 sm:text-[19px]">
                     {activeMilestone.summary}
                   </p>
                 </div>
@@ -265,16 +263,9 @@ export function JourneySection() {
                   <p className="text-xs font-medium tracking-[0.15em] text-[#D9D9E0]/75 uppercase">
                     {journey.focusAreasLabel}
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-white">
-                    {activeMilestone.focusPoints.map((point, idx) => (
-                      <span key={point} className="inline-flex items-center gap-3">
-                        {idx > 0 && (
-                          <span className="text-[#8063B5]" aria-hidden="true">
-                            ·
-                          </span>
-                        )}
-                        <span>{point}</span>
-                      </span>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-white">
+                    {activeMilestone.focusPoints.map((point) => (
+                      <span key={point}>{point}</span>
                     ))}
                   </div>
                 </div>

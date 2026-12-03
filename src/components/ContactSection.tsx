@@ -4,7 +4,6 @@ import {
   Phone,
   Instagram,
   Github,
-  ArrowUpRight,
   Copy,
   Check,
 } from 'lucide-react';
@@ -130,10 +129,9 @@ export function ContactSection() {
                     </button>
                     <a
                       href={CONTACT_INFO.phoneHref}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                     >
                       <span>{contact.callBtn}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -176,10 +174,9 @@ export function ContactSection() {
                     </button>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                     >
                       <span>{contact.openMailBtn}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -192,17 +189,15 @@ export function ContactSection() {
               href={CONTACT_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-info-card spatial-glass flex min-h-[60px] items-center justify-between gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="contact-info-card spatial-glass flex min-h-[60px] items-center gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <Instagram className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
                 <span className="shrink-0">{contact.instagramLabel}</span>
-                <span className="text-[#D9D9E0]/70" aria-hidden="true">·</span>
                 <span className="truncate font-mono text-xs text-[#D9D9E0]/85">
                   @{CONTACT_INFO.instagramHandle}
                 </span>
               </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#D9D9E0]/75" aria-hidden="true" />
             </a>
 
             <a
@@ -210,30 +205,27 @@ export function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${contact.whatsappLabel} (${CONTACT_INFO.phoneDisplay})`}
-              className="contact-info-card spatial-glass flex min-h-[60px] items-center justify-between gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="contact-info-card spatial-glass flex min-h-[60px] items-center gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#8063B5]" />
                 <span className="shrink-0">{contact.whatsappLabel}</span>
-                <span className="text-[#D9D9E0]/70" aria-hidden="true">·</span>
                 <span className="truncate font-mono text-xs text-[#D9D9E0]/85 tabular-nums">
                   {CONTACT_INFO.whatsappNumber}
                 </span>
               </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#D9D9E0]/75" aria-hidden="true" />
             </a>
 
             <a
               href={CONTACT_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-info-card spatial-glass flex min-h-[60px] items-center justify-between gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] sm:col-span-2 lg:col-span-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="contact-info-card spatial-glass flex min-h-[60px] items-center gap-3 rounded-2xl px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.06] sm:col-span-2 lg:col-span-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <Github className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
                 <span>{contact.githubLabel}</span>
               </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#D9D9E0]/75" aria-hidden="true" />
             </a>
           </div>
         </div>

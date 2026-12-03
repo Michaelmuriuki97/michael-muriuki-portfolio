@@ -3,7 +3,6 @@ import {
   X,
   Layers,
   CheckCircle2,
-  ExternalLink,
   Target,
   GitBranch,
   Award,
@@ -126,8 +125,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <div className="absolute bottom-4 left-5 right-5 flex flex-col gap-3 sm:bottom-6 sm:left-8 sm:right-8 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs text-[#D9D9E0]/85">
-                    {project.index} · {project.domain} · {project.stage}
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#D9D9E0]/85">
+                    <span>{project.domain}</span>
+                    <span className="text-[#B79CED]">{project.stage}</span>
                   </p>
                   <h3
                     id="project-modal-title"
@@ -143,10 +143,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${project.title} ${projectsCopy.liveWebsiteBtn} in a new tab`}
-                    className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl bg-[#4A071F] px-5 py-2 text-xs font-semibold text-white border border-white/25 shadow-lg transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                    className="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-[#4A071F] px-5 py-2 text-xs font-semibold text-white border border-white/25 shadow-lg transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                   >
                     <span>{projectsCopy.liveWebsiteBtn}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -319,12 +318,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         {projectsCopy.modalTechHeading}
                       </h4>
                       <p className="mt-2.5 text-sm leading-relaxed text-white">
-                        {project.technologies.join(' · ')}
+                        {project.technologies.join(', ')}
                       </p>
                     </div>
 
                     <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                      <div className="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-[#B79CED] uppercase">
+                      <div className="flex items-center gap-2 text-[13px] font-medium tracking-[0.14em] text-[#B79CED] uppercase">
                         <Activity className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{projectsCopy.modalStatusHeading}</span>
                       </div>
@@ -340,10 +339,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#4A071F] px-5 py-2.5 text-xs font-semibold text-white border border-white/20 transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                        className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#4A071F] px-5 py-2.5 text-xs font-semibold text-white border border-white/20 transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                       >
                         <span>{projectsCopy.liveWebsiteBtn}</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
                     <button

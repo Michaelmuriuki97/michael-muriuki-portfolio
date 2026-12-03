@@ -340,7 +340,7 @@ export function TechStackSection() {
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-[#D9D9E0] transition-colors group-hover:border-[#8063B5]/50 group-hover:text-white">
                       <TechGlyph id={tech.id} />
                     </div>
-                    <span className="text-right text-[11px] text-[#D9D9E0]/75">
+                    <span className="text-right text-[13px] text-[#D9D9E0]/75">
                       {tech.category}
                     </span>
                   </div>

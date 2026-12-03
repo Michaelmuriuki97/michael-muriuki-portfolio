@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, ArrowUpRight, Globe, ChevronDown, Check } from 'lucide-react';
+import { Menu, X, Globe, ChevronDown, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
@@ -230,7 +230,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                   {activeLanguageOption.shortLabel}
                 </span>
                 <span className="hidden text-[#D9D9E0]/80 sm:inline">
-                  · {activeLanguageOption.nativeName}
+                  {activeLanguageOption.nativeName}
                 </span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 text-[#D9D9E0]/75 transition-transform duration-200 ${
@@ -269,7 +269,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
                             <span
-                              className={`font-mono text-[11px] font-semibold tracking-wider ${
+                              className={`font-mono text-[13px] font-semibold tracking-wider ${
                                 selected ? 'text-[#E5D5FA]' : 'text-[#8063B5]'
                               }`}
                             >
@@ -297,10 +297,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('contact')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-semibold text-white border border-white/18 shadow-lg shadow-[#4A071F]/30 transition-all duration-200 hover:bg-[#640b2b] hover:border-white/35 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                className="inline-flex min-h-[40px] items-center rounded-xl bg-[#4A071F] px-4 py-2 text-xs font-semibold text-white border border-white/18 shadow-lg shadow-[#4A071F]/30 transition-all duration-200 hover:bg-[#640b2b] hover:border-white/35 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
               >
                 <span>{content.navCta}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </MagneticButton>
 
@@ -371,7 +370,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                       }`}
                     >
                       <span>{opt.nativeName}</span>
-                      <span className="font-mono text-[11px] text-[#B79CED]">
+                      <span className="font-mono text-[13px] text-[#B79CED]">
                         {opt.shortLabel}
                       </span>
                     </button>
@@ -382,10 +381,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => handleNavigate('contact')}
-                className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4A071F] px-4 text-sm font-semibold text-white border border-white/20 transition-colors hover:bg-[#660c2c]"
+                className="mt-2 flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#4A071F] px-4 text-sm font-semibold text-white border border-white/20 transition-colors hover:bg-[#660c2c]"
               >
                 <span>{content.navCta}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </nav>
           </div>

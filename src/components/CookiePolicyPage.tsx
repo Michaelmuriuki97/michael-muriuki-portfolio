@@ -50,7 +50,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          01. Essential Technologies Used for Operation &amp; Security
+          Essential Technologies Used for Operation &amp; Security
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Essential browser storage and network security technologies remain active so
@@ -103,7 +103,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          02. Optional Analytics Cookies &amp; Google Analytics 4
+          Optional Analytics Cookies &amp; Google Analytics 4
         </h2>
         {analyticsConfigured ? (
           <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
@@ -132,7 +132,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          03. Managing Preferences &amp; Withdrawing Consent
+          Managing Preferences &amp; Withdrawing Consent
         </h2>
         <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           <li>
@@ -156,7 +156,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
 
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          04. Third-Party Services &amp; Further Information
+          Third-Party Services &amp; Further Information
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Loading fonts from Google Fonts or streaming video from Cloudinary involves

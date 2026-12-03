@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
 import { BrandLogo } from './BrandLogo';
 
@@ -50,7 +49,7 @@ export function LegalPageLayout({
               e.preventDefault();
               onNavigateRoute('landing');
             }}
-            aria-label="Michael Muriuki — Home"
+            aria-label="Michael Muriuki Home"
             className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
           >
             <BrandLogo variant="lockup" size="sm" />
@@ -66,9 +65,8 @@ export function LegalPageLayout({
                 e.preventDefault();
                 onNavigateRoute('portfolio');
               }}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8063B5]/60 hover:bg-[#4A071F]/70 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8063B5]/60 hover:bg-[#4A071F]/70 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Portfolio</span>
             </a>
 
@@ -142,7 +140,7 @@ export function LegalPageLayout({
               {summary}
             </p>
             <p className="mt-4 font-mono text-xs text-[#D9D9E0]/70 tabular-nums">
-              Last updated: {lastUpdated} · Applies to https://michael-muriuki-portfolio.pages.dev/
+              Last updated: {lastUpdated}. Applies to https://michael-muriuki-portfolio.pages.dev/
             </p>
           </header>
 

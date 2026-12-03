@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Film, Play } from 'lucide-react';
+import { Film, Play } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
@@ -171,10 +171,10 @@ export function DiscoverFilmSection() {
 
                       {/* Subtle Bottom Metadata Strip */}
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
-                        <span className="text-xs font-medium tracking-[0.12em] text-white/90 uppercase sm:text-[13px]">
+                        <span className="text-xs font-medium tracking-[0.12em] text-white/90 uppercase sm:text-[15px]">
                           {film.captionLabel}
                         </span>
-                        <span className="font-mono text-[11px] font-medium text-[#D9D9E0]/85 tabular-nums sm:text-xs">
+                        <span className="font-mono text-[13px] font-medium text-[#D9D9E0]/85 tabular-nums sm:text-xs">
                           {film.durationLabel}
                         </span>
                       </div>
@@ -190,10 +190,9 @@ export function DiscoverFilmSection() {
                     href={PORTFOLIO_FILM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/20 bg-[#4A071F] px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#660c2c]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/20 bg-[#4A071F] px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#660c2c]"
                   >
                     <span>{film.openDirectLabel}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               )}

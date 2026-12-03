@@ -17,7 +17,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
     >
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          01. Acceptance of Terms
+          Acceptance of Terms
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           By accessing or browsing{' '}
@@ -29,7 +29,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          02. Website Purpose &amp; Permitted Use
+          Website Purpose &amp; Permitted Use
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           This website is an informational personal portfolio showcasing Michael Muriuki’s
@@ -41,7 +41,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          03. Intellectual Property Rights
+          Intellectual Property Rights
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Unless expressly stated otherwise, original copy, visual design, brand marks,
@@ -54,7 +54,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          04. Restrictions on Misuse &amp; Redistribution
+          Restrictions on Misuse &amp; Redistribution
         </h2>
         <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           <li>
@@ -76,7 +76,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          05. External Websites &amp; Third-Party Services
+          External Websites &amp; Third-Party Services
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Links to external projects (such as OpportunityBridge and Polypharm ADE) and
@@ -89,7 +89,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          06. Accuracy, Project Demonstrations &amp; Clinical Context
+          Accuracy, Project Demonstrations &amp; Clinical Context
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Reasonable care is taken to keep portfolio summaries, project descriptions, and
@@ -103,7 +103,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          07. Website Availability
+          Website Availability
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           The website is provided on an “as available” basis. Uninterrupted, error-free
@@ -114,7 +114,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          08. Limitation of Liability
+          Limitation of Liability
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           To the maximum extent permitted by applicable law, Michael Muriuki shall not
@@ -128,7 +128,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          09. Changes to the Website &amp; These Terms
+          Changes to the Website &amp; These Terms
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Portfolio content and these Terms and Conditions may be revised from time to
@@ -150,7 +150,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
 
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          10. Governing Law &amp; Contact
+          Governing Law &amp; Contact
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           These Terms and Conditions are governed by and construed in accordance with

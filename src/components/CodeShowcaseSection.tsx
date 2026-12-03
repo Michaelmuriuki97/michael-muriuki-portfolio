@@ -297,8 +297,8 @@ export function CodeShowcaseSection() {
                     >
                       {step.stepLabel}
                     </span>
-                    <span className="font-mono text-[11px] text-[#8063B5] tabular-nums">
-                      L{step.startLine}–L{step.endLine}
+                    <span className="font-mono text-[13px] text-[#8063B5] tabular-nums">
+                      L{step.startLine} to L{step.endLine}
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-lg font-bold text-white">
@@ -354,7 +354,7 @@ export function CodeShowcaseSection() {
               </div>
 
               {/* Code Surface (All lines permanently visible at opacity 1) */}
-              <div className="overflow-x-auto py-4 font-mono text-xs leading-6 sm:text-[13px]">
+              <div className="overflow-x-auto py-4 font-mono text-xs leading-6 sm:text-[15px]">
                 <pre className="min-w-full">
                   <code>
                     {highlightedLines.map((renderedLine, i) => {
@@ -387,13 +387,12 @@ export function CodeShowcaseSection() {
                 </pre>
               </div>
 
-              {/* Active Execution Trace Footer */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#121219] px-5 py-3 text-xs text-[#D9D9E0]/80">
                 <span className="truncate font-medium text-white">
-                  {activeStep.stepLabel} · {activeStep.title}
+                  {activeStep.stepLabel}: {activeStep.title}
                 </span>
-                <span className="font-mono text-[11px] text-[#8063B5] tabular-nums">
-                  {showcase.activeLinePrefix}: {activeStep.startLine}–{activeStep.endLine}
+                <span className="font-mono text-[13px] text-[#8063B5] tabular-nums">
+                  {showcase.activeLinePrefix}: {activeStep.startLine} to {activeStep.endLine}
                 </span>
               </div>
             </div>

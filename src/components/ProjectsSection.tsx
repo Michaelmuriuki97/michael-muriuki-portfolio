@@ -1,10 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Activity,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Layers,
   ShieldCheck,
   Smartphone,
@@ -44,10 +42,10 @@ const CLINICAL_DECISION_BADGE: Record<Language, string> = {
 };
 
 const OPPORTUNITY_BADGE: Record<Language, string> = {
-  en: 'Scholarships · Careers · Grants',
-  sw: 'Masomo · Ajira · Ruzuku',
-  fr: 'Bourses · Carrières · Subventions',
-  es: 'Becas · Carreras · Subvenciones',
+  en: 'Scholarships, Careers & Grants',
+  sw: 'Masomo, Ajira na Ruzuku',
+  fr: 'Bourses, Carrières et Subventions',
+  es: 'Becas, Carreras y Subvenciones',
 };
 
 const APPLIED_AI_BADGE: Record<Language, string> = {
@@ -261,7 +259,7 @@ export function ProjectsSection() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090D]/90 via-[#09090D]/30 to-[#09090D]/35" />
 
                 {/* Top-left Healthcare-Tech vs Platform Domain Indicator inside stage */}
-                <div className="pointer-events-none absolute left-4 top-4 z-20 flex items-center gap-2 text-[11px] font-medium text-[#D9D9E0]/85 sm:left-5 sm:top-5">
+                <div className="pointer-events-none absolute left-4 top-4 z-20 flex items-center gap-2 text-[13px] font-medium text-[#D9D9E0]/85 sm:left-5 sm:top-5">
                   {isPolypharm ? (
                     <>
                       <Activity className="h-3.5 w-3.5 text-[#E7A2B8]" aria-hidden="true" />
@@ -346,36 +344,31 @@ export function ProjectsSection() {
               {/* Spotlight Details & Action Controls */}
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
                 <div>
-                  <p className="text-xs text-[#D9D9E0]/75">
-                    <span className="font-mono tabular-nums">
-                      {spotlightProject.index}
-                    </span>
-                    <span aria-hidden="true"> · </span>
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#D9D9E0]/75">
                     <span>{spotlightProject.domain}</span>
-                    <span aria-hidden="true"> · </span>
                     <span className="text-[#B79CED]">{spotlightProject.stage}</span>
                   </p>
 
-                  <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-[2.2rem]">
+                  <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-[2.325rem]">
                     {spotlightProject.title}
                   </h3>
 
-                  <p className="mt-2.5 font-editorial text-xl italic leading-snug text-[#D9D9E0] sm:text-[1.35rem]">
+                  <p className="mt-2.5 font-editorial text-xl italic leading-snug text-[#D9D9E0] sm:text-[1.475rem]">
                     {spotlightProject.fullTitle || spotlightProject.tagline}
                   </p>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#D9D9E0]/85 sm:text-[15px]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#D9D9E0]/85 sm:text-[17px]">
                     {spotlightProject.summary}
                   </p>
 
                   {/* Polypharm ADE Clinical Foundations Banner (clean unboxed grid within burgundy theme) */}
                   {isPolypharm && (
                     <div className="mt-5 rounded-2xl border border-[#C81D4E]/30 bg-[#290813]/55 p-4">
-                      <p className="text-[11px] font-medium tracking-[0.14em] text-[#E7A2B8] uppercase">
+                      <p className="text-[13px] font-medium tracking-[0.14em] text-[#E7A2B8] uppercase">
                         {CLINICAL_FOUNDATIONS_HEADING[language]}
                       </p>
-                      <p className="mt-1.5 text-xs font-medium leading-relaxed text-white sm:text-[13px]">
-                        Beers Criteria · STOPP/START Criteria · Geriatric Pharmacotherapy · Medication Safety · Clinical Decision Support
+                      <p className="mt-1.5 text-xs font-medium leading-relaxed text-white sm:text-[15px]">
+                        Beers Criteria, STOPP/START Criteria, Geriatric Pharmacotherapy, Medication Safety &amp; Clinical Decision Support
                       </p>
                     </div>
                   )}
@@ -397,7 +390,7 @@ export function ProjectsSection() {
                   </div>
 
                   <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-[#D9D9E0]/75">
-                    {spotlightProject.technologies.join(' · ')}
+                    {spotlightProject.technologies.join(', ')}
                   </p>
                 </div>
 
@@ -409,10 +402,9 @@ export function ProjectsSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${spotlightProject.title} ${projectsCopy.liveWebsiteBtn} in a new tab`}
-                        className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4A071F] px-5 py-2.5 text-sm font-semibold text-white border border-white/25 shadow-lg shadow-[#4A071F]/35 transition-all duration-200 hover:bg-[#660c2c] hover:border-white/40 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                        className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#4A071F] px-5 py-2.5 text-sm font-semibold text-white border border-white/25 shadow-lg shadow-[#4A071F]/35 transition-all duration-200 hover:bg-[#660c2c] hover:border-white/40 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                       >
                         <span>{projectsCopy.liveWebsiteBtn}</span>
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
                     </MagneticButton>
                   )}
@@ -421,14 +413,13 @@ export function ProjectsSection() {
                     <button
                       type="button"
                       onClick={() => setSelectedProjectId(spotlightProject.id)}
-                      className={`inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                      className={`inline-flex min-h-[46px] items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
                         spotlightProject.liveUrl
                           ? 'border border-white/18 bg-white/[0.05] text-white hover:border-white/35 hover:bg-white/[0.1]'
                           : 'bg-[#4A071F] text-white border border-white/20 hover:bg-[#660c2c]'
                       }`}
                     >
                       <span>{projectsCopy.viewProjectBtn}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </MagneticButton>
                 </div>
@@ -467,7 +458,7 @@ export function ProjectsSection() {
                         <span className="font-mono text-xs text-[#D9D9E0]/75 tabular-nums">
                           {project.index}
                         </span>
-                        <span className="text-[11px] text-[#D9D9E0]/75 truncate">
+                        <span className="text-[13px] text-[#D9D9E0]/75 truncate">
                           {project.stage}
                         </span>
                       </div>
@@ -515,24 +506,22 @@ export function ProjectsSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open ${project.title} ${projectsCopy.liveWebsiteBtn} in a new tab`}
-                          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#4A071F]/90 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0"
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#4A071F]/90 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0"
                         >
                           <span>{projectsCopy.liveWebsiteBtn}</span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         </a>
                       ) : (
-                        <span className="text-[11px] text-[#D9D9E0]/75 truncate">
-                          {project.technologies.slice(0, 2).join(' · ')}
+                        <span className="text-[13px] text-[#D9D9E0]/75 truncate">
+                          {project.technologies.slice(0, 2).join(', ')}
                         </span>
                       )}
 
                       <button
                         type="button"
                         onClick={() => setSelectedProjectId(project.id)}
-                        className="inline-flex min-h-[42px] items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium text-[#D9D9E0] transition-colors hover:text-white whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[42px] items-center justify-center rounded-lg px-2.5 py-2 text-xs font-medium text-[#D9D9E0] transition-colors hover:text-white whitespace-nowrap shrink-0"
                       >
                         <span>{projectsCopy.viewProjectBtn}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </article>

@@ -80,7 +80,7 @@ export function PortraitFrame({ compact = true }: PortraitFrameProps) {
               {aboutCopy.portraitCaptionRole}
             </p>
           </div>
-          <span className="shrink-0 font-mono text-[11px] font-medium tracking-[0.14em] text-[#B79CED] tabular-nums">
+          <span className="shrink-0 font-mono text-[13px] font-medium tracking-[0.14em] text-[#B79CED] tabular-nums">
             KENYA
           </span>
         </div>

@@ -63,11 +63,11 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
           <div className="pointer-events-auto mx-auto max-w-5xl rounded-2xl border border-white/18 bg-[#121119]/96 p-3.5 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.94)] backdrop-blur-md sm:p-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
               <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-[#B79CED] uppercase">
+                <div className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[0.08em] text-[#B79CED] uppercase">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>Privacy &amp; Cookie Preferences</span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#D9D9E0]/90 sm:text-[13px]">
+                <p className="text-xs leading-relaxed text-[#D9D9E0]/90 sm:text-[15px]">
                   Essential storage keeps language and privacy settings working. Optional
                   analytics (Google Analytics
                   {analyticsConfigured ? '' : ', when configured'}) stays off unless you
@@ -79,9 +79,7 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                   >
                     Privacy Policy
                   </a>{' '}
-                  <span aria-hidden="true" className="text-[#D9D9E0]/55">
-                    ·
-                  </span>{' '}
+                  and{' '}
                   <a
                     href={ROUTE_PATHS['cookie-policy']}
                     onClick={(e) => handleLinkClick(e, 'cookie-policy')}
@@ -138,7 +136,7 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
               <div>
-                <p className="text-[11px] font-medium tracking-[0.16em] text-[#8063B5] uppercase">
+                <p className="text-[13px] font-medium tracking-[0.16em] text-[#8063B5] uppercase">
                   Privacy Controls
                 </p>
                 <h2
@@ -165,7 +163,7 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                   <h3 className="font-display text-sm font-semibold text-white sm:text-base">
                     Essential Storage &amp; Security
                   </h3>
-                  <span className="font-mono text-[11px] font-medium text-emerald-300 shrink-0">
+                  <span className="font-mono text-[13px] font-medium text-emerald-300 shrink-0">
                     Always Active
                   </span>
                 </div>
@@ -185,12 +183,12 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                     >
                       Optional Analytics (Google Analytics)
                     </h3>
-                    <p className="mt-0.5 text-[11px] text-[#B79CED]">
+                    <p className="mt-0.5 text-[13px] text-[#B79CED]">
                       {analyticsConfigured
                         ? draftAnalytics
                           ? 'Enabled by your choice'
                           : 'Disabled until you opt in'
-                        : 'Prepared in code · Not currently configured'}
+                        : 'Prepared in code, not currently configured'}
                     </p>
                   </div>
 

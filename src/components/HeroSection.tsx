@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Compass, Globe2, Mail, MapPin } from 'lucide-react';
+import { Compass, Globe2, Mail, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
@@ -26,7 +26,6 @@ export function HeroSection() {
   const about = PORTFOLIO_CONTENT[language].about;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const scrollArrowRef = useRef<HTMLSpanElement | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [kenyaImgFailed, setKenyaImgFailed] = useState(false);
   const [selectedHub, setSelectedHub] = useState<OpportunityHub>(
@@ -98,17 +97,6 @@ export function HeroSection() {
           },
         );
       }
-
-      if (scrollArrowRef.current) {
-        gsap.to(scrollArrowRef.current, {
-          y: 5,
-          duration: 1.15,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          force3D: true,
-        });
-      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -147,12 +135,12 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="h-px w-8 bg-gradient-to-r from-[#8063B5] to-transparent"
               />
-              <p className="text-[11px] font-medium tracking-[0.22em] text-[#D9D9E0]/80 uppercase sm:text-xs">
+              <p className="text-[13px] font-medium tracking-[0.22em] text-[#D9D9E0]/80 uppercase sm:text-xs">
                 {hero.kicker}
               </p>
             </div>
 
-            <h1 className="hero-reveal font-display text-[2.75rem] font-extrabold leading-[0.96] tracking-[-0.025em] sm:text-6xl xl:text-[4.85rem] [text-wrap:balance]">
+            <h1 className="hero-reveal font-display text-[2.875rem] font-extrabold leading-[0.96] tracking-[-0.025em] sm:text-6xl xl:text-[4.975rem] [text-wrap:balance]">
               <span className="block text-white">
                 {CONTACT_INFO.firstName.toUpperCase()}
               </span>
@@ -161,18 +149,20 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <h2 className="hero-reveal mt-5 max-w-2xl font-editorial text-[1.5rem] font-medium italic leading-snug text-[#D9D9E0] sm:mt-6 sm:text-3xl lg:text-[2.15rem] [text-wrap:balance]">
+            <h2 className="hero-reveal mt-5 max-w-2xl font-editorial text-[1.625rem] font-medium italic leading-snug text-[#D9D9E0] sm:mt-6 sm:text-3xl lg:text-[2.275rem] [text-wrap:balance]">
               {hero.headline}
             </h2>
 
-            <p className="hero-reveal mt-4 max-w-xl text-sm leading-relaxed text-[#D9D9E0]/85 sm:mt-5 sm:text-[17px]">
+            <p className="hero-reveal mt-4 max-w-xl text-sm leading-relaxed text-[#D9D9E0]/85 sm:mt-5 sm:text-[19px]">
               {hero.subheadline}
             </p>
 
             {/* Unboxed Interest Line separating personal domain focus cleanly */}
-            <p className="hero-reveal mt-4 text-xs font-medium tracking-[0.07em] text-[#D9D9E0]/75 sm:text-[13px]">
-              {hero.pillars.map((p) => p.label).join('  ·  ')}
-            </p>
+            <div className="hero-reveal mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium tracking-[0.07em] text-[#D9D9E0]/75 sm:text-[15px]">
+              {hero.pillars.map((p) => (
+                <span key={p.label}>{p.label}</span>
+              ))}
+            </div>
 
             {/* Magnetic Call-to-Action Buttons */}
             <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10 sm:gap-4">
@@ -180,10 +170,9 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('projects')}
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#4A071F] px-6 py-3 text-sm font-semibold text-white border border-white/25 shadow-xl shadow-[#4A071F]/40 transition-all duration-200 hover:bg-[#660c2c] hover:border-white/40 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#4A071F] px-6 py-3 text-sm font-semibold text-white border border-white/25 shadow-xl shadow-[#4A071F]/40 transition-all duration-200 hover:bg-[#660c2c] hover:border-white/40 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                 >
                   <span>{hero.primaryCta}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </MagneticButton>
 
@@ -223,7 +212,7 @@ export function HeroSection() {
                   }}
                 />
 
-                <div className="relative z-10 flex items-center justify-between px-4 pt-3.5 text-[11px] text-[#D9D9E0]/80 sm:px-5 sm:pt-4">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 pt-3.5 text-[13px] text-[#D9D9E0]/80 sm:px-5 sm:pt-4">
                   <span className="inline-flex items-center gap-1.5 font-medium text-white">
                     <Globe2 className="h-3.5 w-3.5 text-[#8063B5]" aria-hidden="true" />
                     <span>{hero.stageLabel}</span>
@@ -253,16 +242,16 @@ export function HeroSection() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-display text-xs font-semibold text-white truncate">
-                        {selectedHub.country} · {selectedHub.city}
+                        {selectedHub.city}, {selectedHub.country}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#D9D9E0]/78 truncate">
+                      <p className="mt-0.5 text-[13px] text-[#D9D9E0]/78 truncate">
                         {selectedHub.opportunities[language]}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={handleFocusKenya}
-                      className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-white/15 bg-[#4A071F]/70 px-2.5 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                      className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-white/15 bg-[#4A071F]/70 px-2.5 py-1 text-[13px] font-medium text-white transition-colors hover:bg-[#660c2c] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                     >
                       <Compass className="h-3 w-3" aria-hidden="true" />
                       <span>{hero.globeResetKenyaBtn}</span>
@@ -282,7 +271,7 @@ export function HeroSection() {
                               setFocusKenyaSignal((prev) => prev + 1);
                             }
                           }}
-                          className={`min-h-[30px] rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
+                          className={`min-h-[30px] rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] ${
                             active
                               ? 'bg-white/15 text-white'
                               : 'text-[#D9D9E0]/65 hover:bg-white/[0.06] hover:text-white'
@@ -332,7 +321,7 @@ export function HeroSection() {
 
                   <div className="flex items-center justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <p className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-[#D9D9E0]/80 uppercase">
+                      <p className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.14em] text-[#D9D9E0]/80 uppercase">
                         <MapPin className="h-3 w-3 shrink-0 text-[#C81D4E]" aria-hidden="true" />
                         <span>{hero.kenyaRegionTag}</span>
                       </p>
@@ -340,7 +329,7 @@ export function HeroSection() {
                         <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
                           {hero.kenyaTitle}
                         </h3>
-                        <span className="font-mono text-[11px] text-[#D9D9E0]/75 tabular-nums">
+                        <span className="font-mono text-[13px] text-[#D9D9E0]/75 tabular-nums">
                           {hero.kenyaLocation}
                         </span>
                       </div>
@@ -353,14 +342,14 @@ export function HeroSection() {
                     <button
                       type="button"
                       onClick={() => scrollToSection('about')}
-                      aria-label={`${CONTACT_INFO.firstName} ${CONTACT_INFO.lastName} — ${about.portraitCaptionRole}`}
+                      aria-label={`${CONTACT_INFO.firstName} ${CONTACT_INFO.lastName}, ${about.portraitCaptionRole}`}
                       className="group relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl border border-white/25 bg-[#14131B] p-0.5 shadow-lg transition-transform duration-200 hover:scale-105 sm:h-20 sm:w-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-[13px]">
                         {!portraitFailed ? (
                           <img
                             src={CONTACT_INFO.portraitSrc}
-                            alt="Portrait of Michael Muriuki — Technology, AI & Pharmaceutical Sciences"
+                            alt="Portrait of Michael Muriuki, Technology, AI & Pharmaceutical Sciences"
                             width={80}
                             height={80}
                             decoding="async"
@@ -403,12 +392,9 @@ export function HeroSection() {
             type="button"
             onClick={() => scrollToSection('about')}
             aria-label={hero.scrollLabel}
-            className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-2 rounded-lg px-3 py-1 text-xs text-[#D9D9E0]/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 py-1 text-xs text-[#D9D9E0]/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
           >
             <span>{hero.scrollLabel}</span>
-            <span ref={scrollArrowRef} className="inline-flex">
-              <ArrowDown className="h-4 w-4 text-[#8063B5] group-hover:text-white" aria-hidden="true" />
-            </span>
           </button>
         </div>
       </div>

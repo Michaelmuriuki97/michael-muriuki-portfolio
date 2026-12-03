@@ -279,20 +279,20 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
     ],
     navCta: 'Collaborate',
     hero: {
-      kicker: 'Personal Portfolio · Digital Identity',
+      kicker: 'Personal Portfolio & Digital Identity',
       headline: 'Building Ideas. Engineering Possibilities. Creating Impact.',
       subheadline:
         'Exploring the intersection of technology, healthcare, artificial intelligence, innovation and human potential.',
       primaryCta: 'Explore Portfolio',
       secondaryCta: 'Contact Michael',
-      stageLabel: 'Global Opportunities · 20 Hubs',
+      stageLabel: 'Global Opportunities across 20 Hubs',
       stageAction: 'Focus Kenya',
-      globeHint: 'Drag to rotate · Click any hub',
+      globeHint: 'Drag to rotate, click any hub',
       globeResetKenyaBtn: 'Center Kenya',
-      kenyaRegionTag: 'Origin & Home Base · East Africa',
+      kenyaRegionTag: 'Origin & Home Base, East Africa',
       kenyaTitle: 'Kenya',
-      kenyaLocation: 'Nairobi · 1.29° S, 36.82° E',
-      kenyaCaption: 'Rooted in Kenya — connecting local talent and clinical innovation with global opportunities.',
+      kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
+      kenyaCaption: 'Rooted in Kenya, connecting local talent and clinical innovation with global opportunities.',
       scrollLabel: 'Scroll to explore',
       pillars: [
         { label: 'Engineering', value: 'Full-Stack Architecture' },
@@ -307,18 +307,18 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       subtitle: 'Technology. Artificial Intelligence. Pharmaceutical Sciences.',
       playLabel: 'Play portfolio film',
       captionLabel: 'Cinematic Walkthrough',
-      durationLabel: '01:30 · HD',
-      videoAriaLabel: 'Discover My Journey — Michael Muriuki Portfolio Film',
+      durationLabel: '01:30 HD',
+      videoAriaLabel: 'Discover My Journey, Michael Muriuki Portfolio Film',
       errorFallback: 'Unable to stream inline right now. You can open the film directly below.',
       openDirectLabel: 'Watch Film Directly',
     },
     about: {
-      sectionLabel: '01. About Michael Muriuki',
+      sectionLabel: 'About Michael Muriuki',
       heading:
         'A multidisciplinary practice bridging code, intelligence and clinical care.',
-      scopeTag: 'Technology · AI · Pharmaceutical Sciences',
+      scopeTag: 'Technology, AI & Pharmaceutical Sciences',
       paragraphs: [
-        'Michael Muriuki works across software engineering, artificial intelligence and pharmaceutical sciences—bringing analytical precision from clinical healthcare together with modern product architecture.',
+        'Michael Muriuki works across software engineering, artificial intelligence and pharmaceutical sciences, bringing analytical precision from clinical healthcare together with modern product architecture.',
         'Driven by continuous learning and entrepreneurial curiosity, his work focuses on translating complex domain problems into resilient digital platforms, clinical decision support tools and intelligent workflows.',
       ],
       philosophyLabel: 'Personal Philosophy',
@@ -333,14 +333,14 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
         'Systems Problem-Solving',
         'Continuous Growth',
       ],
-      portraitCaptionRole: 'Pharmaceutical Sciences · Software & AI',
+      portraitCaptionRole: 'Pharmaceutical Sciences, Software & AI',
       cvDownloadBtn: 'Download CV (PDF)',
       cvRequestBtn: 'Request CV',
       cvPendingNote: 'Direct PDF download activates once the CV file is attached.',
-      cvPrefillSubject: 'CV Request — Michael Muriuki',
+      cvPrefillSubject: 'CV Request: Michael Muriuki',
     },
     expertise: {
-      sectionLabel: '02. Expertise & Capabilities',
+      sectionLabel: 'Expertise & Capabilities',
       heading: 'Domain depth across software, AI and clinical sciences.',
       allLabel: 'All Domains',
       categories: [
@@ -402,7 +402,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       ],
     },
     projects: {
-      sectionLabel: '03. Featured Projects',
+      sectionLabel: 'Featured Projects',
       heading:
         'Live software products and clinical intelligence platforms.',
       viewProjectBtn: 'View Project Details',
@@ -418,7 +418,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       modalTechHeading: 'Relevant Technologies',
       modalStatusHeading: 'Current Project Status',
       modalDiscussBtn: 'Discuss This Project',
-      modalDiscussSubjectPrefix: 'Project Inquiry —',
+      modalDiscussSubjectPrefix: 'Project Inquiry:',
       items: [
         {
           id: 'opportunity-bridge',
@@ -426,7 +426,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
           title: 'OpportunityBridge',
           tagline:
             'A digital opportunity platform designed to connect people with opportunities through an accessible and modern digital experience.',
-          domain: 'Platform Architecture · Global Discovery',
+          domain: 'Platform Architecture & Global Discovery',
           stage: 'Live Web Application',
           liveUrl: 'https://theopportunitybridge.vercel.app/',
           image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
@@ -500,7 +500,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
             'Smart Clinical Support System for Preventing Adverse Drug Events Among Elderly Patients on Polypharmacy.',
           tagline:
             'Smart Clinical Support System for Preventing Adverse Drug Events Among Elderly Patients on Polypharmacy.',
-          domain: 'Clinical Decision Support · Geriatric Pharmacotherapy',
+          domain: 'Clinical Decision Support & Geriatric Pharmacotherapy',
           stage: 'Live Clinical Prototype',
           liveUrl: 'https://polypharm-ade.vercel.app/',
           image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
@@ -515,7 +515,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
             'Older adults managing multiple concurrent prescriptions face elevated risk of preventable Adverse Drug Events when prescribing reviews remain manual and fragmented.',
           objectives: [
             'Reduce preventable Adverse Drug Events (ADEs) among elderly patients managing complex multi-drug regimens.',
-            'Translate established geriatric pharmacotherapy guidelines—AGS Beers Criteria and STOPP/START criteria—into structured digital screening workflows.',
+            'Translate established geriatric pharmacotherapy guidelines, including AGS Beers Criteria and STOPP/START criteria, into structured digital screening workflows.',
             'Surface transparent, clinician-readable risk alerts and deprescribing considerations without obscuring clinical judgment.',
           ],
           highlights: [
@@ -573,7 +573,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
           title: 'AI & Automation Systems',
           tagline:
             'Applied intelligent workflows, LLM integrations and data-driven software experiments.',
-          domain: 'Artificial Intelligence · Workflow Engineering',
+          domain: 'Artificial Intelligence & Workflow Engineering',
           stage: 'Ongoing R&D & Prototyping',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
@@ -634,7 +634,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       ],
     },
     journey: {
-      sectionLabel: '04. My Journey',
+      sectionLabel: 'My Journey',
       heading:
         'An evolving trajectory from clinical sciences to intelligent systems.',
       focusAreasLabel: 'Key Focus Areas',
@@ -707,7 +707,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       ],
     },
     stack: {
-      sectionLabel: '05. Technology Stack',
+      sectionLabel: 'Technology Stack',
       heading: 'Core languages, frameworks and platforms.',
       filters: [
         { id: 'All', label: 'All' },
@@ -732,7 +732,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       ],
     },
     codeShowcase: {
-      sectionLabel: '06. Architecture in Code',
+      sectionLabel: 'Architecture in Code',
       heading: 'Engineering patterns revealed as you scroll.',
       subheading:
         'Representative modules across clinical decision support, global opportunity discovery and schema-safe AI orchestration.',
@@ -744,7 +744,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
         {
           id: 'polypharm-engine',
           filename: 'polypharm_ade.py',
-          language: 'Python · FastAPI',
+          language: 'Python / FastAPI',
           domain: 'Geriatric Pharmacotherapy',
           code: `from dataclasses import dataclass
 from typing import List
@@ -821,7 +821,7 @@ def evaluate_polypharmacy(medications: List[str], patient_age: int) -> List[Regi
         {
           id: 'opportunity-query',
           filename: 'opportunity_bridge.ts',
-          language: 'TypeScript · React',
+          language: 'TypeScript / React',
           domain: 'Global Discovery Engine',
           code: `export interface Opportunity {
   id: string;
@@ -889,7 +889,7 @@ export function matchGlobalPathways(
         {
           id: 'ai-orchestrator',
           filename: 'clinical_ai_pipeline.ts',
-          language: 'TypeScript · AI Systems',
+          language: 'TypeScript / AI Systems',
           domain: 'Schema-Validated AI',
           code: `export interface SynthesisPacket {
   summary: string;
@@ -956,14 +956,14 @@ export async function runGuardedSynthesis(
     },
     beyond: {
       marqueeText:
-        'technology · clinical sciences · artificial intelligence · spatial architecture · human potential ·',
-      sectionLabel: '07. Beyond the Code',
+        'technology | clinical sciences | artificial intelligence | spatial architecture | human potential',
+      sectionLabel: 'Beyond the Code',
       heading: 'Intellectual curiosity, creative craft and continuous inquiry.',
-      photoCaptionTag: 'Perspective · Form & Function',
+      photoCaptionTag: 'Perspective: Form & Function',
       photoQuote:
         '“Thoughtful software shares the quiet permanence of good architecture.”',
       studioLabel: 'Creative Direction',
-      studioTitle: 'Intentional Depth · Precision Light',
+      studioTitle: 'Intentional Depth, Precision Light',
       studioTag: 'Studio Ethos',
       galleryDisclaimer:
         'Visual concept studies representing architecture, science, geography and spatial light.',
@@ -1007,7 +1007,7 @@ export async function runGuardedSynthesis(
           title: 'First-Principles Curiosity',
           discipline: 'Research Mindset',
           excerpt:
-            'Asking deeper questions across disciplines—whether studying drug-drug interactions in older adults or designing clean system boundaries.',
+            'Asking deeper questions across disciplines, whether studying drug-drug interactions in older adults or designing clean system boundaries.',
         },
         {
           id: 'architecture',
@@ -1021,12 +1021,12 @@ export async function runGuardedSynthesis(
           title: 'Lifelong Synthesis',
           discipline: 'Human Potential',
           excerpt:
-            'Treating every project as a disciplined studio practice—combining scientific rigor, creative exploration and steady iteration.',
+            'Treating every project as a disciplined studio practice that combines scientific rigor, creative exploration and steady iteration.',
         },
       ],
     },
     contact: {
-      sectionLabel: '08. Contact',
+      sectionLabel: 'Contact',
       heading:
         'Have an idea worth building? Let’s create something meaningful.',
       intro:
@@ -1069,7 +1069,7 @@ export async function runGuardedSynthesis(
         { label: 'Contact', sectionId: 'contact' },
       ],
       enterNavCta: 'Portfolio',
-      eyebrow: 'Welcome · Nairobi, Kenya',
+      eyebrow: 'Welcome from Nairobi, Kenya',
       headline: 'Building Ideas. Engineering Possibilities. Creating Impact.',
       supportingText:
         'A multidisciplinary professional exploring the intersection of technology, artificial intelligence, pharmaceutical sciences and innovation.',
@@ -1105,20 +1105,20 @@ export async function runGuardedSynthesis(
     ],
     navCta: 'Shirikiana',
     hero: {
-      kicker: 'Wasifu Binafsi · Utambulisho wa Kidijitali',
+      kicker: 'Wasifu Binafsi na Utambulisho wa Kidijitali',
       headline: 'Kujenga Mawazo. Kuunda Uwezekano. Kuleta Matokeo.',
       subheadline:
         'Kuchunguza makutano ya teknolojia, afya, akili bandia, ubunifu na uwezo wa binadamu.',
       primaryCta: 'Tazama Miradi',
       secondaryCta: 'Wasiliana na Michael',
-      stageLabel: 'Fursa za Kimataifa · Vituo 20',
+      stageLabel: 'Fursa za Kimataifa katika Vituo 20',
       stageAction: 'Lenga Kenya',
-      globeHint: 'Buruta kuzungusha · Gusa nchi',
+      globeHint: 'Buruta kuzungusha, gusa kituo chochote',
       globeResetKenyaBtn: 'Onyesha Kenya',
-      kenyaRegionTag: 'Asili na Makazi · Afrika Mashariki',
+      kenyaRegionTag: 'Asili na Makazi, Afrika Mashariki',
       kenyaTitle: 'Kenya',
-      kenyaLocation: 'Nairobi · 1.29° S, 36.82° E',
-      kenyaCaption: 'Kutoka Kenya — kuunganisha vipaji na ubunifu wa kliniki na fursa za kimataifa.',
+      kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
+      kenyaCaption: 'Kutoka Kenya, tukiunganisha vipaji vya nyumbani na ubunifu wa kliniki na fursa za kimataifa.',
       scrollLabel: 'Sogeza chini kuchunguza',
       pillars: [
         { label: 'Uhandisi', value: 'Mifumo Kamili ya Programu' },
@@ -1133,18 +1133,18 @@ export async function runGuardedSynthesis(
       subtitle: 'Teknolojia. Akili Bandia. Sayansi ya Famasia.',
       playLabel: 'Cheza filamu ya wasifu',
       captionLabel: 'Mwonekano wa Kisinema',
-      durationLabel: '01:30 · HD',
-      videoAriaLabel: 'Gundua Safari Yangu — Filamu ya Wasifu wa Michael Muriuki',
+      durationLabel: '01:30 HD',
+      videoAriaLabel: 'Gundua Safari Yangu, Filamu ya Wasifu wa Michael Muriuki',
       errorFallback: 'Imeshindikana kucheza video moja kwa moja hapa. Fungua kiungo hapa chini.',
       openDirectLabel: 'Tazama Filamu Moja kwa Moja',
     },
     about: {
-      sectionLabel: '01. Kuhusu Michael Muriuki',
+      sectionLabel: 'Kuhusu Michael Muriuki',
       heading:
         'Utaalamu mtambuka unaounganisha programu, akili bandia na huduma ya kitabibu.',
-      scopeTag: 'Teknolojia · AI · Sayansi ya Famasia',
+      scopeTag: 'Teknolojia, AI na Sayansi ya Famasia',
       paragraphs: [
-        'Michael Muriuki anafanya kazi katika makutano ya uhandisi wa programu, akili bandia na sayansi ya famasia—akiunganisha umakini wa kisayansi wa afya ya kliniki na usanifu wa kisasa wa bidhaa za kidijitali.',
+        'Michael Muriuki anafanya kazi katika makutano ya uhandisi wa programu, akili bandia na sayansi ya famasia, akiunganisha umakini wa kisayansi wa afya ya kliniki na usanifu wa kisasa wa bidhaa za kidijitali.',
         'Akiongozwa na kiu ya kujifunza daima na ubunifu wa kijasiriamali, kazi zake hulenga kutafsiri changamoto changamano kuwa majukwaa imara ya kidijitali, mifumo ya usaidizi wa maamuzi ya kitabibu na mtiririko bora wa kazi.',
       ],
       philosophyLabel: 'Falsafa Binafsi',
@@ -1159,14 +1159,14 @@ export async function runGuardedSynthesis(
         'Utatuzi wa Changamoto za Mifumo',
         'Ukuaji Endelevu',
       ],
-      portraitCaptionRole: 'Sayansi ya Famasia · Programu na AI',
+      portraitCaptionRole: 'Sayansi ya Famasia, Programu na AI',
       cvDownloadBtn: 'Pakua Wasifu (CV)',
       cvRequestBtn: 'Omba Wasifu (CV)',
       cvPendingNote: 'Upakuaji wa PDF utawashwa mara tu faili ya CV itakapowekwa.',
-      cvPrefillSubject: 'Ombi la Wasifu (CV) — Michael Muriuki',
+      cvPrefillSubject: 'Ombi la Wasifu (CV): Michael Muriuki',
     },
     expertise: {
-      sectionLabel: '02. Utaalamu na Uwezo',
+      sectionLabel: 'Utaalamu na Uwezo',
       heading: 'Uzoefu wa kina katika programu, AI na sayansi ya kliniki.',
       allLabel: 'Nyanja Zote',
       categories: [
@@ -1228,7 +1228,7 @@ export async function runGuardedSynthesis(
       ],
     },
     projects: {
-      sectionLabel: '03. Miradi Teule',
+      sectionLabel: 'Miradi Teule',
       heading:
         'Bidhaa halisi za programu na mifumo ya akili ya kitabibu.',
       viewProjectBtn: 'Maelezo ya Mradi',
@@ -1244,7 +1244,7 @@ export async function runGuardedSynthesis(
       modalTechHeading: 'Teknolojia Husika',
       modalStatusHeading: 'Hali ya Sasa ya Mradi',
       modalDiscussBtn: 'Jadili Mradi Huu',
-      modalDiscussSubjectPrefix: 'Swali la Mradi —',
+      modalDiscussSubjectPrefix: 'Swali la Mradi:',
       items: [
         {
           id: 'opportunity-bridge',
@@ -1252,7 +1252,7 @@ export async function runGuardedSynthesis(
           title: 'OpportunityBridge',
           tagline:
             'Jukwaa la kidijitali linalowaunganisha watu na fursa kupitia uzoefu wa kisasa na rahisi kufikiwa.',
-          domain: 'Usanifu wa Jukwaa · Ugunduzi wa Fursa',
+          domain: 'Usanifu wa Jukwaa na Ugunduzi wa Fursa',
           stage: 'Programu Inayotumika Mtandaoni',
           liveUrl: 'https://theopportunitybridge.vercel.app/',
           image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
@@ -1326,7 +1326,7 @@ export async function runGuardedSynthesis(
             'Smart Clinical Support System for Preventing Adverse Drug Events Among Elderly Patients on Polypharmacy.',
           tagline:
             'Mfumo Janja wa Usaidizi wa Kitabibu wa Kuzuia Madhara ya Dawa kwa Wazee Wanaotumia Dawa Nyingi.',
-          domain: 'Usaidizi wa Maamuzi ya Kitabibu · Tiba ya Wazee',
+          domain: 'Usaidizi wa Maamuzi ya Kitabibu na Tiba ya Wazee',
           stage: 'Mfumo wa Kliniki Mtandaoni',
           liveUrl: 'https://polypharm-ade.vercel.app/',
           image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
@@ -1399,7 +1399,7 @@ export async function runGuardedSynthesis(
           title: 'Mifumo ya AI na Uotomatishaji',
           tagline:
             'Mtiririko wa kazi janja, uunganishaji wa LLM na majaribio ya mifumo inayotumia data.',
-          domain: 'Akili Bandia · Uhandisi wa Kazi',
+          domain: 'Akili Bandia na Uhandisi wa Kazi',
           stage: 'Utafiti na Majaribio Endelevu',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
@@ -1460,7 +1460,7 @@ export async function runGuardedSynthesis(
       ],
     },
     journey: {
-      sectionLabel: '04. Safari Yangu',
+      sectionLabel: 'Safari Yangu',
       heading:
         'Mwelekeo unaokua kutoka sayansi ya kliniki hadi mifumo janja.',
       focusAreasLabel: 'Maeneo Makuu ya Msisitizo',
@@ -1533,7 +1533,7 @@ export async function runGuardedSynthesis(
       ],
     },
     stack: {
-      sectionLabel: '05. Zana za Teknolojia',
+      sectionLabel: 'Zana za Teknolojia',
       heading: 'Lugha kuu, mifumo na majukwaa ya ujenzi.',
       filters: [
         { id: 'All', label: 'Zote' },
@@ -1558,7 +1558,7 @@ export async function runGuardedSynthesis(
       ],
     },
     codeShowcase: {
-      sectionLabel: '06. Usanifu wa Msimbo',
+      sectionLabel: 'Usanifu wa Msimbo',
       heading: 'Mifano halisi ya msimbo inayoangaziwa unaposogeza chini.',
       subheading:
         'Sehemu halisi za msimbo zinazoonyesha usalama wa dawa kliniki, ugunduzi wa fursa duniani na mifumo ya AI yenye uthibitisho.',
@@ -1570,7 +1570,7 @@ export async function runGuardedSynthesis(
         {
           id: 'polypharm-engine',
           filename: 'polypharm_ade.py',
-          language: 'Python · FastAPI',
+          language: 'Python / FastAPI',
           domain: 'Tiba ya Wazee',
           code: `from dataclasses import dataclass
 from typing import List
@@ -1647,7 +1647,7 @@ def evaluate_polypharmacy(medications: List[str], patient_age: int) -> List[Regi
         {
           id: 'opportunity-query',
           filename: 'opportunity_bridge.ts',
-          language: 'TypeScript · React',
+          language: 'TypeScript / React',
           domain: 'Ugunduzi wa Fursa',
           code: `export interface Opportunity {
   id: string;
@@ -1715,7 +1715,7 @@ export function matchGlobalPathways(
         {
           id: 'ai-orchestrator',
           filename: 'clinical_ai_pipeline.ts',
-          language: 'TypeScript · Mifumo ya AI',
+          language: 'TypeScript / Mifumo ya AI',
           domain: 'AI Yenye Uthibitisho',
           code: `export interface SynthesisPacket {
   summary: string;
@@ -1782,14 +1782,14 @@ export async function runGuardedSynthesis(
     },
     beyond: {
       marqueeText:
-        'teknolojia · sayansi ya afya · akili bandia · usanifu wa anga · uwezo wa binadamu ·',
-      sectionLabel: '07. Zaidi ya Msimbo',
+        'teknolojia | sayansi ya afya | akili bandia | usanifu wa anga | uwezo wa binadamu',
+      sectionLabel: 'Zaidi ya Msimbo',
       heading: 'Udadisi wa kiakili, ufundi wa ubunifu na kujifunza daima.',
-      photoCaptionTag: 'Mtazamo · Umbo na Kazi',
+      photoCaptionTag: 'Mtazamo: Umbo na Kazi',
       photoQuote:
         '“Programu iliyobuniwa kwa uangalifu hubeba utulivu na uimara wa usanifu bora wa majengo.”',
       studioLabel: 'Mwelekeo wa Ubunifu',
-      studioTitle: 'Kina cha Kukusudia · Mwanga Sahihi',
+      studioTitle: 'Kina cha Kukusudia, Mwanga Sahihi',
       studioTag: 'Maadili ya Studio',
       galleryDisclaimer:
         'Taswira za dhana zinazowakilisha usanifu, sayansi, jiografia na mwanga wa anga.',
@@ -1833,7 +1833,7 @@ export async function runGuardedSynthesis(
           title: 'Udadisi wa Misingi Halisi',
           discipline: 'Mtazamo wa Utafiti',
           excerpt:
-            'Kuuliza maswali ya kina katika taaluma mbalimbali—iwe ni kuchunguza mwingiliano wa dawa kwa wazee au kubuni mipaka safi ya mifumo.',
+            'Kuuliza maswali ya kina katika taaluma mbalimbali, iwe ni kuchunguza mwingiliano wa dawa kwa wazee au kubuni mipaka safi ya mifumo.',
         },
         {
           id: 'architecture',
@@ -1847,12 +1847,12 @@ export async function runGuardedSynthesis(
           title: 'Muunganiko wa Maisha Yote',
           discipline: 'Uwezo wa Binadamu',
           excerpt:
-            'Kushughulikia kila mradi kama mazoezi ya studio yenye nidhamu—kuchanganya umakini wa kisayansi, ubunifu na maboresho endelevu.',
+            'Kushughulikia kila mradi kama mazoezi ya studio yenye nidhamu yanayochanganya umakini wa kisayansi, ubunifu na maboresho endelevu.',
         },
       ],
     },
     contact: {
-      sectionLabel: '08. Mawasiliano',
+      sectionLabel: 'Mawasiliano',
       heading:
         'Una wazo linalostahili kujengwa? Tushirikiane kuunda kitu chenye maana.',
       intro:
@@ -1895,7 +1895,7 @@ export async function runGuardedSynthesis(
         { label: 'Wasiliana', sectionId: 'contact' },
       ],
       enterNavCta: 'Wasifu',
-      eyebrow: 'Karibu · Nairobi, Kenya',
+      eyebrow: 'Karibu kutoka Nairobi, Kenya',
       headline: 'Kujenga Mawazo. Kuunda Uwezekano. Kuleta Matokeo.',
       supportingText:
         'Mtaalamu wa nyanja mbalimbali anayechunguza makutano ya teknolojia, akili bandia, sayansi ya famasia na ubunifu.',
@@ -1931,20 +1931,20 @@ export async function runGuardedSynthesis(
     ],
     navCta: 'Collaborer',
     hero: {
-      kicker: 'Portfolio Personnel · Identité Numérique',
+      kicker: 'Portfolio Personnel et Identité Numérique',
       headline: 'Bâtir des Idées. Concevoir des Possibilités. Créer un Impact.',
       subheadline:
         "Explorer l'intersection de la technologie, de la santé, de l'intelligence artificielle, de l'innovation et du potentiel humain.",
       primaryCta: 'Explorer le Portfolio',
       secondaryCta: 'Contacter Michael',
-      stageLabel: 'Opportunités Mondiales · 20 Pôles',
+      stageLabel: 'Opportunités Mondiales, 20 Pôles',
       stageAction: 'Centrer le Kenya',
-      globeHint: 'Glisser pour pivoter · Cliquer un pôle',
+      globeHint: 'Glisser pour pivoter, cliquer un pôle',
       globeResetKenyaBtn: 'Centrer Kenya',
-      kenyaRegionTag: 'Origine et Base · Afrique de l’Est',
+      kenyaRegionTag: 'Origine et Base, Afrique de l’Est',
       kenyaTitle: 'Kenya',
-      kenyaLocation: 'Nairobi · 1.29° S, 36.82° E',
-      kenyaCaption: 'Ancré au Kenya — relier les talents locaux et l’innovation clinique aux opportunités mondiales.',
+      kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
+      kenyaCaption: 'Ancré au Kenya, reliant les talents locaux et l’innovation clinique aux opportunités mondiales.',
       scrollLabel: 'Faites défiler pour explorer',
       pillars: [
         { label: 'Ingénierie', value: 'Architecture Full-Stack' },
@@ -1959,18 +1959,18 @@ export async function runGuardedSynthesis(
       subtitle: 'Technologie. Intelligence Artificielle. Sciences Pharmaceutiques.',
       playLabel: 'Lire le film du portfolio',
       captionLabel: 'Visite Guidée',
-      durationLabel: '01:30 · HD',
-      videoAriaLabel: 'Découvrir Mon Parcours — Film Portfolio de Michael Muriuki',
+      durationLabel: '01:30 HD',
+      videoAriaLabel: 'Découvrir Mon Parcours, Film Portfolio de Michael Muriuki',
       errorFallback: 'Lecture directe impossible pour le moment. Ouvrez la vidéo ci-dessous.',
       openDirectLabel: 'Ouvrir le Film',
     },
     about: {
-      sectionLabel: '01. À propos de Michael Muriuki',
+      sectionLabel: 'À propos de Michael Muriuki',
       heading:
         'Une pratique multidisciplinaire reliant le code, l’intelligence et les soins cliniques.',
-      scopeTag: 'Technologie · IA · Sciences Pharmaceutiques',
+      scopeTag: 'Technologie, IA et Sciences Pharmaceutiques',
       paragraphs: [
-        'Michael Muriuki évolue entre le génie logiciel, l’intelligence artificielle et les sciences pharmaceutiques—alliant la précision analytique de la santé clinique à une architecture produit moderne.',
+        'Michael Muriuki évolue entre le génie logiciel, l’intelligence artificielle et les sciences pharmaceutiques, alliant la précision analytique de la santé clinique à une architecture produit moderne.',
         'Animé par un apprentissage continu et une curiosité entrepreneuriale, son travail vise à transformer des problématiques complexes en plateformes numériques résilientes, outils d’aide à la décision clinique et flux de travail intelligents.',
       ],
       philosophyLabel: 'Philosophie Personnelle',
@@ -1985,14 +1985,14 @@ export async function runGuardedSynthesis(
         'Résolution de Problèmes Systémiques',
         'Progression Continue',
       ],
-      portraitCaptionRole: 'Sciences Pharmaceutiques · Logiciel et IA',
+      portraitCaptionRole: 'Sciences Pharmaceutiques, Logiciel et IA',
       cvDownloadBtn: 'Télécharger le CV (PDF)',
       cvRequestBtn: 'Demander le CV',
       cvPendingNote: 'Le téléchargement direct du PDF sera activé dès l’ajout du fichier CV.',
-      cvPrefillSubject: 'Demande de CV — Michael Muriuki',
+      cvPrefillSubject: 'Demande de CV : Michael Muriuki',
     },
     expertise: {
-      sectionLabel: '02. Expertise et Compétences',
+      sectionLabel: 'Expertise et Compétences',
       heading: 'Une maîtrise transversale du logiciel, de l’IA et des sciences cliniques.',
       allLabel: 'Tous les Domaines',
       categories: [
@@ -2054,7 +2054,7 @@ export async function runGuardedSynthesis(
       ],
     },
     projects: {
-      sectionLabel: '03. Projets Phares',
+      sectionLabel: 'Projets Phares',
       heading:
         'Produits logiciels en ligne et plateformes d’intelligence clinique.',
       viewProjectBtn: 'Voir les Détails',
@@ -2070,7 +2070,7 @@ export async function runGuardedSynthesis(
       modalTechHeading: 'Technologies Pertinentes',
       modalStatusHeading: 'Statut Actuel du Projet',
       modalDiscussBtn: 'Discuter de ce Projet',
-      modalDiscussSubjectPrefix: 'Demande Projet —',
+      modalDiscussSubjectPrefix: 'Demande Projet :',
       items: [
         {
           id: 'opportunity-bridge',
@@ -2078,7 +2078,7 @@ export async function runGuardedSynthesis(
           title: 'OpportunityBridge',
           tagline:
             'Une plateforme numérique conçue pour connecter chacun aux opportunités grâce à une expérience moderne et accessible.',
-          domain: 'Architecture Plateforme · Découverte Mondiale',
+          domain: 'Architecture Plateforme et Découverte Mondiale',
           stage: 'Application Web Active',
           liveUrl: 'https://theopportunitybridge.vercel.app/',
           image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
@@ -2152,7 +2152,7 @@ export async function runGuardedSynthesis(
             'Smart Clinical Support System for Preventing Adverse Drug Events Among Elderly Patients on Polypharmacy.',
           tagline:
             'Système intelligent d’aide à la décision clinique pour prévenir les événements indésirables médicamenteux chez les patients âgés polymédiqués.',
-          domain: 'Aide à la Décision Clinique · Pharmacothérapie Gériatrique',
+          domain: 'Aide à la Décision Clinique et Pharmacothérapie Gériatrique',
           stage: 'Prototype Clinique en Ligne',
           liveUrl: 'https://polypharm-ade.vercel.app/',
           image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
@@ -2167,7 +2167,7 @@ export async function runGuardedSynthesis(
             'Les patients âgés suivant plusieurs traitements simultanés sont exposés à un risque accru d’événements indésirables évitables lorsque le contrôle reste manuel.',
           objectives: [
             'Réduire les événements indésirables médicamenteux (EIM) évitables chez les patients âgés sous traitements multiples.',
-            'Traduire les référentiels gériatriques reconnus—AGS Beers Criteria et critères STOPP/START—en flux numériques structurés.',
+            'Traduire les référentiels gériatriques reconnus, notamment AGS Beers Criteria et les critères STOPP/START, en flux numériques structurés.',
             'Afficher des alertes de risque lisibles et des pistes de déprescription sans remplacer le jugement clinique.',
           ],
           highlights: [
@@ -2225,7 +2225,7 @@ export async function runGuardedSynthesis(
           title: 'Systèmes IA et Automatisation',
           tagline:
             'Flux de travail intelligents, intégrations de LLM et expérimentations logicielles guidées par les données.',
-          domain: 'Intelligence Artificielle · Ingénierie de Flux',
+          domain: 'Intelligence Artificielle et Ingénierie de Flux',
           stage: 'R&D et Prototypage Continu',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
@@ -2286,7 +2286,7 @@ export async function runGuardedSynthesis(
       ],
     },
     journey: {
-      sectionLabel: '04. Mon Parcours',
+      sectionLabel: 'Mon Parcours',
       heading:
         'Une trajectoire évolutive des sciences cliniques vers les systèmes intelligents.',
       focusAreasLabel: 'Axes Principaux',
@@ -2359,7 +2359,7 @@ export async function runGuardedSynthesis(
       ],
     },
     stack: {
-      sectionLabel: '05. Pile Technologique',
+      sectionLabel: 'Pile Technologique',
       heading: 'Langages clés, frameworks et plateformes.',
       filters: [
         { id: 'All', label: 'Tout' },
@@ -2384,7 +2384,7 @@ export async function runGuardedSynthesis(
       ],
     },
     codeShowcase: {
-      sectionLabel: '06. Architecture en Code',
+      sectionLabel: 'Architecture en Code',
       heading: 'Des modèles d’ingénierie révélés au fil du défilement.',
       subheading:
         'Modules représentatifs couvrant l’aide à la décision clinique, la découverte mondiale d’opportunités et l’orchestration IA sécurisée.',
@@ -2396,7 +2396,7 @@ export async function runGuardedSynthesis(
         {
           id: 'polypharm-engine',
           filename: 'polypharm_ade.py',
-          language: 'Python · FastAPI',
+          language: 'Python / FastAPI',
           domain: 'Pharmacothérapie Gériatrique',
           code: `from dataclasses import dataclass
 from typing import List
@@ -2473,7 +2473,7 @@ def evaluate_polypharmacy(medications: List[str], patient_age: int) -> List[Regi
         {
           id: 'opportunity-query',
           filename: 'opportunity_bridge.ts',
-          language: 'TypeScript · React',
+          language: 'TypeScript / React',
           domain: 'Moteur de Découverte',
           code: `export interface Opportunity {
   id: string;
@@ -2541,7 +2541,7 @@ export function matchGlobalPathways(
         {
           id: 'ai-orchestrator',
           filename: 'clinical_ai_pipeline.ts',
-          language: 'TypeScript · Systèmes IA',
+          language: 'TypeScript / Systèmes IA',
           domain: 'IA Validée par Schéma',
           code: `export interface SynthesisPacket {
   summary: string;
@@ -2608,14 +2608,14 @@ export async function runGuardedSynthesis(
     },
     beyond: {
       marqueeText:
-        'technologie · sciences cliniques · intelligence artificielle · architecture spatiale · potentiel humain ·',
-      sectionLabel: '07. Au-delà du Code',
+        'technologie | sciences cliniques | intelligence artificielle | architecture spatiale | potentiel humain',
+      sectionLabel: 'Au-delà du Code',
       heading: 'Curiosité intellectuelle, savoir-faire créatif et recherche continue.',
-      photoCaptionTag: 'Perspective · Forme et Fonction',
+      photoCaptionTag: 'Perspective : Forme et Fonction',
       photoQuote:
         '« Un logiciel conçu avec soin partage la permanence sereine d’une belle architecture. »',
       studioLabel: 'Direction Créative',
-      studioTitle: 'Profondeur Intentionnelle · Lumière Précise',
+      studioTitle: 'Profondeur Intentionnelle, Lumière Précise',
       studioTag: 'Esprit Studio',
       galleryDisclaimer:
         'Études visuelles conceptuelles illustrant architecture, science, géographie et lumière spatiale.',
@@ -2659,7 +2659,7 @@ export async function runGuardedSynthesis(
           title: 'Curiosité par Principes Premiers',
           discipline: 'Esprit de Recherche',
           excerpt:
-            'Poser des questions plus profondes d’une discipline à l’autre—qu’il s’agisse d’interactions médicamenteuses ou d’architecture logicielle.',
+            'Poser des questions plus profondes d’une discipline à l’autre, qu’il s’agisse d’interactions médicamenteuses ou d’architecture logicielle.',
         },
         {
           id: 'architecture',
@@ -2673,12 +2673,12 @@ export async function runGuardedSynthesis(
           title: 'Synthèse Continue',
           discipline: 'Potentiel Humain',
           excerpt:
-            'Aborder chaque projet comme une pratique de studio disciplinée—alliant rigueur scientifique, exploration créative et amélioration constante.',
+            'Aborder chaque projet comme une pratique de studio disciplinée alliant rigueur scientifique, exploration créative et amélioration constante.',
         },
       ],
     },
     contact: {
-      sectionLabel: '08. Contact',
+      sectionLabel: 'Contact',
       heading:
         'Une idée qui mérite d’être construite ? Créons quelque chose d’utile.',
       intro:
@@ -2721,7 +2721,7 @@ export async function runGuardedSynthesis(
         { label: 'Contact', sectionId: 'contact' },
       ],
       enterNavCta: 'Portfolio',
-      eyebrow: 'Bienvenue · Nairobi, Kenya',
+      eyebrow: 'Bienvenue depuis Nairobi, Kenya',
       headline: 'Bâtir des Idées. Concevoir des Possibilités. Créer un Impact.',
       supportingText:
         'Un professionnel multidisciplinaire explorant la convergence de la technologie, de l’intelligence artificielle, des sciences pharmaceutiques et de l’innovation.',
@@ -2757,20 +2757,20 @@ export async function runGuardedSynthesis(
     ],
     navCta: 'Colaborar',
     hero: {
-      kicker: 'Portafolio Personal · Identidad Digital',
+      kicker: 'Portafolio Personal e Identidad Digital',
       headline: 'Construyendo Ideas. Diseñando Posibilidades. Creando Impacto.',
       subheadline:
         'Explorando la intersección entre tecnología, salud, inteligencia artificial, innovación y potencial humano.',
       primaryCta: 'Explorar Portafolio',
       secondaryCta: 'Contactar a Michael',
-      stageLabel: 'Oportunidades Globales · 20 Centros',
+      stageLabel: 'Oportunidades Globales, 20 Centros',
       stageAction: 'Enfocar Kenia',
-      globeHint: 'Arrastra para girar · Toca cualquier país',
+      globeHint: 'Arrastra para girar, toca cualquier centro',
       globeResetKenyaBtn: 'Centrar Kenia',
-      kenyaRegionTag: 'Origen y Base · África Oriental',
+      kenyaRegionTag: 'Origen y Base, África Oriental',
       kenyaTitle: 'Kenia',
-      kenyaLocation: 'Nairobi · 1.29° S, 36.82° E',
-      kenyaCaption: 'Arraigado en Kenia — conectando el talento local y la innovación clínica con oportunidades globales.',
+      kenyaLocation: 'Nairobi, 1.29° S, 36.82° E',
+      kenyaCaption: 'Arraigado en Kenia, conectando el talento local y la innovación clínica con oportunidades globales.',
       scrollLabel: 'Desplázate para explorar',
       pillars: [
         { label: 'Ingeniería', value: 'Arquitectura Full-Stack' },
@@ -2785,18 +2785,18 @@ export async function runGuardedSynthesis(
       subtitle: 'Tecnología. Inteligencia Artificial. Ciencias Farmacéuticas.',
       playLabel: 'Reproducir video del portafolio',
       captionLabel: 'Recorrido Visual',
-      durationLabel: '01:30 · HD',
-      videoAriaLabel: 'Descubre Mi Trayectoria — Video Portafolio de Michael Muriuki',
+      durationLabel: '01:30 HD',
+      videoAriaLabel: 'Descubre Mi Trayectoria, Video Portafolio de Michael Muriuki',
       errorFallback: 'No se pudo reproducir directamente aquí. Abre el video abajo.',
       openDirectLabel: 'Ver Video Directamente',
     },
     about: {
-      sectionLabel: '01. Sobre Michael Muriuki',
+      sectionLabel: 'Sobre Michael Muriuki',
       heading:
         'Una práctica multidisciplinaria que une código, inteligencia y atención clínica.',
-      scopeTag: 'Tecnología · IA · Ciencias Farmacéuticas',
+      scopeTag: 'Tecnología, IA y Ciencias Farmacéuticas',
       paragraphs: [
-        'Michael Muriuki trabaja entre la ingeniería de software, la inteligencia artificial y las ciencias farmacéuticas—combinando la precisión analítica de la salud clínica con una arquitectura moderna de productos.',
+        'Michael Muriuki trabaja entre la ingeniería de software, la inteligencia artificial y las ciencias farmacéuticas, combinando la precisión analítica de la salud clínica con una arquitectura moderna de productos.',
         'Impulsado por el aprendizaje continuo y la curiosidad emprendedora, su trabajo transforma desafíos complejos en plataformas digitales resilientes, herramientas de apoyo clínico y flujos inteligentes.',
       ],
       philosophyLabel: 'Filosofía Personal',
@@ -2811,14 +2811,14 @@ export async function runGuardedSynthesis(
         'Resolución de Problemas Sistémicos',
         'Crecimiento Continuo',
       ],
-      portraitCaptionRole: 'Ciencias Farmacéuticas · Software e IA',
+      portraitCaptionRole: 'Ciencias Farmacéuticas, Software e IA',
       cvDownloadBtn: 'Descargar CV (PDF)',
       cvRequestBtn: 'Solicitar CV',
       cvPendingNote: 'La descarga directa en PDF se activará cuando se adjunte el archivo del CV.',
-      cvPrefillSubject: 'Solicitud de CV — Michael Muriuki',
+      cvPrefillSubject: 'Solicitud de CV: Michael Muriuki',
     },
     expertise: {
-      sectionLabel: '02. Experiencia y Capacidades',
+      sectionLabel: 'Experiencia y Capacidades',
       heading: 'Profundidad técnica en software, IA y ciencias clínicas.',
       allLabel: 'Todas las Áreas',
       categories: [
@@ -2880,7 +2880,7 @@ export async function runGuardedSynthesis(
       ],
     },
     projects: {
-      sectionLabel: '03. Proyectos Destacados',
+      sectionLabel: 'Proyectos Destacados',
       heading:
         'Productos de software en vivo y plataformas de inteligencia clínica.',
       viewProjectBtn: 'Ver Detalles',
@@ -2896,7 +2896,7 @@ export async function runGuardedSynthesis(
       modalTechHeading: 'Tecnologías Relevantes',
       modalStatusHeading: 'Estado Actual del Proyecto',
       modalDiscussBtn: 'Conversar sobre este Proyecto',
-      modalDiscussSubjectPrefix: 'Consulta de Proyecto —',
+      modalDiscussSubjectPrefix: 'Consulta de Proyecto:',
       items: [
         {
           id: 'opportunity-bridge',
@@ -2904,7 +2904,7 @@ export async function runGuardedSynthesis(
           title: 'OpportunityBridge',
           tagline:
             'Una plataforma digital diseñada para conectar a las personas con oportunidades mediante una experiencia moderna y accesible.',
-          domain: 'Arquitectura de Plataforma · Descubrimiento Global',
+          domain: 'Arquitectura de Plataforma y Descubrimiento Global',
           stage: 'Aplicación Web Activa',
           liveUrl: 'https://theopportunitybridge.vercel.app/',
           image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
@@ -2978,7 +2978,7 @@ export async function runGuardedSynthesis(
             'Smart Clinical Support System for Preventing Adverse Drug Events Among Elderly Patients on Polypharmacy.',
           tagline:
             'Sistema Inteligente de Soporte Clínico para Prevenir Eventos Adversos por Medicamentos en Adultos Mayores con Polifarmacia.',
-          domain: 'Soporte a la Decisión Clínica · Farmacoterapia Geriátrica',
+          domain: 'Soporte a la Decisión Clínica y Farmacoterapia Geriátrica',
           stage: 'Prototipo Clínico en Vivo',
           liveUrl: 'https://polypharm-ade.vercel.app/',
           image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
@@ -3051,7 +3051,7 @@ export async function runGuardedSynthesis(
           title: 'Sistemas de IA y Automatización',
           tagline:
             'Flujos inteligentes aplicados, integraciones de LLM y experimentos de software basados en datos.',
-          domain: 'Inteligencia Artificial · Ingeniería de Flujos',
+          domain: 'Inteligencia Artificial e Ingeniería de Flujos',
           stage: 'I+D y Prototipado Continuo',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
@@ -3112,7 +3112,7 @@ export async function runGuardedSynthesis(
       ],
     },
     journey: {
-      sectionLabel: '04. Mi Trayectoria',
+      sectionLabel: 'Mi Trayectoria',
       heading:
         'Una evolución constante desde las ciencias clínicas hacia los sistemas inteligentes.',
       focusAreasLabel: 'Áreas de Enfoque',
@@ -3185,7 +3185,7 @@ export async function runGuardedSynthesis(
       ],
     },
     stack: {
-      sectionLabel: '05. Stack Tecnológico',
+      sectionLabel: 'Stack Tecnológico',
       heading: 'Lenguajes principales, frameworks y plataformas.',
       filters: [
         { id: 'All', label: 'Todo' },
@@ -3210,7 +3210,7 @@ export async function runGuardedSynthesis(
       ],
     },
     codeShowcase: {
-      sectionLabel: '06. Arquitectura en Código',
+      sectionLabel: 'Arquitectura en Código',
       heading: 'Patrones de ingeniería revelados al desplazarte.',
       subheading:
         'Módulos representativos en soporte clínico, descubrimiento global de oportunidades y orquestación de IA validada.',
@@ -3222,7 +3222,7 @@ export async function runGuardedSynthesis(
         {
           id: 'polypharm-engine',
           filename: 'polypharm_ade.py',
-          language: 'Python · FastAPI',
+          language: 'Python / FastAPI',
           domain: 'Farmacoterapia Geriátrica',
           code: `from dataclasses import dataclass
 from typing import List
@@ -3299,7 +3299,7 @@ def evaluate_polypharmacy(medications: List[str], patient_age: int) -> List[Regi
         {
           id: 'opportunity-query',
           filename: 'opportunity_bridge.ts',
-          language: 'TypeScript · React',
+          language: 'TypeScript / React',
           domain: 'Motor de Descubrimiento',
           code: `export interface Opportunity {
   id: string;
@@ -3367,7 +3367,7 @@ export function matchGlobalPathways(
         {
           id: 'ai-orchestrator',
           filename: 'clinical_ai_pipeline.ts',
-          language: 'TypeScript · Sistemas IA',
+          language: 'TypeScript / Sistemas IA',
           domain: 'IA Validada por Esquema',
           code: `export interface SynthesisPacket {
   summary: string;
@@ -3434,14 +3434,14 @@ export async function runGuardedSynthesis(
     },
     beyond: {
       marqueeText:
-        'tecnología · ciencias clínicas · inteligencia artificial · arquitectura espacial · potencial humano ·',
-      sectionLabel: '07. Más Allá del Código',
+        'tecnología | ciencias clínicas | inteligencia artificial | arquitectura espacial | potencial humano',
+      sectionLabel: 'Más Allá del Código',
       heading: 'Curiosidad intelectual, oficio creativo e investigación continua.',
-      photoCaptionTag: 'Perspectiva · Forma y Función',
+      photoCaptionTag: 'Perspectiva: Forma y Función',
       photoQuote:
         '«El software bien diseñado comparte la permanencia serena de la buena arquitectura.»',
       studioLabel: 'Dirección Creativa',
-      studioTitle: 'Profundidad Intencional · Luz Precisa',
+      studioTitle: 'Profundidad Intencional, Luz Precisa',
       studioTag: 'Filosofía de Estudio',
       galleryDisclaimer:
         'Estudios visuales conceptuales sobre arquitectura, ciencia, geografía y luz espacial.',
@@ -3485,7 +3485,7 @@ export async function runGuardedSynthesis(
           title: 'Curiosidad desde Primeros Principios',
           discipline: 'Mentalidad Investigadora',
           excerpt:
-            'Hacer preguntas profundas entre disciplinas—ya sea analizando interacciones farmacológicas o diseñando sistemas limpios.',
+            'Hacer preguntas profundas entre disciplinas, ya sea analizando interacciones farmacológicas o diseñando sistemas limpios.',
         },
         {
           id: 'architecture',
@@ -3499,12 +3499,12 @@ export async function runGuardedSynthesis(
           title: 'Síntesis Continua',
           discipline: 'Potencial Humano',
           excerpt:
-            'Asumir cada proyecto como una práctica disciplinada de estudio—uniendo rigor científico, exploración creativa e iteración constante.',
+            'Asumir cada proyecto como una práctica disciplinada de estudio que une rigor científico, exploración creativa e iteración constante.',
         },
       ],
     },
     contact: {
-      sectionLabel: '08. Contacto',
+      sectionLabel: 'Contacto',
       heading:
         '¿Tienes una idea que vale la pena construir? Creemos algo con impacto.',
       intro:
@@ -3547,7 +3547,7 @@ export async function runGuardedSynthesis(
         { label: 'Contacto', sectionId: 'contact' },
       ],
       enterNavCta: 'Portafolio',
-      eyebrow: 'Bienvenido · Nairobi, Kenia',
+      eyebrow: 'Bienvenido desde Nairobi, Kenia',
       headline: 'Construyendo Ideas. Diseñando Posibilidades. Creando Impacto.',
       supportingText:
         'Un profesional multidisciplinario que explora la intersección entre tecnología, inteligencia artificial, ciencias farmacéuticas e innovación.',

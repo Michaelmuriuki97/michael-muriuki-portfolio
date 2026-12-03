@@ -20,7 +20,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
     >
       <section className="spatial-glass-elevated rounded-2xl p-5 sm:p-7 space-y-3">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          01. Identity of Website Operator &amp; Privacy Contact
+          Identity of Website Operator &amp; Privacy Contact
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           This website (<span className="font-mono text-xs sm:text-sm text-white">https://michael-muriuki-portfolio.pages.dev/</span>)
@@ -43,7 +43,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          02. Types of Information Collected
+          Types of Information Collected
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           This portfolio is designed to keep personal data collection minimal.
@@ -80,7 +80,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          03. Purpose &amp; Lawful Basis of Processing
+          Purpose &amp; Lawful Basis of Processing
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Under the <strong>Kenya Data Protection Act, 2019</strong> (including Section
@@ -108,7 +108,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          04. Active Services vs. Optional &amp; Inactive Services
+          Active Services vs. Optional &amp; Inactive Services
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="spatial-glass rounded-2xl p-5 space-y-2">
@@ -143,8 +143,8 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
           <div className="spatial-glass rounded-2xl p-5 space-y-2">
             <p className="font-mono text-xs font-semibold text-[#B79CED] uppercase tracking-wider">
               {analyticsConfigured
-                ? 'Configured · Consent-Gated'
-                : 'Prepared · Not Currently Active'}
+                ? 'Configured, Consent-Gated'
+                : 'Prepared, Not Currently Active'}
             </p>
             <h3 className="font-display text-base font-bold text-white">
               Google Analytics 4
@@ -158,7 +158,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
           <div className="spatial-glass rounded-2xl p-5 space-y-2">
             <p className="font-mono text-xs font-semibold text-[#B79CED] uppercase tracking-wider">
-              Backend Endpoint · No Active UI Form
+              Backend Endpoint: No Active UI Form
             </p>
             <h3 className="font-display text-base font-bold text-white">
               Direct Email &amp; Optional Contact API
@@ -175,7 +175,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          05. Third-Party Websites &amp; External Links
+          Third-Party Websites &amp; External Links
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           This portfolio contains outbound links to external applications and platforms,
@@ -190,7 +190,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          06. Cookies &amp; Browser Storage
+          Cookies &amp; Browser Storage
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Essential browser storage is used to remember your selected language and cookie
@@ -212,7 +212,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          07. International Data Transfers
+          International Data Transfers
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Because Cloudflare’s global edge network, Cloudinary media hosting, Google
@@ -226,7 +226,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          08. Data Retention &amp; Security Safeguards
+          Data Retention &amp; Security Safeguards
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           <strong>Data retention:</strong> Local browser preferences remain stored on
@@ -248,7 +248,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-4 border-b border-white/10 pb-8">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          09. Your Data Protection Rights &amp; How to Exercise Them
+          Your Data Protection Rights &amp; How to Exercise Them
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Under Section 26 of the Kenya Data Protection Act, 2019, you have rights
@@ -297,11 +297,11 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
 
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-          10. Updates to This Privacy Policy
+          Updates to This Privacy Policy
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
-          This Privacy Policy may be updated when new technical services—such as Google
-          Analytics—are activated or when legal requirements change. Updates take effect
+          This Privacy Policy may be updated when new technical services, such as Google
+          Analytics, are activated or when legal requirements change. Updates take effect
           when published on this page with a revised “Last updated” date.
         </p>
       </section>

@@ -1,4 +1,3 @@
-import { ArrowUp } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
@@ -107,10 +106,9 @@ export function Footer({
               type="button"
               onClick={scrollToTop}
               aria-label={content.footer.backToTop}
-              className="inline-flex min-h-[42px] w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#D9D9E0] transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.08] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="inline-flex min-h-[42px] w-fit items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#D9D9E0] transition-colors hover:border-[#8063B5]/50 hover:bg-white/[0.08] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
             >
               <span>{content.footer.backToTop}</span>
-              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </MagneticButton>
         </div>

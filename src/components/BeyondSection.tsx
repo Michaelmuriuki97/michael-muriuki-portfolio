@@ -156,14 +156,19 @@ export function BeyondSection() {
         aria-hidden="true"
       >
         <div
-          className={`flex w-max items-center gap-8 text-xs tracking-[0.22em] text-[#D9D9E0]/65 uppercase ${
+          className={`flex w-max items-center gap-10 text-xs tracking-[0.22em] text-[#D9D9E0]/65 uppercase ${
             reducedMotion ? '' : 'animate-marquee'
           }`}
         >
           {Array.from({ length: 4 }).map((_, idx) => (
-            <span key={idx} className="whitespace-nowrap">
-              {beyond.marqueeText}
-            </span>
+            <div key={idx} className="flex items-center gap-10 whitespace-nowrap">
+              {beyond.marqueeText
+                .split(/\s*[|·•]\s*/)
+                .filter(Boolean)
+                .map((phrase, pIdx) => (
+                  <span key={`${idx}-${pIdx}`}>{phrase}</span>
+                ))}
+            </div>
           ))}
         </div>
       </div>
@@ -178,7 +183,7 @@ export function BeyondSection() {
               {beyond.heading}
             </h2>
           </div>
-          <p className="font-mono text-[11px] tracking-[0.12em] text-[#D9D9E0]/70 uppercase shrink-0">
+          <p className="font-mono text-[13px] tracking-[0.12em] text-[#D9D9E0]/70 uppercase shrink-0">
             {beyond.studioTag}
           </p>
         </div>
@@ -225,7 +230,7 @@ export function BeyondSection() {
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090D]/90 via-[#09090D]/20 to-transparent"
                       />
                       <figcaption className="pointer-events-none absolute inset-x-3 bottom-2.5">
-                        <p className="text-[10px] font-medium tracking-[0.14em] text-[#B79CED] uppercase">
+                        <p className="text-[12px] font-medium tracking-[0.14em] text-[#B79CED] uppercase">
                           {item.theme}
                         </p>
                         <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white/95">
@@ -242,7 +247,7 @@ export function BeyondSection() {
               <p className="font-editorial text-sm italic text-[#D9D9E0]/85">
                 {beyond.photoQuote}
               </p>
-              <p className="text-[11px] text-[#D9D9E0]/60 shrink-0">
+              <p className="text-[13px] text-[#D9D9E0]/60 shrink-0">
                 {beyond.galleryDisclaimer}
               </p>
             </div>
@@ -271,7 +276,7 @@ export function BeyondSection() {
 
             <div className="beyond-note-card spatial-glass flex items-center justify-between rounded-2xl px-6 py-4">
               <div>
-                <p className="text-[11px] font-medium tracking-[0.14em] text-[#D9D9E0]/70 uppercase">
+                <p className="text-[13px] font-medium tracking-[0.14em] text-[#D9D9E0]/70 uppercase">
                   {beyond.studioLabel}
                 </p>
                 <p className="mt-0.5 font-display text-sm font-semibold text-white">

@@ -27,24 +27,24 @@ export interface RouteSeoMeta {
 }
 
 const LANDING_TITLES: Record<Language, string> = {
-  en: 'Michael Muriuki — Technology, AI & Pharmaceutical Sciences',
-  sw: 'Michael Muriuki — Teknolojia, Akili Bandia na Sayansi ya Famasia',
-  fr: 'Michael Muriuki — Technologie, IA et Sciences Pharmaceutiques',
-  es: 'Michael Muriuki — Tecnología, IA y Ciencias Farmacéuticas',
+  en: 'Michael Muriuki: Technology, AI & Pharmaceutical Sciences',
+  sw: 'Michael Muriuki: Teknolojia, Akili Bandia na Sayansi ya Famasia',
+  fr: 'Michael Muriuki : Technologie, IA et Sciences Pharmaceutiques',
+  es: 'Michael Muriuki: Tecnología, IA y Ciencias Farmacéuticas',
 };
 
 const PORTFOLIO_TITLES: Record<Language, string> = {
-  en: 'Portfolio — Michael Muriuki | Software Engineering, AI & Clinical Pharmacy',
-  sw: 'Wasifu — Michael Muriuki | Uhandisi wa Programu, AI na Famasia ya Kliniki',
-  fr: 'Portfolio — Michael Muriuki | Génie Logiciel, IA et Pharmacie Clinique',
-  es: 'Portafolio — Michael Muriuki | Ingeniería de Software, IA y Farmacia Clínica',
+  en: 'Portfolio of Michael Muriuki: Software Engineering, AI & Clinical Pharmacy',
+  sw: 'Wasifu wa Michael Muriuki: Uhandisi wa Programu, AI na Famasia ya Kliniki',
+  fr: 'Portfolio de Michael Muriuki : Génie Logiciel, IA et Pharmacie Clinique',
+  es: 'Portafolio de Michael Muriuki: Ingeniería de Software, IA y Farmacia Clínica',
 };
 
 const LANDING_DESCRIPTIONS: Record<Language, string> = {
-  en: 'Personal portfolio of Michael Muriuki — software engineering, artificial intelligence systems, clinical pharmacy, OpportunityBridge, and Polypharm ADE.',
-  sw: 'Wasifu binafsi wa Michael Muriuki — uhandisi wa programu, mifumo ya akili bandia, famasia ya kliniki, OpportunityBridge na Polypharm ADE.',
-  fr: 'Portfolio personnel de Michael Muriuki — génie logiciel, systèmes d’intelligence artificielle, pharmacie clinique, OpportunityBridge et Polypharm ADE.',
-  es: 'Portafolio personal de Michael Muriuki — ingeniería de software, inteligencia artificial, farmacia clínica, OpportunityBridge y Polypharm ADE.',
+  en: 'Personal portfolio of Michael Muriuki covering software engineering, artificial intelligence systems, clinical pharmacy, OpportunityBridge, and Polypharm ADE.',
+  sw: 'Wasifu binafsi wa Michael Muriuki kuhusu uhandisi wa programu, mifumo ya akili bandia, famasia ya kliniki, OpportunityBridge na Polypharm ADE.',
+  fr: 'Portfolio personnel de Michael Muriuki consacré au génie logiciel, aux systèmes d’intelligence artificielle, à la pharmacie clinique, à OpportunityBridge et à Polypharm ADE.',
+  es: 'Portafolio personal de Michael Muriuki sobre ingeniería de software, inteligencia artificial, farmacia clínica, OpportunityBridge y Polypharm ADE.',
 };
 
 const PORTFOLIO_DESCRIPTIONS: Record<Language, string> = {
@@ -69,7 +69,7 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
       };
     case 'privacy-policy':
       return {
-        title: 'Privacy Policy — Michael Muriuki',
+        title: 'Privacy Policy: Michael Muriuki',
         description:
           'Privacy Policy for Michael Muriuki’s portfolio under the Kenya Data Protection Act, 2019, covering hosting, data handling, analytics readiness, and visitor rights.',
         canonicalUrl: `${CANONICAL_ORIGIN}/privacy-policy`,
@@ -78,7 +78,7 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
       };
     case 'terms-and-conditions':
       return {
-        title: 'Terms and Conditions — Michael Muriuki',
+        title: 'Terms and Conditions: Michael Muriuki',
         description:
           'Terms and Conditions for Michael Muriuki’s portfolio website, covering permitted use, intellectual property, project demonstrations, and Kenyan governing law.',
         canonicalUrl: `${CANONICAL_ORIGIN}/terms-and-conditions`,
@@ -87,7 +87,7 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
       };
     case 'cookie-policy':
       return {
-        title: 'Cookie Policy — Michael Muriuki',
+        title: 'Cookie Policy: Michael Muriuki',
         description:
           'Cookie Policy explaining essential browser storage, consent-gated Google Analytics preparation, and privacy preference controls on Michael Muriuki’s portfolio.',
         canonicalUrl: `${CANONICAL_ORIGIN}/cookie-policy`,

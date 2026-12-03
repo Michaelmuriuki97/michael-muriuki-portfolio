@@ -94,7 +94,7 @@ export function AboutSection() {
 
           {/* Right Editorial Narrative + Floating Glass Philosophy */}
           <div className="about-narrative-col flex flex-col gap-8 lg:col-span-7">
-            <div className="space-y-5 text-base leading-relaxed text-[#D9D9E0]/85 sm:text-[17px]">
+            <div className="space-y-5 text-base leading-relaxed text-[#D9D9E0]/85 sm:text-[19px]">
               {about.paragraphs.map((paragraph, idx) => (
                 <p key={idx} className="about-narrative-item">
                   {paragraph}
@@ -140,7 +140,7 @@ export function AboutSection() {
                   <p className="text-xs font-medium tracking-[0.16em] text-[#D9D9E0]/75 uppercase">
                     {about.philosophyLabel}
                   </p>
-                  <blockquote className="mt-3 font-editorial text-2xl italic leading-snug text-white sm:text-[26px]">
+                  <blockquote className="mt-3 font-editorial text-2xl italic leading-snug text-white sm:text-[28px]">
                     “{about.philosophyQuote}”
                   </blockquote>
                 </div>

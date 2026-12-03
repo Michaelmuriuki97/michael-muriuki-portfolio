@@ -325,7 +325,7 @@ export function ExpertiseSection() {
                             <span className={`block text-xs font-medium ${style.focusTint}`}>
                               {category.focusArea}
                             </span>
-                            <span className="font-mono text-[11px] text-[#D9D9E0]/55 tabular-nums">
+                            <span className="font-mono text-[13px] text-[#D9D9E0]/55 tabular-nums">
                               0{index + 1}
                             </span>
                           </div>

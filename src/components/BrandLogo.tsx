@@ -15,7 +15,7 @@ const MARK_SIZE_CLASSES = {
 } as const;
 
 const TEXT_SIZE_CLASSES = {
-  sm: 'text-[11px] tracking-[0.1em] sm:text-sm sm:tracking-[0.18em]',
+  sm: 'text-[13px] tracking-[0.06em] sm:text-sm sm:tracking-[0.18em]',
   md: 'text-sm tracking-[0.18em] sm:text-base sm:tracking-[0.2em]',
   lg: 'text-base tracking-[0.22em] sm:text-lg sm:tracking-[0.26em]',
   xl: 'text-base tracking-[0.26em] sm:text-xl sm:tracking-[0.3em] md:text-2xl md:tracking-[0.34em]',
