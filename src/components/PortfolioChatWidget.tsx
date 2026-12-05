@@ -33,95 +33,95 @@ interface LocalizedChatCopy {
 const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
   en: {
     launcherLabel: 'Ask AI',
-    launcherAria: 'Open free AI portfolio assistant',
+    launcherAria: 'Open AI portfolio assistant',
     title: 'Portfolio AI Assistant',
     greeting:
-      'Hello. Ask me anything about Michael Muriuki, his software and AI engineering work, clinical pharmacy background, OpportunityBridge, or Polypharm ADE.',
+      "Hello. Ask me anything about Michael Muriuki, his Trading & Financial Markets work, Michael's Trading Journal, Polypharm ADE, OpportunityBridge, or AI Automation.",
     clearLabel: 'New chat',
     closeLabel: 'Close AI assistant',
     sendLabel: 'Send',
     stopLabel: 'Stop',
     retryLabel: 'Try again',
-    placeholder: 'Ask about Michael or his projects...',
+    placeholder: 'Ask about projects, trading, or skills...',
     inputAria: 'Message for AI assistant',
     thinkingLabel: 'Thinking...',
     startersHeading: 'Suggested questions',
     starters: [
-      'What projects has Michael built?',
+      'List Michael’s featured projects',
+      'Tell me about his Trading Journal & XAUUSD focus',
       'Tell me about Polypharm ADE',
-      'What is OpportunityBridge?',
       'How can I collaborate with Michael?',
     ],
-    disclaimer: 'Informational assistant only, not medical advice.',
+    disclaimer: 'Informational assistant only, not medical or financial advice.',
   },
   sw: {
     launcherLabel: 'Uliza AI',
-    launcherAria: 'Fungua msaidizi wa AI bila malipo',
+    launcherAria: 'Fungua msaidizi wa AI wa wasifu',
     title: 'Msaidizi wa AI wa Wasifu',
     greeting:
-      'Hujambo. Niulize chochote kuhusu Michael Muriuki, kazi yake ya programu na AI, sayansi ya famasia ya kliniki, OpportunityBridge, au Polypharm ADE.',
+      "Hujambo. Niulize chochote kuhusu Michael Muriuki, kazi yake ya Masoko ya Fedha, Michael's Trading Journal, Polypharm ADE, OpportunityBridge, au AI Automation.",
     clearLabel: 'Mazungumzo mapya',
     closeLabel: 'Funga msaidizi wa AI',
     sendLabel: 'Tuma',
     stopLabel: 'Simamisha',
     retryLabel: 'Jaribu tena',
-    placeholder: 'Uliza kuhusu Michael au miradi...',
+    placeholder: 'Uliza kuhusu miradi au masoko...',
     inputAria: 'Ujumbe kwa msaidizi wa AI',
     thinkingLabel: 'Anafikiria...',
     startersHeading: 'Maswali yanayopendekezwa',
     starters: [
-      'Michael amejenga miradi gani?',
+      'Orodhesha miradi mikuu ya Michael',
+      'Nieleze kuhusu Trading Journal na XAUUSD',
       'Nieleze kuhusu Polypharm ADE',
-      'OpportunityBridge ni nini?',
       'Ninaweza kushirikiana na Michael vipi?',
     ],
-    disclaimer: 'Msaidizi wa taarifa pekee, si ushauri wa kitabibu.',
+    disclaimer: 'Msaidizi wa taarifa pekee, si ushauri wa kitabibu au kifedha.',
   },
   fr: {
     launcherLabel: 'Demander à l’IA',
-    launcherAria: 'Ouvrir l’assistant IA gratuit du portfolio',
+    launcherAria: 'Ouvrir l’assistant IA du portfolio',
     title: 'Assistant IA du Portfolio',
     greeting:
-      'Bonjour. Posez-moi vos questions sur Michael Muriuki, son travail en génie logiciel et en IA, son parcours en pharmacie clinique, OpportunityBridge ou Polypharm ADE.',
+      "Bonjour. Posez-moi vos questions sur Michael Muriuki, son approche des marchés financiers, Michael's Trading Journal, Polypharm ADE, OpportunityBridge ou l’automatisation IA.",
     clearLabel: 'Nouvelle discussion',
     closeLabel: 'Fermer l’assistant IA',
     sendLabel: 'Envoyer',
     stopLabel: 'Arrêter',
     retryLabel: 'Réessayer',
-    placeholder: 'Posez une question sur Michael...',
+    placeholder: 'Question sur les projets ou le trading...',
     inputAria: 'Message pour l’assistant IA',
     thinkingLabel: 'Réflexion...',
     startersHeading: 'Questions suggérées',
     starters: [
-      'Quels projets Michael a-t-il réalisés ?',
+      'Quels sont les projets phares de Michael ?',
+      'Parlez-moi de son Trading Journal & XAUUSD',
       'Parlez-moi de Polypharm ADE',
-      'Qu’est-ce qu’OpportunityBridge ?',
       'Comment collaborer avec Michael ?',
     ],
-    disclaimer: 'Assistant informatif uniquement, pas un avis médical.',
+    disclaimer: 'Assistant informatif uniquement, pas un avis médical ou financier.',
   },
   es: {
     launcherLabel: 'Preguntar a la IA',
-    launcherAria: 'Abrir asistente de IA gratuito del portafolio',
+    launcherAria: 'Abrir asistente de IA del portafolio',
     title: 'Asistente IA del Portafolio',
     greeting:
-      'Hola. Pregúntame lo que quieras sobre Michael Muriuki, su trabajo en ingeniería de software e IA, su base en farmacia clínica, OpportunityBridge o Polypharm ADE.',
+      "Hola. Pregúntame sobre Michael Muriuki, su enfoque en mercados financieros, Michael's Trading Journal, Polypharm ADE, OpportunityBridge o automatización con IA.",
     clearLabel: 'Nuevo chat',
     closeLabel: 'Cerrar asistente de IA',
     sendLabel: 'Enviar',
     stopLabel: 'Detener',
     retryLabel: 'Reintentar',
-    placeholder: 'Pregunta sobre Michael o proyectos...',
+    placeholder: 'Pregunta sobre proyectos o trading...',
     inputAria: 'Mensaje para el asistente de IA',
     thinkingLabel: 'Pensando...',
     startersHeading: 'Preguntas sugeridas',
     starters: [
-      '¿Qué proyectos ha construido Michael?',
+      '¿Cuáles son los proyectos destacados de Michael?',
+      'Cuéntame sobre su Trading Journal y XAUUSD',
       'Cuéntame sobre Polypharm ADE',
-      '¿Qué es OpportunityBridge?',
       '¿Cómo puedo colaborar con Michael?',
     ],
-    disclaimer: 'Solo asistente informativo, no constituye consejo médico.',
+    disclaimer: 'Solo asistente informativo, no constituye consejo médico ni financiero.',
   },
 };
 
@@ -394,15 +394,9 @@ export function PortfolioChatWidget() {
       let accumulated = '';
       let streamError: string | null = null;
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        sseBuffer += decoder.decode(value, { stream: true });
-        const rawEvents = sseBuffer.split('\n\n');
-        sseBuffer = rawEvents.pop() ?? '';
-
+      const processRawEvents = (rawEvents: string[]) => {
         for (const rawEvent of rawEvents) {
+          if (!rawEvent.trim()) continue;
           const lines = rawEvent.split('\n');
           let eventType = 'message';
           const dataLines: string[] = [];
@@ -434,6 +428,21 @@ export function PortfolioChatWidget() {
             // Ignore malformed SSE chunk
           }
         }
+      };
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        sseBuffer += decoder.decode(value, { stream: true });
+        const rawEvents = sseBuffer.split('\n\n');
+        sseBuffer = rawEvents.pop() ?? '';
+        processRawEvents(rawEvents);
+      }
+
+      sseBuffer += decoder.decode();
+      if (sseBuffer.trim()) {
+        processRawEvents(sseBuffer.split('\n\n'));
       }
 
       if (streamError) {

@@ -389,6 +389,7 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
         contents,
         config: {
           systemInstruction,
+          maxOutputTokens: 600,
           thinkingConfig: {
             thinkingLevel: attempt.thinkingLevel,
           },
