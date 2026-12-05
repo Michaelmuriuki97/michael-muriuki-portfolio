@@ -178,6 +178,7 @@ export interface LocalizedPortfolioContent {
     playLabel: string;
     captionLabel: string;
     durationLabel: string;
+    loadingLabel: string;
     videoAriaLabel: string;
     errorFallback: string;
     openDirectLabel: string;
@@ -363,7 +364,8 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       subtitle: 'Technology. Artificial Intelligence. Pharmaceutical Sciences.',
       playLabel: 'Play portfolio film',
       captionLabel: 'Cinematic Walkthrough',
-      durationLabel: '01:30 HD',
+      durationLabel: '01:48 HD',
+      loadingLabel: 'Loading film...',
       videoAriaLabel: 'Discover My Journey, Michael Muriuki Portfolio Film',
       errorFallback: 'Unable to stream inline right now. You can open the film directly below.',
       openDirectLabel: 'Watch Film Directly',
@@ -1379,7 +1381,8 @@ export async function runGuardedSynthesis(
       subtitle: 'Teknolojia. Akili Bandia. Sayansi ya Famasia.',
       playLabel: 'Cheza filamu ya wasifu',
       captionLabel: 'Mwonekano wa Kisinema',
-      durationLabel: '01:30 HD',
+      durationLabel: '01:48 HD',
+      loadingLabel: 'Inapakia filamu...',
       videoAriaLabel: 'Gundua Safari Yangu, Filamu ya Wasifu wa Michael Muriuki',
       errorFallback: 'Imeshindikana kucheza video moja kwa moja hapa. Fungua kiungo hapa chini.',
       openDirectLabel: 'Tazama Filamu Moja kwa Moja',
@@ -2395,7 +2398,8 @@ export async function runGuardedSynthesis(
       subtitle: 'Technologie. Intelligence Artificielle. Sciences Pharmaceutiques.',
       playLabel: 'Lire le film du portfolio',
       captionLabel: 'Visite Guidée',
-      durationLabel: '01:30 HD',
+      durationLabel: '01:48 HD',
+      loadingLabel: 'Chargement du film...',
       videoAriaLabel: 'Découvrir Mon Parcours, Film Portfolio de Michael Muriuki',
       errorFallback: 'Lecture directe impossible pour le moment. Ouvrez la vidéo ci-dessous.',
       openDirectLabel: 'Ouvrir le Film',
@@ -3411,7 +3415,8 @@ export async function runGuardedSynthesis(
       subtitle: 'Tecnología. Inteligencia Artificial. Ciencias Farmacéuticas.',
       playLabel: 'Reproducir video del portafolio',
       captionLabel: 'Recorrido Visual',
-      durationLabel: '01:30 HD',
+      durationLabel: '01:48 HD',
+      loadingLabel: 'Cargando video...',
       videoAriaLabel: 'Descubre Mi Trayectoria, Video Portafolio de Michael Muriuki',
       errorFallback: 'No se pudo reproducir directamente aquí. Abre el video abajo.',
       openDirectLabel: 'Ver Video Directamente',

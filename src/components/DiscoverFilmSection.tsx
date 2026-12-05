@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Film, Play } from 'lucide-react';
+import { Film, Loader2, Play } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
@@ -10,11 +10,86 @@ import {
   gsap,
 } from '../lib/gsap';
 
-export const PORTFOLIO_FILM_URL =
-  'https://res.cloudinary.com/aqav879z/video/upload/w_1280,c_limit/q_auto:good/f_auto/v1795962404/Michael_Muriuki_Portfolio_Film_93.5_MB.mp4';
+const CLOUDINARY_FILM_BASE = 'https://res.cloudinary.com/aqav879z/video/upload';
+const CLOUDINARY_FILM_ID = 'v1796487779/Portfolio_Film_v2_84_MB';
 
-export const PORTFOLIO_FILM_POSTER_URL =
-  'https://res.cloudinary.com/aqav879z/video/upload/so_2,w_1280,c_limit,q_auto:good,f_auto/v1795962404/Michael_Muriuki_Portfolio_Film_93.5_MB.jpg';
+// Verified H.264/AAC MP4 streams with Fast Start (moov atom before mdat)
+export const PORTFOLIO_FILM_DESKTOP_URL = `${CLOUDINARY_FILM_BASE}/w_1920,h_1080,c_limit,vc_h264,ac_aac,fps_30,q_auto:good,f_mp4/${CLOUDINARY_FILM_ID}.mp4`;
+export const PORTFOLIO_FILM_MOBILE_URL = `${CLOUDINARY_FILM_BASE}/w_1280,h_720,c_limit,vc_h264,ac_aac,fps_30,q_auto:good,f_mp4/${CLOUDINARY_FILM_ID}.mp4`;
+export const PORTFOLIO_FILM_MOBILE_SAVER_URL = `${CLOUDINARY_FILM_BASE}/w_1280,h_720,c_limit,vc_h264,ac_aac,fps_24,q_auto:eco,f_mp4/${CLOUDINARY_FILM_ID}.mp4`;
+
+// Backward-compatible export aliases
+export const PORTFOLIO_FILM_URL = PORTFOLIO_FILM_DESKTOP_URL;
+
+export const PORTFOLIO_FILM_POSTER_DESKTOP_URL = `${CLOUDINARY_FILM_BASE}/so_4,w_1280,c_limit,q_auto:good,f_webp/${CLOUDINARY_FILM_ID}.webp`;
+export const PORTFOLIO_FILM_POSTER_MOBILE_URL = `${CLOUDINARY_FILM_BASE}/so_4,w_720,c_limit,q_auto:good,f_webp/${CLOUDINARY_FILM_ID}.webp`;
+export const PORTFOLIO_FILM_POSTER_FALLBACK_URL = `${CLOUDINARY_FILM_BASE}/so_4,w_720,c_limit,q_auto:good,f_jpg/${CLOUDINARY_FILM_ID}.jpg`;
+export const PORTFOLIO_FILM_POSTER_URL = PORTFOLIO_FILM_POSTER_DESKTOP_URL;
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+type VideoTier = 'desktop' | 'mobile' | 'mobile-saver';
+
+function detectInitialVideoTier(): VideoTier {
+  if (typeof window === 'undefined') return 'mobile';
+
+  const nav = navigator as Navigator & { connection?: NetworkInformationLike };
+  const connection = nav.connection;
+  const isConstrained = Boolean(
+    connection?.saveData ||
+      (connection?.effectiveType &&
+        ['slow-2g', '2g', '3g'].includes(connection.effectiveType)),
+  );
+
+  const isSmallViewport =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 767px)').matches
+      : window.innerWidth < 768;
+
+  const isCoarseTablet =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(pointer: coarse) and (max-width: 1023px)').matches
+      : false;
+
+  if (isConstrained) return 'mobile-saver';
+  if (isSmallViewport || isCoarseTablet) return 'mobile';
+  return 'desktop';
+}
+
+function getFilmUrlForTier(tier: VideoTier): string {
+  switch (tier) {
+    case 'mobile-saver':
+      return PORTFOLIO_FILM_MOBILE_SAVER_URL;
+    case 'mobile':
+      return PORTFOLIO_FILM_MOBILE_URL;
+    default:
+      return PORTFOLIO_FILM_DESKTOP_URL;
+  }
+}
+
+function getPosterUrlForTier(tier: VideoTier, useJpgFallback: boolean): string {
+  if (useJpgFallback) return PORTFOLIO_FILM_POSTER_FALLBACK_URL;
+  return tier === 'desktop'
+    ? PORTFOLIO_FILM_POSTER_DESKTOP_URL
+    : PORTFOLIO_FILM_POSTER_MOBILE_URL;
+}
+
+function warmCloudinaryConnection() {
+  if (typeof document === 'undefined') return;
+  const existing = document.querySelector(
+    'link[rel="preconnect"][href="https://res.cloudinary.com"]',
+  );
+  if (existing) return;
+
+  const link = document.createElement('link');
+  link.rel = 'preconnect';
+  link.href = 'https://res.cloudinary.com';
+  link.crossOrigin = 'anonymous';
+  document.head.appendChild(link);
+}
 
 export function DiscoverFilmSection() {
   const { language } = useLanguage();
@@ -23,9 +98,60 @@ export function DiscoverFilmSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  const [videoTier, setVideoTier] = useState<VideoTier>(detectInitialVideoTier);
+  const [isApproaching, setIsApproaching] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
+  const [hasFirstFrame, setHasFirstFrame] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
+  const [posterUseFallback, setPosterUseFallback] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoError, setVideoError] = useState(false);
+
+  const activeVideoUrl = getFilmUrlForTier(videoTier);
+  const activePosterUrl = getPosterUrlForTier(videoTier, posterUseFallback);
+
+  // Attach src only once the visitor approaches the section or explicitly starts playback.
+  const shouldAttachSrc = isApproaching || hasStarted;
+  // On mobile or constrained networks, keep preload="none" until user taps Play to eliminate unsolicited data usage.
+  const preloadStrategy: 'none' | 'metadata' =
+    shouldAttachSrc && videoTier === 'desktop' ? 'metadata' : 'none';
+
+  // Keep viewport tier reactive ONLY before video src is attached so rotating/resizing mid-watch never reloads or downloads a second stream.
+  useEffect(() => {
+    if (shouldAttachSrc || typeof window === 'undefined') return;
+    const syncTier = () => {
+      const next = detectInitialVideoTier();
+      setVideoTier((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('resize', syncTier, { passive: true });
+    return () => window.removeEventListener('resize', syncTier);
+  }, [shouldAttachSrc]);
+
+  // Lazy-observe when the visitor approaches #discover-journey and latch permanently so scrolling away/returning never reloads.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || isApproaching) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      warmCloudinaryConnection();
+      setIsApproaching(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          warmCloudinaryConnection();
+          setIsApproaching(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px 40px 0px', threshold: 0.01 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isApproaching]);
 
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
@@ -48,16 +174,34 @@ export function DiscoverFilmSection() {
   }, [enableScrollReveal, reducedMotion]);
 
   const handleStartPlayback = () => {
+    warmCloudinaryConnection();
+    setIsApproaching(true);
     setHasStarted(true);
+    setIsBuffering(true);
+    setVideoError(false);
 
     const el = videoRef.current;
     if (!el) return;
 
+    // Bind src synchronously inside the user-gesture call stack for reliable Android/iOS play() activation.
+    if (!el.getAttribute('src')) {
+      el.src = activeVideoUrl;
+    }
+
     const playPromise = el.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Native controls remain visible if browser blocks programmatic start
+        // Keep native controls available if autoplay/play is interrupted; clear blocking spinner if paused
+        setIsBuffering(false);
       });
+    }
+  };
+
+  const handlePosterError = () => {
+    if (!posterUseFallback) {
+      setPosterUseFallback(true);
+    } else {
+      setPosterFailed(true);
     }
   };
 
@@ -115,70 +259,142 @@ export function DiscoverFilmSection() {
                 <>
                   <video
                     ref={videoRef}
-                    src={PORTFOLIO_FILM_URL}
-                    poster={!posterFailed ? PORTFOLIO_FILM_POSTER_URL : undefined}
-                    controls
+                    src={shouldAttachSrc ? activeVideoUrl : undefined}
+                    poster={!posterFailed ? activePosterUrl : undefined}
+                    controls={hasStarted}
                     playsInline
-                    preload="none"
+                    preload={preloadStrategy}
                     aria-label={film.videoAriaLabel}
-                    onPlay={() => setHasStarted(true)}
-                    onError={() => {
-                      if (hasStarted) setVideoError(true);
+                    onLoadStart={() => {
+                      if (hasStarted) setIsBuffering(true);
                     }}
-                    className="h-full w-full bg-[#09090D] object-contain"
+                    onLoadedData={() => {
+                      if (hasStarted) {
+                        setHasFirstFrame(true);
+                        setIsBuffering(false);
+                      }
+                    }}
+                    onCanPlay={() => {
+                      setIsBuffering(false);
+                    }}
+                    onPlaying={() => {
+                      setHasStarted(true);
+                      setHasFirstFrame(true);
+                      setIsBuffering(false);
+                    }}
+                    onWaiting={() => {
+                      if (hasStarted) setIsBuffering(true);
+                    }}
+                    onPause={() => {
+                      setIsBuffering(false);
+                    }}
+                    onEnded={() => {
+                      setIsBuffering(false);
+                    }}
+                    onError={() => {
+                      if (hasStarted) {
+                        setIsBuffering(false);
+                        setVideoError(true);
+                      }
+                    }}
+                    className={`h-full w-full bg-[#09090D] object-contain transition-opacity duration-500 ${
+                      hasFirstFrame ? 'opacity-100' : 'opacity-0'
+                    }`}
                   />
 
-                  {/* Lightweight Lazy-Loaded Poster Overlay + Centered Play Button */}
-                  {!hasStarted && (
-                    <button
-                      type="button"
-                      onClick={handleStartPlayback}
-                      aria-label={film.playLabel}
-                      className="group absolute inset-0 z-10 flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8063B5]"
-                    >
-                      {!posterFailed ? (
-                        <img
-                          src={PORTFOLIO_FILM_POSTER_URL}
-                          alt={film.videoAriaLabel}
-                          width={1280}
-                          height={720}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={() => setPosterFailed(true)}
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                        />
-                      ) : (
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(74,7,31,0.58)_0%,rgba(41,8,19,0.52)_42%,#09090D_85%)]"
-                        />
-                      )}
-
-                      {/* Refined Dark Burgundy Cinematic Vignette */}
+                  {/* Lightweight Lazy-Loaded Poster Overlay + Smooth Fade to Video */}
+                  <div
+                    aria-hidden={hasFirstFrame}
+                    className={`absolute inset-0 z-10 transition-opacity duration-500 ${
+                      hasFirstFrame
+                        ? 'pointer-events-none opacity-0'
+                        : 'opacity-100'
+                    }`}
+                  >
+                    {!posterFailed ? (
+                      <img
+                        src={activePosterUrl}
+                        alt={film.videoAriaLabel}
+                        width={1280}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={handlePosterError}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#09090D]/85 via-[#290813]/25 to-[#09090D]/35 transition-opacity duration-300 group-hover:opacity-90"
+                        className="h-full w-full bg-[radial-gradient(circle_at_50%_42%,rgba(74,7,31,0.58)_0%,rgba(41,8,19,0.52)_42%,#09090D_85%)]"
                       />
+                    )}
 
-                      {/* Minimalist Unboxed Play Control */}
-                      <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(9,9,13,0.62)_0%,transparent_72%)] text-white transition-transform duration-200 group-hover:scale-110 group-active:scale-95 sm:h-20 sm:w-20">
-                        <Play
-                          className="ml-1 h-9 w-9 fill-white text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:h-11 sm:w-11"
+                    {/* Refined Dark Burgundy Cinematic Vignette */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#09090D]/85 via-[#290813]/25 to-[#09090D]/35"
+                    />
+
+                    {/* Clickable Play Trigger Before Playback Begins */}
+                    {!hasStarted ? (
+                      <button
+                        type="button"
+                        onClick={handleStartPlayback}
+                        aria-label={film.playLabel}
+                        className="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8063B5]"
+                      >
+                        <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(9,9,13,0.68)_0%,transparent_72%)] text-white transition-transform duration-200 group-hover:scale-110 group-active:scale-95 sm:h-20 sm:w-20">
+                          <Play
+                            className="ml-1 h-9 w-9 fill-white text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:h-11 sm:w-11"
+                            aria-hidden="true"
+                          />
+                        </span>
+
+                        {/* Subtle Bottom Metadata Strip */}
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
+                          <span className="text-xs font-medium tracking-[0.12em] text-white/90 uppercase sm:text-[15px]">
+                            {film.captionLabel}
+                          </span>
+                          <span className="font-mono text-[13px] font-medium text-[#D9D9E0]/85 tabular-nums sm:text-xs">
+                            {film.durationLabel}
+                          </span>
+                        </div>
+                      </button>
+                    ) : (
+                      /* Initial Buffering Overlay Over Poster Before First Video Frame Renders */
+                      <div
+                        role="status"
+                        aria-live="polite"
+                        className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#09090D]/45 backdrop-blur-[2px]"
+                      >
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-[#15151B]/85 text-white shadow-lg">
+                          <Loader2
+                            className="h-6 w-6 animate-spin text-[#D9D9E0]"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span className="text-xs font-medium tracking-[0.12em] text-[#D9D9E0]/90 uppercase">
+                          {film.loadingLabel}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Non-Blocking Mid-Stream Rebuffering Indicator */}
+                  {hasStarted && hasFirstFrame && isBuffering && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+                    >
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#09090D]/75 text-white backdrop-blur-sm">
+                        <Loader2
+                          className="h-5 w-5 animate-spin text-[#D9D9E0]"
                           aria-hidden="true"
                         />
                       </span>
-
-                      {/* Subtle Bottom Metadata Strip */}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
-                        <span className="text-xs font-medium tracking-[0.12em] text-white/90 uppercase sm:text-[15px]">
-                          {film.captionLabel}
-                        </span>
-                        <span className="font-mono text-[13px] font-medium text-[#D9D9E0]/85 tabular-nums sm:text-xs">
-                          {film.durationLabel}
-                        </span>
-                      </div>
-                    </button>
+                    </div>
                   )}
                 </>
               ) : (
@@ -187,7 +403,7 @@ export function DiscoverFilmSection() {
                     {film.errorFallback}
                   </p>
                   <a
-                    href={PORTFOLIO_FILM_URL}
+                    href={activeVideoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="action-link action-primary text-xs tracking-[0.08em] uppercase"
