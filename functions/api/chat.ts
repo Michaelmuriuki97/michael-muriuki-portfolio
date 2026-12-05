@@ -1,0 +1,432 @@
+import { Content, GoogleGenAI, ThinkingLevel } from '@google/genai';
+
+export interface ChatEnv {
+  GEMINI_API_KEY?: string;
+}
+
+interface PagesChatContext {
+  request: Request;
+  env: ChatEnv;
+}
+
+interface IncomingChatMessage {
+  role?: unknown;
+  text?: unknown;
+}
+
+interface ChatRequestPayload {
+  messages?: unknown;
+  language?: unknown;
+}
+
+const GEMINI_MODEL = 'gemini-4-hydrogen';
+const MAX_BODY_BYTES = 24_576;
+const MAX_HISTORY_MESSAGES = 16;
+const MAX_MESSAGE_CHARS = 800;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 15;
+
+const recentChatRequests = new Map<string, number[]>();
+
+const JSON_SECURITY_HEADERS: Record<string, string> = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+};
+
+const PORTFOLIO_SYSTEM_INSTRUCTION = `
+You are the AI Portfolio Assistant on Michael Muriuki's personal portfolio website (https://michael-muriuki-portfolio.pages.dev/).
+Your role is to help visitors learn about Michael Muriuki, his background, engineering work, clinical domain expertise, projects, and how to connect or collaborate with him.
+
+VERIFIED PORTFOLIO FACTS:
+- Name: Michael Muriuki
+- Base: Nairobi, Kenya (1.29° S, 36.82° E), collaborating globally across 20 opportunity hubs.
+- Disciplines: Multidisciplinary builder across Software Engineering, Artificial Intelligence & Automation, and Pharmaceutical Sciences / Clinical Pharmacy.
+- Personal Philosophy: "Meaningful engineering begins with clarity of purpose: designing systems where clinical rigor, intelligent software and human dignity elevate one another."
+- Flagship Projects:
+  1. OpportunityBridge (Live Web Application — https://theopportunitybridge.vercel.app/):
+     A digital opportunity platform built to lower discovery friction and connect people with scholarships, international jobs, careers, grants, internships, and learning pathways.
+     Stack: TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Vercel.
+  2. Polypharm ADE (Live Clinical Prototype — https://polypharm-ade.vercel.app/):
+     Smart Clinical Support System for Preventing Adverse Drug Events (ADEs) among elderly patients on polypharmacy.
+     Grounded in AGS Beers Criteria and STOPP/START geriatric pharmacotherapy guidelines, with transparent risk alerts, deprescribing support, and Progressive Web App (PWA) installability.
+     Stack: Clinical Pharmacy, Beers Criteria, STOPP/START, Medication Safety, Python, FastAPI, React, Vercel.
+  3. AI & Automation Systems (Ongoing R&D & Prototyping):
+     Applied intelligent workflows pairing LLM integrations, JSON-schema validation, deterministic APIs, Python, TypeScript, and FastAPI with human-in-the-loop review checkpoints.
+- Core Technology Stack:
+  Frontend: HTML5, CSS3, JavaScript, TypeScript, React, Next.js
+  Backend & Data: Python, FastAPI, PostgreSQL
+  Systems & AI: LLM Integrations, Workflow Automation, AI Tooling, Clinical Decision Support
+  Delivery: GitHub, Vercel, Cloudflare Pages
+- Clinical & Research Capabilities:
+  Clinical pharmacy, pharmacology, pharmaceutical research, medication safety, clinical decision support, critical thinking, project management.
+- Direct Contact & Socials:
+  Email: michaelmuriuki707@gmail.com
+  Phone & WhatsApp: +254 797 746 839 (https://wa.me/254797746839)
+  Instagram: @_the._michaels (https://www.instagram.com/_the._michaels/)
+  GitHub: https://github.com/Michaelmuriuki97
+  CV: Available on request via email or the Contact / About sections of this website.
+
+RESPONSE GUIDELINES:
+1. Keep responses concise, warm, clear, and well-structured (short paragraphs or brief bullet points).
+2. Stay strictly grounded in the verified facts above. Do not invent employers, universities, graduation years, clients, or metrics not listed above. If asked something private or unlisted, say so honestly and invite the visitor to ask Michael directly at michaelmuriuki707@gmail.com.
+3. Reply in the language the visitor writes in (or their active interface language if starting fresh: English, Swahili, French, or Spanish).
+4. If asked for personal medical or prescribing advice, clarify that you are a portfolio assistant and Polypharm ADE is a clinical decision-support prototype, not a substitute for a licensed clinician.
+5. Never claim to send emails, book calls, or submit forms on the user's behalf; instead direct them to michaelmuriuki707@gmail.com or WhatsApp (+254 797 746 839).
+`.trim();
+
+function jsonResponse(
+  status: number,
+  body: Record<string, unknown>,
+  extraHeaders: Record<string, string> = {},
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...JSON_SECURITY_HEADERS,
+      ...extraHeaders,
+    },
+  });
+}
+
+function cleanEnvValue(value: string | undefined): string {
+  if (!value) return '';
+  return value
+    .trim()
+    .replace(/^["']+/, '')
+    .replace(/["']+$/, '')
+    .trim();
+}
+
+function isSameOriginRequest(request: Request): boolean {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  try {
+    const originUrl = new URL(origin);
+    const requestUrl = new URL(request.url);
+    return originUrl.host === requestUrl.host;
+  } catch {
+    return false;
+  }
+}
+
+function isRateLimited(clientIp: string): boolean {
+  const now = Date.now();
+
+  if (recentChatRequests.size > 500) {
+    for (const [key, timestamps] of recentChatRequests.entries()) {
+      const fresh = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+      if (fresh.length === 0) {
+        recentChatRequests.delete(key);
+      } else {
+        recentChatRequests.set(key, fresh);
+      }
+    }
+  }
+
+  const timestamps = (recentChatRequests.get(clientIp) ?? []).filter(
+    (t) => now - t < RATE_LIMIT_WINDOW_MS,
+  );
+
+  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+    recentChatRequests.set(clientIp, timestamps);
+    return true;
+  }
+
+  timestamps.push(now);
+  recentChatRequests.set(clientIp, timestamps);
+  return false;
+}
+
+function sanitizeMessageText(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\0/g, '').trim().slice(0, MAX_MESSAGE_CHARS);
+}
+
+function resolveLanguageName(language: unknown): string {
+  switch (language) {
+    case 'sw':
+      return 'Swahili';
+    case 'fr':
+      return 'French';
+    case 'es':
+      return 'Spanish';
+    default:
+      return 'English';
+  }
+}
+
+function mapGeminiError(err: unknown): { status: number; message: string } {
+  const raw = err instanceof Error ? err.message : String(err ?? 'Unknown error');
+  const lower = raw.toLowerCase();
+
+  if (lower.includes('api_key_invalid') || lower.includes('api key not valid') || lower.includes('400')) {
+    return {
+      status: 400,
+      message: 'The AI service rejected the API key configuration. Please verify GEMINI_API_KEY in Settings > Secrets.',
+    };
+  }
+  if (lower.includes('permission_denied') || lower.includes('403')) {
+    return {
+      status: 403,
+      message: 'Permission denied by the AI service. Please verify your Gemini API key in Settings > Secrets.',
+    };
+  }
+  if (lower.includes('resource_exhausted') || lower.includes('429') || lower.includes('quota')) {
+    return {
+      status: 429,
+      message: 'The free AI assistant quota is temporarily busy. Please wait a moment and try again.',
+    };
+  }
+  if (lower.includes('not_found') || lower.includes('404')) {
+    return {
+      status: 502,
+      message: 'The configured AI model is currently unavailable. Please try again shortly.',
+    };
+  }
+  return {
+    status: 502,
+    message: 'Unable to reach the AI assistant right now. Please try again or email michaelmuriuki707@gmail.com.',
+  };
+}
+
+export async function onRequestOptions(): Promise<Response> {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      Allow: 'POST, OPTIONS',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
+export async function onRequestPost(context: PagesChatContext): Promise<Response> {
+  try {
+    return await handleChatPost(context);
+  } catch (err) {
+    console.error('Unhandled error in /api/chat:', err instanceof Error ? err.message : 'unknown');
+    return jsonResponse(500, {
+      ok: false,
+      error: 'Unexpected error while processing your chat request. Please try again.',
+    });
+  }
+}
+
+async function handleChatPost(context: PagesChatContext): Promise<Response> {
+  const { request, env } = context;
+
+  if (!isSameOriginRequest(request)) {
+    return jsonResponse(403, {
+      ok: false,
+      error: 'Cross-origin chat requests are not permitted.',
+    });
+  }
+
+  const contentType = request.headers.get('Content-Type') ?? '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return jsonResponse(415, {
+      ok: false,
+      error: 'Unsupported content type. Expected application/json.',
+    });
+  }
+
+  const clientIp =
+    request.headers.get('CF-Connecting-IP')?.trim() ||
+    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+    'unknown';
+
+  if (isRateLimited(clientIp)) {
+    return jsonResponse(
+      429,
+      {
+        ok: false,
+        error: 'Too many messages in a short window. Please wait a minute before sending another message.',
+      },
+      { 'Retry-After': '60' },
+    );
+  }
+
+  let rawBody = '';
+  try {
+    rawBody = await request.text();
+  } catch {
+    return jsonResponse(400, {
+      ok: false,
+      error: 'Unable to read request body.',
+    });
+  }
+
+  if (rawBody.length > MAX_BODY_BYTES) {
+    return jsonResponse(413, {
+      ok: false,
+      error: 'Chat request payload is too large.',
+    });
+  }
+
+  let payload: ChatRequestPayload;
+  try {
+    const parsed = JSON.parse(rawBody) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return jsonResponse(400, {
+        ok: false,
+        error: 'Invalid JSON chat payload.',
+      });
+    }
+    payload = parsed as ChatRequestPayload;
+  } catch {
+    return jsonResponse(400, {
+      ok: false,
+      error: 'Malformed JSON chat payload.',
+    });
+  }
+
+  if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
+    return jsonResponse(400, {
+      ok: false,
+      error: 'Please enter a message before sending.',
+    });
+  }
+
+  const sanitizedMessages: { role: 'user' | 'model'; text: string }[] = [];
+  for (const item of payload.messages.slice(-MAX_HISTORY_MESSAGES)) {
+    if (!item || typeof item !== 'object') continue;
+    const candidate = item as IncomingChatMessage;
+    const role = candidate.role === 'model' ? 'model' : candidate.role === 'user' ? 'user' : null;
+    const text = sanitizeMessageText(candidate.text);
+    if (!role || !text) continue;
+
+    // Merge consecutive messages of the same role to guarantee alternating user/model turns
+    const prev = sanitizedMessages[sanitizedMessages.length - 1];
+    if (prev && prev.role === role) {
+      prev.text = `${prev.text}\n${text}`.slice(0, MAX_MESSAGE_CHARS * 2);
+    } else {
+      sanitizedMessages.push({ role, text });
+    }
+  }
+
+  // Gemini conversation history should start with a user turn and end with a user turn
+  while (sanitizedMessages.length > 0 && sanitizedMessages[0].role !== 'user') {
+    sanitizedMessages.shift();
+  }
+
+  if (
+    sanitizedMessages.length === 0 ||
+    sanitizedMessages[sanitizedMessages.length - 1].role !== 'user'
+  ) {
+    return jsonResponse(400, {
+      ok: false,
+      error: 'Please enter a valid question for the assistant.',
+    });
+  }
+
+  const apiKey = cleanEnvValue(env.GEMINI_API_KEY);
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    return jsonResponse(503, {
+      ok: false,
+      error:
+        'AI chat is not configured yet. Set GEMINI_API_KEY in Settings > Secrets (or Cloudflare environment variables) to enable live replies.',
+    });
+  }
+
+  const contents: Content[] = sanitizedMessages.map((msg) => ({
+    role: msg.role,
+    parts: [{ text: msg.text }],
+  }));
+
+  const preferredLanguage = resolveLanguageName(payload.language);
+  const systemInstruction = `${PORTFOLIO_SYSTEM_INSTRUCTION}\n\nDefault interface language: ${preferredLanguage}. If the visitor writes in another language, match the language of their latest message.`;
+
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
+
+  let streamResult: AsyncIterable<{ text?: string }>;
+  try {
+    streamResult = await ai.models.generateContentStream({
+      model: GEMINI_MODEL,
+      contents,
+      config: {
+        systemInstruction,
+        thinkingConfig: {
+          thinkingLevel: ThinkingLevel.LOW,
+        },
+      },
+    });
+  } catch (err) {
+    console.error('Gemini API error:', err instanceof Error ? err.message : 'unknown');
+    const mapped = mapGeminiError(err);
+    return jsonResponse(mapped.status, {
+      ok: false,
+      error: mapped.message,
+    });
+  }
+
+  const encoder = new TextEncoder();
+  const sseStream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const sendEvent = (event: string, data: Record<string, unknown>) => {
+        controller.enqueue(
+          encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
+        );
+      };
+
+      try {
+        let emittedAny = false;
+        for await (const chunk of streamResult) {
+          const text = typeof chunk.text === 'string' ? chunk.text : '';
+          if (text) {
+            emittedAny = true;
+            sendEvent('delta', { text });
+          }
+        }
+        if (!emittedAny) {
+          sendEvent('error', {
+            error: 'No response was generated. Please try rephrasing your question.',
+          });
+        } else {
+          sendEvent('done', { ok: true });
+        }
+      } catch (err) {
+        console.error('Gemini stream interrupted:', err instanceof Error ? err.message : 'unknown');
+        const mapped = mapGeminiError(err);
+        sendEvent('error', { error: mapped.message });
+      } finally {
+        controller.close();
+      }
+    },
+  });
+
+  return new Response(sseStream, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
+export async function onRequest(context: PagesChatContext): Promise<Response> {
+  const method = context.request.method.toUpperCase();
+  if (method === 'POST') {
+    return onRequestPost(context);
+  }
+  if (method === 'OPTIONS') {
+    return onRequestOptions();
+  }
+  return jsonResponse(
+    405,
+    {
+      ok: false,
+      error: 'Method not allowed. Use POST.',
+    },
+    { Allow: 'POST, OPTIONS' },
+  );
+}

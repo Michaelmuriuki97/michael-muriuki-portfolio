@@ -15,6 +15,7 @@ import { IntroReveal } from './components/IntroReveal';
 import { JourneySection } from './components/JourneySection';
 import { LandingPage } from './components/LandingPage';
 import { Navbar } from './components/Navbar';
+import { PortfolioChatWidget } from './components/PortfolioChatWidget';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechStackSection } from './components/TechStackSection';
@@ -330,6 +331,7 @@ export default function App() {
             </>
           )}
 
+          <PortfolioChatWidget />
           <CookieConsentBanner onNavigateRoute={navigateTo} />
         </div>
       </LanguageProvider>
