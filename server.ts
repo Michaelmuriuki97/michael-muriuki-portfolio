@@ -13,7 +13,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
 function buildWebRequest(req: express.Request, routePath: string): Request {
-  const host = req.get('host') || `localhost:${PORT}`;
+  const forwardedHost = (req.headers['x-forwarded-host'] as string | undefined)
+    ?.split(',')[0]
+    ?.trim();
+  const host = forwardedHost || req.get('host') || `localhost:${PORT}`;
   const proto =
     (req.headers['x-forwarded-proto'] as string | undefined)?.split(',')[0]?.trim() ||
     req.protocol ||
@@ -25,6 +28,9 @@ function buildWebRequest(req: express.Request, routePath: string): Request {
   }
   if (req.headers['origin']) {
     headers.set('Origin', String(req.headers['origin']));
+  }
+  if (forwardedHost) {
+    headers.set('X-Forwarded-Host', forwardedHost);
   }
   const clientIp =
     (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0]?.trim() ||

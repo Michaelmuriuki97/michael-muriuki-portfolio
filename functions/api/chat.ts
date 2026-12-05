@@ -104,7 +104,11 @@ function isSameOriginRequest(request: Request): boolean {
   try {
     const originUrl = new URL(origin);
     const requestUrl = new URL(request.url);
-    return originUrl.host === requestUrl.host;
+    const forwardedHost = request.headers.get('X-Forwarded-Host')?.split(',')[0]?.trim();
+    return (
+      originUrl.host === requestUrl.host ||
+      Boolean(forwardedHost && originUrl.host === forwardedHost)
+    );
   } catch {
     return false;
   }

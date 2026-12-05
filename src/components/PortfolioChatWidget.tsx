@@ -16,7 +16,6 @@ interface LocalizedChatCopy {
   launcherLabel: string;
   launcherAria: string;
   title: string;
-  subtitle: string;
   greeting: string;
   clearLabel: string;
   closeLabel: string;
@@ -36,7 +35,6 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     launcherLabel: 'Ask AI',
     launcherAria: 'Open free AI portfolio assistant',
     title: 'Portfolio AI Assistant',
-    subtitle: 'Free AI Assistant',
     greeting:
       'Hello. Ask me anything about Michael Muriuki, his software and AI engineering work, clinical pharmacy background, OpportunityBridge, or Polypharm ADE.',
     clearLabel: 'New chat',
@@ -44,7 +42,7 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     sendLabel: 'Send',
     stopLabel: 'Stop',
     retryLabel: 'Try again',
-    placeholder: 'Ask about projects, skills, or how to connect...',
+    placeholder: 'Ask about Michael or his projects...',
     inputAria: 'Message for AI assistant',
     thinkingLabel: 'Thinking...',
     startersHeading: 'Suggested questions',
@@ -60,7 +58,6 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     launcherLabel: 'Uliza AI',
     launcherAria: 'Fungua msaidizi wa AI bila malipo',
     title: 'Msaidizi wa AI wa Wasifu',
-    subtitle: 'Msaidizi wa AI Bila Malipo',
     greeting:
       'Hujambo. Niulize chochote kuhusu Michael Muriuki, kazi yake ya programu na AI, sayansi ya famasia ya kliniki, OpportunityBridge, au Polypharm ADE.',
     clearLabel: 'Mazungumzo mapya',
@@ -68,7 +65,7 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     sendLabel: 'Tuma',
     stopLabel: 'Simamisha',
     retryLabel: 'Jaribu tena',
-    placeholder: 'Uliza kuhusu miradi, ujuzi, au jinsi ya kuwasiliana...',
+    placeholder: 'Uliza kuhusu Michael au miradi...',
     inputAria: 'Ujumbe kwa msaidizi wa AI',
     thinkingLabel: 'Anafikiria...',
     startersHeading: 'Maswali yanayopendekezwa',
@@ -84,7 +81,6 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     launcherLabel: 'Demander à l’IA',
     launcherAria: 'Ouvrir l’assistant IA gratuit du portfolio',
     title: 'Assistant IA du Portfolio',
-    subtitle: 'Assistant IA Gratuit',
     greeting:
       'Bonjour. Posez-moi vos questions sur Michael Muriuki, son travail en génie logiciel et en IA, son parcours en pharmacie clinique, OpportunityBridge ou Polypharm ADE.',
     clearLabel: 'Nouvelle discussion',
@@ -92,7 +88,7 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     sendLabel: 'Envoyer',
     stopLabel: 'Arrêter',
     retryLabel: 'Réessayer',
-    placeholder: 'Posez une question sur les projets ou le contact...',
+    placeholder: 'Posez une question sur Michael...',
     inputAria: 'Message pour l’assistant IA',
     thinkingLabel: 'Réflexion...',
     startersHeading: 'Questions suggérées',
@@ -108,7 +104,6 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     launcherLabel: 'Preguntar a la IA',
     launcherAria: 'Abrir asistente de IA gratuito del portafolio',
     title: 'Asistente IA del Portafolio',
-    subtitle: 'Asistente IA Gratuito',
     greeting:
       'Hola. Pregúntame lo que quieras sobre Michael Muriuki, su trabajo en ingeniería de software e IA, su base en farmacia clínica, OpportunityBridge o Polypharm ADE.',
     clearLabel: 'Nuevo chat',
@@ -116,7 +111,7 @@ const CHAT_COPY: Record<Language, LocalizedChatCopy> = {
     sendLabel: 'Enviar',
     stopLabel: 'Detener',
     retryLabel: 'Reintentar',
-    placeholder: 'Pregunta sobre proyectos, habilidades o contacto...',
+    placeholder: 'Pregunta sobre Michael o proyectos...',
     inputAria: 'Mensaje para el asistente de IA',
     thinkingLabel: 'Pensando...',
     startersHeading: 'Preguntas sugeridas',
@@ -514,23 +509,18 @@ export function PortfolioChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="spatial-glass-elevated spatial-glass-blur fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,560px)] flex-col overflow-hidden rounded-3xl border border-white/18 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(74dvh,580px)] sm:w-[410px]"
+            className="spatial-glass-elevated fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,560px)] flex-col overflow-hidden rounded-3xl border border-white/18 bg-[#0E0D15]/96 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(74dvh,580px)] sm:w-[420px]"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-5">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B79CED]" aria-hidden="true" />
-                  <h2
-                    id="portfolio-ai-chat-title"
-                    className="font-display text-sm font-semibold tracking-tight text-white truncate sm:text-base"
-                  >
-                    {copy.title}
-                  </h2>
-                </div>
-                <p className="mt-0.5 font-mono text-[13px] tracking-[0.04em] text-[#D9D9E0]/70">
-                  {copy.subtitle}
-                </p>
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+              <div className="flex min-w-0 items-center gap-2">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B79CED]" aria-hidden="true" />
+                <h2
+                  id="portfolio-ai-chat-title"
+                  className="font-display text-sm font-semibold tracking-tight text-white truncate sm:text-base"
+                >
+                  {copy.title}
+                </h2>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
@@ -664,7 +654,7 @@ export function PortfolioChatWidget() {
                   placeholder={copy.placeholder}
                   aria-label={copy.inputAria}
                   disabled={isStreaming}
-                  className="min-h-[44px] max-h-28 w-full resize-none rounded-xl border border-white/14 bg-white/[0.03] px-3 py-2.5 text-sm text-white placeholder:text-[#D9D9E0]/45 focus:border-[#B79CED]/70 focus:outline-none disabled:opacity-60"
+                  className="min-h-[44px] max-h-28 w-full resize-none overflow-y-auto rounded-xl border border-white/14 bg-white/[0.04] px-3 py-2.5 text-sm leading-snug text-white placeholder:text-[#D9D9E0]/50 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:border-[#B79CED]/70 focus:outline-none disabled:opacity-60"
                 />
 
                 {isStreaming ? (
