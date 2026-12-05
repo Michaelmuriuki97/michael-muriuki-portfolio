@@ -19,7 +19,9 @@ interface ChatRequestPayload {
   language?: unknown;
 }
 
-const GEMINI_MODEL = 'gemini-4-hydrogen';
+const PRIMARY_GEMINI_MODEL = 'gemini-3.1-flash-lite';
+const FALLBACK_GEMINI_MODEL = 'gemini-4-hydrogen';
+const GEMINI_REQUEST_TIMEOUT_MS = 20_000;
 const MAX_BODY_BYTES = 24_576;
 const MAX_HISTORY_MESSAGES = 16;
 const MAX_MESSAGE_CHARS = 800;
@@ -158,6 +160,18 @@ function resolveLanguageName(language: unknown): string {
     default:
       return 'English';
   }
+}
+
+function isNonRetryableGeminiError(err: unknown): boolean {
+  const raw = err instanceof Error ? err.message : String(err ?? '');
+  const lower = raw.toLowerCase();
+  return (
+    lower.includes('api_key_invalid') ||
+    lower.includes('api key not valid') ||
+    lower.includes('permission_denied') ||
+    lower.includes('400') ||
+    lower.includes('403')
+  );
 }
 
 function mapGeminiError(err: unknown): { status: number; message: string } {
@@ -344,27 +358,48 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   const ai = new GoogleGenAI({
     apiKey,
     httpOptions: {
+      timeout: GEMINI_REQUEST_TIMEOUT_MS,
       headers: {
         'User-Agent': 'aistudio-build',
       },
     },
   });
 
-  let streamResult: AsyncIterable<{ text?: string }>;
-  try {
-    streamResult = await ai.models.generateContentStream({
-      model: GEMINI_MODEL,
-      contents,
-      config: {
-        systemInstruction,
-        thinkingConfig: {
-          thinkingLevel: ThinkingLevel.LOW,
+  const modelAttempts: { model: string; thinkingLevel: ThinkingLevel }[] = [
+    { model: PRIMARY_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: FALLBACK_GEMINI_MODEL, thinkingLevel: ThinkingLevel.LOW },
+  ];
+
+  let streamResult: AsyncIterable<{ text?: string }> | null = null;
+  let lastError: unknown = null;
+
+  for (const attempt of modelAttempts) {
+    try {
+      streamResult = await ai.models.generateContentStream({
+        model: attempt.model,
+        contents,
+        config: {
+          systemInstruction,
+          thinkingConfig: {
+            thinkingLevel: attempt.thinkingLevel,
+          },
         },
-      },
-    });
-  } catch (err) {
-    console.error('Gemini API error:', err instanceof Error ? err.message : 'unknown');
-    const mapped = mapGeminiError(err);
+      });
+      break;
+    } catch (err) {
+      lastError = err;
+      console.error(
+        `Gemini API error (${attempt.model}):`,
+        err instanceof Error ? err.message : 'unknown',
+      );
+      if (isNonRetryableGeminiError(err)) {
+        break;
+      }
+    }
+  }
+
+  if (!streamResult) {
+    const mapped = mapGeminiError(lastError);
     return jsonResponse(mapped.status, {
       ok: false,
       error: mapped.message,
@@ -372,6 +407,7 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   }
 
   const encoder = new TextEncoder();
+  const activeStream = streamResult;
   const sseStream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const sendEvent = (event: string, data: Record<string, unknown>) => {
@@ -382,7 +418,7 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
 
       try {
         let emittedAny = false;
-        for await (const chunk of streamResult) {
+        for await (const chunk of activeStream) {
           const text = typeof chunk.text === 'string' ? chunk.text : '';
           if (text) {
             emittedAny = true;
@@ -411,6 +447,7 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
     headers: {
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-cache, no-transform',
+      'X-Accel-Buffering': 'no',
       Connection: 'keep-alive',
       'X-Content-Type-Options': 'nosniff',
     },

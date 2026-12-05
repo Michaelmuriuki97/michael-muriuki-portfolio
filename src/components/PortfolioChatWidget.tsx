@@ -347,6 +347,11 @@ export function PortfolioChatWidget() {
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 25_000);
 
     try {
       const response = await fetch('/api/chat', {
@@ -374,7 +379,11 @@ export function PortfolioChatWidget() {
             errorText = data.error;
           }
         } catch {
-          // Keep default error message
+          if (response.status === 429) {
+            errorText = 'Too many requests in a short window. Please wait a moment and try again.';
+          } else if (response.status === 503 || response.status === 502 || response.status === 504) {
+            errorText = 'The AI service is temporarily busy. Please try again in a moment.';
+          }
         }
         throw new Error(errorText);
       }
@@ -435,17 +444,21 @@ export function PortfolioChatWidget() {
         throw new Error('The AI assistant did not return a reply. Please try again.');
       }
     } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') {
+      if (err instanceof DOMException && err.name === 'AbortError' && !timedOut) {
         setMessages((prev) =>
           prev.filter((m) => m.id !== assistantMsgId || m.text.trim().length > 0),
         );
         return;
       }
 
-      const msg =
-        err instanceof Error && err.message
-          ? err.message
-          : 'Unable to connect to the AI assistant right now.';
+      const rawMessage = err instanceof Error ? err.message : '';
+      const isNetworkFailure =
+        timedOut ||
+        /failed to fetch|load failed|networkerror|network request failed/i.test(rawMessage);
+
+      const msg = isNetworkFailure
+        ? 'Could not connect to the AI service right now. Please try again in a moment.'
+        : rawMessage || 'Unable to connect to the AI assistant right now.';
 
       setMessages((prev) =>
         prev.filter((m) => m.id !== assistantMsgId || m.text.trim().length > 0),
@@ -453,6 +466,7 @@ export function PortfolioChatWidget() {
       setErrorMessage(msg);
       setLastFailedPrompt(trimmed);
     } finally {
+      window.clearTimeout(timeoutId);
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null;
       }
