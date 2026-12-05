@@ -151,7 +151,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
 
       <header className="fixed left-0 right-0 top-3 z-40 px-3 sm:px-6 lg:px-8">
         <div
-          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 sm:gap-4 sm:px-5 lg:gap-6 lg:px-6 lg:transition-[background-color,box-shadow,border-color] lg:duration-300 ${
+          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 sm:gap-4 sm:px-5 lg:gap-4 xl:gap-6 lg:px-5 xl:px-6 lg:transition-[background-color,box-shadow,border-color] lg:duration-300 ${
             scrolled
               ? 'spatial-glass-elevated spatial-glass-blur bg-[#0F0F15]/92 shadow-2xl'
               : 'spatial-glass-elevated lg:spatial-glass spatial-glass-blur bg-[#0F0F15]/92 lg:bg-[#0F0F15]/65'
@@ -179,7 +179,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
           {/* Zone 2: Single-Line Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-6"
+            className="hidden lg:flex items-center gap-3.5 xl:gap-5"
           >
             {content.navItems.map((item) => {
               const isActive = activeId === item.id;
@@ -191,7 +191,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                     e.preventDefault();
                     handleNavigate(item.id);
                   }}
-                  className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] rounded ${
+                  className={`relative py-1.5 text-[14px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] rounded ${
                     isActive
                       ? 'text-white'
                       : 'text-[#D9D9E0]/72 hover:text-white'

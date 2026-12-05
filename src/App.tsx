@@ -20,6 +20,7 @@ import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechStackSection } from './components/TechStackSection';
 import { TermsPage } from './components/TermsPage';
+import { TradingSection } from './components/TradingSection';
 import { ConsentProvider, useConsent } from './context/ConsentContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { trackPageView } from './lib/analytics';
@@ -39,6 +40,7 @@ const PORTFOLIO_SECTION_IDS = new Set([
   'home',
   'about',
   'expertise',
+  'trading',
   'projects',
   'journey',
   'stack',
@@ -289,6 +291,7 @@ export default function App() {
                 <DiscoverFilmSection />
                 <AboutSection />
                 <ExpertiseSection />
+                <TradingSection />
                 <ProjectsSection />
                 <JourneySection />
                 <TechStackSection />

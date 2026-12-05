@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT, ProjectItem } from '../data/portfolio';
 import { scrollToSectionById } from '../lib/gsap';
+import { TradingSpotlightPreview } from './TradingSpotlightPreview';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -92,7 +93,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="spatial-glass-elevated relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl bg-[#111117]"
           >
             <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#15151B]">
-              {!imgFailed ? (
+              {project.id === 'trading-financial-markets' ? (
+                <div className="flex h-full w-full items-center justify-center bg-[#09090D] px-4 pb-16 pt-4">
+                  <TradingSpotlightPreview
+                    mode="chart"
+                    liveUrl={
+                      project.liveUrl ||
+                      'https://trading-journal-kappa-six.vercel.app/'
+                    }
+                  />
+                </div>
+              ) : !imgFailed ? (
                 <img
                   src={project.image}
                   alt={project.imageAlt}

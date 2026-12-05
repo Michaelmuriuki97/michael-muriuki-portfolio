@@ -13,6 +13,68 @@ export interface ExpertiseCategory {
   skills: string[];
 }
 
+export interface TradingFocusPillar {
+  id: 'analysis' | 'markets' | 'risk' | 'technology';
+  title: string;
+  subtitle: string;
+  focusArea: string;
+  points: string[];
+}
+
+export interface TradingJournalShowcaseContent {
+  eyebrow: string;
+  category: string;
+  title: string;
+  description: string;
+  connectionNote: string;
+  focusLabel: string;
+  focusItems: string[];
+  ctaLabel: string;
+  previewBadge: string;
+  previewUrl: string;
+  previewPortalLabel: string;
+  previewHeadline: string;
+  previewTagline: string;
+  previewActionLabel: string;
+  previewAccessNote: string;
+  previewModules: string[];
+}
+
+export interface TradingSectionContent {
+  sectionLabel: string;
+  heading: string;
+  subtitle: string;
+  intro: string;
+  allFilterLabel: string;
+  chart: {
+    symbol: string;
+    timeframe: string;
+    illustrativeTag: string;
+    disclaimer: string;
+    hoverPrompt: string;
+    openLabel: string;
+    highLabel: string;
+    lowLabel: string;
+    closeLabel: string;
+    sessionLabel: string;
+    entryLabel: string;
+    stopLossLabel: string;
+    takeProfitLabel: string;
+    riskRewardLabel: string;
+    riskGuidelineLabel: string;
+    toggles: {
+      bos: string;
+      choch: string;
+      ob: string;
+      fvg: string;
+      liquidity: string;
+      setup: string;
+    };
+  };
+  featuredJournal: TradingJournalShowcaseContent;
+  pillars: TradingFocusPillar[];
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -140,6 +202,7 @@ export interface LocalizedPortfolioContent {
     allLabel: string;
     categories: ExpertiseCategory[];
   };
+  trading: TradingSectionContent;
   projects: {
     sectionLabel: string;
     heading: string;
@@ -267,6 +330,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       { id: 'home', label: 'Home' },
       { id: 'about', label: 'About' },
       { id: 'expertise', label: 'Expertise' },
+      { id: 'trading', label: 'Trading' },
       { id: 'projects', label: 'Projects' },
       { id: 'journey', label: 'Journey' },
       { id: 'contact', label: 'Contact' },
@@ -392,6 +456,130 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
         },
       ],
     },
+    trading: {
+      sectionLabel: 'Trading & Financial Markets',
+      heading:
+        'Understanding the markets through technical analysis, disciplined risk management and continuous learning.',
+      subtitle:
+        'Understanding the markets through technical analysis, disciplined risk management and continuous learning.',
+      intro:
+        'Alongside software engineering and clinical sciences, I actively study and engage with global financial markets, focusing on Forex pairs and Gold (XAUUSD). My approach centers on reading price structure objectively, preserving capital through measured position sizing, and building custom analytical tools to refine discipline over time.',
+      allFilterLabel: 'All Focus Areas',
+      chart: {
+        symbol: 'XAUUSD',
+        timeframe: 'H1 Structure',
+        illustrativeTag: 'Illustrative Market Analysis',
+        disclaimer:
+          'Illustrative educational study of XAUUSD market structure and risk planning, not live market pricing or verified trading performance.',
+        hoverPrompt: 'Inspect any candle for OHLC price action and structural context',
+        openLabel: 'Open',
+        highLabel: 'High',
+        lowLabel: 'Low',
+        closeLabel: 'Close',
+        sessionLabel: 'Session',
+        entryLabel: 'Entry',
+        stopLossLabel: 'Stop Loss',
+        takeProfitLabel: 'Take Profit',
+        riskRewardLabel: 'Planned Ratio',
+        riskGuidelineLabel: 'Learning Guideline: 1–2% max risk per trade',
+        toggles: {
+          bos: 'BOS',
+          choch: 'CHoCH',
+          ob: 'Order Blocks',
+          fvg: 'FVG',
+          liquidity: 'Liquidity',
+          setup: 'S/R & Setup',
+        },
+      },
+      featuredJournal: {
+        eyebrow: 'Featured Trading Technology',
+        category: 'Trading Technology & Performance Tracking',
+        title: "Michael's Trading Journal",
+        description:
+          'A personal trading journal platform designed to organize trading activity, document trade decisions, monitor performance and support continuous improvement.',
+        connectionNote:
+          'Chart analysis only tells half the story. Moving from XAUUSD and Forex structure study into a dedicated MT5 journaling workflow helps capture the exact rationale, risk plan, and execution context behind each setup for disciplined post-trade review.',
+        focusLabel: 'Technology Focus',
+        focusItems: [
+          'Trading analytics',
+          'Trade tracking',
+          'Performance monitoring',
+          'Structured record keeping',
+        ],
+        ctaLabel: 'Explore Trading Journal',
+        previewBadge: 'Illustrative Interface Preview',
+        previewUrl: 'https://trading-journal-kappa-six.vercel.app/',
+        previewPortalLabel: 'MT5 TRADING PORTFOLIO',
+        previewHeadline: 'PIP MINIMALIST',
+        previewTagline: 'Your trades. Your data. Your journal.',
+        previewActionLabel: 'Open Portfolio',
+        previewAccessNote: 'Private authenticated MT5 workspace',
+        previewModules: [
+          'Trade Log',
+          'Decision Notes',
+          'Risk Parameters',
+          'Session Review',
+        ],
+      },
+      pillars: [
+        {
+          id: 'analysis',
+          title: 'Technical Market Analysis',
+          subtitle: 'Reading institutional order flow, structural shifts and price imbalances',
+          focusArea: 'Price Action & SMC',
+          points: [
+            'Smart Money Concepts (SMC)',
+            'Break of Structure (BOS)',
+            'Change of Character (CHoCH)',
+            'Order Blocks (OB)',
+            'Fair Value Gaps (FVG)',
+            'Liquidity identification and liquidity sweeps',
+            'Support and Resistance',
+            'Market structure and price action',
+          ],
+        },
+        {
+          id: 'markets',
+          title: 'Financial Markets',
+          subtitle: 'Focused execution across liquid currency pairs and precious metals',
+          focusArea: 'Forex & Gold (XAUUSD)',
+          points: [
+            'Forex market analysis',
+            'Gold trading (XAUUSD)',
+            'Understanding market volatility',
+            'London and New York trading sessions',
+            'Multi-timeframe analysis',
+          ],
+        },
+        {
+          id: 'risk',
+          title: 'Risk Management',
+          subtitle: 'Structured downside protection and repeatable trade planning',
+          focusArea: 'Capital Preservation',
+          points: [
+            'Risk-to-reward analysis',
+            'Position sizing and lot-size calculations',
+            'ATR-based volatility assessment',
+            'Stop-loss and take-profit planning',
+            'Capital preservation',
+            'Disciplined 1–2% risk per trade as a learning guideline, not a guaranteed outcome',
+          ],
+        },
+        {
+          id: 'technology',
+          title: 'Trading Technology',
+          subtitle: 'Engineering analytical workflows, journals and structured market tools',
+          focusArea: 'Systems & Tooling',
+          points: [
+            'MetaTrader 5 (MT5)',
+            'Trading journal development',
+            'Trade analysis and performance tracking',
+            'Technical indicator experimentation',
+            'Michael SMC High-Probability Range Engine (custom tool concept)',
+          ],
+        },
+      ],
+    },
     projects: {
       sectionLabel: 'Featured Projects',
       heading:
@@ -412,74 +600,72 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       modalDiscussSubjectPrefix: 'Project Inquiry:',
       items: [
         {
-          id: 'opportunity-bridge',
+          id: 'trading-financial-markets',
           index: '01',
-          title: 'OpportunityBridge',
+          title: 'Trading & Financial Markets',
+          fullTitle:
+            "Michael's Trading Journal (PIP MINIMALIST) & XAUUSD Structural Analysis",
           tagline:
-            'A digital opportunity platform designed to connect people with opportunities through an accessible and modern digital experience.',
-          domain: 'Platform Architecture & Global Discovery',
-          stage: 'Live Web Application',
-          liveUrl: 'https://theopportunitybridge.vercel.app/',
-          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+            "Personal MT5 trading journal, illustrative XAUUSD candlestick analysis, and disciplined risk management across Forex and Gold.",
+          domain: 'Trading Technology & Financial Markets',
+          stage: 'Live Trading Journal · Illustrative XAUUSD Study',
+          liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
+          image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
-            'Spatial architectural visualization of a translucent glass bridge connecting illuminated platforms',
-          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
-          screenshotAlt:
-            'OpportunityBridge live mobile interface showing scholarship, career, funding and learning discovery',
+            'Illustrative XAUUSD market structure analysis and dark obsidian trading interface visualization',
           summary:
-            'OpportunityBridge is a live digital opportunity platform built to lower discovery friction and connect people with scholarships, careers, grants, internships and learning pathways through an accessible, modern web experience.',
+            "An integrated view of my practical engagement with Forex and Gold (XAUUSD) alongside Michael's Trading Journal (PIP MINIMALIST)—a dedicated MT5 platform built to organize trading activity, document trade decisions, monitor performance and support continuous improvement.",
           problemStatement:
-            'High-value scholarships, fellowships, grants and early-career pathways are scattered across fragmented portals that are difficult to navigate reliably on mobile devices.',
+            'Discretionary market analysis loses consistency when entries, risk parameters, and post-trade reflections stay scattered across unlinked screenshots instead of a structured review workflow.',
           objectives: [
-            'Centralize fragmented scholarship, career, grant, internship and learning pathways in one intuitive discovery portal.',
-            'Eliminate navigation clutter with fast category filtering and clear entry points for creating a free account or exploring opportunities immediately.',
-            'Deliver responsive ergonomics that remain legible and responsive on low-bandwidth mobile screens as well as desktop displays.',
+            'Analyze Forex and Gold (XAUUSD) objectively through Smart Money Concepts (BOS, CHoCH, Order Blocks, Fair Value Gaps, Liquidity sweeps) and Support/Resistance.',
+            'Protect capital with disciplined position sizing, ATR-based volatility assessment, and a 1–2% max risk per trade learning guideline.',
+            "Centralize trade logging, decision notes, and structured record keeping inside Michael's Trading Journal (PIP MINIMALIST) for MT5.",
           ],
           highlights: [
             {
-              label: 'Platform Concept',
+              label: "Michael's Trading Journal",
               detail:
-                'Curated discovery flows organized around clarity, relevance and borderless access to opportunities.',
+                'Live MT5 trading portfolio web app organizing trading activity, decision rationale, and structured post-trade evaluation.',
             },
             {
-              label: 'Product & UX',
+              label: 'XAUUSD & Market Structure',
               detail:
-                'Accessible dark-mode-first interface patterns built for intuitive navigation across mobile and desktop.',
+                'Multi-timeframe London and New York session focus reading liquidity sweeps, structural shifts, and risk-to-reward setups.',
             },
             {
-              label: 'Technical & Database Architecture',
+              label: 'Disciplined Risk Framework',
               detail:
-                'Modular API layer paired with relational PostgreSQL schema design for structured querying and reliable state.',
+                'Lot-size planning, stop-loss and take-profit mapping, and a 1–2% risk-per-trade capital preservation guideline.',
             },
             {
-              label: 'Live Deployment',
+              label: 'Custom Range Engine Concept',
               detail:
-                'Deployed on Vercel with responsive web ergonomics and clear pathway categorization.',
+                'Ongoing tooling exploration including the Michael SMC High-Probability Range Engine concept and indicator experiments.',
             },
           ],
           developmentProcess: [
-            'Mapped key seeker pain points around fragmented opportunity boards and designed clear pathway categories (Scholarships, Careers, Funding, Learning).',
-            'Designed a high-contrast editorial visual language pairing crisp typography with focused primary actions.',
-            'Built modular React & TypeScript frontend views connected to typed API contracts and PostgreSQL relational data structures.',
-            'Iterated through mobile-first viewport verification and deployed continuously to Vercel production hosting.',
+            'Studied XAUUSD and major Forex pairs across London and New York liquidity windows using multi-timeframe structure.',
+            'Standardized pre-trade planning around defined entry, stop-loss, take-profit, and ATR volatility context.',
+            'Built PIP MINIMALIST (trading-journal-kappa-six.vercel.app) as a private authenticated MT5 journaling interface.',
+            'Connected post-trade review directly back to technical structure setups for ongoing iteration.',
           ],
           architectureNotes: [
-            'Component-driven React & TypeScript frontend architecture',
-            'Structured relational database modeling in PostgreSQL',
-            'Clean RESTful API contracts built with Python and FastAPI',
+            'Authenticated MT5 trading journal web interface (PIP MINIMALIST) hosted on Vercel',
+            'Illustrative XAUUSD H1 structural visualization (CHoCH, BOS, OB, FVG, Liquidity & Setup)',
+            'Conceptual trading automation R&D: Michael SMC High-Probability Range Engine',
           ],
           accomplishments: [
-            'Shipped a live, publicly accessible production web application hosted at theopportunitybridge.vercel.app.',
-            'Unified scholarships, international jobs, grants, internships and learning discovery into a single coherent experience.',
-            'Implemented responsive mobile and desktop layouts with light/dark theme ergonomics and clear onboarding flows.',
+            "Shipped Michael's Trading Journal (PIP MINIMALIST) live at trading-journal-kappa-six.vercel.app.",
+            'Unified technical analysis education, risk-management discipline, and custom trade-tracking technology.',
+            'Maintained transparent educational boundaries—presenting illustrative market studies without fabricated returns or balances.',
           ],
           technologies: [
-            'TypeScript',
-            'React',
-            'Next.js',
-            'Python',
-            'FastAPI',
-            'PostgreSQL',
+            'MetaTrader 5 (MT5)',
+            'XAUUSD · Forex',
+            'Smart Money Concepts',
+            'Trading Analytics',
+            'Risk Management',
             'Vercel',
           ],
         },
@@ -559,67 +745,140 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
           ],
         },
         {
-          id: 'ai-automation-systems',
+          id: 'opportunity-bridge',
           index: '03',
-          title: 'AI & Automation Systems',
+          title: 'OpportunityBridge',
           tagline:
-            'Applied intelligent workflows, LLM integrations and data-driven software experiments.',
-          domain: 'Artificial Intelligence & Workflow Engineering',
-          stage: 'Ongoing R&D & Prototyping',
+            'A digital opportunity platform designed to connect people with opportunities through an accessible and modern digital experience.',
+          domain: 'Platform Architecture & Global Discovery',
+          stage: 'Live Web Application',
+          liveUrl: 'https://theopportunitybridge.vercel.app/',
+          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+          imageAlt:
+            'Spatial architectural visualization of a translucent glass bridge connecting illuminated platforms',
+          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
+          screenshotAlt:
+            'OpportunityBridge live mobile interface showing scholarship, career, funding and learning discovery',
+          summary:
+            'OpportunityBridge is a live digital opportunity platform built to lower discovery friction and connect people with scholarships, careers, grants, internships and learning pathways through an accessible, modern web experience.',
+          problemStatement:
+            'High-value scholarships, fellowships, grants and early-career pathways are scattered across fragmented portals that are difficult to navigate reliably on mobile devices.',
+          objectives: [
+            'Centralize fragmented scholarship, career, grant, internship and learning pathways in one intuitive discovery portal.',
+            'Eliminate navigation clutter with fast category filtering and clear entry points for creating a free account or exploring opportunities immediately.',
+            'Deliver responsive ergonomics that remain legible and responsive on low-bandwidth mobile screens as well as desktop displays.',
+          ],
+          highlights: [
+            {
+              label: 'Platform Concept',
+              detail:
+                'Curated discovery flows organized around clarity, relevance and borderless access to opportunities.',
+            },
+            {
+              label: 'Product & UX',
+              detail:
+                'Accessible dark-mode-first interface patterns built for intuitive navigation across mobile and desktop.',
+            },
+            {
+              label: 'Technical & Database Architecture',
+              detail:
+                'Modular API layer paired with relational PostgreSQL schema design for structured querying and reliable state.',
+            },
+            {
+              label: 'Live Deployment',
+              detail:
+                'Deployed on Vercel with responsive web ergonomics and clear pathway categorization.',
+            },
+          ],
+          developmentProcess: [
+            'Mapped key seeker pain points around fragmented opportunity boards and designed clear pathway categories (Scholarships, Careers, Funding, Learning).',
+            'Designed a high-contrast editorial visual language pairing crisp typography with focused primary actions.',
+            'Built modular React & TypeScript frontend views connected to typed API contracts and PostgreSQL relational data structures.',
+            'Iterated through mobile-first viewport verification and deployed continuously to Vercel production hosting.',
+          ],
+          architectureNotes: [
+            'Component-driven React & TypeScript frontend architecture',
+            'Structured relational database modeling in PostgreSQL',
+            'Clean RESTful API contracts built with Python and FastAPI',
+          ],
+          accomplishments: [
+            'Shipped a live, publicly accessible production web application hosted at theopportunitybridge.vercel.app.',
+            'Unified scholarships, international jobs, grants, internships and learning discovery into a single coherent experience.',
+            'Implemented responsive mobile and desktop layouts with light/dark theme ergonomics and clear onboarding flows.',
+          ],
+          technologies: [
+            'TypeScript',
+            'React',
+            'Next.js',
+            'Python',
+            'FastAPI',
+            'PostgreSQL',
+            'Vercel',
+          ],
+        },
+        {
+          id: 'ai-automation-systems',
+          index: '04',
+          title: 'AI Automation',
+          tagline:
+            'Intelligent workflows, AI-powered systems, agentic applications and software automation—clearly separating implemented tools from ongoing R&D.',
+          domain: 'AI Automation & Agentic Systems',
+          stage: 'Implemented Workflows · Ongoing Experiments & Future Concepts',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
             'Interlocking translucent frosted glass prisms with fine silver data pathways on dark stone',
           summary:
-            'A growing suite of applied experiments focused on connecting large language models, deterministic APIs and structured databases into dependable automation systems that eliminate repetitive operational friction.',
+            'Focused engineering and exploration in AI automation, intelligent workflows, and software automation. Implemented work includes live server-side Gemini streaming assistants and schema-validated API orchestration, distinctly separated from ongoing agentic experiments and future domain concepts.',
           problemStatement:
             'Unstructured manual information triage slows down domain workflows while raw unvalidated model outputs cannot be trusted directly inside sensitive applications.',
           objectives: [
-            'Combine probabilistic LLM reasoning with deterministic schema validation so outputs remain reliable in production workflows.',
-            'Automate multi-step synthesis, routing and structured data extraction while preserving human-in-the-loop oversight.',
-            'Build reusable Python and TypeScript integration modules adaptable across healthcare and digital product domains.',
+            'Implemented: Pair probabilistic LLM reasoning with deterministic schema validation, rate limiting, and server-side API boundaries.',
+            'Ongoing Experiments: Prototype multi-step intelligent workflows for knowledge synthesis, task routing, and structured data extraction.',
+            'Future Concepts: Explore domain-bound agentic applications with explicit human-in-the-loop verification checkpoints.',
           ],
           highlights: [
             {
-              label: 'Intelligent Automation',
+              label: 'Implemented: AI-Powered Systems',
               detail:
-                'Event-driven pipelines pairing LLM reasoning steps with deterministic validation and schema enforcement.',
+                'Production-ready Gemini SSE streaming endpoint with origin checks, sliding-window rate limits, and grounded context.',
             },
             {
-              label: 'AI-Powered Workflows',
+              label: 'Implemented: Software Automation',
               detail:
-                'Task routing, document synthesis and structured knowledge extraction tailored to domain constraints.',
+                'TypeScript and Python/FastAPI service integrations enforcing strict JSON-schema input and output contracts.',
             },
             {
-              label: 'Software Integrations',
+              label: 'Ongoing Experiment: Intelligent Workflows',
               detail:
-                'Reliable API orchestration connecting web interfaces, backend services and external data sources.',
+                'Active prototyping of event-driven triage, document synthesis, and structured pipeline orchestration.',
             },
             {
-              label: 'Data-Driven Systems',
+              label: 'Future Concept: Agentic Applications',
               detail:
-                'Observable, maintainable pipelines engineered for predictable behavior and clean human oversight.',
+                'Exploratory architectures for supervised multi-step agents supporting clinical research and workflow automation.',
             },
           ],
           developmentProcess: [
-            'Identified repetitive triage and synthesis bottlenecks suitable for structured AI assistance.',
-            'Defined strict JSON-schema input/output contracts around model calls to prevent malformed downstream state.',
-            'Integrated FastAPI orchestration endpoints with React review interfaces for explicit human approval.',
+            'Implemented: Built deterministic API contracts and server-side streaming handlers bridging React interfaces and LLM models.',
+            'Implemented: Added strict schema validation, fallback model handling, and origin/rate-limit guardrails.',
+            'Ongoing R&D: Testing multi-step routing prototypes with explicit human approval checkpoints before action execution.',
           ],
           architectureNotes: [
-            'Structured prompt contracts and JSON-schema validated outputs',
-            'Composable Python & TypeScript service integrations',
-            'Human-in-the-loop review checkpoints for sensitive workflows',
+            'Implemented: Server-side SSE Gemini API orchestration with JSON-schema contracts',
+            'Implemented: Composable Python, FastAPI & TypeScript workflow modules',
+            'Ongoing / Conceptual: Supervised agentic routing blueprints for domain automation',
           ],
           accomplishments: [
-            'Established reusable architectural patterns for safe, schema-verified LLM workflow orchestration.',
-            'Created composable integration blueprints bridging typed web frontends and Python automation services.',
+            'Implemented live portfolio AI assistant streaming cleanly via server-side API endpoints without exposing keys.',
+            'Established reusable architectural blueprints separating verified production integrations from experimental agentic concepts.',
           ],
           technologies: [
             'LLM Integrations',
+            'AI Workflows',
             'Python',
-            'TypeScript',
             'FastAPI',
-            'Workflow Automation',
+            'TypeScript',
+            'Software Automation',
           ],
         },
       ],
@@ -1087,6 +1346,7 @@ export async function runGuardedSynthesis(
       { id: 'home', label: 'Mwanzo' },
       { id: 'about', label: 'Kuhusu' },
       { id: 'expertise', label: 'Utaalamu' },
+      { id: 'trading', label: 'Masoko' },
       { id: 'projects', label: 'Miradi' },
       { id: 'journey', label: 'Safari' },
       { id: 'contact', label: 'Wasiliana' },
@@ -1212,6 +1472,130 @@ export async function runGuardedSynthesis(
         },
       ],
     },
+    trading: {
+      sectionLabel: 'Biashara na Masoko ya Fedha',
+      heading:
+        'Kuelewa masoko kupitia uchambuzi wa kiufundi, usimamizi makini wa hatari na kujifunza endelevu.',
+      subtitle:
+        'Kuelewa masoko kupitia uchambuzi wa kiufundi, usimamizi makini wa hatari na kujifunza endelevu.',
+      intro:
+        'Sambamba na uhandisi wa programu na sayansi ya kliniki, ninajifunza na kufuatilia kwa karibu masoko ya fedha duniani, hususan sarafu za kigeni (Forex) na Dhahabu (XAUUSD). Mwelekeo wangu unazingatia kusoma muundo wa bei kwa uwazi, kulinda mtaji kupitia ukokotoaji wa ukubwa wa nafasi, na kubuni zana za uchambuzi wa masoko.',
+      allFilterLabel: 'Nyanja Zote',
+      chart: {
+        symbol: 'XAUUSD',
+        timeframe: 'Muundo wa H1',
+        illustrativeTag: 'Uchambuzi wa Mfano wa Soko',
+        disclaimer:
+          'Mchoro huu ni wa mafunzo na mfano wa muundo wa soko la XAUUSD pekee, si bei halisi ya soko la sasa au matokeo yaliyothibitishwa ya biashara.',
+        hoverPrompt: 'Gusa au pitisha kishale kwenye mshumaa wowote kuona bei ya OHLC na muktadha',
+        openLabel: 'Fungua',
+        highLabel: 'Juu',
+        lowLabel: 'Chini',
+        closeLabel: 'Funga',
+        sessionLabel: 'Kipindi',
+        entryLabel: 'Kuingia',
+        stopLossLabel: 'Stop Loss',
+        takeProfitLabel: 'Take Profit',
+        riskRewardLabel: 'Uwiano wa Mpango',
+        riskGuidelineLabel: 'Mwongozo wa Kujifunza: Hatari ya 1–2% kwa biashara',
+        toggles: {
+          bos: 'BOS',
+          choch: 'CHoCH',
+          ob: 'Order Blocks',
+          fvg: 'FVG',
+          liquidity: 'Ukwasi',
+          setup: 'S/R na Mpango',
+        },
+      },
+      featuredJournal: {
+        eyebrow: 'Teknolojia Maalum ya Biashara',
+        category: 'Teknolojia ya Biashara na Ufuatiliaji wa Utendaji',
+        title: "Michael's Trading Journal",
+        description:
+          'Jukwaa binafsi la jarida la biashara lililoundwa kupanga shughuli za biashara, kuweka kumbukumbu za maamuzi, kufuatilia utendaji na kusaidia uboreshaji endelevu.',
+        connectionNote:
+          'Uchambuzi wa chati za XAUUSD na Forex huunganishwa moja kwa moja na mfumo huu wa jarida la MT5 ili kunasa sababu za kuingia sokoni, mpango wa hatari, na tathmini ya baada ya biashara.',
+        focusLabel: 'Mwelekeo wa Teknolojia',
+        focusItems: [
+          'Uchanganuzi wa biashara',
+          'Ufuatiliaji wa biashara',
+          'Ufuatiliaji wa utendaji',
+          'Uhifadhi wa kumbukumbu kwa mpangilio',
+        ],
+        ctaLabel: 'Explore Trading Journal',
+        previewBadge: 'Muonekano wa Kielelezo',
+        previewUrl: 'https://trading-journal-kappa-six.vercel.app/',
+        previewPortalLabel: 'MT5 TRADING PORTFOLIO',
+        previewHeadline: 'PIP MINIMALIST',
+        previewTagline: 'Your trades. Your data. Your journal.',
+        previewActionLabel: 'Open Portfolio',
+        previewAccessNote: 'Mfumo binafsi ulio na uthibitishaji wa MT5',
+        previewModules: [
+          'Orodha ya Biashara',
+          'Maelezo ya Maamuzi',
+          'Vigezo vya Hatari',
+          'Tathmini ya Kipindi',
+        ],
+      },
+      pillars: [
+        {
+          id: 'analysis',
+          title: 'Uchambuzi wa Kiufundi wa Soko',
+          subtitle: 'Kusoma mtiririko wa maagizo, mabadiliko ya muundo na mapengo ya bei',
+          focusArea: 'Muundo wa Bei na SMC',
+          points: [
+            'Smart Money Concepts (SMC)',
+            'Break of Structure (BOS)',
+            'Change of Character (CHoCH)',
+            'Order Blocks (OB)',
+            'Fair Value Gaps (FVG)',
+            'Utambuzi wa ukwasi na mifyonzo ya ukwasi',
+            'Usaidizi na Upinzani (Support & Resistance)',
+            'Muundo wa soko na mwendo wa bei',
+          ],
+        },
+        {
+          id: 'markets',
+          title: 'Masoko ya Fedha',
+          subtitle: 'Uchambuzi makini katika jozi za sarafu na dhahabu',
+          focusArea: 'Forex na Dhahabu (XAUUSD)',
+          points: [
+            'Uchambuzi wa soko la Forex',
+            'Biashara ya Dhahabu (XAUUSD)',
+            'Kuelewa mabadiliko ya kasi ya soko',
+            'Vipindi vya biashara vya London na New York',
+            'Uchambuzi wa vipindi vingi vya muda',
+          ],
+        },
+        {
+          id: 'risk',
+          title: 'Usimamizi wa Hatari',
+          subtitle: 'Ulinzi wa mtaji wenye nidhamu na mipango thabiti ya hatari',
+          focusArea: 'Ulinzi wa Mtaji',
+          points: [
+            'Uchambuzi wa uwiano wa hatari na faida',
+            'Ukokotoaji wa ukubwa wa nafasi na lot-size',
+            'Tathmini ya kasi ya bei kupitia ATR',
+            'Upangaji wa Stop-Loss na Take-Profit',
+            'Ulinzi wa mtaji',
+            'Nidhamu ya hatari ya 1–2% kwa biashara kama mwongozo wa kujifunza, si ahadi ya matokeo',
+          ],
+        },
+        {
+          id: 'technology',
+          title: 'Teknolojia ya Biashara',
+          subtitle: 'Kuunda mifumo ya kumbukumbu za biashara na zana za uchambuzi',
+          focusArea: 'Mifumo na Zana',
+          points: [
+            'MetaTrader 5 (MT5)',
+            'Uundaji wa jarida la biashara',
+            'Uchambuzi na ufuatiliaji wa mwenendo wa biashara',
+            'Majaribio ya viashiria vya kiufundi',
+            'Ubunifu wa zana binafsi ikiwemo dhana ya Michael SMC High-Probability Range Engine',
+          ],
+        },
+      ],
+    },
     projects: {
       sectionLabel: 'Miradi Teule',
       heading:
@@ -1232,74 +1616,72 @@ export async function runGuardedSynthesis(
       modalDiscussSubjectPrefix: 'Swali la Mradi:',
       items: [
         {
-          id: 'opportunity-bridge',
+          id: 'trading-financial-markets',
           index: '01',
-          title: 'OpportunityBridge',
+          title: 'Trading & Financial Markets',
+          fullTitle:
+            "Michael's Trading Journal (PIP MINIMALIST) na Uchambuzi wa XAUUSD",
           tagline:
-            'Jukwaa la kidijitali linalowaunganisha watu na fursa kupitia uzoefu wa kisasa na rahisi kufikiwa.',
-          domain: 'Usanifu wa Jukwaa na Ugunduzi wa Fursa',
-          stage: 'Programu Inayotumika Mtandaoni',
-          liveUrl: 'https://theopportunitybridge.vercel.app/',
-          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+            'Jarida binafsi la MT5, chati ya kielelezo ya XAUUSD, na usimamizi makini wa hatari katika masoko ya Forex na Dhahabu.',
+          domain: 'Teknolojia ya Biashara na Masoko ya Fedha',
+          stage: 'Jarida Halisi Mtandaoni · Chati ya Kielelezo ya XAUUSD',
+          liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
+          image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
-            'Taswira ya 3D ya daraja la kioo linalounganisha majukwaa mawili yenye mwanga',
-          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
-          screenshotAlt:
-            'Mwonekano wa simu wa tovuti halisi ya OpportunityBridge',
+            'Taswira ya uchambuzi wa muundo wa soko la XAUUSD na mfumo wa jarida la biashara',
           summary:
-            'OpportunityBridge ni jukwaa la kidijitali linalorahisisha upatikanaji wa udhamini wa masomo, ajira za kimataifa, ruzuku, mafunzo kwa vitendo na fursa za kujifunza kupitia kiolesura cha kisasa.',
+            "Muunganiko wa uzoefu wangu wa kiutendaji katika masoko ya Forex na Dhahabu (XAUUSD) pamoja na Michael's Trading Journal (PIP MINIMALIST)—jukwaa la MT5 lililoundwa kupanga shughuli za biashara, kuweka kumbukumbu za maamuzi, kufuatilia utendaji na kusaidia uboreshaji endelevu.",
           problemStatement:
-            'Fursa muhimu za masomo, ajira na ruzuku zimetawanyika katika tovuti nyingi zisizo na mpangilio mzuri kwa watumiaji wa simu.',
+            'Uchambuzi wa soko hukosa uthabiti iwapo maamuzi ya kuingia sokoni, vigezo vya hatari na tathmini ya baada ya biashara havihifadhiwi katika mfumo mmoja uliopangwa.',
           objectives: [
-            'Kukusanya fursa za masomo, ajira, ruzuku na mafunzo katika lango moja lenye mpangilio rahisi.',
-            'Kupunguza usumbufu wa utafutaji kwa kuweka makundi yaliyo wazi na njia ya haraka ya kufungua akaunti.',
-            'Kuhakikisha kiolesura kinasomeka kwa urahisi kwenye simu na kompyuta.',
+            'Kuchambua Forex na Dhahabu (XAUUSD) kwa Smart Money Concepts (BOS, CHoCH, Order Blocks, Fair Value Gaps, Liquidity sweeps) na Support/Resistance.',
+            'Kulinda mtaji kwa ukubwa sahihi wa nafasi, tathmini ya mtikisiko wa ATR, na mwongozo wa kujifunza wa hatari ya 1–2% kwa biashara.',
+            "Kuhifadhi kumbukumbu za biashara na maelezo ya maamuzi ndani ya Michael's Trading Journal (PIP MINIMALIST) kwa ajili ya MT5.",
           ],
           highlights: [
             {
-              label: 'Dhana ya Jukwaa',
+              label: "Michael's Trading Journal",
               detail:
-                'Mtiririko wa ugunduzi uliopangwa kwa uwazi, umuhimu na usawa wa kufikia fursa.',
+                'Programu ya mtandaoni ya MT5 inayopanga biashara, sababu za maamuzi, na tathmini ya baada ya biashara.',
             },
             {
-              label: 'Bidhaa na Uzoefu wa Mtumiaji',
+              label: 'XAUUSD na Muundo wa Soko',
               detail:
-                'Mwonekano tulivu wa kisasa ulioundwa kwa urahisi wa matumizi kwenye kompyuta na simu.',
+                'Uchambuzi wa vipindi vya London na New York kwa kuzingatia ukwasi, mabadiliko ya muundo, na uwiano wa hatari kwa faida.',
             },
             {
-              label: 'Usanifu wa Kiufundi na Hifadhidata',
+              label: 'Nidhamu ya Usimamizi wa Hatari',
               detail:
-                'Tabaka la API linaloshirikiana na hifadhidata ya PostgreSQL kwa uhifadhi na utafutaji wa uhakika.',
+                'Mpango wa stop-loss, take-profit, ukubwa wa lot, na mwongozo wa kuhifadhi mtaji wa 1–2%.',
             },
             {
-              label: 'Upatikanaji Mtandaoni',
+              label: 'Dhana ya Range Engine',
               detail:
-                'Imechapishwa kwenye Vercel ikiwa na mpangilio rahisi wa fursa kwenye vifaa vyote.',
+                'Majaribio endelevu ya zana ikijumuisha dhana ya Michael SMC High-Probability Range Engine.',
             },
           ],
           developmentProcess: [
-            'Kuchambua changamoto za watafutaji wa fursa na kupanga makundi makuu (Scholarships, Careers, Funding, Learning).',
-            'Kubuni lugha ya mwonekano yenye utofauti wa juu na vitufe vilivyo wazi.',
-            'Kujenga vipengele vya React na TypeScript vilivyounganishwa na API za FastAPI na hifadhidata ya PostgreSQL.',
-            'Kukagua mwonekano wa simu na kuchapisha jukwaa mtandaoni kupitia Vercel.',
+            'Kuchunguza XAUUSD na jozi kuu za Forex katika vipindi vya London na New York kupitia uchambuzi wa vipindi vingi vya muda.',
+            'Kupanga kila fursa kwa vigezo vilivyo wazi vya entry, stop-loss, take-profit na ATR.',
+            'Kujenga PIP MINIMALIST (trading-journal-kappa-six.vercel.app) kama jarida binafsi la MT5 lililo na uthibitishaji.',
+            'Kuunganisha tathmini ya baada ya biashara na uchambuzi wa muundo wa soko.',
           ],
           architectureNotes: [
-            'Muundo wa kiolesura cha React na TypeScript unaojitegemea',
-            'Ubunifu wa hifadhidata ya uhusiano katika PostgreSQL',
-            'Mikataba safi ya API kwa kutumia Python na FastAPI',
+            'Kiolesura cha wavuti chenye uthibitishaji cha jarida la MT5 (PIP MINIMALIST) kwenye Vercel',
+            'Chati ya kielelezo ya XAUUSD H1 (CHoCH, BOS, OB, FVG, Ukwasi na Mpango)',
+            'Ubunifu wa dhana ya zana: Michael SMC High-Probability Range Engine',
           ],
           accomplishments: [
-            'Kukamilisha na kuchapisha programu inayotumika mtandaoni kwenye theopportunitybridge.vercel.app.',
-            'Kuunganisha ugunduzi wa masomo, ajira za kimataifa, ruzuku na mafunzo katika mfumo mmoja.',
-            'Kuwezesha matumizi rahisi kwenye simu na kompyuta pamoja na chaguo la mwonekano wa giza/mwanga.',
+            "Kuchapisha Michael's Trading Journal (PIP MINIMALIST) mtandaoni kwenye trading-journal-kappa-six.vercel.app.",
+            'Kuunganisha uchambuzi wa kiufundi, nidhamu ya hatari, na teknolojia ya ufuatiliaji wa biashara.',
+            'Kuweka mipaka ya uwazi wa kielimu bila kubuni takwimu za faida au salio.',
           ],
           technologies: [
-            'TypeScript',
-            'React',
-            'Next.js',
-            'Python',
-            'FastAPI',
-            'PostgreSQL',
+            'MetaTrader 5 (MT5)',
+            'XAUUSD · Forex',
+            'Smart Money Concepts',
+            'Trading Analytics',
+            'Risk Management',
             'Vercel',
           ],
         },
@@ -1379,67 +1761,140 @@ export async function runGuardedSynthesis(
           ],
         },
         {
-          id: 'ai-automation-systems',
+          id: 'opportunity-bridge',
           index: '03',
-          title: 'Mifumo ya AI na Uotomatishaji',
+          title: 'OpportunityBridge',
           tagline:
-            'Mtiririko wa kazi janja, uunganishaji wa LLM na majaribio ya mifumo inayotumia data.',
-          domain: 'Akili Bandia na Uhandisi wa Kazi',
-          stage: 'Utafiti na Majaribio Endelevu',
+            'Jukwaa la kidijitali linalowaunganisha watu na fursa kupitia uzoefu wa kisasa na rahisi kufikiwa.',
+          domain: 'Usanifu wa Jukwaa na Ugunduzi wa Fursa',
+          stage: 'Programu Inayotumika Mtandaoni',
+          liveUrl: 'https://theopportunitybridge.vercel.app/',
+          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+          imageAlt:
+            'Taswira ya 3D ya daraja la kioo linalounganisha majukwaa mawili yenye mwanga',
+          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
+          screenshotAlt:
+            'Mwonekano wa simu wa tovuti halisi ya OpportunityBridge',
+          summary:
+            'OpportunityBridge ni jukwaa la kidijitali linalorahisisha upatikanaji wa udhamini wa masomo, ajira za kimataifa, ruzuku, mafunzo kwa vitendo na fursa za kujifunza kupitia kiolesura cha kisasa.',
+          problemStatement:
+            'Fursa muhimu za masomo, ajira na ruzuku zimetawanyika katika tovuti nyingi zisizo na mpangilio mzuri kwa watumiaji wa simu.',
+          objectives: [
+            'Kukusanya fursa za masomo, ajira, ruzuku na mafunzo katika lango moja lenye mpangilio rahisi.',
+            'Kupunguza usumbufu wa utafutaji kwa kuweka makundi yaliyo wazi na njia ya haraka ya kufungua akaunti.',
+            'Kuhakikisha kiolesura kinasomeka kwa urahisi kwenye simu na kompyuta.',
+          ],
+          highlights: [
+            {
+              label: 'Dhana ya Jukwaa',
+              detail:
+                'Mtiririko wa ugunduzi uliopangwa kwa uwazi, umuhimu na usawa wa kufikia fursa.',
+            },
+            {
+              label: 'Bidhaa na Uzoefu wa Mtumiaji',
+              detail:
+                'Mwonekano tulivu wa kisasa ulioundwa kwa urahisi wa matumizi kwenye kompyuta na simu.',
+            },
+            {
+              label: 'Usanifu wa Kiufundi na Hifadhidata',
+              detail:
+                'Tabaka la API linaloshirikiana na hifadhidata ya PostgreSQL kwa uhifadhi na utafutaji wa uhakika.',
+            },
+            {
+              label: 'Upatikanaji Mtandaoni',
+              detail:
+                'Imechapishwa kwenye Vercel ikiwa na mpangilio rahisi wa fursa kwenye vifaa vyote.',
+            },
+          ],
+          developmentProcess: [
+            'Kuchambua changamoto za watafutaji wa fursa na kupanga makundi makuu (Scholarships, Careers, Funding, Learning).',
+            'Kubuni lugha ya mwonekano yenye utofauti wa juu na vitufe vilivyo wazi.',
+            'Kujenga vipengele vya React na TypeScript vilivyounganishwa na API za FastAPI na hifadhidata ya PostgreSQL.',
+            'Kukagua mwonekano wa simu na kuchapisha jukwaa mtandaoni kupitia Vercel.',
+          ],
+          architectureNotes: [
+            'Muundo wa kiolesura cha React na TypeScript unaojitegemea',
+            'Ubunifu wa hifadhidata ya uhusiano katika PostgreSQL',
+            'Mikataba safi ya API kwa kutumia Python na FastAPI',
+          ],
+          accomplishments: [
+            'Kukamilisha na kuchapisha programu inayotumika mtandaoni kwenye theopportunitybridge.vercel.app.',
+            'Kuunganisha ugunduzi wa masomo, ajira za kimataifa, ruzuku na mafunzo katika mfumo mmoja.',
+            'Kuwezesha matumizi rahisi kwenye simu na kompyuta pamoja na chaguo la mwonekano wa giza/mwanga.',
+          ],
+          technologies: [
+            'TypeScript',
+            'React',
+            'Next.js',
+            'Python',
+            'FastAPI',
+            'PostgreSQL',
+            'Vercel',
+          ],
+        },
+        {
+          id: 'ai-automation-systems',
+          index: '04',
+          title: 'AI Automation',
+          tagline:
+            'Mtiririko wa kazi janja, mifumo inayotumia AI, programu za kiagenti na uotomatishaji wa programu—kwa kutenganisha wazi mifumo iliyotekelezwa na majaribio yanayoendelea.',
+          domain: 'Uotomatishaji wa AI na Mifumo ya Kiagenti',
+          stage: 'Mifumo Iliyotekelezwa · Majaribio na Dhana Zijazo',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
             'Prizimu za kioo zilizounganishwa na njia nyembamba za data za fedha juu ya jiwe jeusi',
           summary:
-            'Mfululizo wa majaribio na mifumo inayounganisha miundo mikubwa ya lugha (LLMs), API thabiti na hifadhidata ili kuondoa kazi za kujirudia na kuongeza ufanisi wa kiutendaji.',
+            'Uhandisi na utafiti katika uotomatishaji wa AI na mtiririko wa kazi janja. Kazi zilizotekelezwa ni pamoja na msaidizi wa Gemini wa kutiririsha majibu na uthibitishaji wa API, zikitenganishwa wazi na majaribio ya kiagenti yanayoendelea.',
           problemStatement:
             'Uchambuzi wa taarifa kwa mkono hupunguza kasi ya kazi huku matokeo ya AI yasiyothibitishwa yakihitaji udhibiti mkali kabla ya kutumika.',
           objectives: [
-            'Kuunganisha uchambuzi wa LLM na ukaguzi thabiti wa muundo wa data ili matokeo yabaki ya kuaminika.',
-            'Kuotomatisha ufupishaji wa nyaraka na uchakataji wa taarifa huku binadamu akibaki na udhibiti wa mwisho.',
-            'Kujenga moduli zinazoweza kutumika tena katika sekta ya afya na bidhaa za kidijitali.',
+            'Iliyotekelezwa: Kuunganisha uchambuzi wa LLM na ukaguzi thabiti wa muundo wa data na udhibiti wa maombi.',
+            'Majaribio Yanayoendelea: Kujaribu mtiririko janja wa kufupisha nyaraka na kugawa kazi.',
+            'Dhana Zijazo: Kubuni programu za kiagenti zinazohitaji idhini ya binadamu katika sekta nyeti.',
           ],
           highlights: [
             {
-              label: 'Uotomatishaji Janja',
+              label: 'Iliyotekelezwa: Mifumo ya AI',
               detail:
-                'Mifumo inayounganisha uchambuzi wa LLM na ukaguzi wa uhakika wa miundo ya data.',
+                'Huduma ya Gemini SSE inayotiririsha majibu moja kwa moja kwa usalama wa seva na ulinzi wa kiwango cha maombi.',
             },
             {
-              label: 'Mtiririko wa Kazi wa AI',
+              label: 'Iliyotekelezwa: Uotomatishaji wa Programu',
               detail:
-                'Ugawaji wa kazi, ufupishaji wa nyaraka na uchimbaji wa maarifa kwa kuzingatia mahitaji halisi.',
+                'Moduli za Python/FastAPI na TypeScript zinazohakikisha uthabiti wa data kupitia JSON Schema.',
             },
             {
-              label: 'Uunganishaji wa Programu',
+              label: 'Majaribio: Mtiririko Janja wa Kazi',
               detail:
-                'Uratibu wa kuaminika wa API unaounganisha tovuti, seva na vyanzo vya data.',
+                'Uratibu wa ufupishaji wa nyaraka na uchakataji wa taarifa uliounganishwa na vyanzo halisi.',
             },
             {
-              label: 'Mifumo Inayozingatia Data',
+              label: 'Dhana Ijayo: Programu za Kiagenti',
               detail:
-                'Mifumo inayofuatilika na rahisi kudhibitiwa kwa uangalizi wa karibu wa binadamu.',
+                'Miundo ya majaribio ya mawakala wanaofanya hatua nyingi kwa uangalizi wa binadamu.',
             },
           ],
           developmentProcess: [
-            'Kubaini sehemu za kazi zenye marudio zinazofaa kusaidiwa na mifumo ya AI.',
-            'Kuweka mikataba thabiti ya JSON Schema kwa kila jibu la mfumo kabla ya kuhifadhiwa.',
-            'Kuunganisha huduma za FastAPI na violesura vya ukaguzi wa kibinadamu.',
+            'Iliyotekelezwa: Kujenga huduma za API na utiririshaji wa seva kati ya React na miundo ya Gemini.',
+            'Iliyotekelezwa: Kuweka mikataba ya JSON Schema na udhibiti wa makosa.',
+            'Utafiti Endelevu: Kujaribu mtiririko wa kiagenti wenye hatua ya uthibitisho wa kibinadamu.',
           ],
           architectureNotes: [
-            'Mikataba ya maelekezo iliyopangwa na matokeo yaliyothibitishwa kwa JSON Schema',
-            'Huduma za Python na TypeScript zinazoweza kuunganishwa kwa urahisi',
-            'Hatua za ukaguzi wa kibinadamu kwa maamuzi nyeti',
+            'Iliyotekelezwa: Huduma ya seva ya SSE ya Gemini yenye mikataba ya JSON Schema',
+            'Iliyotekelezwa: Moduli za Python, FastAPI na TypeScript',
+            'Majaribio/Dhana: Mifumo ya kiagenti yenye uangalizi wa binadamu',
           ],
           accomplishments: [
-            'Kuunda mifumo imara ya uunganishaji wa LLM inayolindwa na uthibitisho wa miundo ya data.',
-            'Kuunganisha violesura vya TypeScript/React na huduma za uotomatishaji za Python.',
+            'Kutekeleza msaidizi wa AI wa moja kwa moja kwenye tovuti hii kupitia seva salama.',
+            'Kutenganisha wazi mifumo iliyokamilika na dhana za baadaye za uotomatishaji.',
           ],
           technologies: [
             'LLM Integrations',
+            'AI Workflows',
             'Python',
-            'TypeScript',
             'FastAPI',
-            'Workflow Automation',
+            'TypeScript',
+            'Software Automation',
           ],
         },
       ],
@@ -1907,6 +2362,7 @@ export async function runGuardedSynthesis(
       { id: 'home', label: 'Accueil' },
       { id: 'about', label: 'À propos' },
       { id: 'expertise', label: 'Expertise' },
+      { id: 'trading', label: 'Trading' },
       { id: 'projects', label: 'Projets' },
       { id: 'journey', label: 'Parcours' },
       { id: 'contact', label: 'Contact' },
@@ -2032,6 +2488,130 @@ export async function runGuardedSynthesis(
         },
       ],
     },
+    trading: {
+      sectionLabel: 'Trading et Marchés Financiers',
+      heading:
+        'Comprendre les marchés par l’analyse technique, une gestion rigoureuse du risque et un apprentissage continu.',
+      subtitle:
+        'Comprendre les marchés par l’analyse technique, une gestion rigoureuse du risque et un apprentissage continu.',
+      intro:
+        'En parallèle du génie logiciel et des sciences cliniques, j’étudie et pratique activement l’analyse des marchés financiers, notamment sur le Forex et l’Or (XAUUSD). Ma démarche repose sur la lecture objective de la structure des prix, la préservation du capital et la création d’outils analytiques dédiés.',
+      allFilterLabel: 'Tous les Axes',
+      chart: {
+        symbol: 'XAUUSD',
+        timeframe: 'Structure H1',
+        illustrativeTag: 'Analyse de Marché Illustrative',
+        disclaimer:
+          'Étude pédagogique illustrative de la structure XAUUSD et de la gestion du risque, sans données de marché en direct ni résultats vérifiés.',
+        hoverPrompt: 'Survolez ou touchez une bougie pour inspecter l’OHLC et le contexte',
+        openLabel: 'Ouv.',
+        highLabel: 'Haut',
+        lowLabel: 'Bas',
+        closeLabel: 'Clôt.',
+        sessionLabel: 'Session',
+        entryLabel: 'Entrée',
+        stopLossLabel: 'Stop Loss',
+        takeProfitLabel: 'Take Profit',
+        riskRewardLabel: 'Ratio Prévu',
+        riskGuidelineLabel: 'Règle d’apprentissage : 1–2 % de risque max par position',
+        toggles: {
+          bos: 'BOS',
+          choch: 'CHoCH',
+          ob: 'Order Blocks',
+          fvg: 'FVG',
+          liquidity: 'Liquidité',
+          setup: 'S/R & Plan',
+        },
+      },
+      featuredJournal: {
+        eyebrow: 'Technologie de Trading Dédiée',
+        category: 'Technologie de Trading & Suivi de Performance',
+        title: "Michael's Trading Journal",
+        description:
+          'Une plateforme personnelle de journal de trading conçue pour organiser l’activité de marché, documenter les décisions, suivre la performance et soutenir l’amélioration continue.',
+        connectionNote:
+          'L’analyse graphique sur XAUUSD et le Forex s’articule directement avec cet outil de journalisation MT5 afin de consigner la logique de prise de position, la gestion du risque et la revue post-trade.',
+        focusLabel: 'Axes Technologiques',
+        focusItems: [
+          'Analytique de trading',
+          'Suivi des positions',
+          'Suivi de la performance',
+          'Tenue structurée des registres',
+        ],
+        ctaLabel: 'Explore Trading Journal',
+        previewBadge: 'Aperçu d’Interface Illustratif',
+        previewUrl: 'https://trading-journal-kappa-six.vercel.app/',
+        previewPortalLabel: 'MT5 TRADING PORTFOLIO',
+        previewHeadline: 'PIP MINIMALIST',
+        previewTagline: 'Your trades. Your data. Your journal.',
+        previewActionLabel: 'Open Portfolio',
+        previewAccessNote: 'Espace MT5 privé authentifié',
+        previewModules: [
+          'Registre des Trades',
+          'Notes de Décision',
+          'Paramètres de Risque',
+          'Revue de Session',
+        ],
+      },
+      pillars: [
+        {
+          id: 'analysis',
+          title: 'Analyse Technique des Marchés',
+          subtitle: 'Lecture des flux institutionnels, ruptures de structure et déséquilibres',
+          focusArea: 'Price Action & SMC',
+          points: [
+            'Smart Money Concepts (SMC)',
+            'Break of Structure (BOS)',
+            'Change of Character (CHoCH)',
+            'Order Blocks (OB)',
+            'Fair Value Gaps (FVG)',
+            'Identification et balayage de liquidité',
+            'Supports et Résistances',
+            'Structure de marché et action des prix',
+          ],
+        },
+        {
+          id: 'markets',
+          title: 'Marchés Financiers',
+          subtitle: 'Analyse ciblée des paires majeures du Forex et de l’Or',
+          focusArea: 'Forex & Or (XAUUSD)',
+          points: [
+            'Analyse du marché des changes (Forex)',
+            'Trading de l’Or (XAUUSD)',
+            'Compréhension de la volatilité',
+            'Sessions de Londres et de New York',
+            'Analyse multi-unités de temps',
+          ],
+        },
+        {
+          id: 'risk',
+          title: 'Gestion du Risque',
+          subtitle: 'Protection structurée du capital et planification disciplinée',
+          focusArea: 'Préservation du Capital',
+          points: [
+            'Analyse du ratio risque/rendement',
+            'Calcul de taille de position et de lots',
+            'Évaluation de la volatilité via l’ATR',
+            'Planification du Stop-Loss et du Take-Profit',
+            'Préservation du capital',
+            'Discipline de 1–2 % de risque par trade comme repère pédagogique, sans garantie de résultat',
+          ],
+        },
+        {
+          id: 'technology',
+          title: 'Technologie de Trading',
+          subtitle: 'Conception de journaux de suivi et d’outils d’analyse de marché',
+          focusArea: 'Systèmes & Outils',
+          points: [
+            'MetaTrader 5 (MT5)',
+            'Développement de journal de trading',
+            'Analyse et suivi des décisions de trading',
+            'Expérimentation d’indicateurs techniques',
+            'Développement d’outils personnels dont le concept Michael SMC High-Probability Range Engine',
+          ],
+        },
+      ],
+    },
     projects: {
       sectionLabel: 'Projets Phares',
       heading:
@@ -2052,74 +2632,72 @@ export async function runGuardedSynthesis(
       modalDiscussSubjectPrefix: 'Demande Projet :',
       items: [
         {
-          id: 'opportunity-bridge',
+          id: 'trading-financial-markets',
           index: '01',
-          title: 'OpportunityBridge',
+          title: 'Trading & Financial Markets',
+          fullTitle:
+            "Michael's Trading Journal (PIP MINIMALIST) & Analyse XAUUSD",
           tagline:
-            'Une plateforme numérique conçue pour connecter chacun aux opportunités grâce à une expérience moderne et accessible.',
-          domain: 'Architecture Plateforme et Découverte Mondiale',
-          stage: 'Application Web Active',
-          liveUrl: 'https://theopportunitybridge.vercel.app/',
-          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+            'Journal de trading MT5 personnel, analyse graphique illustrative XAUUSD et gestion disciplinée du risque sur le Forex et l’Or.',
+          domain: 'Technologie de Trading & Marchés Financiers',
+          stage: 'Journal en Ligne · Étude Illustrative XAUUSD',
+          liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
+          image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
-            'Visualisation architecturale spatiale d’un pont de verre translucide reliant des plateformes illuminées',
-          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
-          screenshotAlt:
-            'Interface mobile réelle d’OpportunityBridge présentant bourses, carrières, financements et formations',
+            'Visualisation illustrative de la structure de marché XAUUSD et de l’interface du journal de trading',
           summary:
-            'OpportunityBridge est une plateforme numérique en ligne conçue pour réduire les frictions de recherche et connecter les personnes aux bourses, carrières, subventions, stages et parcours d’apprentissage via une expérience web moderne.',
+            "Une présentation intégrée de mon engagement sur le Forex et l’Or (XAUUSD) et de Michael's Trading Journal (PIP MINIMALIST)—une application MT5 conçue pour organiser l’activité de trading, documenter les décisions et soutenir l’amélioration continue.",
           problemStatement:
-            'Les bourses d’études, subventions et opportunités professionnelles sont dispersées sur des portails fragmentés difficiles à consulter sur mobile.',
+            'L’analyse technique manque de continuité lorsque les décisions d’entrée, la gestion du risque et la revue post-trade restent dispersées.',
           objectives: [
-            'Centraliser les bourses, offres d’emploi, subventions, stages et parcours de formation dispersés dans un portail intuitif.',
-            'Éliminer l’encombrement grâce à un filtrage rapide par catégorie et des points d’entrée clairs.',
-            'Offrir une ergonomie réactive qui reste fluide et lisible sur mobile à faible bande passante comme sur ordinateur.',
+            'Analyser le Forex et l’Or (XAUUSD) via les Smart Money Concepts (BOS, CHoCH, Order Blocks, Fair Value Gaps, prises de liquidité) et Support/Résistance.',
+            'Protéger le capital grâce au dimensionnement de position, à l’ATR et à une règle d’apprentissage de 1 à 2 % de risque max par trade.',
+            "Centraliser la journalisation et les notes de décision dans Michael's Trading Journal (PIP MINIMALIST) pour MT5.",
           ],
           highlights: [
             {
-              label: 'Concept de Plateforme',
+              label: "Michael's Trading Journal",
               detail:
-                'Parcours de découverte structurés autour de la clarté, de la pertinence et de l’accès sans frontières.',
+                'Plateforme web MT5 en ligne structurant le suivi des positions, les notes de décision et la revue post-trade.',
             },
             {
-              label: 'Produit et UX',
+              label: 'XAUUSD & Structure de Marché',
               detail:
-                'Interfaces accessibles pensées en mode sombre pour une navigation intuitive sur mobile et ordinateur.',
+                'Analyse multi-unités de temps sur les sessions de Londres et New York axée sur la liquidité et les cassures structurelles.',
             },
             {
-              label: 'Architecture Technique et Données',
+              label: 'Gestion du Risque Disciplinée',
               detail:
-                'Couche API modulaire associée à un schéma relationnel PostgreSQL pour des requêtes fiables.',
+                'Planification Stop Loss / Take Profit, calcul de taille de lot et règle de préservation du capital de 1–2 %.',
             },
             {
-              label: 'Déploiement en Production',
+              label: 'Concept Range Engine',
               detail:
-                'Déployé sur Vercel avec ergonomie web réactive et catégorisation claire des opportunités.',
+                'Exploration d’outils personnels incluant le concept Michael SMC High-Probability Range Engine.',
             },
           ],
           developmentProcess: [
-            'Cartographié les difficultés liées aux portails fragmentés et structuré quatre pôles clés (Bourses, Carrières, Financements, Apprentissage).',
-            'Conçu un langage visuel éditorial à fort contraste associant typographie nette et actions ciblées.',
-            'Développé des vues modulaires React et TypeScript reliées à des contrats API typés et PostgreSQL.',
-            'Vérifié le rendu mobile-first puis déployé en continu sur Vercel.',
+            'Étudié XAUUSD et les paires Forex majeures pendant les fenêtres de Londres et New York.',
+            'Standardisé la préparation des plans selon l’entrée, le Stop Loss, le Take Profit et l’ATR.',
+            'Déployé PIP MINIMALIST (trading-journal-kappa-six.vercel.app) en tant qu’espace MT5 authentifié.',
+            'Relié la revue post-trade aux configurations structurelles observées sur les graphiques.',
           ],
           architectureNotes: [
-            'Architecture frontend modulaire en React et TypeScript',
-            'Modélisation relationnelle structurée sous PostgreSQL',
-            'Contrats API REST propres bâtis avec Python et FastAPI',
+            'Interface web authentifiée pour journal de trading MT5 (PIP MINIMALIST) sur Vercel',
+            'Graphique structurel illustratif XAUUSD H1 (CHoCH, BOS, OB, FVG, Liquidité & Plan)',
+            'Concept d’outil analytique : Michael SMC High-Probability Range Engine',
           ],
           accomplishments: [
-            'Mis en production une application web publique accessible sur theopportunitybridge.vercel.app.',
-            'Unifié la découverte de bourses, d’emplois internationaux, de subventions, de stages et de formations.',
-            'Implémenté une mise en page réactive mobile et bureau avec parcours d’accueil clairs.',
+            "Déployé Michael's Trading Journal (PIP MINIMALIST) sur trading-journal-kappa-six.vercel.app.",
+            'Réuni analyse de marché, gestion du risque et outillage logiciel dédié au suivi opérationnel.',
+            'Maintenu une approche pédagogique transparente sans aucun chiffre de performance inventé.',
           ],
           technologies: [
-            'TypeScript',
-            'React',
-            'Next.js',
-            'Python',
-            'FastAPI',
-            'PostgreSQL',
+            'MetaTrader 5 (MT5)',
+            'XAUUSD · Forex',
+            'Smart Money Concepts',
+            'Trading Analytics',
+            'Risk Management',
             'Vercel',
           ],
         },
@@ -2199,67 +2777,140 @@ export async function runGuardedSynthesis(
           ],
         },
         {
-          id: 'ai-automation-systems',
+          id: 'opportunity-bridge',
           index: '03',
-          title: 'Systèmes IA et Automatisation',
+          title: 'OpportunityBridge',
           tagline:
-            'Flux de travail intelligents, intégrations de LLM et expérimentations logicielles guidées par les données.',
-          domain: 'Intelligence Artificielle et Ingénierie de Flux',
-          stage: 'R&D et Prototypage Continu',
+            'Une plateforme numérique conçue pour connecter chacun aux opportunités grâce à une expérience moderne et accessible.',
+          domain: 'Architecture Plateforme et Découverte Mondiale',
+          stage: 'Application Web Active',
+          liveUrl: 'https://theopportunitybridge.vercel.app/',
+          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+          imageAlt:
+            'Visualisation architecturale spatiale d’un pont de verre translucide reliant des plateformes illuminées',
+          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
+          screenshotAlt:
+            'Interface mobile réelle d’OpportunityBridge présentant bourses, carrières, financements et formations',
+          summary:
+            'OpportunityBridge est une plateforme numérique en ligne conçue pour réduire les frictions de recherche et connecter les personnes aux bourses, carrières, subventions, stages et parcours d’apprentissage via une expérience web moderne.',
+          problemStatement:
+            'Les bourses d’études, subventions et opportunités professionnelles sont dispersées sur des portails fragmentés difficiles à consulter sur mobile.',
+          objectives: [
+            'Centraliser les bourses, offres d’emploi, subventions, stages et parcours de formation dispersés dans un portail intuitif.',
+            'Éliminer l’encombrement grâce à un filtrage rapide par catégorie et des points d’entrée clairs.',
+            'Offrir une ergonomie réactive qui reste fluide et lisible sur mobile à faible bande passante comme sur ordinateur.',
+          ],
+          highlights: [
+            {
+              label: 'Concept de Plateforme',
+              detail:
+                'Parcours de découverte structurés autour de la clarté, de la pertinence et de l’accès sans frontières.',
+            },
+            {
+              label: 'Produit et UX',
+              detail:
+                'Interfaces accessibles pensées en mode sombre pour une navigation intuitive sur mobile et ordinateur.',
+            },
+            {
+              label: 'Architecture Technique et Données',
+              detail:
+                'Couche API modulaire associée à un schéma relationnel PostgreSQL pour des requêtes fiables.',
+            },
+            {
+              label: 'Déploiement en Production',
+              detail:
+                'Déployé sur Vercel avec ergonomie web réactive et catégorisation claire des opportunités.',
+            },
+          ],
+          developmentProcess: [
+            'Cartographié les difficultés liées aux portails fragmentés et structuré quatre pôles clés (Bourses, Carrières, Financements, Apprentissage).',
+            'Conçu un langage visuel éditorial à fort contraste associant typographie nette et actions ciblées.',
+            'Développé des vues modulares React et TypeScript reliées à des contrats API typés et PostgreSQL.',
+            'Vérifié le rendu mobile-first puis déployé en continu sur Vercel.',
+          ],
+          architectureNotes: [
+            'Architecture frontend modulaire en React et TypeScript',
+            'Modélisation relationnelle structurée sous PostgreSQL',
+            'Contrats API REST propres bâtis avec Python et FastAPI',
+          ],
+          accomplishments: [
+            'Mis en production une application web publique accessible sur theopportunitybridge.vercel.app.',
+            'Unifié la découverte de bourses, d’emplois internationaux, de subventions, de stages et de formations.',
+            'Implémenté une mise en page réactive mobile et bureau avec parcours d’accueil clairs.',
+          ],
+          technologies: [
+            'TypeScript',
+            'React',
+            'Next.js',
+            'Python',
+            'FastAPI',
+            'PostgreSQL',
+            'Vercel',
+          ],
+        },
+        {
+          id: 'ai-automation-systems',
+          index: '04',
+          title: 'AI Automation',
+          tagline:
+            'Flux intelligents, systèmes propulsés par l’IA, applications agentiques et automatisation logicielle—distinguant clairement l’implémenté de la R&D.',
+          domain: 'Automatisation IA & Systèmes Agentiques',
+          stage: 'Flux Implémentés · Expérimentations & Concepts Futurs',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
             'Prismes de verre dépoli imbriqués traversés par de fins faisceaux argentés sur pierre sombre',
           summary:
-            'Un ensemble d’expérimentations appliquées reliant grands modèles de langage, API déterministes et bases de données structurées au sein de systèmes fiables réduisant les tâches répétitives.',
+            'Travaux d’ingénierie et d’exploration dédiés à l’automatisation par l’IA et aux flux intelligents. Les éléments implémentés comprennent l’assistant Gemini en streaming côté serveur et l’orchestration d’API validées par schéma, clairement séparés des expérimentations agentiques.',
           problemStatement:
             'Le tri manuel ralentit les opérations tandis que les sorties brutes de modèles nécessitent une validation stricte avant intégration.',
           objectives: [
-            'Associer le raisonnement probabiliste des LLM à une validation déterministe de schémas pour des sorties fiables.',
-            'Automatiser la synthèse multi-étapes, le routage et l’extraction structurée tout en gardant un contrôle humain.',
-            'Créer des modules Python et TypeScript réutilisables entre les domaines de la santé et du numérique.',
+            'Implémenté : Associer les LLM à une validation déterministe de schémas et à des limites de débit côté serveur.',
+            'Expérimentations : Prototyper le routage multi-étapes et la synthèse structurée de connaissances.',
+            'Concepts Futurs : Explorer des applications agentiques supervisées par l’humain.',
           ],
           highlights: [
             {
-              label: 'Automatisation Intelligente',
+              label: 'Implémenté : Systèmes IA',
               detail:
-                'Pipelines événementiels combinant raisonnement LLM, validation stricte et contrôle de schéma.',
+                'Point d’accès SSE Gemini en production avec vérification d’origine, limitation de débit et contexte ancré.',
             },
             {
-              label: 'Flux Propulsés par l’IA',
+              label: 'Implémenté : Automatisation Logicielle',
               detail:
-                'Routage de tâches, synthèse documentaire et extraction structurée adaptées aux contraintes métier.',
+                'Intégrations TypeScript et Python/FastAPI appliquant des contrats JSON Schema stricts.',
             },
             {
-              label: 'Intégrations Logicielles',
+              label: 'Expérimentation : Flux Intelligents',
               detail:
-                'Orchestration API fiable reliant interfaces web, services backend et sources de données externes.',
+                'Prototypage de pipelines événementiels de synthèse et d’extraction structurée.',
             },
             {
-              label: 'Systèmes Guidés par les Données',
+              label: 'Concept Futur : Applications Agentiques',
               detail:
-                'Pipelines observables et maintenables conçus pour un comportement prévisible et supervisé.',
+                'Architectures exploratoires d’agents supervisés pour la recherche clinique et l’automatisation.',
             },
           ],
           developmentProcess: [
-            'Identifié les goulots d’étranglement répétitifs adaptés à une assistance structurée par IA.',
-            'Défini des contrats JSON Schema stricts autour des appels de modèles pour préserver l’intégrité des données.',
-            'Connecté des services FastAPI à des interfaces React de validation humaine.',
+            'Implémenté : Conçu des contrats API déterministes et du streaming côté serveur entre React et Gemini.',
+            'Implémenté : Ajouté la validation JSON Schema et des garde-fous de sécurité.',
+            'R&D Continue : Test de prototypes agentiques avec validation humaine obligatoire.',
           ],
           architectureNotes: [
-            'Contrats de prompts structurés et sorties validées par JSON Schema',
-            'Intégrations de services composables en Python et TypeScript',
-            'Points de contrôle humains pour les flux sensibles',
+            'Implémenté : Orchestration SSE Gemini côté serveur avec contrats JSON Schema',
+            'Implémenté : Modules composables Python, FastAPI et TypeScript',
+            'En cours / Conceptuel : Routage agentique supervisé pour l’automatisation métier',
           ],
           accomplishments: [
-            'Établi des modèles d’architecture réutilisables pour l’orchestration fiable de LLM.',
-            'Créé des schémas d’intégration reliant frontends typés et services d’automatisation Python.',
+            'Déployé un assistant IA en streaming sécurisé côté serveur sans exposition de clés.',
+            'Séparé rigoureusement les réalisations vérifiables des prototypes et concepts futurs.',
           ],
           technologies: [
             'LLM Integrations',
+            'AI Workflows',
             'Python',
-            'TypeScript',
             'FastAPI',
-            'Workflow Automation',
+            'TypeScript',
+            'Software Automation',
           ],
         },
       ],
@@ -2727,6 +3378,7 @@ export async function runGuardedSynthesis(
       { id: 'home', label: 'Inicio' },
       { id: 'about', label: 'Sobre mí' },
       { id: 'expertise', label: 'Experiencia' },
+      { id: 'trading', label: 'Trading' },
       { id: 'projects', label: 'Proyectos' },
       { id: 'journey', label: 'Trayectoria' },
       { id: 'contact', label: 'Contacto' },
@@ -2852,6 +3504,130 @@ export async function runGuardedSynthesis(
         },
       ],
     },
+    trading: {
+      sectionLabel: 'Trading y Mercados Financieros',
+      heading:
+        'Comprendiendo los mercados mediante análisis técnico, gestión disciplinada del riesgo y aprendizaje continuo.',
+      subtitle:
+        'Comprendiendo los mercados mediante análisis técnico, gestión disciplinada del riesgo y aprendizaje continuo.',
+      intro:
+        'Junto con la ingeniería de software y las ciencias clínicas, estudio y participo activamente en los mercados financieros, con énfasis en Forex y Oro (XAUUSD). Mi enfoque prioriza la lectura objetiva de la estructura del precio, la preservación del capital y la creación de herramientas analíticas propias.',
+      allFilterLabel: 'Todas las Áreas',
+      chart: {
+        symbol: 'XAUUSD',
+        timeframe: 'Estructura H1',
+        illustrativeTag: 'Análisis Ilustrativo de Mercado',
+        disclaimer:
+          'Estudio educativo ilustrativo de estructura en XAUUSD y planificación de riesgo, no precios en tiempo real ni historial verificado.',
+        hoverPrompt: 'Pasa o toca cualquier vela para ver valores OHLC y contexto estructural',
+        openLabel: 'Aper.',
+        highLabel: 'Máx.',
+        lowLabel: 'Mín.',
+        closeLabel: 'Cierre',
+        sessionLabel: 'Sesión',
+        entryLabel: 'Entrada',
+        stopLossLabel: 'Stop Loss',
+        takeProfitLabel: 'Take Profit',
+        riskRewardLabel: 'Ratio Planificado',
+        riskGuidelineLabel: 'Guía de aprendizaje: 1–2 % riesgo máx. por operación',
+        toggles: {
+          bos: 'BOS',
+          choch: 'CHoCH',
+          ob: 'Order Blocks',
+          fvg: 'FVG',
+          liquidity: 'Liquidez',
+          setup: 'S/R y Plan',
+        },
+      },
+      featuredJournal: {
+        eyebrow: 'Tecnología de Trading Destacada',
+        category: 'Tecnología de Trading y Seguimiento Operativo',
+        title: "Michael's Trading Journal",
+        description:
+          'Una plataforma personal de diario de trading diseñada para organizar la actividad operativa, documentar decisiones, monitorear el desempeño y respaldar la mejora continua.',
+        connectionNote:
+          'El análisis técnico en XAUUSD y Forex se conecta directamente con este flujo de registro para MT5, documentando el criterio de cada operación, el riesgo planificado y la revisión posterior.',
+        focusLabel: 'Enfoque Tecnológico',
+        focusItems: [
+          'Analítica de trading',
+          'Seguimiento de operaciones',
+          'Monitoreo del desempeño',
+          'Registro estructurado de actividad',
+        ],
+        ctaLabel: 'Explore Trading Journal',
+        previewBadge: 'Vista Ilustrativa de la Interfaz',
+        previewUrl: 'https://trading-journal-kappa-six.vercel.app/',
+        previewPortalLabel: 'MT5 TRADING PORTFOLIO',
+        previewHeadline: 'PIP MINIMALIST',
+        previewTagline: 'Your trades. Your data. Your journal.',
+        previewActionLabel: 'Open Portfolio',
+        previewAccessNote: 'Espacio personal autenticado de MT5',
+        previewModules: [
+          'Registro de Trades',
+          'Notas de Decisión',
+          'Parámetros de Riesgo',
+          'Revisión de Sesión',
+        ],
+      },
+      pillars: [
+        {
+          id: 'analysis',
+          title: 'Análisis Técnico de Mercado',
+          subtitle: 'Lectura de liquidez institucional, quiebres estructurales e ineficiencias',
+          focusArea: 'Acción del Precio y SMC',
+          points: [
+            'Smart Money Concepts (SMC)',
+            'Break of Structure (BOS)',
+            'Change of Character (CHoCH)',
+            'Order Blocks (OB)',
+            'Fair Value Gaps (FVG)',
+            'Identificación y barridos de liquidez',
+            'Soportes y Resistencias',
+            'Estructura de mercado y acción del precio',
+          ],
+        },
+        {
+          id: 'markets',
+          title: 'Mercados Financieros',
+          subtitle: 'Análisis enfocado en pares de divisas líquidos y metales preciosos',
+          focusArea: 'Forex y Oro (XAUUSD)',
+          points: [
+            'Análisis del mercado Forex',
+            'Operativa en Oro (XAUUSD)',
+            'Comprensión de la volatilidad de mercado',
+            'Sesiones de Londres y Nueva York',
+            'Análisis multi-temporalidad',
+          ],
+        },
+        {
+          id: 'risk',
+          title: 'Gestión del Riesgo',
+          subtitle: 'Protección estructurada del capital y planificación objetiva',
+          focusArea: 'Preservación de Capital',
+          points: [
+            'Análisis de riesgo-beneficio',
+            'Tamaño de posición y cálculo de lotaje',
+            'Evaluación de volatilidad basada en ATR',
+            'Planificación de Stop-Loss y Take-Profit',
+            'Preservación del capital',
+            'Enfoque disciplinado de 1–2 % de riesgo por operación como pauta formativa, no resultado garantizado',
+          ],
+        },
+        {
+          id: 'technology',
+          title: 'Tecnología de Trading',
+          subtitle: 'Desarrollo de diarios operativos, métricas e indicadores experimentales',
+          focusArea: 'Sistemas y Herramientas',
+          points: [
+            'MetaTrader 5 (MT5)',
+            'Desarrollo de diario de trading',
+            'Análisis y seguimiento operativo',
+            'Experimentación con indicadores técnicos',
+            'Desarrollo de herramientas propias incluyendo el concepto Michael SMC High-Probability Range Engine',
+          ],
+        },
+      ],
+    },
     projects: {
       sectionLabel: 'Proyectos Destacados',
       heading:
@@ -2872,74 +3648,72 @@ export async function runGuardedSynthesis(
       modalDiscussSubjectPrefix: 'Consulta de Proyecto:',
       items: [
         {
-          id: 'opportunity-bridge',
+          id: 'trading-financial-markets',
           index: '01',
-          title: 'OpportunityBridge',
+          title: 'Trading & Financial Markets',
+          fullTitle:
+            "Michael's Trading Journal (PIP MINIMALIST) y Análisis XAUUSD",
           tagline:
-            'Una plataforma digital diseñada para conectar a las personas con oportunidades mediante una experiencia moderna y accesible.',
-          domain: 'Arquitectura de Plataforma y Descubrimiento Global',
-          stage: 'Aplicación Web Activa',
-          liveUrl: 'https://theopportunitybridge.vercel.app/',
-          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+            'Diario operativo MT5 personal, gráfico ilustrativo en XAUUSD y gestión disciplinada del riesgo en Forex y Oro.',
+          domain: 'Tecnología de Trading y Mercados Financieros',
+          stage: 'Diario en Vivo · Estudio Ilustrativo XAUUSD',
+          liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
+          image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
-            'Visualización arquitectónica espacial de un puente de cristal translúcido que conecta plataformas iluminadas',
-          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
-          screenshotAlt:
-            'Interfaz móvil real de OpportunityBridge mostrando becas, empleos, subvenciones y aprendizaje',
+            'Visualización ilustrativa de estructura de mercado XAUUSD e interfaz del diario de trading',
           summary:
-            'OpportunityBridge es una plataforma digital en vivo creada para reducir la fricción de búsqueda y conectar a las personas con becas, carreras, subvenciones, pasantías y rutas de aprendizaje mediante una experiencia web accesible.',
+            "Una visión integrada de mi práctica en Forex y Oro (XAUUSD) junto con Michael's Trading Journal (PIP MINIMALIST)—una plataforma MT5 diseñada para organizar la actividad operativa, documentar decisiones, monitorear el desempeño y respaldar la mejora continua.",
           problemStatement:
-            'Becas, subvenciones y oportunidades profesionales valiosas se encuentran dispersas en portales fragmentados difíciles de recorrer en dispositivos móviles.',
+            'El análisis discrecional pierde consistencia cuando las entradas, la gestión del riesgo y las revisiones posteriores quedan dispersas.',
           objectives: [
-            'Centralizar becas, empleos, subvenciones, pasantías y formación en un único portal intuitivo.',
-            'Eliminar el desorden visual con filtros rápidos por categoría y accesos claros.',
-            'Ofrecer una ergonomía adaptable que permanezca legible en pantallas móviles con poco ancho de banda y en escritorio.',
+            'Analizar Forex y Oro (XAUUSD) mediante Smart Money Concepts (BOS, CHoCH, Order Blocks, Fair Value Gaps, barridos de liquidez) y Soporte/Resistencia.',
+            'Preservar el capital con dimensionamiento de lotes, lectura de volatilidad ATR y una guía de aprendizaje de 1–2 % de riesgo máx. por operación.',
+            "Centralizar el registro y las notas operativas dentro de Michael's Trading Journal (PIP MINIMALIST) para MT5.",
           ],
           highlights: [
             {
-              label: 'Concepto de Plataforma',
+              label: "Michael's Trading Journal",
               detail:
-                'Flujos de descubrimiento curados en torno a la claridad, la relevancia y el acceso sin fronteras.',
+                'Aplicación web MT5 en producción que organiza la actividad operativa, criterios de entrada y revisión posterior.',
             },
             {
-              label: 'Producto y UX',
+              label: 'XAUUSD y Estructura de Mercado',
               detail:
-                'Patrones de interfaz accesibles en modo oscuro diseñados para una navegación fluida en móvil y escritorio.',
+                'Enfoque multitemporal en sesiones de Londres y Nueva York leyendo barridos de liquidez y quiebres estructurales.',
             },
             {
-              label: 'Arquitectura Técnica y Datos',
+              label: 'Gestión Disciplinada del Riesgo',
               detail:
-                'Capa de API modular combinada con esquema relacional PostgreSQL para consultas fiables.',
+                'Planificación de Stop Loss y Take Profit, cálculo de posición y guía de preservación de capital del 1–2 %.',
             },
             {
-              label: 'Despliegue en Vivo',
+              label: 'Concepto Range Engine',
               detail:
-                'Desplegado en Vercel con diseño adaptable y categorización clara de oportunidades.',
+                'Exploración continua de herramientas incluyendo el concepto Michael SMC High-Probability Range Engine.',
             },
           ],
           developmentProcess: [
-            'Mapeamos los principales obstáculos de búsqueda y definimos categorías claras (Becas, Carreras, Fondos, Aprendizaje).',
-            'Diseñamos un lenguaje visual editorial de alto contraste con tipografía nítida y acciones directas.',
-            'Construimos vistas modulares en React y TypeScript conectadas a contratos API tipados y PostgreSQL.',
-            'Validamos el comportamiento mobile-first antes de desplegar en Vercel.',
+            'Estudié XAUUSD y pares Forex principales en sesiones de Londres y Nueva York bajo análisis multitemporal.',
+            'Estandaricé la planificación previa con niveles claros de entrada, Stop Loss, Take Profit y volatilidad ATR.',
+            'Implementé PIP MINIMALIST (trading-journal-kappa-six.vercel.app) como diario privado autenticado para MT5.',
+            'Conecté la revisión posterior directamente con la lectura estructural del gráfico.',
           ],
           architectureNotes: [
-            'Arquitectura frontend basada en componentes con React y TypeScript',
-            'Modelado relacional estructurado en PostgreSQL',
-            'Contratos API REST limpios desarrollados con Python y FastAPI',
+            'Interfaz web autenticada de diario MT5 (PIP MINIMALIST) desplegada en Vercel',
+            'Visualización estructural ilustrativa XAUUSD H1 (CHoCH, BOS, OB, FVG, Liquidez y Plan)',
+            'Concepto de herramienta analítica: Michael SMC High-Probability Range Engine',
           ],
           accomplishments: [
-            'Lanzamiento de una aplicación web pública en producción disponible en theopportunitybridge.vercel.app.',
-            'Unificación de becas, empleos internacionales, subvenciones, pasantías y rutas educativas en una sola plataforma.',
-            'Implementación de diseños responsivos para móvil y escritorio con flujos de acceso claros.',
+            "Despliegue en vivo de Michael's Trading Journal (PIP MINIMALIST) en trading-journal-kappa-six.vercel.app.",
+            'Integración entre análisis técnico, disciplina de riesgo y tecnología propia de seguimiento operativo.',
+            'Presentación educativa transparente sin métricas ni saldos inventados.',
           ],
           technologies: [
-            'TypeScript',
-            'React',
-            'Next.js',
-            'Python',
-            'FastAPI',
-            'PostgreSQL',
+            'MetaTrader 5 (MT5)',
+            'XAUUSD · Forex',
+            'Smart Money Concepts',
+            'Trading Analytics',
+            'Risk Management',
             'Vercel',
           ],
         },
@@ -3019,67 +3793,140 @@ export async function runGuardedSynthesis(
           ],
         },
         {
-          id: 'ai-automation-systems',
+          id: 'opportunity-bridge',
           index: '03',
-          title: 'Sistemas de IA y Automatización',
+          title: 'OpportunityBridge',
           tagline:
-            'Flujos inteligentes aplicados, integraciones de LLM y experimentos de software basados en datos.',
-          domain: 'Inteligencia Artificial e Ingeniería de Flujos',
-          stage: 'I+D y Prototipado Continuo',
+            'Una plataforma digital diseñada para conectar a las personas con oportunidades mediante una experiencia moderna y accesible.',
+          domain: 'Arquitectura de Plataforma y Descubrimiento Global',
+          stage: 'Aplicación Web Activa',
+          liveUrl: 'https://theopportunitybridge.vercel.app/',
+          image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+          imageAlt:
+            'Visualización arquitectónica espacial de un puente de cristal translúcido que conecta plataformas iluminadas',
+          screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
+          screenshotAlt:
+            'Interfaz móvil real de OpportunityBridge mostrando becas, empleos, subvenciones y aprendizaje',
+          summary:
+            'OpportunityBridge es una plataforma digital en vivo creada para reducir la fricción de búsqueda y conectar a las personas con becas, carreras, subvenciones, pasantías y rutas de aprendizaje mediante una experiencia web accesible.',
+          problemStatement:
+            'Becas, subvenciones y oportunidades profesionales valiosas se encuentran dispersas en portales fragmentados difíciles de recorrer en dispositivos móviles.',
+          objectives: [
+            'Centralizar becas, empleos, subvenciones, pasantías y formación en un único portal intuitivo.',
+            'Eliminar el desorden visual con filtros rápidos por categoría y accesos claros.',
+            'Ofrecer una ergonomía adaptable que permanezca legible en pantallas móviles con poco ancho de banda y en escritorio.',
+          ],
+          highlights: [
+            {
+              label: 'Concepto de Plataforma',
+              detail:
+                'Flujos de descubrimiento curados en torno a la claridad, la relevancia y el acceso sin fronteras.',
+            },
+            {
+              label: 'Producto y UX',
+              detail:
+                'Patrones de interfaz accesibles en modo oscuro diseñados para una navegación fluida en móvil y escritorio.',
+            },
+            {
+              label: 'Arquitectura Técnica y Datos',
+              detail:
+                'Capa de API modular combinada con esquema relacional PostgreSQL para consultas fiables.',
+            },
+            {
+              label: 'Despliegue en Vivo',
+              detail:
+                'Desplegado en Vercel con diseño adaptable y categorización clara de oportunidades.',
+            },
+          ],
+          developmentProcess: [
+            'Mapeamos los principales obstáculos de búsqueda y definimos categorías claras (Becas, Carreras, Fondos, Aprendizaje).',
+            'Diseñamos un lenguaje visual editorial de alto contraste con tipografía nítida y acciones directas.',
+            'Construimos vistas modulares en React y TypeScript conectadas a contratos API tipados y PostgreSQL.',
+            'Validamos el comportamiento mobile-first antes de desplegar en Vercel.',
+          ],
+          architectureNotes: [
+            'Arquitectura frontend basada en componentes con React y TypeScript',
+            'Modelado relacional estructurado en PostgreSQL',
+            'Contratos API REST limpios desarrollados con Python y FastAPI',
+          ],
+          accomplishments: [
+            'Lanzamiento de una aplicación web pública en producción disponible en theopportunitybridge.vercel.app.',
+            'Unificación de becas, empleos internacionales, subvenciones, pasantías y rutas educativas en una sola plataforma.',
+            'Implementación de diseños responsivos para móvil y escritorio con flujos de acceso claros.',
+          ],
+          technologies: [
+            'TypeScript',
+            'React',
+            'Next.js',
+            'Python',
+            'FastAPI',
+            'PostgreSQL',
+            'Vercel',
+          ],
+        },
+        {
+          id: 'ai-automation-systems',
+          index: '04',
+          title: 'AI Automation',
+          tagline:
+            'Flujos inteligentes, sistemas impulsados por IA, aplicaciones agénticas y automatización de software—distinguiendo claramente lo implementado de la I+D.',
+          domain: 'Automatización con IA y Sistemas Agénticos',
+          stage: 'Flujos Implementados · Experimentos y Conceptos Futuros',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
           imageAlt:
             'Prismas de cristal esmerilado entrelazados con finas rutas de datos plateadas sobre piedra oscura',
           summary:
-            'Una serie de experimentos aplicados centrados en conectar modelos de lenguaje, APIs deterministas y bases de datos estructuradas en sistemas confiables que eliminan fricción operativa repetitiva.',
+            'Ingeniería y exploración en automatización con IA, flujos inteligentes y software automatizado. Incluye integraciones implementadas como el streaming SSE con Gemini en servidor y validación de esquemas, diferenciadas claramente de experimentos agénticos en curso.',
           problemStatement:
             'La clasificación manual de información ralentiza los flujos de trabajo mientras las respuestas sin validar de los modelos no pueden integrarse directamente.',
           objectives: [
-            'Combinar el razonamiento probabilístico de los LLM con validación estricta de esquemas para lograr salidas fiables.',
-            'Automatizar síntesis en múltiples pasos, enrutamiento y extracción estructurada manteniendo supervisión humana.',
-            'Construir módulos reutilizables en Python y TypeScript adaptables a entornos de salud y producto digital.',
+            'Implementado: Combinar modelos LLM con validación estricta de esquemas y control de tasas en el servidor.',
+            'Experimentos en Curso: Prototipar enrutamiento de tareas en múltiples pasos y síntesis estructurada.',
+            'Conceptos Futuros: Explorar aplicaciones agénticas con supervisión humana explícita.',
           ],
           highlights: [
             {
-              label: 'Automatización Inteligente',
+              label: 'Implementado: Sistemas con IA',
               detail:
-                'Pipelines orientados a eventos que unen razonamiento LLM con validación determinista de esquemas.',
+                'Endpoint SSE en producción con Gemini, validación de origen, límites de velocidad y contexto verificado.',
             },
             {
-              label: 'Flujos Impulsados por IA',
+              label: 'Implementado: Automatización de Software',
               detail:
-                'Clasificación de tareas, síntesis documental y extracción de conocimiento adaptadas al dominio.',
+                'Integraciones en TypeScript y Python/FastAPI bajo contratos estrictos con JSON Schema.',
             },
             {
-              label: 'Integraciones de Software',
+              label: 'Experimento: Flujos Inteligentes',
               detail:
-                'Orquestación fiable de APIs conectando interfaces web, servicios backend y fuentes externas.',
+                'Prototipado de pipelines orientados a eventos para síntesis documental y extracción estructurada.',
             },
             {
-              label: 'Sistemas Basados en Datos',
+              label: 'Concepto Futuro: Aplicaciones Agénticas',
               detail:
-                'Pipelines observables y mantenibles diseñados para ofrecer comportamiento predecible y control humano.',
+                'Arquitecturas exploratorias de agentes supervisados para investigación clínica y automatización.',
             },
           ],
           developmentProcess: [
-            'Identificamos cuellos de botella repetitivos adecuados para asistencia estructurada con IA.',
-            'Definimos contratos estrictos con JSON Schema alrededor de cada llamada al modelo.',
-            'Integramos endpoints en FastAPI con interfaces React de revisión y aprobación humana.',
+            'Implementado: Contratos API deterministas y streaming en servidor entre interfaces React y Gemini.',
+            'Implementado: Validación con JSON Schema y salvaguardas de seguridad.',
+            'I+D en Curso: Pruebas de enrutamiento agéntico con puntos obligatorios de revisión humana.',
           ],
           architectureNotes: [
-            'Contratos de prompts estructurados y salidas validadas mediante JSON Schema',
-            'Integraciones modulares entre servicios en Python y TypeScript',
-            'Puntos de revisión humana para flujos de trabajo sensibles',
+            'Implementado: Orquestación SSE de Gemini en servidor con contratos JSON Schema',
+            'Implementado: Módulos componibles en Python, FastAPI y TypeScript',
+            'En curso / Conceptual: Enrutamiento agéntico supervisado para automatización',
           ],
           accomplishments: [
-            'Definición de patrones arquitectónicos reutilizables para orquestación segura de LLM.',
-            'Creación de plantillas modulares que enlazan frontends tipados con automatización en Python.',
+            'Implementación en vivo del asistente IA en streaming mediante rutas de servidor seguras.',
+            'Separación clara entre integraciones productivas verificables y conceptos agénticos experimentales.',
           ],
           technologies: [
             'LLM Integrations',
+            'AI Workflows',
             'Python',
-            'TypeScript',
             'FastAPI',
-            'Workflow Automation',
+            'TypeScript',
+            'Software Automation',
           ],
         },
       ],

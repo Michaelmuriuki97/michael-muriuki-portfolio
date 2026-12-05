@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Activity,
+  CandlestickChart,
   ChevronLeft,
   ChevronRight,
   Layers,
@@ -19,18 +20,38 @@ import {
 } from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
 import { TiltCard } from './TiltCard';
+import {
+  TradingSpotlightPreview,
+  TradingSpotlightThumb,
+} from './TradingSpotlightPreview';
 
 const ProjectModal = lazy(() =>
   import('./ProjectModal').then((mod) => ({ default: mod.ProjectModal })),
 );
 
 const PROJECT_ACCENT_GRADIENT: Record<string, string> = {
-  'opportunity-bridge':
-    'from-[#290813]/52 via-[#15151B]/96 to-[#09090D]',
+  'trading-financial-markets':
+    'from-[#4A071F]/58 via-[#171222]/96 to-[#09090D]',
   'polypharm-ade':
     'from-[#4A071F]/58 via-[#17121C]/96 to-[#09090D]',
+  'opportunity-bridge':
+    'from-[#290813]/52 via-[#15151B]/96 to-[#09090D]',
   'ai-automation-systems':
     'from-[#8063B5]/28 via-[#15151B]/96 to-[#09090D]',
+};
+
+const TRADING_BADGE: Record<Language, string> = {
+  en: "XAUUSD · Michael's Trading Journal",
+  sw: "XAUUSD · Michael's Trading Journal",
+  fr: "XAUUSD · Michael's Trading Journal",
+  es: "XAUUSD · Michael's Trading Journal",
+};
+
+const TRADING_CHART_TAB_LABEL: Record<Language, string> = {
+  en: 'XAUUSD Chart',
+  sw: 'Chati ya XAUUSD',
+  fr: 'Graphique XAUUSD',
+  es: 'Gráfico XAUUSD',
 };
 
 const CLINICAL_DECISION_BADGE: Record<Language, string> = {
@@ -81,11 +102,12 @@ export function ProjectsSection() {
 
   const spotlightProject =
     projectsCopy.items[activeIndex] ?? projectsCopy.items[0];
+  const isTrading = spotlightProject.id === 'trading-financial-markets';
+  const isPolypharm = spotlightProject.id === 'polypharm-ade';
+  const isOpportunityBridge = spotlightProject.id === 'opportunity-bridge';
   const hasScreenshot =
     Boolean(spotlightProject.screenshot) && !failedScreenshots[spotlightProject.id];
   const showAppPreview = hasScreenshot && previewMode === 'app';
-  const isPolypharm = spotlightProject.id === 'polypharm-ade';
-  const isOpportunityBridge = spotlightProject.id === 'opportunity-bridge';
 
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
@@ -213,7 +235,7 @@ export function ProjectsSection() {
             <div
               aria-hidden="true"
               className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r ${
-                isPolypharm
+                isTrading || isPolypharm
                   ? 'from-[#C81D4E]/80 via-[#8063B5]/55 to-transparent'
                   : isOpportunityBridge
                     ? 'from-[#D9D9E0]/60 via-[#8063B5]/60 to-transparent'
@@ -228,7 +250,21 @@ export function ProjectsSection() {
                   isPolypharm ? 'spatial-clinical-grid' : ''
                 }`}
               >
-                {!failedImages[spotlightProject.id] ? (
+                {isTrading ? (
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(74,7,31,0.34)_0%,transparent_52%),radial-gradient(circle_at_85%_85%,rgba(128,99,181,0.16)_0%,transparent_48%)]"
+                    />
+                    <TradingSpotlightPreview
+                      mode={previewMode === 'app' ? 'combined' : 'chart'}
+                      liveUrl={
+                        spotlightProject.liveUrl ||
+                        'https://trading-journal-kappa-six.vercel.app/'
+                      }
+                    />
+                  </>
+                ) : !failedImages[spotlightProject.id] ? (
                   <img
                     src={spotlightProject.image}
                     alt={spotlightProject.imageAlt}
@@ -255,11 +291,18 @@ export function ProjectsSection() {
                   </div>
                 )}
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090D]/90 via-[#09090D]/30 to-[#09090D]/35" />
+                {!isTrading && (
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090D]/90 via-[#09090D]/30 to-[#09090D]/35" />
+                )}
 
-                {/* Top-left Healthcare-Tech vs Platform Domain Indicator inside stage */}
+                {/* Top-left Domain Indicator inside stage */}
                 <div className="pointer-events-none absolute left-4 top-4 z-20 flex items-center gap-2 text-[13px] font-medium text-[#D9D9E0]/85 sm:left-5 sm:top-5">
-                  {isPolypharm ? (
+                  {isTrading ? (
+                    <>
+                      <CandlestickChart className="h-3.5 w-3.5 text-[#B79CED]" aria-hidden="true" />
+                      <span>{TRADING_BADGE[language]}</span>
+                    </>
+                  ) : isPolypharm ? (
                     <>
                       <Activity className="h-3.5 w-3.5 text-[#E7A2B8]" aria-hidden="true" />
                       <span>{CLINICAL_DECISION_BADGE[language]}</span>
@@ -277,7 +320,7 @@ export function ProjectsSection() {
                   )}
                 </div>
 
-                {showAppPreview && spotlightProject.screenshot && (
+                {!isTrading && showAppPreview && spotlightProject.screenshot && (
                   <div className="relative z-10 my-9 flex items-center justify-center px-6 pb-8">
                     <div
                       className={`relative overflow-hidden rounded-[26px] border bg-[#09090D] p-1.5 shadow-[0_30px_80px_-12px_rgba(0,0,0,0.95)] transition-transform duration-300 hover:scale-[1.02] ${
@@ -310,7 +353,7 @@ export function ProjectsSection() {
                   </div>
                 )}
 
-                {hasScreenshot && (
+                {(isTrading || hasScreenshot) && (
                   <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center gap-x-5 gap-y-1 bg-gradient-to-t from-[#09090D]/92 via-[#09090D]/65 to-transparent px-4 pb-3 pt-6">
                     <button
                       type="button"
@@ -326,7 +369,11 @@ export function ProjectsSection() {
                       aria-pressed={previewMode === 'concept'}
                       className="action-link action-subtle text-xs font-medium sm:whitespace-nowrap"
                     >
-                      <span>{projectsCopy.spatialConceptLabel}</span>
+                      <span>
+                        {isTrading
+                          ? TRADING_CHART_TAB_LABEL[language]
+                          : projectsCopy.spatialConceptLabel}
+                      </span>
                     </button>
                   </div>
                 )}
@@ -419,14 +466,15 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Horizontal Sliding Spatial Project Gallery Rail (native horizontal swipe on mobile, 3-column grid on desktop) */}
+        {/* Horizontal Sliding Spatial Project Gallery Rail (native horizontal swipe on mobile, 4-column grid on desktop) */}
         <div
           ref={railRef}
-          className="projects-rail-grid mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0"
+          className="projects-rail-grid mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:pb-0"
         >
           {projectsCopy.items.map((project, idx) => {
             const isSelected = idx === activeIndex;
             const hasFailed = Boolean(failedImages[project.id]);
+            const isTradingCard = project.id === 'trading-financial-markets';
             return (
               <div
                 key={project.id}
@@ -453,7 +501,9 @@ export function ProjectsSection() {
 
                       <div className="mt-3 flex items-center gap-3.5">
                         <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#121218]">
-                          {!hasFailed ? (
+                          {isTradingCard ? (
+                            <TradingSpotlightThumb />
+                          ) : !hasFailed ? (
                             <img
                               src={project.image}
                               alt={project.imageAlt}
