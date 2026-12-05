@@ -586,10 +586,10 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
     },
     projects: {
       sectionLabel: 'Selected Work',
-      heading: 'Projects & Innovation',
+      heading: 'Selected Projects',
       intro:
         'A collection of projects exploring technology, healthcare innovation, financial markets and intelligent automation.',
-      exploreProjectLabel: 'Explore project',
+      exploreProjectLabel: 'View project',
       viewProjectBtn: 'View Project Details',
       liveWebsiteBtn: 'Live Website',
       livePreviewLabel: 'App Interface Preview',
@@ -1605,10 +1605,10 @@ export async function runGuardedSynthesis(
     },
     projects: {
       sectionLabel: 'Kazi Teule',
-      heading: 'Miradi na Ubunifu',
+      heading: 'Miradi Teule',
       intro:
         'Mkusanyiko wa miradi inayochunguza teknolojia, ubunifu wa afya, masoko ya fedha na uotomatishaji janja.',
-      exploreProjectLabel: 'Gundua mradi',
+      exploreProjectLabel: 'Tazama mradi',
       viewProjectBtn: 'Maelezo ya Mradi',
       liveWebsiteBtn: 'Tovuti Halisi',
       livePreviewLabel: 'Mwonekano wa Programu',
@@ -2624,10 +2624,10 @@ export async function runGuardedSynthesis(
     },
     projects: {
       sectionLabel: 'Travaux Sélectionnés',
-      heading: 'Projets & Innovation',
+      heading: 'Projets Sélectionnés',
       intro:
         'Une sélection de projets explorant la technologie, l’innovation en santé, les marchés financiers et l’automatisation intelligente.',
-      exploreProjectLabel: 'Découvrir le projet',
+      exploreProjectLabel: 'Voir le projet',
       viewProjectBtn: 'Voir les Détails',
       liveWebsiteBtn: 'Site Web en Ligne',
       livePreviewLabel: 'Aperçu de l’Interface',
@@ -3643,10 +3643,10 @@ export async function runGuardedSynthesis(
     },
     projects: {
       sectionLabel: 'Trabajo Seleccionado',
-      heading: 'Proyectos e Innovación',
+      heading: 'Proyectos Seleccionados',
       intro:
         'Una colección de proyectos que exploran la tecnología, la innovación en salud, los mercados financieros y la automatización inteligente.',
-      exploreProjectLabel: 'Explorar proyecto',
+      exploreProjectLabel: 'Ver proyecto',
       viewProjectBtn: 'Ver Detalles',
       liveWebsiteBtn: 'Sitio Web en Vivo',
       livePreviewLabel: 'Vista de la App',
