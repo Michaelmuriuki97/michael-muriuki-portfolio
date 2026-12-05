@@ -186,13 +186,15 @@ export function DiscoverFilmSection() {
     // Bind src synchronously inside the user-gesture call stack for reliable Android/iOS play() activation.
     if (!el.getAttribute('src')) {
       el.src = activeVideoUrl;
+      el.load();
     }
 
     const playPromise = el.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Keep native controls available if autoplay/play is interrupted; clear blocking spinner if paused
+        // Restore Play trigger cleanly if browser policy or Low Power Mode blocks playback
         setIsBuffering(false);
+        setHasStarted(false);
       });
     }
   };
@@ -336,8 +338,8 @@ export function DiscoverFilmSection() {
                       className="absolute inset-0 bg-gradient-to-t from-[#09090D]/85 via-[#290813]/25 to-[#09090D]/35"
                     />
 
-                    {/* Clickable Play Trigger Before Playback Begins */}
-                    {!hasStarted ? (
+                    {/* Clickable Play Trigger Before First Frame Renders */}
+                    {!hasStarted || (!hasFirstFrame && !isBuffering) ? (
                       <button
                         type="button"
                         onClick={handleStartPlayback}

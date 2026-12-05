@@ -288,11 +288,11 @@ export default function App() {
 
               <main id="main-content" className="relative z-10">
                 <HeroSection />
+                <ProjectsSection />
                 <DiscoverFilmSection />
                 <AboutSection />
                 <ExpertiseSection />
                 <TradingSection />
-                <ProjectsSection />
                 <JourneySection />
                 <TechStackSection />
                 <CodeShowcaseSection />

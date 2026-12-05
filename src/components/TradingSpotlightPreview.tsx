@@ -309,3 +309,191 @@ export function TradingSpotlightPreview({
     </div>
   );
 }
+
+export function TradingMinimalPreview() {
+  const svgW = 520;
+  const svgH = 218;
+  const pad = { top: 14, right: 52, bottom: 14, left: 12 };
+  const plotW = svgW - pad.left - pad.right;
+  const plotH = svgH - pad.top - pad.bottom;
+  const stepX = plotW / COMPACT_CANDLES.length;
+  const bodyW = Math.max(4.5, stepX * 0.56);
+
+  const toX = (globalIdx: number) =>
+    pad.left + (globalIdx - FIRST_IDX) * stepX + stepX / 2;
+  const toY = (price: number) =>
+    pad.top + plotH - ((price - MIN_P) / (MAX_P - MIN_P)) * plotH;
+
+  return (
+    <div className="flex h-full w-full flex-col justify-between bg-[#0B0B10]">
+      {/* Upper: Clean Illustrative XAUUSD Candlestick Chart */}
+      <div className="relative flex-1 px-3 pt-3 sm:px-4 sm:pt-3.5">
+        <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px]">
+          <span className="font-mono tracking-[0.14em] text-[#D9D9E0]/80 uppercase">
+            XAUUSD · H1
+          </span>
+          <span className="font-mono text-[10px] tracking-[0.1em] text-[#D9D9E0]/50 uppercase">
+            CHoCH · BOS · OB · FVG
+          </span>
+        </div>
+
+        <svg
+          viewBox={`0 0 ${svgW} ${svgH}`}
+          role="img"
+          aria-label="Illustrative XAUUSD candlestick chart showing market structure, Order Block, FVG, and risk levels"
+          className="block h-auto w-full"
+        >
+          {[2634, 2644, 2654, 2662].map((tick) => {
+            const y = toY(tick);
+            return (
+              <g key={tick}>
+                <line
+                  x1={pad.left}
+                  y1={y}
+                  x2={svgW - pad.right}
+                  y2={y}
+                  stroke="rgba(217,217,224,0.055)"
+                  strokeWidth={1}
+                />
+                <text
+                  x={svgW - pad.right + 8}
+                  y={y + 3.5}
+                  fill="rgba(217,217,224,0.45)"
+                  fontSize={10}
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {tick}
+                </text>
+              </g>
+            );
+          })}
+
+          {XAUUSD_ZONES.map((zone) => {
+            const sx = toX(Math.max(FIRST_IDX, zone.startIndex)) - stepX * 0.4;
+            const ex = toX(Math.min(LAST_IDX, zone.endIndex)) + stepX * 0.4;
+            const ty = toY(zone.topPrice);
+            const by = toY(zone.bottomPrice);
+            const isOb = zone.kind === 'OB';
+            return (
+              <g key={zone.id}>
+                <rect
+                  x={sx}
+                  y={ty}
+                  width={Math.max(10, ex - sx)}
+                  height={Math.max(4, by - ty)}
+                  fill={isOb ? 'rgba(122,28,56,0.20)' : 'rgba(217,217,224,0.07)'}
+                  stroke={isOb ? 'rgba(184,93,120,0.42)' : 'rgba(217,217,224,0.28)'}
+                  strokeWidth={0.9}
+                  strokeDasharray={isOb ? undefined : '3 3'}
+                />
+                <text
+                  x={ex - 5}
+                  y={ty + 10}
+                  textAnchor="end"
+                  fill={isOb ? '#D99BAE' : 'rgba(217,217,224,0.72)'}
+                  fontSize={9}
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {zone.kind}
+                </text>
+              </g>
+            );
+          })}
+
+          {(() => {
+            const sx = toX(XAUUSD_TRADE_PLAN.startIndex);
+            const ey = toY(XAUUSD_TRADE_PLAN.entryPrice);
+            const sy = toY(XAUUSD_TRADE_PLAN.stopLossPrice);
+            const ty = toY(XAUUSD_TRADE_PLAN.takeProfitPrice);
+            return (
+              <g>
+                <line x1={sx} y1={ty} x2={svgW - pad.right} y2={ty} stroke="rgba(76,201,155,0.55)" strokeDasharray="3 3" />
+                <line x1={sx} y1={ey} x2={svgW - pad.right} y2={ey} stroke="rgba(255,255,255,0.55)" />
+                <line x1={sx} y1={sy} x2={svgW - pad.right} y2={sy} stroke="rgba(200,62,94,0.6)" strokeDasharray="3 3" />
+              </g>
+            );
+          })()}
+
+          {COMPACT_CANDLES.map((c) => {
+            const cx = toX(c.index);
+            const bull = c.close >= c.open;
+            const top = Math.min(toY(c.open), toY(c.close));
+            const h = Math.max(1.8, Math.abs(toY(c.close) - toY(c.open)));
+            return (
+              <g key={c.index}>
+                <line
+                  x1={cx}
+                  y1={toY(c.high)}
+                  x2={cx}
+                  y2={toY(c.low)}
+                  stroke={bull ? '#39B286' : '#C74B69'}
+                  strokeWidth={1.05}
+                />
+                <rect
+                  x={cx - bodyW / 2}
+                  y={top}
+                  width={bodyW}
+                  height={h}
+                  fill={bull ? '#2A956E' : '#A93351'}
+                />
+              </g>
+            );
+          })}
+
+          {XAUUSD_STRUCTURES.map((s) => {
+            if (s.endIndex < FIRST_IDX) return null;
+            const sx = toX(Math.max(FIRST_IDX, s.startIndex));
+            const ex = toX(Math.min(LAST_IDX, s.endIndex));
+            const y = toY(s.price);
+            const col = s.kind === 'CHoCH' ? '#D99BAE' : '#D9D9E0';
+            return (
+              <g key={s.id}>
+                <line
+                  x1={sx}
+                  y1={y}
+                  x2={ex}
+                  y2={y}
+                  stroke={col}
+                  strokeWidth={1.1}
+                  strokeDasharray="4 3"
+                  opacity={0.78}
+                />
+                <text
+                  x={(sx + ex) / 2}
+                  y={y - 4.5}
+                  textAnchor="middle"
+                  fill={col}
+                  fontSize={9.5}
+                  fontWeight={600}
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {s.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* Bottom Strip: Tasteful Michael's Trading Journal Interface Preview */}
+      <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#08080C] px-3.5 py-2.5 sm:px-4">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[#7A1C38]/55 bg-[#290813]/70 font-display text-[10px] font-bold tracking-wide text-white">
+            PM
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-display text-xs font-medium text-white">
+              Michael&apos;s Trading Journal
+            </p>
+            <p className="truncate font-mono text-[10px] text-[#D9D9E0]/55">
+              PIP MINIMALIST · MT5 Trade Log
+            </p>
+          </div>
+        </div>
+        <span className="hidden shrink-0 font-mono text-[10px] text-[#D9D9E0]/45 sm:inline">
+          trading-journal-kappa-six.vercel.app
+        </span>
+      </div>
+    </div>
+  );
+}

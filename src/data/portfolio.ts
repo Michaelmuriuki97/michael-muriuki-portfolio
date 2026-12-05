@@ -207,6 +207,8 @@ export interface LocalizedPortfolioContent {
   projects: {
     sectionLabel: string;
     heading: string;
+    intro: string;
+    exploreProjectLabel: string;
     viewProjectBtn: string;
     liveWebsiteBtn: string;
     livePreviewLabel: string;
@@ -583,9 +585,11 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
       ],
     },
     projects: {
-      sectionLabel: 'Featured Projects',
-      heading:
-        'Live software products and clinical intelligence platforms.',
+      sectionLabel: 'Selected Work',
+      heading: 'Projects & Innovation',
+      intro:
+        'A collection of projects exploring technology, healthcare innovation, financial markets and intelligent automation.',
+      exploreProjectLabel: 'Explore project',
       viewProjectBtn: 'View Project Details',
       liveWebsiteBtn: 'Live Website',
       livePreviewLabel: 'App Interface Preview',
@@ -608,7 +612,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
           fullTitle:
             "Michael's Trading Journal (PIP MINIMALIST) & XAUUSD Structural Analysis",
           tagline:
-            "Personal MT5 trading journal, illustrative XAUUSD candlestick analysis, and disciplined risk management across Forex and Gold.",
+            'Exploring financial markets through technical analysis, Smart Money Concepts, risk management and trading technology.',
           domain: 'Trading Technology & Financial Markets',
           stage: 'Live Trading Journal · Illustrative XAUUSD Study',
           liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
@@ -678,7 +682,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
           fullTitle:
             'Smart Clinical Support System for Preventing Adverse Drug Events Among Elderly Patients on Polypharmacy.',
           tagline:
-            'Smart Clinical Support System for Preventing Adverse Drug Events Among Elderly Patients on Polypharmacy.',
+            'A smart clinical support system focused on identifying and preventing adverse drug events associated with polypharmacy.',
           domain: 'Clinical Decision Support & Geriatric Pharmacotherapy',
           stage: 'Live Clinical Prototype',
           liveUrl: 'https://polypharm-ade.vercel.app/',
@@ -751,7 +755,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
           index: '03',
           title: 'OpportunityBridge',
           tagline:
-            'A digital opportunity platform designed to connect people with opportunities through an accessible and modern digital experience.',
+            'A platform designed to connect people with opportunities and simplify opportunity discovery and management.',
           domain: 'Platform Architecture & Global Discovery',
           stage: 'Live Web Application',
           liveUrl: 'https://theopportunitybridge.vercel.app/',
@@ -823,7 +827,7 @@ export const PORTFOLIO_CONTENT: Record<Language, LocalizedPortfolioContent> = {
           index: '04',
           title: 'AI Automation',
           tagline:
-            'Intelligent workflows, AI-powered systems, agentic applications and software automation—clearly separating implemented tools from ongoing R&D.',
+            'Exploring intelligent workflows, AI-powered applications, automation systems and agentic technologies.',
           domain: 'AI Automation & Agentic Systems',
           stage: 'Implemented Workflows · Ongoing Experiments & Future Concepts',
           image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
@@ -1600,9 +1604,11 @@ export async function runGuardedSynthesis(
       ],
     },
     projects: {
-      sectionLabel: 'Miradi Teule',
-      heading:
-        'Bidhaa halisi za programu na mifumo ya akili ya kitabibu.',
+      sectionLabel: 'Kazi Teule',
+      heading: 'Miradi na Ubunifu',
+      intro:
+        'Mkusanyiko wa miradi inayochunguza teknolojia, ubunifu wa afya, masoko ya fedha na uotomatishaji janja.',
+      exploreProjectLabel: 'Gundua mradi',
       viewProjectBtn: 'Maelezo ya Mradi',
       liveWebsiteBtn: 'Tovuti Halisi',
       livePreviewLabel: 'Mwonekano wa Programu',
@@ -2617,9 +2623,11 @@ export async function runGuardedSynthesis(
       ],
     },
     projects: {
-      sectionLabel: 'Projets Phares',
-      heading:
-        'Produits logiciels en ligne et plateformes d’intelligence clinique.',
+      sectionLabel: 'Travaux Sélectionnés',
+      heading: 'Projets & Innovation',
+      intro:
+        'Une sélection de projets explorant la technologie, l’innovation en santé, les marchés financiers et l’automatisation intelligente.',
+      exploreProjectLabel: 'Découvrir le projet',
       viewProjectBtn: 'Voir les Détails',
       liveWebsiteBtn: 'Site Web en Ligne',
       livePreviewLabel: 'Aperçu de l’Interface',
@@ -3634,9 +3642,11 @@ export async function runGuardedSynthesis(
       ],
     },
     projects: {
-      sectionLabel: 'Proyectos Destacados',
-      heading:
-        'Productos de software en vivo y plataformas de inteligencia clínica.',
+      sectionLabel: 'Trabajo Seleccionado',
+      heading: 'Proyectos e Innovación',
+      intro:
+        'Una colección de proyectos que exploran la tecnología, la innovación en salud, los mercados financieros y la automatización inteligente.',
+      exploreProjectLabel: 'Explorar proyecto',
       viewProjectBtn: 'Ver Detalles',
       liveWebsiteBtn: 'Sitio Web en Vivo',
       livePreviewLabel: 'Vista de la App',
