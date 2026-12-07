@@ -156,7 +156,7 @@ export function TradingSection() {
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
         <div className="trading-header border-b border-white/10 pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+          <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
             {trading.sectionLabel}
           </p>
           <h2 className="mt-2 max-w-4xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">

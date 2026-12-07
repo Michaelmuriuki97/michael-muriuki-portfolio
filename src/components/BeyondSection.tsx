@@ -187,7 +187,7 @@ export function BeyondSection() {
       <div className="mx-auto max-w-6xl">
         <div className="beyond-header flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between md:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
               {beyond.sectionLabel}
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">

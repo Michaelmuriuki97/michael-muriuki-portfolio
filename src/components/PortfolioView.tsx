@@ -1,26 +1,18 @@
-import { useEffect } from 'react';
-import {
-  ensureGsapRegistered,
-  scheduleScrollTriggerRefresh,
-  scrollToSectionById,
-} from '../lib/gsap';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import { scrollToSectionById } from '../lib/scroll';
 import { AppRoute } from '../lib/seo';
-import { AboutSection } from './AboutSection';
 import { AmbientMotionLayer } from './AmbientMotionLayer';
-import { BeyondSection } from './BeyondSection';
-import { CodeShowcaseSection } from './CodeShowcaseSection';
-import { ContactSection } from './ContactSection';
 import { DesktopCursorGlow } from './DesktopCursorGlow';
-import { DiscoverFilmSection } from './DiscoverFilmSection';
-import { ExpertiseSection } from './ExpertiseSection';
-import { Footer } from './Footer';
 import { HeroSection } from './HeroSection';
 import { IntroReveal } from './IntroReveal';
-import { JourneySection } from './JourneySection';
 import { Navbar } from './Navbar';
-import { ProjectsSection } from './ProjectsSection';
-import { TechStackSection } from './TechStackSection';
-import { TradingSection } from './TradingSection';
+
+const BelowFoldPortfolio = lazy(() =>
+  import('./BelowFoldPortfolio').then((mod) => ({
+    default: mod.BelowFoldPortfolio,
+  })),
+);
 
 interface PortfolioViewProps {
   pendingSectionId: string | null;
@@ -37,34 +29,100 @@ export function PortfolioView({
   onReturnLanding,
   onNavigateRoute,
 }: PortfolioViewProps) {
-  useEffect(() => {
-    ensureGsapRegistered();
-    let cancelled = false;
-    let lastWidth = window.innerWidth;
+  const { enableScrollReveal } = useSpatialMotion();
+  const [mountBelowFold, setMountBelowFold] = useState(() => Boolean(pendingSectionId));
+  const [eagerSections, setEagerSections] = useState(() => Boolean(pendingSectionId));
 
-    const onResize = () => {
-      const nextWidth = window.innerWidth;
-      if (nextWidth !== lastWidth) {
-        lastWidth = nextWidth;
-        scheduleScrollTriggerRefresh(160);
-      }
+  useEffect(() => {
+    if (mountBelowFold) return;
+
+    let cancelled = false;
+    let timerId = 0;
+
+    const triggerMount = () => {
+      if (cancelled) return;
+      cancelled = true;
+      window.clearTimeout(timerId);
+      window.removeEventListener('scroll', triggerMount);
+      window.removeEventListener('pointerdown', triggerMount);
+      window.removeEventListener('touchstart', triggerMount);
+      window.removeEventListener('keydown', triggerMount);
+      window.removeEventListener('load', scheduleAfterLoad);
+      setMountBelowFold(true);
     };
 
-    window.addEventListener('resize', onResize, { passive: true });
-    scheduleScrollTriggerRefresh(150);
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) {
-          scheduleScrollTriggerRefresh(80);
-        }
-      });
+    function scheduleAfterLoad() {
+      if (cancelled) return;
+      timerId = window.setTimeout(triggerMount, 450);
+    }
+
+    window.addEventListener('scroll', triggerMount, { passive: true, once: true });
+    window.addEventListener('pointerdown', triggerMount, { passive: true, once: true });
+    window.addEventListener('touchstart', triggerMount, { passive: true, once: true });
+    window.addEventListener('keydown', triggerMount, { passive: true, once: true });
+
+    if (document.readyState === 'complete') {
+      scheduleAfterLoad();
+    } else {
+      window.addEventListener('load', scheduleAfterLoad, { once: true });
+      timerId = window.setTimeout(triggerMount, 1400);
     }
 
     return () => {
       cancelled = true;
-      window.removeEventListener('resize', onResize);
+      window.clearTimeout(timerId);
+      window.removeEventListener('scroll', triggerMount);
+      window.removeEventListener('pointerdown', triggerMount);
+      window.removeEventListener('touchstart', triggerMount);
+      window.removeEventListener('keydown', triggerMount);
+      window.removeEventListener('load', scheduleAfterLoad);
     };
-  }, []);
+  }, [mountBelowFold]);
+
+  useEffect(() => {
+    if (pendingSectionId) {
+      setMountBelowFold(true);
+      setEagerSections(true);
+    }
+  }, [pendingSectionId]);
+
+  useEffect(() => {
+    if (!enableScrollReveal) return;
+
+    let cancelled = false;
+    let lastWidth = window.innerWidth;
+    let onResize: (() => void) | null = null;
+
+    import('../lib/gsap').then(({ ensureGsapRegistered, scheduleScrollTriggerRefresh }) => {
+      if (cancelled) return;
+      ensureGsapRegistered();
+
+      onResize = () => {
+        const nextWidth = window.innerWidth;
+        if (nextWidth !== lastWidth) {
+          lastWidth = nextWidth;
+          scheduleScrollTriggerRefresh(160);
+        }
+      };
+
+      window.addEventListener('resize', onResize, { passive: true });
+      scheduleScrollTriggerRefresh(150);
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+          if (!cancelled) {
+            scheduleScrollTriggerRefresh(80);
+          }
+        });
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      if (onResize) {
+        window.removeEventListener('resize', onResize);
+      }
+    };
+  }, [enableScrollReveal]);
 
   useEffect(() => {
     if (!pendingSectionId) return;
@@ -74,6 +132,15 @@ export function PortfolioView({
     let cancelled = false;
     const sectionToLand = pendingSectionId;
     const useInstant = instantSectionScroll;
+
+    const triggerRefresh = (delayMs: number) => {
+      if (!enableScrollReveal) return;
+      import('../lib/gsap').then(({ scheduleScrollTriggerRefresh }) => {
+        if (!cancelled) {
+          scheduleScrollTriggerRefresh(delayMs);
+        }
+      });
+    };
 
     const scrollWhenReady = () => {
       if (cancelled) return;
@@ -86,15 +153,15 @@ export function PortfolioView({
             if (Math.abs(window.scrollY - initialScrollY) < 4) {
               scrollToSectionById(sectionToLand, true);
             }
-            scheduleScrollTriggerRefresh(120);
+            triggerRefresh(120);
           });
         } else {
-          scheduleScrollTriggerRefresh(300);
+          triggerRefresh(300);
         }
         return;
       }
       attempts += 1;
-      if (attempts < 30) {
+      if (attempts < 120) {
         rafId = requestAnimationFrame(scrollWhenReady);
       } else {
         onSectionScrolled();
@@ -106,7 +173,7 @@ export function PortfolioView({
       cancelled = true;
       cancelAnimationFrame(rafId);
     };
-  }, [pendingSectionId, instantSectionScroll, onSectionScrolled]);
+  }, [pendingSectionId, instantSectionScroll, onSectionScrolled, enableScrollReveal]);
 
   return (
     <>
@@ -125,22 +192,16 @@ export function PortfolioView({
 
       <main id="main-content" className="relative z-10">
         <HeroSection />
-        <ProjectsSection />
-        <DiscoverFilmSection />
-        <AboutSection />
-        <ExpertiseSection />
-        <TradingSection />
-        <JourneySection />
-        <TechStackSection />
-        <CodeShowcaseSection />
-        <BeyondSection />
-        <ContactSection />
+        {mountBelowFold && (
+          <Suspense fallback={null}>
+            <BelowFoldPortfolio
+              onReturnHome={onReturnLanding}
+              onNavigateRoute={onNavigateRoute}
+              eager={eagerSections}
+            />
+          </Suspense>
+        )}
       </main>
-
-      <Footer
-        onReturnHome={onReturnLanding}
-        onNavigateRoute={onNavigateRoute}
-      />
     </>
   );
 }

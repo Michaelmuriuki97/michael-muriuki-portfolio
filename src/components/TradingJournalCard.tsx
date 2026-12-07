@@ -34,7 +34,7 @@ export function TradingJournalCard({ journal }: TradingJournalCardProps) {
           {/* Left Column: Editorial Details, Workflow Connection & Link */}
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+              <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
                 {journal.eyebrow}
               </p>
               <span className="text-xs font-medium text-[#E7A2B8]">
@@ -97,7 +97,6 @@ export function TradingJournalCard({ journal }: TradingJournalCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackJournalClick('trading_preview_card')}
-              aria-label={`${journal.title} — ${journal.ctaLabel} (${journal.previewBadge})`}
               className="group block rounded-2xl border border-white/14 bg-[#070711] p-3 transition-colors duration-200 hover:border-[#B79CED]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] sm:p-4"
             >
               {/* Browser Frame Top Bar */}

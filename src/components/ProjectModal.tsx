@@ -12,7 +12,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT, ProjectItem } from '../data/portfolio';
-import { scrollToSectionById } from '../lib/gsap';
+import { scrollToSectionById } from '../lib/scroll';
 import { TradingSpotlightPreview } from './TradingSpotlightPreview';
 
 interface ProjectModalProps {

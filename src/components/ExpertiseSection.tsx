@@ -249,7 +249,7 @@ export function ExpertiseSection() {
       <div className="mx-auto max-w-6xl">
         <div className="expertise-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
               {expertise.sectionLabel}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">

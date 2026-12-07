@@ -201,28 +201,38 @@ function createGlobeTextures(maxAnisotropy: number, compact = false) {
     bCtx.fill();
   });
 
-  // Subtle dotted grid texture across landmasses for spatial tech precision
-  ctx.save();
-  ctx.beginPath();
-  LANDMASS_POLYGONS.forEach((poly) => {
-    poly.forEach(([lng, lat], i) => {
-      const x = ((lng + 180) / 360) * width;
-      const y = ((90 - lat) / 180) * height;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.closePath();
-  });
-  ctx.clip();
-  ctx.fillStyle = 'rgba(217, 217, 224, 0.14)';
+  // Subtle dotted grid texture across landmasses using single pattern fill
   const gridStep = compact ? 10 : 12;
   const dotSize = compact ? 1.5 : 2;
-  for (let gx = 0; gx < width; gx += gridStep) {
-    for (let gy = 0; gy < height; gy += gridStep) {
-      ctx.fillRect(gx, gy, dotSize, dotSize);
-    }
+  const dotTile = document.createElement('canvas');
+  dotTile.width = gridStep;
+  dotTile.height = gridStep;
+  const dotTileCtx = dotTile.getContext('2d');
+  const dotPattern = dotTileCtx
+    ? (() => {
+        dotTileCtx.fillStyle = 'rgba(217, 217, 224, 0.14)';
+        dotTileCtx.fillRect(0, 0, dotSize, dotSize);
+        return ctx.createPattern(dotTile, 'repeat');
+      })()
+    : null;
+
+  if (dotPattern) {
+    ctx.save();
+    ctx.beginPath();
+    LANDMASS_POLYGONS.forEach((poly) => {
+      poly.forEach(([lng, lat], i) => {
+        const x = ((lng + 180) / 360) * width;
+        const y = ((90 - lat) / 180) * height;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+    });
+    ctx.clip();
+    ctx.fillStyle = dotPattern;
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
   }
-  ctx.restore();
 
   // Highlight Kenya distinctly on East Africa in glowing deep burgundy + silver outline
   drawPolygon(ctx, KENYA_POLYGON);
@@ -302,6 +312,8 @@ export function SpatialScene({
     dragDistance: 0,
   });
 
+  const renderOnceRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
     if (focusKenyaSignal > 0) {
       userSpinRef.current.autoSpinActive = false;
@@ -312,8 +324,13 @@ export function SpatialScene({
       const delta = ((((base - current) % tau) + tau * 1.5) % tau) - Math.PI;
       userSpinRef.current.targetRotY = current + delta;
       userSpinRef.current.targetRotX = kenyaTarget.current.rotX;
+      renderOnceRef.current?.();
     }
   }, [focusKenyaSignal]);
+
+  useEffect(() => {
+    renderOnceRef.current?.();
+  }, [selectedHubId]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -380,7 +397,9 @@ export function SpatialScene({
 
     const disposables: { dispose: () => void }[] = [];
 
-    if (!isCompactViewport) {
+    const useCompactDetail = isCompactViewport || isSoftwareGl;
+
+    if (!useCompactDetail) {
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
       const roomEnv = new RoomEnvironment();
       const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
@@ -393,7 +412,7 @@ export function SpatialScene({
     const hemiLight = new THREE.HemisphereLight(
       0xd9d9e0,
       0x290813,
-      isCompactViewport ? 1.35 : 1.0,
+      useCompactDetail ? 1.35 : 1.0,
     );
     scene.add(hemiLight);
 
@@ -411,11 +430,11 @@ export function SpatialScene({
 
     const maxAnisotropy = Math.min(
       renderer.capabilities.getMaxAnisotropy(),
-      isCompactViewport ? 4 : 8,
+      useCompactDetail ? 4 : 8,
     );
     const { colorTexture, bumpTexture } = createGlobeTextures(
       maxAnisotropy,
-      isCompactViewport,
+      useCompactDetail,
     );
     disposables.push(colorTexture, bumpTexture);
 
@@ -731,6 +750,7 @@ export function SpatialScene({
           -0.65,
           0.65,
         );
+        renderOnceRef.current?.();
         return;
       }
       const hovered = pickHubAtEvent(e.clientX, e.clientY);
@@ -746,7 +766,7 @@ export function SpatialScene({
         if (picked && onSelectHubRef.current) {
           onSelectHubRef.current(picked);
         }
-      } else {
+      } else if (!isSoftwareGl && !prefersReducedMotion) {
         // Resume gentle auto-rotation 2.5s after manual drag ends
         window.setTimeout(() => {
           if (!userSpinRef.current.isDragging) {
@@ -872,8 +892,20 @@ export function SpatialScene({
       isLoopRunning = false;
     };
 
+    const isStaticMode = prefersReducedMotion || isSoftwareGl;
+
+    const renderStaticFrame = () => {
+      if (isDisposed) return;
+      userSpinRef.current.rotY = userSpinRef.current.targetRotY;
+      userSpinRef.current.rotX = userSpinRef.current.targetRotX;
+      updateScene(0.016, 0.5);
+      renderer.render(scene, camera);
+    };
+
+    renderOnceRef.current = isStaticMode ? renderStaticFrame : null;
+
     const startLoopIfActive = () => {
-      if (isDisposed || prefersReducedMotion || isLoopRunning) return;
+      if (isDisposed || isStaticMode || isLoopRunning) return;
       if (!isInViewport || !isPageVisible) return;
       clock.getDelta();
       isLoopRunning = true;
@@ -886,7 +918,7 @@ export function SpatialScene({
         (entries) => {
           const visible = entries.some((entry) => entry.isIntersecting);
           isInViewport = visible;
-          if (prefersReducedMotion) return;
+          if (isStaticMode) return;
           if (visible) {
             startLoopIfActive();
           } else {
@@ -900,7 +932,7 @@ export function SpatialScene({
 
     const handleVisibilityChange = () => {
       isPageVisible = !document.hidden;
-      if (prefersReducedMotion) return;
+      if (isStaticMode) return;
       if (isPageVisible) {
         startLoopIfActive();
       } else {
@@ -909,15 +941,15 @@ export function SpatialScene({
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    if (prefersReducedMotion) {
-      updateScene(0.016, 0.5);
-      renderer.render(scene, camera);
+    if (isStaticMode) {
+      renderStaticFrame();
     } else {
       startLoopIfActive();
     }
 
     return () => {
       isDisposed = true;
+      renderOnceRef.current = null;
       stopLoop();
       observer?.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
@@ -949,6 +981,7 @@ export function SpatialScene({
   return (
     <div
       ref={containerRef}
+      role="img"
       className={containerClassName}
       aria-label="Interactive 3D rotating globe showing countries with global opportunities connected to Kenya"
     />

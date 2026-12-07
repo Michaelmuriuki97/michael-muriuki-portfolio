@@ -92,7 +92,7 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="contact-header border-b border-white/10 pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+          <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
             {contact.sectionLabel}
           </p>
           <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-5xl [text-wrap:balance]">
@@ -222,7 +222,6 @@ export function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackContact('whatsapp', 'open')}
-              aria-label={`${contact.whatsappLabel} (${CONTACT_INFO.phoneDisplay})`}
               className="contact-info-card action-link action-subtle w-full justify-start text-sm font-medium text-white"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">

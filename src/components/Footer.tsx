@@ -2,7 +2,7 @@ import { useConsent } from '../context/ConsentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { scrollToSectionById } from '../lib/gsap';
+import { scrollToSectionById } from '../lib/scroll';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';

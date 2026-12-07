@@ -135,7 +135,7 @@ export function JourneySection() {
       <div className="mx-auto max-w-6xl">
         <div className="journey-header flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
               {journey.sectionLabel}
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">

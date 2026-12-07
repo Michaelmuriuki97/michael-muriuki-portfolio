@@ -222,7 +222,7 @@ export function CodeShowcaseSection() {
       <div className="mx-auto max-w-6xl">
         <div className="code-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
               {showcase.sectionLabel}
             </p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
@@ -284,7 +284,7 @@ export function CodeShowcaseSection() {
                     <h3 className="font-display text-lg font-bold text-white">
                       {step.title}
                     </h3>
-                    <span className="font-mono text-[13px] text-[#8063B5] tabular-nums shrink-0">
+                    <span className="font-mono text-[13px] text-[#9F83D5] tabular-nums shrink-0">
                       L{step.startLine} to L{step.endLine}
                     </span>
                   </div>
@@ -358,7 +358,7 @@ export function CodeShowcaseSection() {
                             className={`mr-4 w-6 shrink-0 select-none text-right tabular-nums ${
                               isHighlighted
                                 ? 'font-semibold text-[#E5D5FA]'
-                                : 'text-[#D9D9E0]/40'
+                                : 'text-[#D9D9E0]/65'
                             }`}
                           >
                             {lineNumber}
@@ -375,7 +375,7 @@ export function CodeShowcaseSection() {
                 <span className="truncate font-medium text-white">
                   {activeStep.title}
                 </span>
-                <span className="font-mono text-[13px] text-[#8063B5] tabular-nums">
+                <span className="font-mono text-[13px] text-[#9F83D5] tabular-nums">
                   {showcase.activeLinePrefix}: {activeStep.startLine} to {activeStep.endLine}
                 </span>
               </div>

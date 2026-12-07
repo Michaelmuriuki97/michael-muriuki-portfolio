@@ -58,7 +58,7 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
         <aside
           role="region"
           aria-label="Cookie consent and privacy preferences"
-          className="pointer-events-none fixed inset-x-3 bottom-3 z-40 sm:inset-x-6 sm:bottom-5"
+          className="font-system pointer-events-none fixed inset-x-3 bottom-3 z-40 sm:inset-x-6 sm:bottom-5"
         >
           <div className="pointer-events-auto mx-auto max-w-5xl rounded-2xl border border-white/18 bg-[#121119]/96 p-3.5 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.94)] backdrop-blur-md sm:p-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
@@ -135,7 +135,7 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
               <div>
-                <p className="text-[13px] font-medium tracking-[0.16em] text-[#8063B5] uppercase">
+                <p className="text-[13px] font-medium tracking-[0.16em] text-[#9F83D5] uppercase">
                   Privacy Controls
                 </p>
                 <h2

@@ -1,0 +1,120 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { AppRoute } from '../lib/seo';
+import { AboutSection } from './AboutSection';
+import { BeyondSection } from './BeyondSection';
+import { ContactSection } from './ContactSection';
+import { DiscoverFilmSection } from './DiscoverFilmSection';
+import { ExpertiseSection } from './ExpertiseSection';
+import { Footer } from './Footer';
+import { JourneySection } from './JourneySection';
+import { ProjectsSection } from './ProjectsSection';
+
+const TradingSection = lazy(() =>
+  import('./TradingSection').then((mod) => ({ default: mod.TradingSection })),
+);
+const TechStackSection = lazy(() =>
+  import('./TechStackSection').then((mod) => ({ default: mod.TechStackSection })),
+);
+const CodeShowcaseSection = lazy(() =>
+  import('./CodeShowcaseSection').then((mod) => ({ default: mod.CodeShowcaseSection })),
+);
+
+interface BelowFoldPortfolioProps {
+  onReturnHome: () => void;
+  onNavigateRoute: (route: AppRoute, sectionId?: string) => void;
+  eager?: boolean;
+}
+
+/**
+ * Progressively mounts below-the-fold sections across micro-stages and leverages
+ * mobile content-visibility: auto so off-screen layout and React commits stay non-blocking.
+ */
+export function BelowFoldPortfolio({
+  onReturnHome,
+  onNavigateRoute,
+  eager = false,
+}: BelowFoldPortfolioProps) {
+  const [stage, setStage] = useState<number>(eager ? 5 : 1);
+
+  useEffect(() => {
+    if (eager) {
+      setStage(5);
+      return;
+    }
+    if (stage >= 5) return;
+
+    let cancelled = false;
+    const timerId = window.setTimeout(() => {
+      if (!cancelled) {
+        setStage((prev) => Math.min(5, prev + 1));
+      }
+    }, 80);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, [eager, stage]);
+
+  return (
+    <>
+      <div className="cv-section-mobile">
+        <ProjectsSection />
+      </div>
+
+      {stage >= 2 && (
+        <>
+          <div className="cv-section-mobile">
+            <DiscoverFilmSection />
+          </div>
+          <div className="cv-section-mobile">
+            <AboutSection />
+          </div>
+        </>
+      )}
+
+      {stage >= 3 && (
+        <>
+          <div className="cv-section-mobile">
+            <ExpertiseSection />
+          </div>
+          <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <TradingSection />
+            </Suspense>
+          </div>
+        </>
+      )}
+
+      {stage >= 4 && (
+        <>
+          <div className="cv-section-mobile">
+            <JourneySection />
+          </div>
+          <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <TechStackSection />
+            </Suspense>
+          </div>
+          <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <CodeShowcaseSection />
+            </Suspense>
+          </div>
+        </>
+      )}
+
+      {stage >= 5 && (
+        <>
+          <div className="cv-section-mobile">
+            <BeyondSection />
+          </div>
+          <div className="cv-section-mobile">
+            <ContactSection />
+          </div>
+          <Footer onReturnHome={onReturnHome} onNavigateRoute={onNavigateRoute} />
+        </>
+      )}
+    </>
+  );
+}

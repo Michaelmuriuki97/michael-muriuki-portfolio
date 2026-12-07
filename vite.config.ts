@@ -83,13 +83,28 @@ export default defineConfig(() => {
           const indexHtmlPath = path.join(distDir, 'index.html');
           if (fs.existsSync(indexHtmlPath)) {
             const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+            const assetFiles = fs.existsSync(path.join(distDir, 'assets'))
+              ? fs.readdirSync(path.join(distDir, 'assets'))
+              : [];
+            const portfolioPreloads = assetFiles
+              .filter(
+                (file) =>
+                  file.endsWith('.js') &&
+                  (file.startsWith('PortfolioView-') ||
+                    file.startsWith('portfolio-data-')),
+              )
+              .map(
+                (file) => `    <link rel="modulepreload" crossorigin href="/assets/${file}" />`,
+              )
+              .join('\n');
+
             for (const entry of ROUTE_SEO_ENTRIES) {
               const titleText = escapeHtmlText(entry.title);
               const titleAttr = escapeHtmlAttr(entry.title);
               const descAttr = escapeHtmlAttr(entry.description);
               const canonicalAttr = escapeHtmlAttr(entry.canonicalUrl);
 
-              const routeHtml = baseHtml
+              let routeHtml = baseHtml
                 .replace(/<title>[\s\S]*?<\/title>/i, `<title>${titleText}</title>`)
                 .replace(
                   /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
@@ -128,6 +143,13 @@ export default defineConfig(() => {
                   `<meta name="twitter:description" content="${descAttr}" />`,
                 );
 
+              if (entry.file === 'portfolio.html' && portfolioPreloads) {
+                routeHtml = routeHtml.replace(
+                  '</head>',
+                  `${portfolioPreloads}\n  </head>`,
+                );
+              }
+
               fs.writeFileSync(path.join(distDir, entry.file), routeHtml, 'utf-8');
             }
 
@@ -160,6 +182,7 @@ export default defineConfig(() => {
       rollupOptions: {
         output: {
           manualChunks(id: string) {
+            if (id.includes('src/data/portfolio')) return 'portfolio-data';
             if (id.includes('node_modules/three')) return 'three';
             if (id.includes('node_modules/motion')) return 'motion';
             if (id.includes('node_modules/gsap')) return 'gsap';

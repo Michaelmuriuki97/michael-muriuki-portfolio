@@ -1,14 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Globe2, MapPin } from 'lucide-react';
+import { Globe2, MapPin, Rotate3d } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-  scrollToSectionById,
-} from '../lib/gsap';
+import { scrollToSectionById } from '../lib/scroll';
 import { MagneticButton } from './MagneticButton';
 import { GLOBAL_OPPORTUNITY_HUBS, OpportunityHub } from '../data/opportunityHubs';
 
@@ -22,11 +17,39 @@ const PORTRAIT_THUMB_WEBP = '/assets/optimized/portrait-thumb.webp';
 
 const FEATURED_HUB_IDS = ['kenya', 'uk', 'usa', 'germany', 'canada', 'singapore', 'japan', 'australia'];
 
+const PREVIEW_HUB_POINTS: Record<string, { x: number; y: number }> = {
+  kenya: { x: 172, y: 156 },
+  uk: { x: 136, y: 78 },
+  usa: { x: 76, y: 98 },
+  germany: { x: 152, y: 82 },
+  canada: { x: 82, y: 76 },
+  singapore: { x: 222, y: 152 },
+  japan: { x: 242, y: 102 },
+  australia: { x: 240, y: 186 },
+};
+
+function hasHardwareWebGl(): boolean {
+  if (typeof document === 'undefined') return false;
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!gl) return false;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const rendererName = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    const lose = gl.getExtension('WEBGL_lose_context');
+    lose?.loseContext();
+    if (!rendererName) return false;
+    return !/SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererName);
+  } catch {
+    return false;
+  }
+}
+
 export function HeroSection() {
   const { language } = useLanguage();
   const hero = PORTFOLIO_CONTENT[language].hero;
   const about = PORTFOLIO_CONTENT[language].about;
-  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
+  const { reducedMotion, isDesktopFinePointer, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [kenyaImgFailed, setKenyaImgFailed] = useState(false);
@@ -34,6 +57,38 @@ export function HeroSection() {
     GLOBAL_OPPORTUNITY_HUBS[0],
   );
   const [focusKenyaSignal, setFocusKenyaSignal] = useState(0);
+  const [mountScene, setMountScene] = useState(false);
+
+  useEffect(() => {
+    if (mountScene || reducedMotion || !isDesktopFinePointer) return;
+
+    let cancelled = false;
+    let timerId = 0;
+
+    const tryAutoMount = () => {
+      if (cancelled) return;
+      if (hasHardwareWebGl()) {
+        setMountScene(true);
+      }
+    };
+
+    const scheduleCheck = () => {
+      if (cancelled) return;
+      timerId = window.setTimeout(tryAutoMount, 350);
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleCheck();
+    } else {
+      window.addEventListener('load', scheduleCheck, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+      window.removeEventListener('load', scheduleCheck);
+    };
+  }, [mountScene, reducedMotion, isDesktopFinePointer]);
 
   const featuredHubs = GLOBAL_OPPORTUNITY_HUBS.filter((hub) =>
     FEATURED_HUB_IDS.includes(hub.id),
@@ -42,66 +97,77 @@ export function HeroSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      const revealEls = gsap.utils.toArray<HTMLElement>('.hero-reveal');
-      const stageEl = sectionRef.current?.querySelector<HTMLElement>('.hero-stage');
-      const pillarEls = gsap.utils.toArray<HTMLElement>('.hero-pillar');
+    import('../lib/gsap').then(({ ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+      if (cancelled || !sectionRef.current) return;
+      ensureGsapRegistered();
+      const profile = getGsapMotionProfile(reducedMotion);
 
-      if (revealEls.length > 0) {
-        gsap.fromTo(
-          revealEls,
-          { opacity: 0.9, y: Math.min(profile.yOffset, 10) },
-          {
-            opacity: 1,
-            y: 0,
-            duration: Math.min(profile.duration, 0.34),
-            stagger: Math.min(profile.stagger, 0.03),
-            ease: profile.ease,
-            force3D: true,
-            clearProps: 'transform,opacity,willChange',
-          },
-        );
-      }
+      const ctx = gsap.context(() => {
+        const revealEls = gsap.utils.toArray<HTMLElement>('.hero-reveal');
+        const stageEl = sectionRef.current?.querySelector<HTMLElement>('.hero-stage');
+        const pillarEls = gsap.utils.toArray<HTMLElement>('.hero-pillar');
 
-      if (stageEl) {
-        gsap.fromTo(
-          stageEl,
-          { opacity: 0.9, y: Math.min(profile.yOffset, 12), scale: profile.scaleFrom },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: Math.min(profile.duration + 0.04, 0.38),
-            delay: 0.04,
-            ease: profile.ease,
-            force3D: true,
-            clearProps: 'transform,opacity,willChange',
-          },
-        );
-      }
+        if (revealEls.length > 0) {
+          gsap.fromTo(
+            revealEls,
+            { opacity: 0.9, y: Math.min(profile.yOffset, 10) },
+            {
+              opacity: 1,
+              y: 0,
+              duration: Math.min(profile.duration, 0.34),
+              stagger: Math.min(profile.stagger, 0.03),
+              ease: profile.ease,
+              force3D: true,
+              clearProps: 'transform,opacity,willChange',
+            },
+          );
+        }
 
-      if (pillarEls.length > 0) {
-        gsap.fromTo(
-          pillarEls,
-          { opacity: 0.9, y: Math.min(profile.yOffset, 8) },
-          {
-            opacity: 1,
-            y: 0,
-            duration: Math.min(profile.duration, 0.3),
-            stagger: profile.isLowPower ? 0.02 : 0.035,
-            delay: 0.08,
-            ease: profile.ease,
-            force3D: true,
-            clearProps: 'transform,opacity,willChange',
-          },
-        );
-      }
-    }, sectionRef);
+        if (stageEl) {
+          gsap.fromTo(
+            stageEl,
+            { opacity: 0.9, y: Math.min(profile.yOffset, 12), scale: profile.scaleFrom },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: Math.min(profile.duration + 0.04, 0.38),
+              delay: 0.04,
+              ease: profile.ease,
+              force3D: true,
+              clearProps: 'transform,opacity,willChange',
+            },
+          );
+        }
 
-    return () => ctx.revert();
+        if (pillarEls.length > 0) {
+          gsap.fromTo(
+            pillarEls,
+            { opacity: 0.9, y: Math.min(profile.yOffset, 8) },
+            {
+              opacity: 1,
+              y: 0,
+              duration: Math.min(profile.duration, 0.3),
+              stagger: profile.isLowPower ? 0.02 : 0.035,
+              delay: 0.08,
+              ease: profile.ease,
+              force3D: true,
+              clearProps: 'transform,opacity,willChange',
+            },
+          );
+        }
+      }, sectionRef);
+
+      revertCtx = () => ctx.revert();
+    });
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   const handleFocusKenya = () => {
@@ -215,27 +281,143 @@ export function HeroSection() {
 
                 <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-3.5 text-[13px] text-[#D9D9E0]/80 sm:px-5 sm:pt-4">
                   <span className="inline-flex items-center gap-1.5 font-medium text-white">
-                    <Globe2 className="h-3.5 w-3.5 text-[#8063B5]" aria-hidden="true" />
+                    <Globe2 className="h-3.5 w-3.5 text-[#9F83D5]" aria-hidden="true" />
                     <span>{hero.stageLabel}</span>
                   </span>
+                  {!mountScene && !reducedMotion && (
+                    <button
+                      type="button"
+                      onClick={() => setMountScene(true)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[12px] font-medium text-[#E5D5FA] transition-colors hover:border-[#9F83D5]/60 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED]"
+                    >
+                      <Rotate3d className="h-3.5 w-3.5 text-[#B79CED]" aria-hidden="true" />
+                      <span>3D View</span>
+                    </button>
+                  )}
                 </div>
 
-                <Suspense
-                  fallback={
-                    <div
-                      className="flex h-full w-full min-h-[268px] items-center justify-center sm:min-h-[345px] lg:min-h-[380px]"
+                {mountScene ? (
+                  <Suspense
+                    fallback={
+                      <div
+                        className="relative flex h-full w-full min-h-[268px] items-center justify-center sm:min-h-[345px] lg:min-h-[380px]"
+                        aria-hidden="true"
+                      >
+                        <div className="h-44 w-44 rounded-full border border-[#8063B5]/30 bg-radial from-[#4A071F]/35 via-[#15151B]/60 to-transparent" />
+                      </div>
+                    }
+                  >
+                    <SpatialScene
+                      selectedHubId={selectedHub.id}
+                      focusKenyaSignal={focusKenyaSignal}
+                      onSelectHub={(hub) => setSelectedHub(hub)}
+                    />
+                  </Suspense>
+                ) : (
+                  <div
+                    role="img"
+                    aria-label="Global opportunities globe connecting Nairobi, Kenya to global research, technology, and career hubs"
+                    className="relative flex h-full w-full min-h-[268px] items-center justify-center sm:min-h-[345px] lg:min-h-[380px]"
+                  >
+                    <svg
+                      viewBox="0 0 320 260"
+                      className="h-[246px] w-[300px] sm:h-[310px] sm:w-[360px] select-none"
                       aria-hidden="true"
                     >
-                      <div className="h-40 w-40 rounded-full border border-[#8063B5]/25 bg-radial from-[#4A071F]/35 via-[#15151B]/60 to-transparent" />
-                    </div>
-                  }
-                >
-                  <SpatialScene
-                    selectedHubId={selectedHub.id}
-                    focusKenyaSignal={focusKenyaSignal}
-                    onSelectHub={(hub) => setSelectedHub(hub)}
-                  />
-                </Suspense>
+                      <defs>
+                        <radialGradient id="mm-globe-sphere" cx="44%" cy="38%" r="62%">
+                          <stop offset="0%" stopColor="#261A33" />
+                          <stop offset="52%" stopColor="#12101B" />
+                          <stop offset="100%" stopColor="#09090D" />
+                        </radialGradient>
+                        <radialGradient id="mm-kenya-glow" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stopColor="#F4A2B8" stopOpacity="0.6" />
+                          <stop offset="55%" stopColor="#9E1946" stopOpacity="0.22" />
+                          <stop offset="100%" stopColor="#9E1946" stopOpacity="0" />
+                        </radialGradient>
+                      </defs>
+
+                      {/* Outer orbital gimbal rings */}
+                      <ellipse
+                        cx="160"
+                        cy="130"
+                        rx="124"
+                        ry="42"
+                        transform="rotate(-18 160 130)"
+                        fill="none"
+                        stroke="rgba(217,217,224,0.28)"
+                        strokeWidth="1.2"
+                      />
+                      <ellipse
+                        cx="160"
+                        cy="130"
+                        rx="114"
+                        ry="52"
+                        transform="rotate(24 160 130)"
+                        fill="none"
+                        stroke="rgba(159,131,213,0.26)"
+                        strokeWidth="1"
+                      />
+
+                      {/* Core globe */}
+                      <circle
+                        cx="160"
+                        cy="130"
+                        r="90"
+                        fill="url(#mm-globe-sphere)"
+                        stroke="rgba(159,131,213,0.38)"
+                        strokeWidth="1.4"
+                      />
+
+                      {/* Latitude & meridian graticule */}
+                      <ellipse cx="160" cy="130" rx="90" ry="26" fill="none" stroke="rgba(217,217,224,0.08)" strokeWidth="0.9" />
+                      <ellipse cx="160" cy="130" rx="90" ry="56" fill="none" stroke="rgba(217,217,224,0.07)" strokeWidth="0.9" />
+                      <ellipse cx="160" cy="130" rx="34" ry="90" fill="none" stroke="rgba(217,217,224,0.08)" strokeWidth="0.9" />
+                      <ellipse cx="160" cy="130" rx="68" ry="90" fill="none" stroke="rgba(217,217,224,0.06)" strokeWidth="0.9" />
+
+                      {/* Great-circle opportunity arcs from Nairobi, Kenya */}
+                      {Object.entries(PREVIEW_HUB_POINTS).map(([id, pt]) => {
+                        if (id === 'kenya') return null;
+                        const mx = (172 + pt.x) / 2;
+                        const my = Math.min(156, pt.y) - 24;
+                        const isSelected = selectedHub.id === id;
+                        return (
+                          <path
+                            key={id}
+                            d={`M 172 156 Q ${mx} ${my} ${pt.x} ${pt.y}`}
+                            fill="none"
+                            stroke={isSelected ? 'rgba(229,213,250,0.85)' : 'rgba(155,123,212,0.34)'}
+                            strokeWidth={isSelected ? '1.8' : '1.1'}
+                          />
+                        );
+                      })}
+
+                      {/* Target hub markers */}
+                      {Object.entries(PREVIEW_HUB_POINTS).map(([id, pt]) => {
+                        if (id === 'kenya') return null;
+                        const isSelected = selectedHub.id === id;
+                        return (
+                          <g key={id}>
+                            {isSelected && (
+                              <circle cx={pt.x} cy={pt.y} r="7.5" fill="none" stroke="#E5D5FA" strokeWidth="1.2" opacity="0.8" />
+                            )}
+                            <circle
+                              cx={pt.x}
+                              cy={pt.y}
+                              r={isSelected ? 4 : 2.6}
+                              fill={isSelected ? '#FFFFFF' : '#B79CED'}
+                            />
+                          </g>
+                        );
+                      })}
+
+                      {/* Nairobi, Kenya origin glow & beacon */}
+                      <circle cx="172" cy="156" r="24" fill="url(#mm-kenya-glow)" />
+                      <circle cx="172" cy="156" r="8.5" fill="none" stroke="#F4A2B8" strokeWidth="1.2" opacity="0.8" />
+                      <circle cx="172" cy="156" r="4.5" fill="#FFE4EC" stroke="#C81D4E" strokeWidth="1.8" />
+                    </svg>
+                  </div>
+                )}
 
                 {/* Active Country Opportunity Readout + Quick Country Switcher */}
                 <div className="relative z-10 border-t border-white/10 bg-[#0D0D13]/95 px-4 py-3 sm:px-5">

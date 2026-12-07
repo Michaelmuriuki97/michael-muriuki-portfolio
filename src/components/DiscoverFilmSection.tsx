@@ -226,7 +226,7 @@ export function DiscoverFilmSection() {
         {/* Section Header */}
         <div className="film-header mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 md:mb-12 md:flex-row md:items-end md:justify-between md:pb-7">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
               <Film className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{film.eyebrow}</span>
             </p>
@@ -348,18 +348,20 @@ export function DiscoverFilmSection() {
 
                     {/* Clickable Play Trigger Before First Frame Renders */}
                     {!hasStarted || (!hasFirstFrame && !isBuffering) ? (
-                      <button
-                        type="button"
-                        onClick={handleStartPlayback}
-                        aria-label={film.playLabel}
-                        className="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8063B5]"
-                      >
-                        <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(9,9,13,0.68)_0%,transparent_72%)] text-white transition-transform duration-200 group-hover:scale-110 group-active:scale-95 sm:h-20 sm:w-20">
-                          <Play
-                            className="ml-1 h-9 w-9 fill-white text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:h-11 sm:w-11"
-                            aria-hidden="true"
-                          />
-                        </span>
+                      <>
+                        <button
+                          type="button"
+                          onClick={handleStartPlayback}
+                          aria-label={film.playLabel}
+                          className="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8063B5]"
+                        >
+                          <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(9,9,13,0.68)_0%,transparent_72%)] text-white transition-transform duration-200 group-hover:scale-110 group-active:scale-95 sm:h-20 sm:w-20">
+                            <Play
+                              className="ml-1 h-9 w-9 fill-white text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:h-11 sm:w-11"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </button>
 
                         {/* Subtle Bottom Metadata Strip */}
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
@@ -370,7 +372,7 @@ export function DiscoverFilmSection() {
                             {film.durationLabel}
                           </span>
                         </div>
-                      </button>
+                      </>
                     ) : (
                       /* Initial Buffering Overlay Over Poster Before First Video Frame Renders */
                       <div

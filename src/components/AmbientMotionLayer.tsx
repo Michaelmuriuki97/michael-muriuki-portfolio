@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import { ensureGsapRegistered, gsap } from '../lib/gsap';
 
 const AMBIENT_PARTICLES = [
   { id: 'p1', left: '9%', top: '14%', size: 2, delay: '0s', duration: '11s', color: 'bg-[#D9D9E0]/45' },
@@ -20,41 +19,52 @@ export function AmbientMotionLayer() {
   useEffect(() => {
     if (!enableParallax || !layerRef.current) return;
 
-    ensureGsapRegistered();
-    const ctx = gsap.context(() => {
-      const nearFacets = gsap.utils.toArray<HTMLElement>('.ambient-facet-near');
-      const farFacets = gsap.utils.toArray<HTMLElement>('.ambient-facet-far');
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-      if (nearFacets.length > 0) {
-        gsap.to(nearFacets, {
-          y: -140,
-          rotation: 28,
-          ease: 'none',
-          force3D: true,
-          scrollTrigger: {
-            start: 0,
-            end: 'max',
-            scrub: 0.65,
-          },
-        });
-      }
+    import('../lib/gsap').then(({ ensureGsapRegistered, gsap }) => {
+      if (cancelled || !layerRef.current) return;
+      ensureGsapRegistered();
+      const ctx = gsap.context(() => {
+        const nearFacets = gsap.utils.toArray<HTMLElement>('.ambient-facet-near');
+        const farFacets = gsap.utils.toArray<HTMLElement>('.ambient-facet-far');
 
-      if (farFacets.length > 0) {
-        gsap.to(farFacets, {
-          y: -85,
-          rotation: -20,
-          ease: 'none',
-          force3D: true,
-          scrollTrigger: {
-            start: 0,
-            end: 'max',
-            scrub: 0.65,
-          },
-        });
-      }
-    }, layerRef);
+        if (nearFacets.length > 0) {
+          gsap.to(nearFacets, {
+            y: -140,
+            rotation: 28,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              start: 0,
+              end: 'max',
+              scrub: 0.65,
+            },
+          });
+        }
 
-    return () => ctx.revert();
+        if (farFacets.length > 0) {
+          gsap.to(farFacets, {
+            y: -85,
+            rotation: -20,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              start: 0,
+              end: 'max',
+              scrub: 0.65,
+            },
+          });
+        }
+      }, layerRef);
+
+      revertCtx = () => ctx.revert();
+    });
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableParallax]);
 
   return (

@@ -58,13 +58,13 @@ export function PortfolioChatWidget() {
                 setHasOpened(true);
                 setIsOpen(true);
               }}
-              aria-label={copy.aria}
               aria-expanded={isOpen}
               aria-controls="portfolio-ai-chatbox"
               className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#B79CED]" aria-hidden="true" />
               <span>{copy.label}</span>
+              <span className="sr-only"> — {copy.aria}</span>
             </button>
           </div>
         </div>

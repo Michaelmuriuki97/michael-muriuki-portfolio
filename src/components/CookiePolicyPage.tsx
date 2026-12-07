@@ -29,7 +29,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
       <section className="spatial-glass-elevated rounded-2xl p-5 sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-medium tracking-[0.14em] text-[#8063B5] uppercase">
+            <p className="text-xs font-medium tracking-[0.14em] text-[#9F83D5] uppercase">
               Your Current Preference
             </p>
             <p className="text-sm font-semibold text-white sm:text-base">

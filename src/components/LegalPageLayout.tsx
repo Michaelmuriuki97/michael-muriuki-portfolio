@@ -126,7 +126,7 @@ export function LegalPageLayout({
       >
         <article>
           <header className="border-b border-white/10 pb-8">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8063B5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
               {eyebrow}
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl [text-wrap:balance]">
