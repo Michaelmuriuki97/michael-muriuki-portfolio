@@ -48,10 +48,17 @@ const LANDING_DESCRIPTIONS: Record<Language, string> = {
 };
 
 const PORTFOLIO_DESCRIPTIONS: Record<Language, string> = {
-  en: 'Explore Michael Muriuki’s multidisciplinary portfolio featuring OpportunityBridge, Polypharm ADE clinical support, applied AI workflows, and technical capabilities from Nairobi, Kenya.',
+  en: 'Explore Michael Muriuki’s multidisciplinary portfolio featuring OpportunityBridge, Polypharm ADE clinical support, Michael’s Trading Journal, and applied AI workflows from Nairobi, Kenya.',
   sw: 'Chunguza wasifu wa Michael Muriuki unaoangazia OpportunityBridge, msaada wa kitabibu wa Polypharm ADE, na mifumo ya AI kutoka Nairobi, Kenya.',
   fr: 'Découvrez le portfolio multidisciplinaire de Michael Muriuki : OpportunityBridge, aide clinique Polypharm ADE et systèmes d’IA appliquée depuis Nairobi, Kenya.',
   es: 'Explora el portafolio multidisciplinario de Michael Muriuki: OpportunityBridge, soporte clínico Polypharm ADE y sistemas de IA aplicada desde Nairobi, Kenia.',
+};
+
+const OG_LOCALE_BY_LANG: Record<Language, string> = {
+  en: 'en_US',
+  sw: 'sw_KE',
+  fr: 'fr_FR',
+  es: 'es_ES',
 };
 
 const DEFAULT_ROBOTS =
@@ -131,11 +138,17 @@ export function applyRouteSeoMetadata(route: AppRoute, language: Language) {
   document.documentElement.lang = language;
   document.title = meta.title;
 
-  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  const existingCanonicals = Array.from(
+    document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]'),
+  );
+  let canonical = existingCanonicals[0];
   if (!canonical) {
     canonical = document.createElement('link');
     canonical.rel = 'canonical';
     document.head.appendChild(canonical);
+  }
+  for (let i = 1; i < existingCanonicals.length; i += 1) {
+    existingCanonicals[i].remove();
   }
   canonical.href = meta.canonicalUrl;
 
@@ -143,6 +156,7 @@ export function applyRouteSeoMetadata(route: AppRoute, language: Language) {
   upsertMetaByName('robots', meta.robots);
 
   upsertMetaByProperty('og:type', meta.ogType);
+  upsertMetaByProperty('og:locale', OG_LOCALE_BY_LANG[language] ?? 'en_US');
   upsertMetaByProperty('og:url', meta.canonicalUrl);
   upsertMetaByProperty('og:title', meta.title);
   upsertMetaByProperty('og:description', meta.description);

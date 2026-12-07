@@ -163,10 +163,21 @@ async function createServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, { index: false }));
-    app.get('*', (_req, res) => {
-      const indexHtml = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexHtml)) {
-        res.sendFile(indexHtml);
+    app.get('*', (req, res) => {
+      const cleanPath = req.path.replace(/\/+$/, '');
+      const routeHtmlCandidate =
+        cleanPath && cleanPath !== '/'
+          ? path.join(distDir, `${cleanPath.replace(/^\/+/, '')}.html`)
+          : '';
+      const targetHtml =
+        routeHtmlCandidate &&
+        routeHtmlCandidate.startsWith(distDir + path.sep) &&
+        fs.existsSync(routeHtmlCandidate)
+          ? routeHtmlCandidate
+          : path.join(distDir, 'index.html');
+
+      if (fs.existsSync(targetHtml)) {
+        res.sendFile(targetHtml);
       } else {
         res.status(404).send('Build output not found.');
       }
