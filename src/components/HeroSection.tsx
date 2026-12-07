@@ -10,13 +10,15 @@ import {
   scrollToSectionById,
 } from '../lib/gsap';
 import { MagneticButton } from './MagneticButton';
-import { GLOBAL_OPPORTUNITY_HUBS, OpportunityHub } from './SpatialScene';
+import { GLOBAL_OPPORTUNITY_HUBS, OpportunityHub } from '../data/opportunityHubs';
 
 const SpatialScene = lazy(() =>
   import('./SpatialScene').then((mod) => ({ default: mod.SpatialScene })),
 );
 
 const KENYA_HORIZON_IMAGE = '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg';
+const KENYA_HORIZON_WEBP = '/assets/optimized/kenya-horizon-hero.webp';
+const PORTRAIT_THUMB_WEBP = '/assets/optimized/portrait-thumb.webp';
 
 const FEATURED_HUB_IDS = ['kenya', 'uk', 'usa', 'germany', 'canada', 'singapore', 'japan', 'australia'];
 
@@ -283,17 +285,20 @@ export function HeroSection() {
               <div className="relative overflow-hidden border-t border-white/10 bg-[#0D0D13]">
                 {/* Blended Kenya Skyline & Atmospheric Mask */}
                 {!kenyaImgFailed && (
-                  <img
-                    src={KENYA_HORIZON_IMAGE}
-                    alt="Nairobi Kenya twilight skyline blended in deep obsidian and burgundy tones"
-                    width={1376}
-                    height={768}
-                    loading="eager"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() => setKenyaImgFailed(true)}
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_58%] opacity-55 mix-blend-lighten"
-                  />
+                  <picture className="pointer-events-none absolute inset-0 block h-full w-full">
+                    <source srcSet={KENYA_HORIZON_WEBP} type="image/webp" />
+                    <img
+                      src={KENYA_HORIZON_IMAGE}
+                      alt="Nairobi Kenya twilight skyline blended in deep obsidian and burgundy tones"
+                      width={1376}
+                      height={768}
+                      loading="eager"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setKenyaImgFailed(true)}
+                      className="h-full w-full object-cover object-[50%_58%] opacity-55 mix-blend-lighten"
+                    />
+                  </picture>
                 )}
                 {/* Edge-dissolve gradient mask blending the Kenya image cleanly into the dark design */}
                 <div
@@ -341,17 +346,20 @@ export function HeroSection() {
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-[13px]">
                         {!portraitFailed ? (
-                          <img
-                            src={CONTACT_INFO.portraitSrc}
-                            alt="Portrait of Michael Muriuki, Technology, AI & Pharmaceutical Sciences"
-                            width={80}
-                            height={80}
-                            decoding="async"
-                            fetchPriority="high"
-                            referrerPolicy="no-referrer"
-                            onError={() => setPortraitFailed(true)}
-                            className="h-full w-full object-cover object-top"
-                          />
+                          <picture className="block h-full w-full">
+                            <source srcSet={PORTRAIT_THUMB_WEBP} type="image/webp" />
+                            <img
+                              src={CONTACT_INFO.portraitSrc}
+                              alt="Portrait of Michael Muriuki, Technology, AI & Pharmaceutical Sciences"
+                              width={80}
+                              height={80}
+                              decoding="async"
+                              fetchPriority="high"
+                              referrerPolicy="no-referrer"
+                              onError={() => setPortraitFailed(true)}
+                              className="h-full w-full object-cover object-top"
+                            />
+                          </picture>
                         ) : (
                           <div className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-white">
                             MM

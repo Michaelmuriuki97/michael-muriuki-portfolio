@@ -94,7 +94,12 @@ async function createServer() {
 
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    );
     next();
   });
 
@@ -164,22 +169,38 @@ async function createServer() {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, { index: false }));
     app.get('*', (req, res) => {
-      const cleanPath = req.path.replace(/\/+$/, '');
-      const routeHtmlCandidate =
-        cleanPath && cleanPath !== '/'
-          ? path.join(distDir, `${cleanPath.replace(/^\/+/, '')}.html`)
-          : '';
-      const targetHtml =
-        routeHtmlCandidate &&
-        routeHtmlCandidate.startsWith(distDir + path.sep) &&
-        fs.existsSync(routeHtmlCandidate)
-          ? routeHtmlCandidate
-          : path.join(distDir, 'index.html');
+      const cleanPath = req.path.replace(/\/+$/, '') || '/';
+      if (cleanPath === '/' || cleanPath === '/index.html') {
+        const indexHtml = path.join(distDir, 'index.html');
+        if (fs.existsSync(indexHtml)) {
+          res.sendFile(indexHtml);
+        } else {
+          res.status(404).send('Build output not found.');
+        }
+        return;
+      }
 
-      if (fs.existsSync(targetHtml)) {
-        res.sendFile(targetHtml);
+      const routeKey = cleanPath.replace(/^\/+/, '').replace(/\.html$/i, '');
+      const knownRouteHtml = new Set([
+        'portfolio',
+        'privacy-policy',
+        'terms-and-conditions',
+        'cookie-policy',
+      ]);
+
+      if (knownRouteHtml.has(routeKey)) {
+        const targetHtml = path.join(distDir, `${routeKey}.html`);
+        if (targetHtml.startsWith(distDir + path.sep) && fs.existsSync(targetHtml)) {
+          res.sendFile(targetHtml);
+          return;
+        }
+      }
+
+      const notFoundHtml = path.join(distDir, '404.html');
+      if (fs.existsSync(notFoundHtml)) {
+        res.status(404).sendFile(notFoundHtml);
       } else {
-        res.status(404).send('Build output not found.');
+        res.status(404).send('Page not found.');
       }
     });
   }

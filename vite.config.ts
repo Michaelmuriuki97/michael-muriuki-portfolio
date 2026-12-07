@@ -2,8 +2,10 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { fileURLToPath } from 'url';
+import { defineConfig } from 'vite';
 
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PERMANENT_ORIGIN = 'https://michael-muriuki-portfolio.pages.dev';
 
 const ROUTE_SEO_ENTRIES = [
@@ -62,8 +64,8 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds, and emits per-route SEO HTML files for direct URLs.
+      // "/src/assets/images/..." still resolve in production builds,
+      // and emits per-route SEO HTML files plus 404.html for Cloudflare Pages.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -71,11 +73,11 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(ROOT_DIR, 'dist');
+          const srcAssets = path.resolve(ROOT_DIR, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
 
           const indexHtmlPath = path.join(distDir, 'index.html');
@@ -128,13 +130,30 @@ export default defineConfig(() => {
 
               fs.writeFileSync(path.join(distDir, entry.file), routeHtml, 'utf-8');
             }
+
+            const notFoundHtml = baseHtml
+              .replace(
+                /<title>[\s\S]*?<\/title>/i,
+                '<title>Page Not Found (404): Michael Muriuki</title>',
+              )
+              .replace(
+                /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+                '<meta name="robots" content="noindex, nofollow" />',
+              )
+              .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i, '')
+              .replace(
+                /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+                '<meta name="description" content="The requested page could not be found on Michael Muriuki’s portfolio." />',
+              );
+
+            fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
           }
         },
       },
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(ROOT_DIR, '.'),
       },
     },
     build: {
@@ -143,6 +162,7 @@ export default defineConfig(() => {
           manualChunks(id: string) {
             if (id.includes('node_modules/three')) return 'three';
             if (id.includes('node_modules/motion')) return 'motion';
+            if (id.includes('node_modules/gsap')) return 'gsap';
             if (id.includes('node_modules/lucide-react')) return 'icons';
           },
         },

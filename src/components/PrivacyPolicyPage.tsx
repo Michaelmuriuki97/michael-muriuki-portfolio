@@ -14,7 +14,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
       activeRoute="privacy-policy"
       eyebrow="Legal & Data Protection"
       title="Privacy Policy"
-      lastUpdated="December 2, 2026"
+      lastUpdated="December 7, 2026"
       summary="This Privacy Policy explains how personal information is handled on Michael Muriuki’s personal portfolio website in accordance with the Kenya Data Protection Act, 2019 and applicable regulations."
       onNavigateRoute={onNavigateRoute}
     >
@@ -151,23 +151,24 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
             </h3>
             <p className="text-xs leading-relaxed text-[#D9D9E0]/85 sm:text-sm">
               {analyticsConfigured
-                ? 'Google Analytics 4 is configured behind explicit visitor consent. It remains off by default and loads only after you select “Accept All” or enable Optional Analytics in Cookie Settings.'
+                ? 'Google Analytics 4 (G-33CWW8PTL0) is configured behind explicit visitor consent. It remains off by default and loads only after you select “Accept All” or enable Optional Analytics in Cookie Settings.'
                 : 'Consent-gated integration is built using VITE_GA_MEASUREMENT_ID, which is not configured in this build. No Google Analytics script or tracking runs unless configured and consented to.'}
             </p>
           </div>
 
           <div className="spatial-glass rounded-2xl p-5 space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#B79CED] uppercase tracking-wider">
-              Backend Endpoint: No Active UI Form
+            <p className="font-mono text-xs font-semibold text-emerald-300 uppercase tracking-wider">
+              Active When Used
             </p>
             <h3 className="font-display text-base font-bold text-white">
-              Direct Email &amp; Optional Contact API
+              Portfolio AI Assistant (/api/chat)
             </h3>
             <p className="text-xs leading-relaxed text-[#D9D9E0]/85 sm:text-sm">
-              The portfolio UI currently directs visitors to email{' '}
-              <span className="font-mono text-xs">michaelmuriuki707@gmail.com</span>, call, or
-              use WhatsApp directly. A legacy serverless endpoint (<span className="font-mono text-xs">/api/contact</span>)
-              supporting Brevo email delivery remains in code for potential future use.
+              If you open the optional “Ask AI” chat widget and send a question, your
+              prompt text is transmitted through the server-side{' '}
+              <span className="font-mono text-xs">/api/chat</span> endpoint to the Google
+              Gemini API to generate a reply. Chat messages are kept in browser session
+              memory only; avoid entering private, medical, or confidential records.
             </p>
           </div>
         </div>

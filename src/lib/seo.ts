@@ -5,7 +5,8 @@ export type AppRoute =
   | 'portfolio'
   | 'privacy-policy'
   | 'terms-and-conditions'
-  | 'cookie-policy';
+  | 'cookie-policy'
+  | 'not-found';
 
 export const CANONICAL_ORIGIN = 'https://michael-muriuki-portfolio.pages.dev';
 export const CANONICAL_OG_IMAGE = `${CANONICAL_ORIGIN}/og-share.jpg`;
@@ -16,12 +17,13 @@ export const ROUTE_PATHS: Record<AppRoute, string> = {
   'privacy-policy': '/privacy-policy',
   'terms-and-conditions': '/terms-and-conditions',
   'cookie-policy': '/cookie-policy',
+  'not-found': '/404',
 };
 
 export interface RouteSeoMeta {
   title: string;
   description: string;
-  canonicalUrl: string;
+  canonicalUrl?: string;
   robots: string;
   ogType: 'website' | 'profile' | 'article';
 }
@@ -101,6 +103,13 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
         robots: DEFAULT_ROBOTS,
         ogType: 'website',
       };
+    case 'not-found':
+      return {
+        title: 'Page Not Found (404): Michael Muriuki',
+        description: 'The requested page could not be found on Michael Muriuki’s portfolio.',
+        robots: 'noindex, nofollow',
+        ogType: 'website',
+      };
     case 'landing':
     default:
       return {
@@ -141,28 +150,33 @@ export function applyRouteSeoMetadata(route: AppRoute, language: Language) {
   const existingCanonicals = Array.from(
     document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]'),
   );
-  let canonical = existingCanonicals[0];
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    document.head.appendChild(canonical);
+  if (meta.canonicalUrl) {
+    let canonical = existingCanonicals[0];
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    for (let i = 1; i < existingCanonicals.length; i += 1) {
+      existingCanonicals[i].remove();
+    }
+    canonical.href = meta.canonicalUrl;
+  } else {
+    existingCanonicals.forEach((el) => el.remove());
   }
-  for (let i = 1; i < existingCanonicals.length; i += 1) {
-    existingCanonicals[i].remove();
-  }
-  canonical.href = meta.canonicalUrl;
 
   upsertMetaByName('description', meta.description);
   upsertMetaByName('robots', meta.robots);
 
+  const ogUrl = meta.canonicalUrl ?? `${CANONICAL_ORIGIN}/`;
   upsertMetaByProperty('og:type', meta.ogType);
   upsertMetaByProperty('og:locale', OG_LOCALE_BY_LANG[language] ?? 'en_US');
-  upsertMetaByProperty('og:url', meta.canonicalUrl);
+  upsertMetaByProperty('og:url', ogUrl);
   upsertMetaByProperty('og:title', meta.title);
   upsertMetaByProperty('og:description', meta.description);
   upsertMetaByProperty('og:image', CANONICAL_OG_IMAGE);
 
-  upsertMetaByName('twitter:url', meta.canonicalUrl);
+  upsertMetaByName('twitter:url', ogUrl);
   upsertMetaByName('twitter:title', meta.title);
   upsertMetaByName('twitter:description', meta.description);
   upsertMetaByName('twitter:image', CANONICAL_OG_IMAGE);

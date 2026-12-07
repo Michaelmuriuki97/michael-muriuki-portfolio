@@ -7,9 +7,11 @@ import {
   Copy,
   Check,
 } from 'lucide-react';
+import { useConsent } from '../context/ConsentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import { trackAnalyticsEvent } from '../lib/analytics';
 import {
   animateScrollReveal,
   ensureGsapRegistered,
@@ -21,6 +23,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function ContactSection() {
   const { language } = useLanguage();
+  const { analyticsConsent } = useConsent();
   const contact = PORTFOLIO_CONTENT[language].contact;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
@@ -56,9 +59,18 @@ export function ContactSection() {
     return () => ctx.revert();
   }, [enableScrollReveal, reducedMotion]);
 
+  const trackContact = (channel: string, action: 'open' | 'copy') => {
+    trackAnalyticsEvent(
+      'contact_interaction',
+      { channel, action },
+      analyticsConsent,
+    );
+  };
+
   const copyText = async (value: string, field: 'email' | 'phone') => {
     try {
       await navigator.clipboard.writeText(value);
+      trackContact(field, 'copy');
       setCopiedField(field);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -102,6 +114,7 @@ export function ContactSection() {
                     </p>
                     <a
                       href={CONTACT_INFO.phoneHref}
+                      onClick={() => trackContact('phone', 'open')}
                       className="mt-2.5 inline-flex items-center gap-2.5 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] tabular-nums sm:text-xl"
                     >
                       <Phone className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
@@ -129,6 +142,7 @@ export function ContactSection() {
                     </button>
                     <a
                       href={CONTACT_INFO.phoneHref}
+                      onClick={() => trackContact('phone', 'open')}
                       className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
                     >
                       <span>{contact.callBtn}</span>
@@ -147,6 +161,7 @@ export function ContactSection() {
                     </p>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
+                      onClick={() => trackContact('email', 'open')}
                       className="mt-2.5 inline-flex items-center gap-2.5 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] break-all sm:text-xl"
                     >
                       <Mail className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
@@ -174,6 +189,7 @@ export function ContactSection() {
                     </button>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
+                      onClick={() => trackContact('email', 'open')}
                       className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
                     >
                       <span>{contact.openMailBtn}</span>
@@ -189,6 +205,7 @@ export function ContactSection() {
               href={CONTACT_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackContact('instagram', 'open')}
               className="contact-info-card action-link action-subtle w-full justify-start text-sm font-medium text-white"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
@@ -204,6 +221,7 @@ export function ContactSection() {
               href={CONTACT_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackContact('whatsapp', 'open')}
               aria-label={`${contact.whatsappLabel} (${CONTACT_INFO.phoneDisplay})`}
               className="contact-info-card action-link action-subtle w-full justify-start text-sm font-medium text-white"
             >
@@ -220,6 +238,7 @@ export function ContactSection() {
               href={CONTACT_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackContact('github', 'open')}
               className="contact-info-card action-link action-subtle w-full justify-start text-sm font-medium text-white sm:col-span-2 lg:col-span-1"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">

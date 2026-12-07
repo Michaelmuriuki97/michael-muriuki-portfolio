@@ -33,17 +33,20 @@ export function PortraitFrame({ compact = true }: PortraitFrameProps) {
         <div className="relative aspect-[896/1195] w-full overflow-hidden rounded-[1.2rem] border border-white/15 bg-[#101016] shadow-inner">
           {!imageError ? (
             <>
-              <img
-                src={CONTACT_INFO.portraitSrc}
-                alt="Michael Muriuki in pharmaceutical laboratory coat"
-                width={896}
-                height={1195}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onError={() => setImageError(true)}
-                className="h-full w-full object-cover object-center"
-              />
+              <picture className="block h-full w-full">
+                <source srcSet="/assets/optimized/portrait-frame.webp" type="image/webp" />
+                <img
+                  src={CONTACT_INFO.portraitSrc}
+                  alt="Michael Muriuki in pharmaceutical laboratory coat"
+                  width={896}
+                  height={1195}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageError(true)}
+                  className="h-full w-full object-cover object-center"
+                />
+              </picture>
               {/* Subtle internal glass edge rim without blocking the portrait */}
               <div
                 aria-hidden="true"

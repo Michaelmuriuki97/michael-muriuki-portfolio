@@ -143,8 +143,8 @@ export const CONTACT_INFO = {
   whatsappUrl: 'https://wa.me/254797746839',
   email: 'michaelmuriuki707@gmail.com',
   instagramHandle: '_the._michaels',
-  instagramUrl: 'https://www.instagram.com/_the._michaels/?next=%2Fusers%2Fself',
-  githubUrl: 'https://github.com/',
+  instagramUrl: 'https://www.instagram.com/_the._michaels/',
+  githubUrl: 'https://github.com/Michaelmuriuki97',
   portraitSrc: '/assets/aistudio/1795952125785_35e909a1.jpg',
   /**
    * Set to the public PDF path (e.g. '/assets/cv/Michael-Muriuki-CV.pdf') once uploaded

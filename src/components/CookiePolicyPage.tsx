@@ -22,7 +22,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
       activeRoute="cookie-policy"
       eyebrow="Cookies & Browser Storage"
       title="Cookie Policy"
-      lastUpdated="December 2, 2026"
+      lastUpdated="December 7, 2026"
       summary="This Cookie Policy explains what essential browser storage technologies this website uses today, how optional Google Analytics is prepared behind explicit consent, and how you can manage or withdraw preferences at any time."
       onNavigateRoute={onNavigateRoute}
     >

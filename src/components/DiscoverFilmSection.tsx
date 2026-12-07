@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Film, Loader2, Play } from 'lucide-react';
+import { useConsent } from '../context/ConsentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import { trackAnalyticsEvent } from '../lib/analytics';
 import {
   animateScrollReveal,
   ensureGsapRegistered,
@@ -93,6 +95,7 @@ function warmCloudinaryConnection() {
 
 export function DiscoverFilmSection() {
   const { language } = useLanguage();
+  const { analyticsConsent } = useConsent();
   const film = PORTFOLIO_CONTENT[language].discoverFilm;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -175,6 +178,11 @@ export function DiscoverFilmSection() {
 
   const handleStartPlayback = () => {
     warmCloudinaryConnection();
+    trackAnalyticsEvent(
+      'portfolio_film_play',
+      { video_tier: videoTier },
+      analyticsConsent,
+    );
     setIsApproaching(true);
     setHasStarted(true);
     setIsBuffering(true);

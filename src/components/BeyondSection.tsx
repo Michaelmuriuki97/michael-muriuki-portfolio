@@ -10,6 +10,13 @@ import {
 } from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
+const WEBP_POSTER_MAP: Record<string, string> = {
+  '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg': '/assets/optimized/kenya-horizon-hero.webp',
+  '/src/assets/images/beyond_the_code_editorial_1795929491064.jpg': '/assets/optimized/beyond-editorial.webp',
+  '/src/assets/images/project_polypharm_ade_1795929490381.jpg': '/assets/optimized/project-polypharm-ade.webp',
+  '/src/assets/images/spatial_environment_backdrop_1795929492397.jpg': '/assets/optimized/spatial-backdrop.webp',
+};
+
 function LoopingGalleryMedia({
   videoSrc,
   posterSrc,
@@ -28,6 +35,7 @@ function LoopingGalleryMedia({
   const [imgFailed, setImgFailed] = useState(false);
 
   const shouldRenderVideo = enableVideoLoop && !reducedMotion && !videoFailed;
+  const webpPoster = WEBP_POSTER_MAP[posterSrc];
 
   useEffect(() => {
     const el = videoRef.current;
@@ -74,7 +82,7 @@ function LoopingGalleryMedia({
       <video
         ref={videoRef}
         src={videoSrc}
-        poster={posterSrc}
+        poster={webpPoster ?? posterSrc}
         loop
         muted
         playsInline
@@ -89,17 +97,20 @@ function LoopingGalleryMedia({
 
   if (!imgFailed) {
     return (
-      <img
-        src={posterSrc}
-        alt={alt}
-        width={1200}
-        height={896}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        onError={() => setImgFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-      />
+      <picture className="block h-full w-full">
+        {webpPoster && <source srcSet={webpPoster} type="image/webp" />}
+        <img
+          src={posterSrc}
+          alt={alt}
+          width={1200}
+          height={896}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      </picture>
     );
   }
 

@@ -1,5 +1,7 @@
 import { ArrowUpRight, Check, Lock } from 'lucide-react';
+import { useConsent } from '../context/ConsentContext';
 import { TradingJournalShowcaseContent } from '../data/portfolio';
+import { trackAnalyticsEvent } from '../lib/analytics';
 import { TiltCard } from './TiltCard';
 
 interface TradingJournalCardProps {
@@ -7,6 +9,14 @@ interface TradingJournalCardProps {
 }
 
 export function TradingJournalCard({ journal }: TradingJournalCardProps) {
+  const { analyticsConsent } = useConsent();
+  const trackJournalClick = (surface: string) => {
+    trackAnalyticsEvent(
+      'project_outbound_click',
+      { project_id: 'trading-financial-markets', surface },
+      analyticsConsent,
+    );
+  };
   return (
     <TiltCard maxTiltDeg={2} className="trading-journal-reveal mt-10">
       <article className="spatial-glass-elevated relative overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-10">
@@ -71,6 +81,7 @@ export function TradingJournalCard({ journal }: TradingJournalCardProps) {
                 href={journal.previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackJournalClick('trading_cta')}
                 className="action-link action-primary text-xs tracking-[0.08em] uppercase"
               >
                 <span>{journal.ctaLabel}</span>
@@ -85,6 +96,7 @@ export function TradingJournalCard({ journal }: TradingJournalCardProps) {
               href={journal.previewUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackJournalClick('trading_preview_card')}
               aria-label={`${journal.title} — ${journal.ctaLabel} (${journal.previewBadge})`}
               className="group block rounded-2xl border border-white/14 bg-[#070711] p-3 transition-colors duration-200 hover:border-[#B79CED]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] sm:p-4"
             >

@@ -1,40 +1,47 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AboutSection } from './components/AboutSection';
-import { AmbientMotionLayer } from './components/AmbientMotionLayer';
-import { BeyondSection } from './components/BeyondSection';
-import { CodeShowcaseSection } from './components/CodeShowcaseSection';
-import { ContactSection } from './components/ContactSection';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
-import { CookiePolicyPage } from './components/CookiePolicyPage';
-import { DesktopCursorGlow } from './components/DesktopCursorGlow';
-import { DiscoverFilmSection } from './components/DiscoverFilmSection';
-import { ExpertiseSection } from './components/ExpertiseSection';
-import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
-import { IntroReveal } from './components/IntroReveal';
-import { JourneySection } from './components/JourneySection';
 import { LandingPage } from './components/LandingPage';
-import { Navbar } from './components/Navbar';
 import { PortfolioChatWidget } from './components/PortfolioChatWidget';
-import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
-import { ProjectsSection } from './components/ProjectsSection';
-import { TechStackSection } from './components/TechStackSection';
-import { TermsPage } from './components/TermsPage';
-import { TradingSection } from './components/TradingSection';
 import { ConsentProvider, useConsent } from './context/ConsentContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { trackPageView } from './lib/analytics';
-import {
-  ensureGsapRegistered,
-  scheduleScrollTriggerRefresh,
-  scrollToSectionById,
-} from './lib/gsap';
 import {
   AppRoute,
   applyRouteSeoMetadata,
   getRouteSeoMeta,
   ROUTE_PATHS,
 } from './lib/seo';
+
+const PortfolioView = lazy(() =>
+  import('./components/PortfolioView').then((mod) => ({
+    default: mod.PortfolioView,
+  })),
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./components/PrivacyPolicyPage').then((mod) => ({
+    default: mod.PrivacyPolicyPage,
+  })),
+);
+const TermsPage = lazy(() =>
+  import('./components/TermsPage').then((mod) => ({
+    default: mod.TermsPage,
+  })),
+);
+const CookiePolicyPage = lazy(() =>
+  import('./components/CookiePolicyPage').then((mod) => ({
+    default: mod.CookiePolicyPage,
+  })),
+);
+const NotFoundPage = lazy(() =>
+  import('./components/NotFoundPage').then((mod) => ({
+    default: mod.NotFoundPage,
+  })),
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((mod) => ({
+    default: mod.Footer,
+  })),
+);
 
 const PORTFOLIO_SECTION_IDS = new Set([
   'home',
@@ -52,7 +59,9 @@ const PORTFOLIO_SECTION_IDS = new Set([
 
 function resolveInitialRoute(): AppRoute {
   if (typeof window === 'undefined') return 'landing';
-  const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const normalizedPath =
+    window.location.pathname.replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
+
   if (normalizedPath === '/portfolio') {
     return 'portfolio';
   }
@@ -65,11 +74,14 @@ function resolveInitialRoute(): AppRoute {
   if (normalizedPath === '/cookie-policy') {
     return 'cookie-policy';
   }
-  const hashId = window.location.hash.replace('#', '');
-  if (hashId && PORTFOLIO_SECTION_IDS.has(hashId)) {
-    return 'portfolio';
+  if (normalizedPath === '/' || normalizedPath === '/index') {
+    const hashId = window.location.hash.replace('#', '');
+    if (hashId && PORTFOLIO_SECTION_IDS.has(hashId)) {
+      return 'portfolio';
+    }
+    return 'landing';
   }
-  return 'landing';
+  return 'not-found';
 }
 
 function SeoAndAnalyticsSync({ route }: { route: AppRoute }) {
@@ -86,6 +98,9 @@ function SeoAndAnalyticsSync({ route }: { route: AppRoute }) {
       lastTrackedPathRef.current = null;
       return;
     }
+    if (route === 'not-found') {
+      return;
+    }
 
     const pagePath = ROUTE_PATHS[route];
     if (lastTrackedPathRef.current === pagePath) {
@@ -99,6 +114,17 @@ function SeoAndAnalyticsSync({ route }: { route: AppRoute }) {
   }, [analyticsConsent, language, route]);
 
   return null;
+}
+
+function RouteFallback() {
+  return (
+    <div
+      className="flex min-h-screen w-full items-center justify-center bg-[#09090D]"
+      aria-busy="true"
+    >
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/15 border-t-[#B79CED]" />
+    </div>
+  );
 }
 
 export default function App() {
@@ -168,84 +194,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  useEffect(() => {
-    ensureGsapRegistered();
-    let cancelled = false;
-    let lastWidth = window.innerWidth;
-
-    const onResize = () => {
-      const nextWidth = window.innerWidth;
-      if (nextWidth !== lastWidth) {
-        lastWidth = nextWidth;
-        if (route === 'portfolio') {
-          scheduleScrollTriggerRefresh(160);
-        }
-      }
-    };
-
-    window.addEventListener('resize', onResize, { passive: true });
-
-    if (route === 'portfolio') {
-      scheduleScrollTriggerRefresh(150);
-      if (document.fonts?.ready) {
-        document.fonts.ready.then(() => {
-          if (!cancelled) {
-            scheduleScrollTriggerRefresh(80);
-          }
-        });
-      }
-    }
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener('resize', onResize);
-    };
-  }, [route]);
-
-  useEffect(() => {
-    if (route !== 'portfolio' || !pendingSectionId) return;
-
-    let attempts = 0;
-    let rafId = 0;
-    let cancelled = false;
-    const sectionToLand = pendingSectionId;
-    const useInstant = instantSectionScroll;
-
-    const scrollWhenReady = () => {
-      if (cancelled) return;
-      if (scrollToSectionById(sectionToLand, useInstant)) {
-        setPendingSectionId(null);
-        setInstantSectionScroll(false);
-        if (useInstant && document.fonts?.ready) {
-          const initialScrollY = window.scrollY;
-          document.fonts.ready.then(() => {
-            if (cancelled) return;
-            if (Math.abs(window.scrollY - initialScrollY) < 4) {
-              scrollToSectionById(sectionToLand, true);
-            }
-            scheduleScrollTriggerRefresh(120);
-          });
-        } else {
-          scheduleScrollTriggerRefresh(300);
-        }
-        return;
-      }
-      attempts += 1;
-      if (attempts < 20) {
-        rafId = requestAnimationFrame(scrollWhenReady);
-      } else {
-        setPendingSectionId(null);
-        setInstantSectionScroll(false);
-      }
-    };
-
-    rafId = requestAnimationFrame(scrollWhenReady);
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-    };
-  }, [route, pendingSectionId, instantSectionScroll]);
-
   const handleEnterPortfolio = useCallback(
     (sectionId?: string) => {
       navigateTo('portfolio', sectionId);
@@ -256,6 +204,11 @@ export default function App() {
   const handleReturnLanding = useCallback(() => {
     navigateTo('landing');
   }, [navigateTo]);
+
+  const handleSectionScrolled = useCallback(() => {
+    setPendingSectionId(null);
+    setInstantSectionScroll(false);
+  }, []);
 
   const isLegalRoute =
     route === 'privacy-policy' ||
@@ -272,43 +225,19 @@ export default function App() {
           )}
 
           {route === 'portfolio' && (
-            <>
-              <IntroReveal />
-
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4A071F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-              >
-                Skip to content
-              </a>
-
-              <AmbientMotionLayer />
-              <DesktopCursorGlow />
-              <Navbar onReturnHome={handleReturnLanding} />
-
-              <main id="main-content" className="relative z-10">
-                <HeroSection />
-                <ProjectsSection />
-                <DiscoverFilmSection />
-                <AboutSection />
-                <ExpertiseSection />
-                <TradingSection />
-                <JourneySection />
-                <TechStackSection />
-                <CodeShowcaseSection />
-                <BeyondSection />
-                <ContactSection />
-              </main>
-
-              <Footer
-                onReturnHome={handleReturnLanding}
+            <Suspense fallback={<RouteFallback />}>
+              <PortfolioView
+                pendingSectionId={pendingSectionId}
+                instantSectionScroll={instantSectionScroll}
+                onSectionScrolled={handleSectionScrolled}
+                onReturnLanding={handleReturnLanding}
                 onNavigateRoute={navigateTo}
               />
-            </>
+            </Suspense>
           )}
 
           {isLegalRoute && (
-            <>
+            <Suspense fallback={<RouteFallback />}>
               <a
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4A071F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -331,7 +260,13 @@ export default function App() {
                 onNavigateRoute={navigateTo}
                 isLegalPage
               />
-            </>
+            </Suspense>
+          )}
+
+          {route === 'not-found' && (
+            <Suspense fallback={<RouteFallback />}>
+              <NotFoundPage onNavigateRoute={navigateTo} />
+            </Suspense>
           )}
 
           <PortfolioChatWidget />

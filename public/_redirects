@@ -1,1 +1,4 @@
-/* /index.html 200
+# Cloudflare Pages natively serves /portfolio.html, /privacy-policy.html,
+# /terms-and-conditions.html, /cookie-policy.html via Pretty URLs (HTTP 200)
+# and serves /404.html with HTTP 404 for unknown routes.
+# Do not add a catch-all /* /index.html 200 rewrite, which causes soft-404s.

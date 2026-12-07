@@ -20,6 +20,12 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+const WEBP_PROJECT_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/project_polypharm_ade_1795929490381.jpg': '/assets/optimized/project-polypharm-ade.webp',
+  '/src/assets/images/project_opportunity_bridge_1795929489180.jpg': '/assets/optimized/project-opportunity-bridge.webp',
+  '/src/assets/images/project_ai_automation_1795929490892.jpg': '/assets/optimized/project-ai-automation.webp',
+};
+
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { language } = useLanguage();
   const projectsCopy = PORTFOLIO_CONTENT[language].projects;
@@ -104,14 +110,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   />
                 </div>
               ) : !imgFailed ? (
-                <img
-                  src={project.image}
-                  alt={project.imageAlt}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover"
-                />
+                <picture className="block h-full w-full">
+                  {WEBP_PROJECT_IMAGE_MAP[project.image] && (
+                    <source srcSet={WEBP_PROJECT_IMAGE_MAP[project.image]} type="image/webp" />
+                  )}
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width={1376}
+                    height={768}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgFailed(true)}
+                    className="h-full w-full object-cover"
+                  />
+                </picture>
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#290813] via-[#15151B] to-[#09090D] p-6">
                   <Layers className="h-10 w-10 text-[#D9D9E0]/70" aria-hidden="true" />

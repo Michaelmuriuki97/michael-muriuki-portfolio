@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { useConsent } from '../context/ConsentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { PORTFOLIO_CONTENT } from '../data/portfolio';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
+import { trackAnalyticsEvent } from '../lib/analytics';
 import {
   animateScrollReveal,
   ensureGsapRegistered,
@@ -11,6 +13,7 @@ import {
 
 export function ProjectsSection() {
   const { language } = useLanguage();
+  const { analyticsConsent } = useConsent();
   const projectsCopy = PORTFOLIO_CONTENT[language].projects;
   const sectionRef = useRef<HTMLElement | null>(null);
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
@@ -67,6 +70,13 @@ export function ProjectsSection() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      trackAnalyticsEvent(
+                        'project_outbound_click',
+                        { project_id: project.id, surface: 'selected_projects' },
+                        analyticsConsent,
+                      );
+                    }}
                     aria-label={`${projectsCopy.exploreProjectLabel}: ${project.title}`}
                     className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap py-1 -my-1 text-sm font-normal tracking-wide text-[#D9D9E0]/65 transition-colors duration-200 hover:text-[#D47A95] focus-visible:text-[#D47A95] focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none sm:text-[15px]"
                   >

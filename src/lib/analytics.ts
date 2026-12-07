@@ -8,12 +8,17 @@ declare global {
   }
 }
 
+const DEFAULT_GA_MEASUREMENT_ID = 'G-33CWW8PTL0';
+
 export function getGaMeasurementId(): string {
   const raw = import.meta.env.VITE_GA_MEASUREMENT_ID;
-  if (typeof raw !== 'string') return '';
-  const cleaned = raw.trim().replace(/^["']+/, '').replace(/["']+$/, '').trim();
-  if (!cleaned) return '';
-  return /^G-[A-Z0-9]{4,20}$/i.test(cleaned) ? cleaned : '';
+  if (typeof raw === 'string') {
+    const cleaned = raw.trim().replace(/^["']+/, '').replace(/["']+$/, '').trim();
+    if (cleaned && /^G-[A-Z0-9]{4,20}$/i.test(cleaned)) {
+      return cleaned;
+    }
+  }
+  return DEFAULT_GA_MEASUREMENT_ID;
 }
 
 export function isAnalyticsConfigured(): boolean {
@@ -122,5 +127,22 @@ export function trackPageView(
     page_title: pageTitle,
     page_location: window.location.href,
   });
+  return true;
+}
+
+export function trackAnalyticsEvent(
+  eventName: string,
+  params: Record<string, string | number | boolean>,
+  analyticsConsent: boolean,
+): boolean {
+  if (typeof window === 'undefined' || !analyticsConsent) return false;
+  if (!initializeAnalyticsIfConsented(analyticsConsent)) {
+    return false;
+  }
+  if (typeof window.gtag !== 'function') {
+    return false;
+  }
+
+  window.gtag('event', eventName, params);
   return true;
 }
