@@ -1,16 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Code2, Copy } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-  scheduleScrollTriggerRefresh,
-  ScrollTrigger,
-} from '../lib/gsap';
 
 const KEYWORD_SET = new Set([
   'from',
@@ -126,8 +117,7 @@ function renderHighlightedLine(line: string) {
 }
 
 export function CodeShowcaseSection() {
-  const { language } = useLanguage();
-  const showcase = PORTFOLIO_CONTENT[language].codeShowcase;
+  const showcase = usePortfolioContent().codeShowcase;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [selectedSampleId, setSelectedSampleId] = useState<string>(
     showcase.samples[0].id,
@@ -152,55 +142,83 @@ export function CodeShowcaseSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.code-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.code-step-card', profile, {
-        trigger: '.code-steps-col',
-        y: Math.round(profile.yOffset * 0.7),
-        stagger: 0.06,
-      });
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.code-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-      animateScrollReveal('.code-window-reveal', profile, {
-        trigger: '.code-window-reveal',
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-      });
-    }, sectionRef);
+          animateScrollReveal('.code-step-card', profile, {
+            trigger: '.code-steps-col',
+            y: Math.round(profile.yOffset * 0.7),
+            stagger: 0.06,
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.code-window-reveal', profile, {
+            trigger: '.code-window-reveal',
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   // Synchronize active code lines via ScrollTrigger on desktop sticky split layout only
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
-    ensureGsapRegistered();
 
-    const ctx = gsap.context(() => {
-      stepRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 52%',
-          end: 'bottom 42%',
-          onToggle: (self) => {
-            if (self.isActive) {
-              setActiveStepIndex((prev) => (prev === idx ? prev : idx));
-            }
-          },
-        });
-      });
-    }, sectionRef);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    if (hasSwitchedSampleRef.current) {
-      scheduleScrollTriggerRefresh(80);
-    }
-    return () => ctx.revert();
+    import('../lib/gsap').then(
+      ({ ensureGsapRegistered, gsap, scheduleScrollTriggerRefresh, ScrollTrigger }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+
+        const ctx = gsap.context(() => {
+          stepRefs.current.forEach((el, idx) => {
+            if (!el) return;
+            ScrollTrigger.create({
+              trigger: el,
+              start: 'top 52%',
+              end: 'bottom 42%',
+              onToggle: (self) => {
+                if (self.isActive) {
+                  setActiveStepIndex((prev) => (prev === idx ? prev : idx));
+                }
+              },
+            });
+          });
+        }, sectionRef);
+
+        if (hasSwitchedSampleRef.current) {
+          scheduleScrollTriggerRefresh(80);
+        }
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [selectedSampleId, enableScrollReveal]);
 
   const handleCopyCode = async () => {

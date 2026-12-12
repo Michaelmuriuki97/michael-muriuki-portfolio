@@ -8,23 +8,16 @@ import {
   Check,
 } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { CONTACT_INFO } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { trackAnalyticsEvent } from '../lib/analytics';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function ContactSection() {
-  const { language } = useLanguage();
   const { analyticsConsent } = useConsent();
-  const contact = PORTFOLIO_CONTENT[language].contact;
+  const contact = usePortfolioContent().contact;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -41,22 +34,35 @@ export function ContactSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.contact-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.contact-info-card', profile, {
-        trigger: '.contact-info-col',
-        y: Math.round(profile.yOffset * 0.8),
-        stagger: profile.stagger,
-      });
-    }, sectionRef);
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.contact-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.contact-info-card', profile, {
+            trigger: '.contact-info-col',
+            y: Math.round(profile.yOffset * 0.8),
+            stagger: profile.stagger,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   const trackContact = (channel: string, action: 'open' | 'copy') => {

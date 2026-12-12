@@ -1,13 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 function JourneyMilestoneMotif({ milestoneId }: { milestoneId: string }) {
@@ -63,8 +56,7 @@ function JourneyMilestoneMotif({ milestoneId }: { milestoneId: string }) {
 }
 
 export function JourneySection() {
-  const { language } = useLanguage();
-  const journey = PORTFOLIO_CONTENT[language].journey;
+  const journey = usePortfolioContent().journey;
   const [activeIndex, setActiveIndex] = useState(0);
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -77,53 +69,78 @@ export function JourneySection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.journey-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.journey-milestone-item', profile, {
-        trigger: '.journey-timeline-list',
-        x: -14,
-        y: Math.round(profile.yOffset * 0.45),
-        stagger: profile.stagger,
-      });
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.journey-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-      animateScrollReveal('.journey-detail-reveal', profile, {
-        trigger: '.journey-detail-reveal',
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-      });
-    }, sectionRef);
+          animateScrollReveal('.journey-milestone-item', profile, {
+            trigger: '.journey-timeline-list',
+            x: -14,
+            y: Math.round(profile.yOffset * 0.45),
+            stagger: profile.stagger,
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.journey-detail-reveal', profile, {
+            trigger: '.journey-detail-reveal',
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
     if (!enableScrollReveal || !hasSelectedRef.current || !detailPanelRef.current) {
       return;
     }
-    ensureGsapRegistered();
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        detailPanelRef.current,
-        { opacity: 0.85, x: 8 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.24,
-          ease: 'power2.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-        },
-      );
-    }, sectionRef);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    return () => ctx.revert();
+    import('../lib/gsap').then(({ ensureGsapRegistered, gsap }) => {
+      if (cancelled || !detailPanelRef.current) return;
+      ensureGsapRegistered();
+
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          detailPanelRef.current,
+          { opacity: 0.85, x: 8 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.24,
+            ease: 'power2.out',
+            force3D: true,
+            clearProps: 'transform,opacity',
+          },
+        );
+      }, sectionRef);
+
+      revertCtx = () => ctx.revert();
+    });
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [activeIndex, enableScrollReveal]);
 
   return (

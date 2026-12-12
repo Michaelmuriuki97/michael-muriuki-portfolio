@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Film, Loader2, Play } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { trackAnalyticsEvent } from '../lib/analytics';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-} from '../lib/gsap';
 
 const CLOUDINARY_FILM_BASE = 'https://res.cloudinary.com/aqav879z/video/upload';
 const CLOUDINARY_FILM_ID = 'v1796487779/Portfolio_Film_v2_84_MB';
@@ -94,9 +87,8 @@ function warmCloudinaryConnection() {
 }
 
 export function DiscoverFilmSection() {
-  const { language } = useLanguage();
   const { analyticsConsent } = useConsent();
-  const film = PORTFOLIO_CONTENT[language].discoverFilm;
+  const film = usePortfolioContent().discoverFilm;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -159,21 +151,34 @@ export function DiscoverFilmSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.film-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
-      animateScrollReveal('.film-frame', profile, {
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-        delay: 0.06,
-      });
-    }, sectionRef);
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-    return () => ctx.revert();
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.film-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
+          animateScrollReveal('.film-frame', profile, {
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+            delay: 0.06,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   const handleStartPlayback = () => {

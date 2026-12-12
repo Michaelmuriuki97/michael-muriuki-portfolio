@@ -1,54 +1,60 @@
 import { useEffect, useRef } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { CONTACT_INFO } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-  scrollToSectionById,
-} from '../lib/gsap';
+import { scrollToSectionById } from '../lib/scroll';
 import { MagneticButton } from './MagneticButton';
 import { PortraitFrame } from './PortraitFrame';
 import { TiltCard } from './TiltCard';
 
 export function AboutSection() {
-  const { language } = useLanguage();
-  const about = PORTFOLIO_CONTENT[language].about;
+  const about = usePortfolioContent().about;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.about-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.about-portrait-reveal', profile, {
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-      });
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.about-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-      animateScrollReveal('.about-narrative-item', profile, {
-        trigger: '.about-narrative-col',
-        y: Math.round(profile.yOffset * 0.85),
-        stagger: profile.stagger,
-      });
+          animateScrollReveal('.about-portrait-reveal', profile, {
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+          });
 
-      animateScrollReveal('.about-discipline-card', profile, {
-        trigger: '.about-discipline-grid',
-        y: Math.round(profile.yOffset * 0.7),
-        stagger: 0.06,
-      });
-    }, sectionRef);
+          animateScrollReveal('.about-narrative-item', profile, {
+            trigger: '.about-narrative-col',
+            y: Math.round(profile.yOffset * 0.85),
+            stagger: profile.stagger,
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.about-discipline-card', profile, {
+            trigger: '.about-discipline-grid',
+            y: Math.round(profile.yOffset * 0.7),
+            stagger: 0.06,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   const handleRequestCv = () => {

@@ -6,16 +6,9 @@ import {
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT, TradingFocusPillar } from '../data/portfolio';
+import { TradingFocusPillar } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-  scheduleScrollTriggerRefresh,
-} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 import { TradingChartTerminal } from './TradingChartTerminal';
 import { TradingJournalCard } from './TradingJournalCard';
@@ -65,8 +58,7 @@ const PILLAR_STYLES: Record<
 };
 
 export function TradingSection() {
-  const { language } = useLanguage();
-  const trading = PORTFOLIO_CONTENT[language].trading;
+  const trading = usePortfolioContent().trading;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -89,62 +81,88 @@ export function TradingSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.trading-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.trading-chart-reveal', profile, {
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-      });
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.trading-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-      animateScrollReveal('.trading-journal-reveal', profile, {
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-      });
+          animateScrollReveal('.trading-chart-reveal', profile, {
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+          });
 
-      animateScrollReveal('.trading-pillar-card', profile, {
-        trigger: '.trading-pillars-grid',
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-        stagger: profile.stagger,
-      });
-    }, sectionRef);
+          animateScrollReveal('.trading-journal-reveal', profile, {
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.trading-pillar-card', profile, {
+            trigger: '.trading-pillars-grid',
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+            stagger: profile.stagger,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
     if (!enableScrollReveal || !gridRef.current) return;
-    scheduleScrollTriggerRefresh(80);
 
-    ensureGsapRegistered();
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('.trading-pillar-card');
-      if (cards.length === 0) return;
-      gsap.fromTo(
-        cards,
-        { opacity: 0.88, y: 10, scale: 0.992 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.28,
-          stagger: 0.05,
-          ease: 'power2.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-        },
-      );
-    }, gridRef);
+    import('../lib/gsap').then(
+      ({ ensureGsapRegistered, gsap, scheduleScrollTriggerRefresh }) => {
+        if (cancelled || !gridRef.current) return;
+        scheduleScrollTriggerRefresh(80);
+        ensureGsapRegistered();
 
-    return () => ctx.revert();
+        const ctx = gsap.context(() => {
+          const cards = gsap.utils.toArray<HTMLElement>('.trading-pillar-card');
+          if (cards.length === 0) return;
+          gsap.fromTo(
+            cards,
+            { opacity: 0.88, y: 10, scale: 0.992 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.28,
+              stagger: 0.05,
+              ease: 'power2.out',
+              force3D: true,
+              clearProps: 'transform,opacity',
+            },
+          );
+        }, gridRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [selectedFilter, enableScrollReveal]);
 
   return (

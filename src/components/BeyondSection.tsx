@@ -1,13 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 const WEBP_POSTER_MAP: Record<string, string> = {
@@ -120,8 +113,7 @@ function LoopingGalleryMedia({
 }
 
 export function BeyondSection() {
-  const { language } = useLanguage();
-  const beyond = PORTFOLIO_CONTENT[language].beyond;
+  const beyond = usePortfolioContent().beyond;
   const { reducedMotion, isDesktopFinePointer, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -130,29 +122,42 @@ export function BeyondSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.beyond-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.beyond-gallery-card', profile, {
-        trigger: '.beyond-gallery-grid',
-        y: Math.round(profile.yOffset * 0.8),
-        scale: profile.scaleFrom,
-        stagger: profile.stagger,
-      });
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.beyond-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-      animateScrollReveal('.beyond-note-card', profile, {
-        trigger: '.beyond-notes-col',
-        y: Math.round(profile.yOffset * 0.8),
-        stagger: profile.stagger,
-      });
-    }, sectionRef);
+          animateScrollReveal('.beyond-gallery-card', profile, {
+            trigger: '.beyond-gallery-grid',
+            y: Math.round(profile.yOffset * 0.8),
+            scale: profile.scaleFrom,
+            stagger: profile.stagger,
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.beyond-note-card', profile, {
+            trigger: '.beyond-notes-col',
+            y: Math.round(profile.yOffset * 0.8),
+            stagger: profile.stagger,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   return (

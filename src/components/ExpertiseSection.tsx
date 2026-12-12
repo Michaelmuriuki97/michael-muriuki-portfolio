@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Code2, Cpu, HeartPulse, Compass, Check } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
-import { ExpertiseCategory, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { ExpertiseCategory } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-  scheduleScrollTriggerRefresh,
-} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 type FilterId = 'all' | ExpertiseCategory['id'];
@@ -168,8 +161,7 @@ function ExpertiseVisual({ categoryId }: { categoryId: ExpertiseCategory['id'] }
 }
 
 export function ExpertiseSection() {
-  const { language } = useLanguage();
-  const expertise = PORTFOLIO_CONTENT[language].expertise;
+  const expertise = usePortfolioContent().expertise;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -192,52 +184,78 @@ export function ExpertiseSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.expertise-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.expertise-card', profile, {
-        trigger: '.expertise-grid',
-        y: profile.yOffset,
-        scale: profile.scaleFrom,
-        stagger: profile.stagger,
-      });
-    }, sectionRef);
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.expertise-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.expertise-card', profile, {
+            trigger: '.expertise-grid',
+            y: profile.yOffset,
+            scale: profile.scaleFrom,
+            stagger: profile.stagger,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
     if (!enableScrollReveal || !gridRef.current) return;
-    scheduleScrollTriggerRefresh(80);
 
-    ensureGsapRegistered();
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('.expertise-card');
-      if (cards.length === 0) return;
-      gsap.fromTo(
-        cards,
-        { opacity: 0.88, y: 10, scale: 0.992 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.28,
-          stagger: 0.05,
-          ease: 'power2.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-        },
-      );
-    }, gridRef);
+    import('../lib/gsap').then(
+      ({ ensureGsapRegistered, gsap, scheduleScrollTriggerRefresh }) => {
+        if (cancelled || !gridRef.current) return;
+        scheduleScrollTriggerRefresh(80);
+        ensureGsapRegistered();
 
-    return () => ctx.revert();
+        const ctx = gsap.context(() => {
+          const cards = gsap.utils.toArray<HTMLElement>('.expertise-card');
+          if (cards.length === 0) return;
+          gsap.fromTo(
+            cards,
+            { opacity: 0.88, y: 10, scale: 0.992 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.28,
+              stagger: 0.05,
+              ease: 'power2.out',
+              force3D: true,
+              clearProps: 'transform,opacity',
+            },
+          );
+        }, gridRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [selectedFilter, enableScrollReveal]);
 
   return (

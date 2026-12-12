@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Globe2, MapPin, Rotate3d } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { CONTACT_INFO } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { MagneticButton } from './MagneticButton';
@@ -13,6 +14,7 @@ const SpatialScene = lazy(() =>
 
 const KENYA_HORIZON_IMAGE = '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg';
 const KENYA_HORIZON_WEBP = '/assets/optimized/kenya-horizon-hero.webp';
+const KENYA_HORIZON_MOBILE_WEBP = '/assets/optimized/kenya-horizon-hero-mobile.webp';
 const PORTRAIT_THUMB_WEBP = '/assets/optimized/portrait-thumb.webp';
 
 const FEATURED_HUB_IDS = ['kenya', 'uk', 'usa', 'germany', 'canada', 'singapore', 'japan', 'australia'];
@@ -47,8 +49,9 @@ function hasHardwareWebGl(): boolean {
 
 export function HeroSection() {
   const { language } = useLanguage();
-  const hero = PORTFOLIO_CONTENT[language].hero;
-  const about = PORTFOLIO_CONTENT[language].about;
+  const portfolioContent = usePortfolioContent();
+  const hero = portfolioContent.hero;
+  const about = portfolioContent.about;
   const { reducedMotion, isDesktopFinePointer, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
@@ -468,6 +471,7 @@ export function HeroSection() {
                 {/* Blended Kenya Skyline & Atmospheric Mask */}
                 {!kenyaImgFailed && (
                   <picture className="pointer-events-none absolute inset-0 block h-full w-full">
+                    <source media="(max-width: 767px)" srcSet={KENYA_HORIZON_MOBILE_WEBP} type="image/webp" />
                     <source srcSet={KENYA_HORIZON_WEBP} type="image/webp" />
                     <img
                       src={KENYA_HORIZON_IMAGE}
@@ -476,6 +480,7 @@ export function HeroSection() {
                       height={768}
                       loading="eager"
                       decoding="async"
+                      fetchPriority="high"
                       referrerPolicy="no-referrer"
                       onError={() => setKenyaImgFailed(true)}
                       className="h-full w-full object-cover object-[50%_58%] opacity-55 mix-blend-lighten"

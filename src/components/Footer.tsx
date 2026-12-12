@@ -1,6 +1,6 @@
 import { useConsent } from '../context/ConsentContext';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { CONTACT_INFO } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
@@ -18,9 +18,8 @@ export function Footer({
   onNavigateRoute,
   isLegalPage = false,
 }: FooterProps) {
-  const { language } = useLanguage();
   const { openPreferences } = useConsent();
-  const content = PORTFOLIO_CONTENT[language];
+  const content = usePortfolioContent();
   const reducedMotion = usePrefersReducedMotion();
   const currentYear = new Date().getFullYear();
 

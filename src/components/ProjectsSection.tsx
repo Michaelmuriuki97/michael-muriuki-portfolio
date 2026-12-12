@@ -1,42 +1,47 @@
 import { useEffect, useRef } from 'react';
 import { useConsent } from '../context/ConsentContext';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { trackAnalyticsEvent } from '../lib/analytics';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-} from '../lib/gsap';
 
 export function ProjectsSection() {
-  const { language } = useLanguage();
   const { analyticsConsent } = useConsent();
-  const projectsCopy = PORTFOLIO_CONTENT[language].projects;
+  const projectsCopy = usePortfolioContent().projects;
   const sectionRef = useRef<HTMLElement | null>(null);
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
 
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.projects-header', profile, {
-        y: Math.round(profile.yOffset * 0.55),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.project-row', profile, {
-        trigger: '.projects-list',
-        y: Math.round(profile.yOffset * 0.6),
-        stagger: profile.stagger,
-      });
-    }, sectionRef);
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.projects-header', profile, {
+            y: Math.round(profile.yOffset * 0.55),
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.project-row', profile, {
+            trigger: '.projects-list',
+            y: Math.round(profile.yOffset * 0.6),
+            stagger: profile.stagger,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   return (

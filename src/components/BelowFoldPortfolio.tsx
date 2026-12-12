@@ -44,15 +44,33 @@ export function BelowFoldPortfolio({
     if (stage >= 5) return;
 
     let cancelled = false;
-    const timerId = window.setTimeout(() => {
+    type WindowWithIdle = Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const win = window as WindowWithIdle;
+
+    let timerId = 0;
+    let idleId = 0;
+
+    const advance = () => {
       if (!cancelled) {
         setStage((prev) => Math.min(5, prev + 1));
       }
-    }, 80);
+    };
+
+    if (win.requestIdleCallback) {
+      idleId = win.requestIdleCallback(advance, { timeout: 220 });
+    } else {
+      timerId = window.setTimeout(advance, 120);
+    }
 
     return () => {
       cancelled = true;
       window.clearTimeout(timerId);
+      if (idleId && win.cancelIdleCallback) {
+        win.cancelIdleCallback(idleId);
+      }
     };
   }, [eager, stage]);
 

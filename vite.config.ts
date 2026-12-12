@@ -86,17 +86,6 @@ export default defineConfig(() => {
             const assetFiles = fs.existsSync(path.join(distDir, 'assets'))
               ? fs.readdirSync(path.join(distDir, 'assets'))
               : [];
-            const portfolioPreloads = assetFiles
-              .filter(
-                (file) =>
-                  file.endsWith('.js') &&
-                  (file.startsWith('PortfolioView-') ||
-                    file.startsWith('portfolio-data-')),
-              )
-              .map(
-                (file) => `    <link rel="modulepreload" crossorigin href="/assets/${file}" />`,
-              )
-              .join('\n');
 
             for (const entry of ROUTE_SEO_ENTRIES) {
               const titleText = escapeHtmlText(entry.title);
@@ -143,10 +132,30 @@ export default defineConfig(() => {
                   `<meta name="twitter:description" content="${descAttr}" />`,
                 );
 
-              if (entry.file === 'portfolio.html' && portfolioPreloads) {
+              if (entry.file === 'portfolio.html') {
+                const missingPreloads = assetFiles
+                  .filter(
+                    (file) =>
+                      file.endsWith('.js') &&
+                      (file.startsWith('PortfolioView-') ||
+                        file.startsWith('portfolio-data-')) &&
+                      !routeHtml.includes(file),
+                  )
+                  .map(
+                    (file) =>
+                      `    <link rel="modulepreload" crossorigin href="/assets/${file}" />`,
+                  )
+                  .join('\n');
+                const heroImagePreloads = [
+                  '    <link rel="preload" as="image" type="image/webp" href="/assets/optimized/kenya-horizon-hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />',
+                  '    <link rel="preload" as="image" type="image/webp" href="/assets/optimized/kenya-horizon-hero.webp" media="(min-width: 768px)" fetchpriority="high" />',
+                ].join('\n');
+                const extraHeadLinks = missingPreloads
+                  ? `${heroImagePreloads}\n${missingPreloads}`
+                  : heroImagePreloads;
                 routeHtml = routeHtml.replace(
                   '</head>',
-                  `${portfolioPreloads}\n  </head>`,
+                  `${extraHeadLinks}\n  </head>`,
                 );
               }
 
@@ -182,7 +191,13 @@ export default defineConfig(() => {
       rollupOptions: {
         output: {
           manualChunks(id: string) {
-            if (id.includes('src/data/portfolio')) return 'portfolio-data';
+            if (
+              id.endsWith('/src/data/portfolio.ts') ||
+              id.endsWith('/src/data/portfolioTypes.ts') ||
+              id.endsWith('/src/data/locales/en.ts')
+            ) {
+              return 'portfolio-data';
+            }
             if (id.includes('node_modules/three')) return 'three';
             if (id.includes('node_modules/motion')) return 'motion';
             if (id.includes('node_modules/gsap')) return 'gsap';

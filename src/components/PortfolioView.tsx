@@ -38,12 +38,23 @@ export function PortfolioView({
 
     let cancelled = false;
     let timerId = 0;
+    let idleId = 0;
+
+    type WindowWithIdle = Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const win = window as WindowWithIdle;
 
     const triggerMount = () => {
       if (cancelled) return;
       cancelled = true;
       window.clearTimeout(timerId);
+      if (idleId && win.cancelIdleCallback) {
+        win.cancelIdleCallback(idleId);
+      }
       window.removeEventListener('scroll', triggerMount);
+      window.removeEventListener('wheel', triggerMount);
       window.removeEventListener('pointerdown', triggerMount);
       window.removeEventListener('touchstart', triggerMount);
       window.removeEventListener('keydown', triggerMount);
@@ -53,10 +64,15 @@ export function PortfolioView({
 
     function scheduleAfterLoad() {
       if (cancelled) return;
-      timerId = window.setTimeout(triggerMount, 450);
+      if (win.requestIdleCallback) {
+        idleId = win.requestIdleCallback(triggerMount, { timeout: 2200 });
+      } else {
+        timerId = window.setTimeout(triggerMount, 1800);
+      }
     }
 
     window.addEventListener('scroll', triggerMount, { passive: true, once: true });
+    window.addEventListener('wheel', triggerMount, { passive: true, once: true });
     window.addEventListener('pointerdown', triggerMount, { passive: true, once: true });
     window.addEventListener('touchstart', triggerMount, { passive: true, once: true });
     window.addEventListener('keydown', triggerMount, { passive: true, once: true });
@@ -65,13 +81,17 @@ export function PortfolioView({
       scheduleAfterLoad();
     } else {
       window.addEventListener('load', scheduleAfterLoad, { once: true });
-      timerId = window.setTimeout(triggerMount, 1400);
+      timerId = window.setTimeout(triggerMount, 2800);
     }
 
     return () => {
       cancelled = true;
       window.clearTimeout(timerId);
+      if (idleId && win.cancelIdleCallback) {
+        win.cancelIdleCallback(idleId);
+      }
       window.removeEventListener('scroll', triggerMount);
+      window.removeEventListener('wheel', triggerMount);
       window.removeEventListener('pointerdown', triggerMount);
       window.removeEventListener('touchstart', triggerMount);
       window.removeEventListener('keydown', triggerMount);

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Globe, Check } from 'lucide-react';
 import { Language, useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { CONTACT_INFO } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { BrandLogo } from './BrandLogo';
@@ -13,7 +14,7 @@ interface NavbarProps {
 
 export function Navbar({ onReturnHome }: NavbarProps) {
   const { language, setLanguage, options } = useLanguage();
-  const content = PORTFOLIO_CONTENT[language];
+  const content = usePortfolioContent();
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [activeId, setActiveId] = useState<string>('home');
   const [mobileOpen, setMobileOpen] = useState(false);

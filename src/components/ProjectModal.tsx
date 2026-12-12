@@ -10,8 +10,8 @@ import {
   Activity,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT, ProjectItem } from '../data/portfolio';
+import { ProjectItem } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { scrollToSectionById } from '../lib/scroll';
 import { TradingSpotlightPreview } from './TradingSpotlightPreview';
 
@@ -27,8 +27,7 @@ const WEBP_PROJECT_IMAGE_MAP: Record<string, string> = {
 };
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const { language } = useLanguage();
-  const projectsCopy = PORTFOLIO_CONTENT[language].projects;
+  const projectsCopy = usePortfolioContent().projects;
   const [imgFailed, setImgFailed] = useState(false);
   const [screenshotFailed, setScreenshotFailed] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);

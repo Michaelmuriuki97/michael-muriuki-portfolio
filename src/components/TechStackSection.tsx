@@ -1,14 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { PORTFOLIO_CONTENT, TechStackItem } from '../data/portfolio';
+import { TechStackItem } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import {
-  animateScrollReveal,
-  ensureGsapRegistered,
-  getGsapMotionProfile,
-  gsap,
-  scheduleScrollTriggerRefresh,
-} from '../lib/gsap';
 import { TiltCard } from './TiltCard';
 
 type StackCategory = 'All' | TechStackItem['category'];
@@ -211,8 +204,7 @@ function TechGlyph({ id }: { id: string }) {
 }
 
 export function TechStackSection() {
-  const { language } = useLanguage();
-  const stack = PORTFOLIO_CONTENT[language].stack;
+  const stack = usePortfolioContent().stack;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -227,52 +219,78 @@ export function TechStackSection() {
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
 
-    ensureGsapRegistered();
-    const profile = getGsapMotionProfile(reducedMotion);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      animateScrollReveal('.stack-header', profile, {
-        y: Math.round(profile.yOffset * 0.8),
-      });
+    import('../lib/gsap').then(
+      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
+        if (cancelled || !sectionRef.current) return;
+        ensureGsapRegistered();
+        const profile = getGsapMotionProfile(reducedMotion);
 
-      animateScrollReveal('.tech-stack-card', profile, {
-        trigger: '.tech-stack-grid',
-        y: Math.round(profile.yOffset * 0.7),
-        scale: profile.scaleFrom,
-        stagger: 0.04,
-      });
-    }, sectionRef);
+        const ctx = gsap.context(() => {
+          animateScrollReveal('.stack-header', profile, {
+            y: Math.round(profile.yOffset * 0.8),
+          });
 
-    return () => ctx.revert();
+          animateScrollReveal('.tech-stack-card', profile, {
+            trigger: '.tech-stack-grid',
+            y: Math.round(profile.yOffset * 0.7),
+            scale: profile.scaleFrom,
+            stagger: 0.04,
+          });
+        }, sectionRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [enableScrollReveal, reducedMotion]);
 
   useEffect(() => {
     if (!hasInteractedRef.current) return;
     if (!enableScrollReveal || !gridRef.current) return;
-    scheduleScrollTriggerRefresh(80);
 
-    ensureGsapRegistered();
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('.tech-stack-card');
-      if (cards.length === 0) return;
-      gsap.fromTo(
-        cards,
-        { opacity: 0.88, y: 8, scale: 0.992 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.28,
-          stagger: 0.04,
-          ease: 'power2.out',
-          force3D: true,
-          clearProps: 'transform,opacity',
-        },
-      );
-    }, gridRef);
+    import('../lib/gsap').then(
+      ({ ensureGsapRegistered, gsap, scheduleScrollTriggerRefresh }) => {
+        if (cancelled || !gridRef.current) return;
+        scheduleScrollTriggerRefresh(80);
+        ensureGsapRegistered();
 
-    return () => ctx.revert();
+        const ctx = gsap.context(() => {
+          const cards = gsap.utils.toArray<HTMLElement>('.tech-stack-card');
+          if (cards.length === 0) return;
+          gsap.fromTo(
+            cards,
+            { opacity: 0.88, y: 8, scale: 0.992 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.28,
+              stagger: 0.04,
+              ease: 'power2.out',
+              force3D: true,
+              clearProps: 'transform,opacity',
+            },
+          );
+        }, gridRef);
+
+        revertCtx = () => ctx.revert();
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [filter, enableScrollReveal]);
 
   return (

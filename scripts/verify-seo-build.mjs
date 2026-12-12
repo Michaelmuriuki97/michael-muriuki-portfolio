@@ -24,6 +24,7 @@ const REQUIRED_DIST_ASSETS = [
   'favicon.svg',
   'og-share.jpg',
   'assets/optimized/kenya-horizon-hero.webp',
+  'assets/optimized/kenya-horizon-hero-mobile.webp',
   'assets/optimized/portrait-thumb.webp',
   'assets/optimized/portrait-frame.webp',
   'assets/optimized/beyond-editorial.webp',

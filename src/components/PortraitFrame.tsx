@@ -1,14 +1,13 @@
 import { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { CONTACT_INFO, PORTFOLIO_CONTENT } from '../data/portfolio';
+import { CONTACT_INFO } from '../data/portfolio';
+import { usePortfolioContent } from '../hooks/usePortfolioContent';
 
 interface PortraitFrameProps {
   compact?: boolean;
 }
 
 export function PortraitFrame({ compact = true }: PortraitFrameProps) {
-  const { language } = useLanguage();
-  const aboutCopy = PORTFOLIO_CONTENT[language].about;
+  const aboutCopy = usePortfolioContent().about;
   const [imageError, setImageError] = useState(false);
 
   return (
