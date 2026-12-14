@@ -301,7 +301,7 @@ export function TradingSpotlightPreview({
 
           {mode === 'journal' && (
             <p className="mt-3 border-t border-white/[0.08] pt-2.5 text-xs leading-relaxed text-[#D9D9E0]/75">
-              Your trades. Your data. Your journal. Private authenticated MT5 portal for structured trade logging, risk planning, and post-trade review.
+              Your trades. Your data. Your journal. Private authenticated MT5 portal for structured trade logging, risk planning and post-trade review.
             </p>
           )}
         </a>
@@ -340,7 +340,7 @@ export function TradingMinimalPreview() {
         <svg
           viewBox={`0 0 ${svgW} ${svgH}`}
           role="img"
-          aria-label="Illustrative XAUUSD candlestick chart showing market structure, Order Block, FVG, and risk levels"
+          aria-label="Illustrative XAUUSD candlestick chart showing market structure, Order Block, FVG and risk levels"
           className="block h-auto w-full"
         >
           {[2634, 2644, 2654, 2662].map((tick) => {

@@ -139,7 +139,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     subtitle:
       'Understanding the markets through technical analysis, disciplined risk management and continuous learning.',
     intro:
-      'Alongside software engineering and clinical sciences, I actively study and engage with global financial markets, focusing on Forex pairs and Gold (XAUUSD). My approach centers on reading price structure objectively, preserving capital through measured position sizing, and building custom analytical tools to refine discipline over time.',
+      'Alongside software engineering and clinical sciences, I actively study and engage with global financial markets, focusing on Forex pairs and Gold (XAUUSD). My approach centers on reading price structure objectively, preserving capital through measured position sizing and building custom analytical tools to refine discipline over time.',
     allFilterLabel: 'All Focus Areas',
     chart: {
       symbol: 'XAUUSD',
@@ -174,7 +174,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
       description:
         'A personal trading journal platform designed to organize trading activity, document trade decisions, monitor performance and support continuous improvement.',
       connectionNote:
-        'Chart analysis only tells half the story. Moving from XAUUSD and Forex structure study into a dedicated MT5 journaling workflow helps capture the exact rationale, risk plan, and execution context behind each setup for disciplined post-trade review.',
+        'Chart analysis only tells half the story. Moving from XAUUSD and Forex structure study into a dedicated MT5 journaling workflow helps capture the exact rationale, risk plan and execution context behind each setup for disciplined post-trade review.',
       focusLabel: 'Technology Focus',
       focusItems: [
         'Trading analytics',
@@ -294,27 +294,27 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         summary:
           "An integrated view of my practical engagement with Forex and Gold (XAUUSD) alongside Michael's Trading Journal (PIP MINIMALIST)—a dedicated MT5 platform built to organize trading activity, document trade decisions, monitor performance and support continuous improvement.",
         problemStatement:
-          'Discretionary market analysis loses consistency when entries, risk parameters, and post-trade reflections stay scattered across unlinked screenshots instead of a structured review workflow.',
+          'Discretionary market analysis loses consistency when entries, risk parameters and post-trade reflections stay scattered across unlinked screenshots instead of a structured review workflow.',
         objectives: [
           'Analyze Forex and Gold (XAUUSD) objectively through Smart Money Concepts (BOS, CHoCH, Order Blocks, Fair Value Gaps, Liquidity sweeps) and Support/Resistance.',
-          'Protect capital with disciplined position sizing, ATR-based volatility assessment, and a 1–2% max risk per trade learning guideline.',
-          "Centralize trade logging, decision notes, and structured record keeping inside Michael's Trading Journal (PIP MINIMALIST) for MT5.",
+          'Protect capital with disciplined position sizing, ATR-based volatility assessment and a 1–2% max risk per trade learning guideline.',
+          "Centralize trade logging, decision notes and structured record keeping inside Michael's Trading Journal (PIP MINIMALIST) for MT5.",
         ],
         highlights: [
           {
             label: "Michael's Trading Journal",
             detail:
-              'Live MT5 trading portfolio web app organizing trading activity, decision rationale, and structured post-trade evaluation.',
+              'Live MT5 trading portfolio web app organizing trading activity, decision rationale and structured post-trade evaluation.',
           },
           {
             label: 'XAUUSD & Market Structure',
             detail:
-              'Multi-timeframe London and New York session focus reading liquidity sweeps, structural shifts, and risk-to-reward setups.',
+              'Multi-timeframe London and New York session focus reading liquidity sweeps, structural shifts and risk-to-reward setups.',
           },
           {
             label: 'Disciplined Risk Framework',
             detail:
-              'Lot-size planning, stop-loss and take-profit mapping, and a 1–2% risk-per-trade capital preservation guideline.',
+              'Lot-size planning, stop-loss/take-profit mapping and a 1–2% risk-per-trade capital preservation guideline.',
           },
           {
             label: 'Custom Range Engine Concept',
@@ -324,7 +324,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         ],
         developmentProcess: [
           'Studied XAUUSD and major Forex pairs across London and New York liquidity windows using multi-timeframe structure.',
-          'Standardized pre-trade planning around defined entry, stop-loss, take-profit, and ATR volatility context.',
+          'Standardized pre-trade planning around defined entry, stop-loss, take-profit and ATR volatility context.',
           'Built PIP MINIMALIST (trading-journal-kappa-six.vercel.app) as a private authenticated MT5 journaling interface.',
           'Connected post-trade review directly back to technical structure setups for ongoing iteration.',
         ],
@@ -335,7 +335,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         ],
         accomplishments: [
           "Shipped Michael's Trading Journal (PIP MINIMALIST) live at trading-journal-kappa-six.vercel.app.",
-          'Unified technical analysis education, risk-management discipline, and custom trade-tracking technology.',
+          'Unified technical analysis education, risk-management discipline and custom trade-tracking technology.',
           'Maintained transparent educational boundaries—presenting illustrative market studies without fabricated returns or balances.',
         ],
         technologies: [
@@ -506,19 +506,19 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         imageAlt:
           'Interlocking translucent frosted glass prisms with fine silver data pathways on dark stone',
         summary:
-          'Focused engineering and exploration in AI automation, intelligent workflows, and software automation. Implemented work includes live server-side Gemini streaming assistants and schema-validated API orchestration, distinctly separated from ongoing agentic experiments and future domain concepts.',
+          'Focused engineering and exploration in AI automation, intelligent workflows and software automation. Implemented work includes live server-side Gemini streaming assistants and schema-validated API orchestration, distinctly separated from ongoing agentic experiments and future domain concepts.',
         problemStatement:
           'Unstructured manual information triage slows down domain workflows while raw unvalidated model outputs cannot be trusted directly inside sensitive applications.',
         objectives: [
-          'Implemented: Pair probabilistic LLM reasoning with deterministic schema validation, rate limiting, and server-side API boundaries.',
-          'Ongoing Experiments: Prototype multi-step intelligent workflows for knowledge synthesis, task routing, and structured data extraction.',
+          'Implemented: Pair probabilistic LLM reasoning with deterministic schema validation, rate limiting and server-side API boundaries.',
+          'Ongoing Experiments: Prototype multi-step intelligent workflows for knowledge synthesis, task routing and structured data extraction.',
           'Future Concepts: Explore domain-bound agentic applications with explicit human-in-the-loop verification checkpoints.',
         ],
         highlights: [
           {
             label: 'Implemented: AI-Powered Systems',
             detail:
-              'Production-ready Gemini SSE streaming endpoint with origin checks, sliding-window rate limits, and grounded context.',
+              'Production-ready Gemini SSE streaming endpoint with origin checks, sliding-window rate limits and grounded context.',
           },
           {
             label: 'Implemented: Software Automation',
@@ -528,7 +528,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
           {
             label: 'Ongoing Experiment: Intelligent Workflows',
             detail:
-              'Active prototyping of event-driven triage, document synthesis, and structured pipeline orchestration.',
+              'Active prototyping of event-driven triage, document synthesis and structured pipeline orchestration.',
           },
           {
             label: 'Future Concept: Agentic Applications',
@@ -538,7 +538,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         ],
         developmentProcess: [
           'Implemented: Built deterministic API contracts and server-side streaming handlers bridging React interfaces and LLM models.',
-          'Implemented: Added strict schema validation, fallback model handling, and origin/rate-limit guardrails.',
+          'Implemented: Added strict schema validation, fallback model handling and origin/rate-limit guardrails.',
           'Ongoing R&D: Testing multi-step routing prototypes with explicit human approval checkpoints before action execution.',
         ],
         architectureNotes: [

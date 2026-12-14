@@ -54,12 +54,12 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
           <li>
             <strong>Information you voluntarily provide:</strong> If you contact Michael
             Muriuki directly by email, phone, WhatsApp, or social platforms linked on the
-            site, you provide your name, contact address or number, and message content.
+            site, you provide your name, contact address or number and message content.
           </li>
           <li>
             <strong>Essential technical &amp; browser preference data:</strong> Core web
             delivery data processed transiently by the hosting provider (such as IP
-            address, browser headers, and requested URLs), plus two local preferences
+            address, browser headers and requested URLs), plus two local preferences
             stored strictly in your own browser (<span className="font-mono text-xs text-white">mm_portfolio_language</span>{' '}
             and <span className="font-mono text-xs text-white">mm_portfolio_cookie_consent_v1</span>).
           </li>
@@ -91,7 +91,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
           <li>
             <strong>Legitimate Interests:</strong> Delivering pages securely, defending
             against abuse or automated attacks, maintaining user-selected interface
-            preferences, and responding to professional inquiries you initiate.
+            preferences and responding to professional inquiries you initiate.
           </li>
           <li>
             <strong>Consent:</strong> Loading optional analytics (Google Analytics 4)
@@ -182,7 +182,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
           This portfolio contains outbound links to external applications and platforms,
           including OpportunityBridge (<span className="font-mono text-xs sm:text-sm">theopportunitybridge.vercel.app</span>),
           Polypharm ADE (<span className="font-mono text-xs sm:text-sm">polypharm-ade.vercel.app</span>),
-          Instagram, WhatsApp, and GitHub. Once you navigate away from{' '}
+          Instagram, WhatsApp and GitHub. Once you navigate away from{' '}
           <span className="font-mono text-xs sm:text-sm">https://michael-muriuki-portfolio.pages.dev/</span>,
           those independent websites and services apply their own privacy policies and
           data practices.
@@ -217,7 +217,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Because Cloudflare’s global edge network, Cloudinary media hosting, Google
-          Fonts, and any consented Google Analytics infrastructure operate across data
+          Fonts and any consented Google Analytics infrastructure operate across data
           centres outside Kenya, technical connection metadata may be processed outside
           Kenya. Where applicable, such transfers are relied upon only for necessary
           website delivery or with your consent, subject to safeguards recognized under
@@ -240,7 +240,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           <strong>Security safeguards:</strong> The website enforces HTTPS/TLS encryption
           in transit, applies protective HTTP response headers (<span className="font-mono text-xs">X-Content-Type-Options</span>,{' '}
-          <span className="font-mono text-xs">Referrer-Policy</span>), and isolates
+          <span className="font-mono text-xs">Referrer-Policy</span>) and isolates
           optional analytics behind explicit consent checks. No internet transmission can
           be guaranteed 100% immune to risk, so avoid sending sensitive clinical or
           confidential patient records through public contact channels.
@@ -255,7 +255,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
           Under Section 26 of the Kenya Data Protection Act, 2019, you have rights
           including the right to be informed of how your personal data is used, to access
           personal data held about you, to request correction of inaccurate data, to
-          request deletion or erasure where applicable, and to object to or restrict
+          request deletion or erasure where applicable and to object to or restrict
           certain processing.
         </p>
         <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">

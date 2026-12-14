@@ -43,14 +43,14 @@ const PORTFOLIO_TITLES: Record<Language, string> = {
 };
 
 const LANDING_DESCRIPTIONS: Record<Language, string> = {
-  en: 'Personal portfolio of Michael Muriuki covering software engineering, artificial intelligence systems, clinical pharmacy, OpportunityBridge, and Polypharm ADE.',
+  en: 'Personal portfolio of Michael Muriuki covering software engineering, artificial intelligence systems, clinical pharmacy, OpportunityBridge and Polypharm ADE.',
   sw: 'Wasifu binafsi wa Michael Muriuki kuhusu uhandisi wa programu, mifumo ya akili bandia, famasia ya kliniki, OpportunityBridge na Polypharm ADE.',
   fr: 'Portfolio personnel de Michael Muriuki consacré au génie logiciel, aux systèmes d’intelligence artificielle, à la pharmacie clinique, à OpportunityBridge et à Polypharm ADE.',
   es: 'Portafolio personal de Michael Muriuki sobre ingeniería de software, inteligencia artificial, farmacia clínica, OpportunityBridge y Polypharm ADE.',
 };
 
 const PORTFOLIO_DESCRIPTIONS: Record<Language, string> = {
-  en: 'Explore Michael Muriuki’s multidisciplinary portfolio featuring OpportunityBridge, Polypharm ADE clinical support, Michael’s Trading Journal, and applied AI workflows from Nairobi, Kenya.',
+  en: 'Explore Michael Muriuki’s multidisciplinary portfolio featuring OpportunityBridge, Polypharm ADE clinical support, Michael’s Trading Journal and applied AI workflows from Nairobi, Kenya.',
   sw: 'Chunguza wasifu wa Michael Muriuki unaoangazia OpportunityBridge, msaada wa kitabibu wa Polypharm ADE, na mifumo ya AI kutoka Nairobi, Kenya.',
   fr: 'Découvrez le portfolio multidisciplinaire de Michael Muriuki : OpportunityBridge, aide clinique Polypharm ADE et systèmes d’IA appliquée depuis Nairobi, Kenya.',
   es: 'Explora el portafolio multidisciplinario de Michael Muriuki: OpportunityBridge, soporte clínico Polypharm ADE y sistemas de IA aplicada desde Nairobi, Kenia.',
@@ -80,7 +80,7 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
       return {
         title: 'Privacy Policy: Michael Muriuki',
         description:
-          'Privacy Policy for Michael Muriuki’s portfolio under the Kenya Data Protection Act, 2019, covering hosting, data handling, analytics readiness, and visitor rights.',
+          'Privacy Policy for Michael Muriuki’s portfolio under the Kenya Data Protection Act, 2019, covering hosting, data handling, analytics readiness and visitor rights.',
         canonicalUrl: `${CANONICAL_ORIGIN}/privacy-policy`,
         robots: DEFAULT_ROBOTS,
         ogType: 'website',
@@ -89,7 +89,7 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
       return {
         title: 'Terms and Conditions: Michael Muriuki',
         description:
-          'Terms and Conditions for Michael Muriuki’s portfolio website, covering permitted use, intellectual property, project demonstrations, and Kenyan governing law.',
+          'Terms and Conditions for Michael Muriuki’s portfolio website, covering permitted use, intellectual property, project demonstrations and Kenyan governing law.',
         canonicalUrl: `${CANONICAL_ORIGIN}/terms-and-conditions`,
         robots: DEFAULT_ROBOTS,
         ogType: 'website',
@@ -98,7 +98,7 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
       return {
         title: 'Cookie Policy: Michael Muriuki',
         description:
-          'Cookie Policy explaining essential browser storage, consent-gated Google Analytics preparation, and privacy preference controls on Michael Muriuki’s portfolio.',
+          'Cookie Policy explaining essential browser storage, consent-gated Google Analytics preparation and privacy preference controls on Michael Muriuki’s portfolio.',
         canonicalUrl: `${CANONICAL_ORIGIN}/cookie-policy`,
         robots: DEFAULT_ROBOTS,
         ogType: 'website',

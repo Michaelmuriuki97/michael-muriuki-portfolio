@@ -14,7 +14,7 @@ const ROUTE_SEO_ENTRIES = [
     canonicalUrl: `${PERMANENT_ORIGIN}/portfolio`,
     title: 'Portfolio of Michael Muriuki: Software Engineering, AI & Clinical Pharmacy',
     description:
-      'Explore Michael Muriuki’s multidisciplinary portfolio featuring OpportunityBridge, Polypharm ADE clinical support, Michael’s Trading Journal, and applied AI workflows from Nairobi, Kenya.',
+      'Explore Michael Muriuki’s multidisciplinary portfolio featuring OpportunityBridge, Polypharm ADE clinical support, Michael’s Trading Journal and applied AI workflows from Nairobi, Kenya.',
     ogType: 'profile',
   },
   {
@@ -22,7 +22,7 @@ const ROUTE_SEO_ENTRIES = [
     canonicalUrl: `${PERMANENT_ORIGIN}/privacy-policy`,
     title: 'Privacy Policy: Michael Muriuki',
     description:
-      'Privacy Policy for Michael Muriuki’s portfolio under the Kenya Data Protection Act, 2019, covering hosting, data handling, analytics readiness, and visitor rights.',
+      'Privacy Policy for Michael Muriuki’s portfolio under the Kenya Data Protection Act, 2019, covering hosting, data handling, analytics readiness and visitor rights.',
     ogType: 'website',
   },
   {
@@ -30,7 +30,7 @@ const ROUTE_SEO_ENTRIES = [
     canonicalUrl: `${PERMANENT_ORIGIN}/terms-and-conditions`,
     title: 'Terms and Conditions: Michael Muriuki',
     description:
-      'Terms and Conditions for Michael Muriuki’s portfolio website, covering permitted use, intellectual property, project demonstrations, and Kenyan governing law.',
+      'Terms and Conditions for Michael Muriuki’s portfolio website, covering permitted use, intellectual property, project demonstrations and Kenyan governing law.',
     ogType: 'website',
   },
   {
@@ -38,7 +38,7 @@ const ROUTE_SEO_ENTRIES = [
     canonicalUrl: `${PERMANENT_ORIGIN}/cookie-policy`,
     title: 'Cookie Policy: Michael Muriuki',
     description:
-      'Cookie Policy explaining essential browser storage, consent-gated Google Analytics preparation, and privacy preference controls on Michael Muriuki’s portfolio.',
+      'Cookie Policy explaining essential browser storage, consent-gated Google Analytics preparation and privacy preference controls on Michael Muriuki’s portfolio.',
     ogType: 'website',
   },
 ];

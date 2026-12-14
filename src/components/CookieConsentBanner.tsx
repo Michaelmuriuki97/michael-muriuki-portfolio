@@ -168,7 +168,7 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[#D9D9E0]/85 sm:text-sm">
                   Required for core site delivery and network protection (Cloudflare),
-                  remembering your selected language, and saving your cookie consent
+                  remembering your selected language and saving your cookie consent
                   preference in browser local storage.
                 </p>
               </div>

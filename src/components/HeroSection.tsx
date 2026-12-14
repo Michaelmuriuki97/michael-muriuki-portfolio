@@ -319,7 +319,7 @@ export function HeroSection() {
                 ) : (
                   <div
                     role="img"
-                    aria-label="Global opportunities globe connecting Nairobi, Kenya to global research, technology, and career hubs"
+                    aria-label="Global opportunities globe connecting Nairobi, Kenya to global research, technology and career hubs"
                     className="relative flex h-full w-full min-h-[268px] items-center justify-center sm:min-h-[345px] lg:min-h-[380px]"
                   >
                     <svg

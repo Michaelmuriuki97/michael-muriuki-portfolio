@@ -23,7 +23,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
       eyebrow="Cookies & Browser Storage"
       title="Cookie Policy"
       lastUpdated="December 7, 2026"
-      summary="This Cookie Policy explains what essential browser storage technologies this website uses today, how optional Google Analytics is prepared behind explicit consent, and how you can manage or withdraw preferences at any time."
+      summary="This Cookie Policy explains what essential browser storage technologies this website uses today, how optional Google Analytics is prepared behind explicit consent and how you can manage or withdraw preferences at any time."
       onNavigateRoute={onNavigateRoute}
     >
       <section className="spatial-glass-elevated rounded-2xl p-5 sm:p-7">
@@ -90,7 +90,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
                 </td>
                 <td className="px-4 py-3">Essential Security</td>
                 <td className="px-4 py-3">
-                  Provides static asset delivery, DDoS mitigation, and edge security
+                  Provides static asset delivery, DDoS mitigation and edge security
                   for <span className="font-mono text-xs">michael-muriuki-portfolio.pages.dev</span>.
                 </td>
               </tr>

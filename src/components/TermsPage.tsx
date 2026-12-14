@@ -33,8 +33,8 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           This website is an informational personal portfolio showcasing Michael Muriuki’s
-          work across software engineering, artificial intelligence, and pharmaceutical
-          sciences. You may view, share public links to, and browse pages for personal,
+          work across software engineering, artificial intelligence and pharmaceutical
+          sciences. You may view, browse and share public links to pages for personal,
           educational, recruitment, or prospective collaboration purposes.
         </p>
       </section>
@@ -45,9 +45,9 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Unless expressly stated otherwise, original copy, visual design, brand marks,
-          photography, video presentations, custom SVG marks, and original code samples
+          photography, video presentations, custom SVG marks and original code samples
           displayed on this website belong to Michael Muriuki or are used with proper
-          attribution and licensing. Third-party trademarks, framework names, and logos
+          attribution and licensing. Third-party trademarks, framework names and logos
           remain the property of their respective owners.
         </p>
       </section>
@@ -80,7 +80,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           Links to external projects (such as OpportunityBridge and Polypharm ADE) and
-          third-party platforms (such as GitHub, Instagram, WhatsApp, and media hosts)
+          third-party platforms (such as GitHub, Instagram, WhatsApp and media hosts)
           are provided for convenience and portfolio context. Michael Muriuki is not
           responsible for the ongoing availability, terms, or privacy practices of
           third-party platforms outside this domain.
@@ -92,9 +92,9 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
           Accuracy, Project Demonstrations &amp; Clinical Context
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
-          Reasonable care is taken to keep portfolio summaries, project descriptions, and
+          Reasonable care is taken to keep portfolio summaries, project descriptions and
           technical write-ups accurate and current. However, software prototypes,
-          architectural diagrams, and clinical decision-support demonstrations (including
+          architectural diagrams and clinical decision-support demonstrations (including
           Polypharm ADE) are presented solely as software and research showcases. They do
           not constitute licensed medical advice, clinical diagnosis, or prescribing
           guidance and must never replace qualified healthcare professional judgment.
@@ -107,7 +107,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           The website is provided on an “as available” basis. Uninterrupted, error-free
-          uptime is not guaranteed, and pages or linked demonstrations may be updated,
+          uptime is not guaranteed. Pages or linked demonstrations may be updated,
           temporarily suspended, or retired without prior notice.
         </p>
       </section>
@@ -154,7 +154,7 @@ export function TermsPage({ onNavigateRoute }: TermsPageProps) {
         </h2>
         <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
           These Terms and Conditions are governed by and construed in accordance with
-          the laws of the <strong>Republic of Kenya</strong>, and any disputes arising
+          the laws of the <strong>Republic of Kenya</strong>. Any disputes arising
           in connection with this website shall be subject to the jurisdiction of the
           competent courts of Kenya.
         </p>
