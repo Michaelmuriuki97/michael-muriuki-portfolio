@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { scrollToSectionById } from '../lib/scroll';
 import { AppRoute } from '../lib/seo';
 import { AboutSection } from './AboutSection';
 import { BeyondSection } from './BeyondSection';
@@ -35,6 +36,23 @@ export function BelowFoldPortfolio({
   eager = false,
 }: BelowFoldPortfolioProps) {
   const [stage, setStage] = useState<number>(eager ? 5 : 1);
+  const [pendingContactSubject, setPendingContactSubject] = useState<string>('');
+
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const custom = event as CustomEvent<{ subject?: string }>;
+      const nextSubject = custom.detail?.subject?.trim();
+      if (nextSubject) {
+        setPendingContactSubject(nextSubject);
+      }
+      setStage(5);
+      window.setTimeout(() => {
+        scrollToSectionById('contact', false);
+      }, 60);
+    };
+    window.addEventListener('mm:prefill-contact', onPrefill);
+    return () => window.removeEventListener('mm:prefill-contact', onPrefill);
+  }, []);
 
   useEffect(() => {
     if (eager) {
@@ -128,7 +146,7 @@ export function BelowFoldPortfolio({
             <BeyondSection />
           </div>
           <div className="cv-section-mobile">
-            <ContactSection />
+            <ContactSection initialSubject={pendingContactSubject} />
           </div>
           <Footer onReturnHome={onReturnHome} onNavigateRoute={onNavigateRoute} />
         </>
