@@ -118,7 +118,7 @@ export function Footer({
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-white"
               >
-                Instagram (@{CONTACT_INFO.instagramHandle})
+                Instagram
               </a>
               <a
                 href={CONTACT_INFO.whatsappUrl}

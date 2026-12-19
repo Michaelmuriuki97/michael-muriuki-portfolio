@@ -36,15 +36,9 @@ export function BelowFoldPortfolio({
   eager = false,
 }: BelowFoldPortfolioProps) {
   const [stage, setStage] = useState<number>(eager ? 5 : 1);
-  const [pendingContactSubject, setPendingContactSubject] = useState<string>('');
 
   useEffect(() => {
-    const onPrefill = (event: Event) => {
-      const custom = event as CustomEvent<{ subject?: string }>;
-      const nextSubject = custom.detail?.subject?.trim();
-      if (nextSubject) {
-        setPendingContactSubject(nextSubject);
-      }
+    const onPrefill = () => {
       setStage(5);
       window.setTimeout(() => {
         scrollToSectionById('contact', false);
@@ -146,7 +140,7 @@ export function BelowFoldPortfolio({
             <BeyondSection />
           </div>
           <div className="cv-section-mobile">
-            <ContactSection initialSubject={pendingContactSubject} />
+            <ContactSection />
           </div>
           <Footer onReturnHome={onReturnHome} onNavigateRoute={onNavigateRoute} />
         </>
