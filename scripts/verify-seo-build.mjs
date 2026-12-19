@@ -34,6 +34,7 @@ const REQUIRED_DIST_ASSETS = [
   'assets/photos/beyond-curiosity.jpg',
   'assets/photos/trading-workstation.jpg',
   'assets/photos/financial-markets-display.jpg',
+  'assets/photos/gold-gcf-historical-chart.png',
   'assets/aistudio/1795952125785_35e909a1.jpg',
 ];
 

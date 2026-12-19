@@ -10,7 +10,6 @@ import { TradingFocusPillar } from '../data/portfolio';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { TiltCard } from './TiltCard';
-import { TradingChartTerminal } from './TradingChartTerminal';
 import { TradingJournalCard } from './TradingJournalCard';
 
 type PillarFilterId = 'all' | TradingFocusPillar['id'];
@@ -150,10 +149,21 @@ export function TradingSection() {
           </p>
         </div>
 
-        {/* Centerpiece Interactive XAUUSD Chart Visual */}
-        <div className="trading-chart-reveal mt-8 sm:mt-10">
-          <TradingChartTerminal chartCopy={trading.chart} />
-        </div>
+        {/* Compact Authentic Historical Gold Candlestick Chart */}
+        <figure className="trading-chart-reveal mx-auto mt-8 w-full max-w-[600px] sm:mt-10">
+          <img
+            src="/assets/photos/gold-gcf-historical-chart.png"
+            alt="Historical daily candlestick chart of COMEX Gold Futures (GC=F) in USD per troy ounce from September 21 to December 18, 2026, with volume bars and 20-day moving average. Source: Yahoo Finance."
+            width={1200}
+            height={720}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full rounded-md object-contain"
+          />
+          <figcaption className="mt-2.5 text-center text-xs leading-relaxed text-[var(--fg-muted)]">
+            Historical COMEX Gold Futures (GC=F) · Daily OHLC · Sep 21 – Dec 18, 2026 · Source: Yahoo Finance · Not live pricing.
+          </figcaption>
+        </figure>
 
         {/* Featured Trading Technology Project: Michael's Trading Journal */}
         <TradingJournalCard journal={trading.featuredJournal} />
