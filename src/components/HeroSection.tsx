@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Globe2, MapPin, Rotate3d } from 'lucide-react';
+import { Globe2, MapPin, Pause, Play, Rotate3d } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO } from '../data/portfolio';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
@@ -61,6 +61,7 @@ export function HeroSection() {
   );
   const [focusKenyaSignal, setFocusKenyaSignal] = useState(0);
   const [mountScene, setMountScene] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(true);
 
   useEffect(() => {
     if (mountScene || reducedMotion || !isDesktopFinePointer) return;
@@ -174,6 +175,7 @@ export function HeroSection() {
   }, [enableScrollReveal, reducedMotion]);
 
   const handleFocusKenya = () => {
+    setAutoRotate(false);
     setSelectedHub(GLOBAL_OPPORTUNITY_HUBS[0]);
     setFocusKenyaSignal((prev) => prev + 1);
   };
@@ -313,6 +315,7 @@ export function HeroSection() {
                     <SpatialScene
                       selectedHubId={selectedHub.id}
                       focusKenyaSignal={focusKenyaSignal}
+                      autoRotate={autoRotate}
                       onSelectHub={(hub) => setSelectedHub(hub)}
                     />
                   </Suspense>
@@ -433,13 +436,31 @@ export function HeroSection() {
                         {selectedHub.opportunities[language]}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleFocusKenya}
-                      className="action-link action-subtle text-[13px] font-medium sm:whitespace-nowrap"
-                    >
-                      <span>{hero.globeResetKenyaBtn}</span>
-                    </button>
+                    <div className="flex items-center gap-3">
+                      {mountScene && !reducedMotion && (
+                        <button
+                          type="button"
+                          onClick={() => setAutoRotate((prev) => !prev)}
+                          aria-pressed={!autoRotate}
+                          aria-label={autoRotate ? 'Pause globe rotation' : 'Resume globe rotation'}
+                          className="action-link action-subtle inline-flex items-center gap-1 text-[13px] font-medium sm:whitespace-nowrap"
+                        >
+                          {autoRotate ? (
+                            <Pause className="h-3 w-3" aria-hidden="true" />
+                          ) : (
+                            <Play className="h-3 w-3" aria-hidden="true" />
+                          )}
+                          <span>{autoRotate ? 'Pause' : 'Rotate'}</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleFocusKenya}
+                        className="action-link action-subtle text-[13px] font-medium sm:whitespace-nowrap"
+                      >
+                        <span>{hero.globeResetKenyaBtn}</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="mt-2 flex items-center gap-4 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

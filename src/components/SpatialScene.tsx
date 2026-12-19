@@ -137,6 +137,11 @@ function createGlobeTextures(maxAnisotropy: number, compact = false) {
   bumpCanvas.height = height;
   const bCtx = bumpCanvas.getContext('2d')!;
 
+  const roughnessCanvas = document.createElement('canvas');
+  roughnessCanvas.width = width;
+  roughnessCanvas.height = height;
+  const rCtx = roughnessCanvas.getContext('2d')!;
+
   // Deep obsidian + burgundy-tinted ocean base
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, height);
   oceanGrad.addColorStop(0, '#090910');
@@ -147,6 +152,10 @@ function createGlobeTextures(maxAnisotropy: number, compact = false) {
 
   bCtx.fillStyle = '#181818';
   bCtx.fillRect(0, 0, width, height);
+
+  // Satin-gloss ocean surface (~0.30 roughness)
+  rCtx.fillStyle = '#4C4C4C';
+  rCtx.fillRect(0, 0, width, height);
 
   // Subtle longitude/latitude graticule lines
   ctx.strokeStyle = 'rgba(217, 217, 224, 0.055)';
@@ -166,7 +175,7 @@ function createGlobeTextures(maxAnisotropy: number, compact = false) {
     ctx.stroke();
   }
   // Equator subtle violet accent
-  ctx.strokeStyle = 'rgba(128, 99, 181, 0.16)';
+  ctx.strokeStyle = 'rgba(128, 99, 181, 0.18)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(0, height / 2);
@@ -187,18 +196,22 @@ function createGlobeTextures(maxAnisotropy: number, compact = false) {
     targetCtx.closePath();
   };
 
-  // Draw continents in slate-silver / subtle violet relief
+  // Draw continents in slate-silver / subtle violet relief with matte roughness (~0.78)
   LANDMASS_POLYGONS.forEach((poly) => {
     drawPolygon(ctx, poly);
-    ctx.fillStyle = '#232030';
+    ctx.fillStyle = '#252234';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(196, 186, 224, 0.34)';
+    ctx.strokeStyle = 'rgba(196, 186, 224, 0.36)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
     drawPolygon(bCtx, poly);
-    bCtx.fillStyle = '#8A8A8A';
+    bCtx.fillStyle = '#8E8E8E';
     bCtx.fill();
+
+    drawPolygon(rCtx, poly);
+    rCtx.fillStyle = '#C7C7C7';
+    rCtx.fill();
   });
 
   // Subtle dotted grid texture across landmasses using single pattern fill
@@ -242,6 +255,15 @@ function createGlobeTextures(maxAnisotropy: number, compact = false) {
   ctx.lineWidth = 3;
   ctx.stroke();
 
+  // Slightly satin enamel finish for Kenya highlight (~0.46 roughness)
+  drawPolygon(rCtx, KENYA_POLYGON);
+  rCtx.fillStyle = '#757575';
+  rCtx.fill();
+
+  drawPolygon(bCtx, KENYA_POLYGON);
+  bCtx.fillStyle = '#B8B8B8';
+  bCtx.fill();
+
   // Soft Kenya radial glow on surface
   const kx = ((36.8219 + 180) / 360) * width;
   const ky = ((90 - -1.2921) / 180) * height;
@@ -259,14 +281,39 @@ function createGlobeTextures(maxAnisotropy: number, compact = false) {
   colorTexture.anisotropy = maxAnisotropy;
 
   const bumpTexture = new THREE.CanvasTexture(bumpCanvas);
+  bumpTexture.colorSpace = THREE.NoColorSpace;
   bumpTexture.anisotropy = maxAnisotropy;
 
-  return { colorTexture, bumpTexture };
+  const roughnessTexture = new THREE.CanvasTexture(roughnessCanvas);
+  roughnessTexture.colorSpace = THREE.NoColorSpace;
+  roughnessTexture.anisotropy = maxAnisotropy;
+
+  return { colorTexture, bumpTexture, roughnessTexture };
+}
+
+function createContactShadowTexture() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const half = size / 2;
+  const grad = ctx.createRadialGradient(half, half, 4, half, half, half);
+  grad.addColorStop(0, 'rgba(4, 3, 8, 0.72)');
+  grad.addColorStop(0.36, 'rgba(12, 8, 22, 0.40)');
+  grad.addColorStop(0.68, 'rgba(20, 12, 34, 0.12)');
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
 interface SpatialSceneProps {
   selectedHubId?: string | null;
   focusKenyaSignal?: number;
+  autoRotate?: boolean;
   onSelectHub?: (hub: OpportunityHub) => void;
   containerClassName?: string;
 }
@@ -277,10 +324,15 @@ const _vecB = new THREE.Vector3();
 const _mid = new THREE.Vector3();
 const _up = new THREE.Vector3(0, 1, 0);
 const _rayMouse = new THREE.Vector2();
+const _dummyMatrix = new THREE.Matrix4();
+const _dummyQuat = new THREE.Quaternion();
+const _dummyScale = new THREE.Vector3();
+const _axisZ = new THREE.Vector3(0, 0, 1);
 
 export function SpatialScene({
   selectedHubId = null,
   focusKenyaSignal = 0,
+  autoRotate = true,
   onSelectHub,
   containerClassName = 'relative h-full w-full min-h-[268px] sm:min-h-[345px] lg:min-h-[380px]',
 }: SpatialSceneProps) {
@@ -294,6 +346,9 @@ export function SpatialScene({
   const selectedHubRef = useRef(selectedHubId);
   selectedHubRef.current = selectedHubId;
 
+  const autoRotateRef = useRef(autoRotate);
+  autoRotateRef.current = autoRotate;
+
   // Compute rotation angles needed to center Nairobi, Kenya (lat -1.29, lng 36.82) toward camera (+Z)
   const kenyaTarget = useRef({
     rotY: -THREE.MathUtils.degToRad(36.8219 + 90),
@@ -306,13 +361,17 @@ export function SpatialScene({
     targetRotY: kenyaTarget.current.rotY,
     targetRotX: kenyaTarget.current.rotX,
     isDragging: false,
-    autoSpinActive: true,
+    autoSpinActive: autoRotate,
     lastPointerX: 0,
     lastPointerY: 0,
     dragDistance: 0,
   });
 
   const renderOnceRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    userSpinRef.current.autoSpinActive = autoRotate;
+  }, [autoRotate]);
 
   useEffect(() => {
     if (focusKenyaSignal > 0) {
@@ -370,6 +429,8 @@ export function SpatialScene({
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.setPixelRatio(
       isSoftwareGl
         ? 1
@@ -390,41 +451,49 @@ export function SpatialScene({
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x09090d, 0.035);
+    scene.fog = new THREE.FogExp2(0x0d0d13, 0.032);
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 7.6);
+    camera.position.set(0, 0.18, 7.85);
 
     const disposables: { dispose: () => void }[] = [];
 
     const useCompactDetail = isCompactViewport || isSoftwareGl;
 
-    if (!useCompactDetail) {
-      const pmremGenerator = new THREE.PMREMGenerator(renderer);
-      const roomEnv = new RoomEnvironment();
-      const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
-      scene.environment = envTarget.texture;
-      roomEnv.dispose();
-      pmremGenerator.dispose();
-      disposables.push(envTarget);
-    }
+    // Generate studio environment reflections on every device (including software WebGL)
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+    scene.environment = envTarget.texture;
+    roomEnv.dispose();
+    pmremGenerator.dispose();
+    disposables.push(envTarget);
 
-    const hemiLight = new THREE.HemisphereLight(
-      0xd9d9e0,
-      0x290813,
-      useCompactDetail ? 1.35 : 1.0,
-    );
+    // Uniform studio lighting across all devices (warm key vs cool hemisphere fill + rim + burgundy bounce)
+    const hemiLight = new THREE.HemisphereLight(0xc4cee8, 0x290813, 1.05);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4f0, 2.3);
-    keyLight.position.set(5, 4, 6);
+    const keyLight = new THREE.DirectionalLight(0xfff2e6, 2.35);
+    keyLight.position.set(5.2, 4.5, 5.8);
+    if (!isSoftwareGl) {
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 18;
+      keyLight.shadow.camera.left = -3.4;
+      keyLight.shadow.camera.right = 3.4;
+      keyLight.shadow.camera.top = 3.4;
+      keyLight.shadow.camera.bottom = -3.4;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.normalBias = 0.025;
+    }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x8063b5, 2.1);
-    rimLight.position.set(-6, -2, -4);
+    const rimLight = new THREE.DirectionalLight(0x8063b5, 2.05);
+    rimLight.position.set(-5.8, -2.0, -4.2);
     scene.add(rimLight);
 
-    const burgundyPoint = new THREE.PointLight(0x9e1946, 4.2, 16);
+    const burgundyPoint = new THREE.PointLight(0x9e1946, 3.8, 15, 2);
     burgundyPoint.position.set(2.4, -1.6, 3.6);
     scene.add(burgundyPoint);
 
@@ -432,23 +501,39 @@ export function SpatialScene({
       renderer.capabilities.getMaxAnisotropy(),
       useCompactDetail ? 4 : 8,
     );
-    const { colorTexture, bumpTexture } = createGlobeTextures(
+    const { colorTexture, bumpTexture, roughnessTexture } = createGlobeTextures(
       maxAnisotropy,
       useCompactDetail,
     );
-    disposables.push(colorTexture, bumpTexture);
+    const contactShadowTexture = createContactShadowTexture();
+    disposables.push(colorTexture, bumpTexture, roughnessTexture, contactShadowTexture);
+
+    // Soft radial contact shadow grounding the floating armillary globe
+    const shadowPlaneGeo = new THREE.PlaneGeometry(5.1, 5.1);
+    const shadowPlaneMat = new THREE.MeshBasicMaterial({
+      map: contactShadowTexture,
+      transparent: true,
+      opacity: 0.56,
+      depthWrite: false,
+    });
+    const contactShadow = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.y = -2.42;
+    scene.add(contactShadow);
+    disposables.push(shadowPlaneGeo, shadowPlaneMat);
 
     const globeRig = new THREE.Group();
-    // Slight axial tilt like Earth (23.4 deg subtle lean)
+    // Slight axial tilt like Earth
     globeRig.rotation.z = THREE.MathUtils.degToRad(-10);
+    globeRig.position.y = 0.06;
     scene.add(globeRig);
 
     const globeGroup = new THREE.Group();
     globeRig.add(globeGroup);
 
-    const GLOBE_RADIUS = 1.98;
+    const GLOBE_RADIUS = 1.94;
 
-    // 1. Core Earth Sphere with procedural continent & Kenya map
+    // 1. Core Earth Sphere with procedural color, bump, and linear roughness maps
     const sphereGeo = new THREE.SphereGeometry(
       GLOBE_RADIUS,
       isCompactViewport ? 44 : 64,
@@ -457,81 +542,174 @@ export function SpatialScene({
     const sphereMat = new THREE.MeshStandardMaterial({
       map: colorTexture,
       bumpMap: bumpTexture,
-      bumpScale: isCompactViewport ? 0.025 : 0.035,
-      roughness: 0.42,
-      metalness: 0.28,
+      bumpScale: isCompactViewport ? 0.025 : 0.036,
+      roughnessMap: roughnessTexture,
+      roughness: 1.0,
+      metalness: 0.22,
     });
     const earthMesh = new THREE.Mesh(sphereGeo, sphereMat);
+    earthMesh.castShadow = !isSoftwareGl;
+    earthMesh.receiveShadow = !isSoftwareGl;
     globeGroup.add(earthMesh);
     disposables.push(sphereGeo, sphereMat);
 
     // 2. Translucent Atmosphere Rim Shell
     const atmoGeo = new THREE.SphereGeometry(
-      GLOBE_RADIUS * 1.035,
+      GLOBE_RADIUS * 1.036,
       isCompactViewport ? 32 : 48,
       isCompactViewport ? 24 : 36,
     );
     const atmoMat = new THREE.MeshBasicMaterial({
       color: 0x8063b5,
       transparent: true,
-      opacity: 0.11,
+      opacity: 0.12,
       side: THREE.BackSide,
       depthWrite: false,
     });
     const atmoMesh = new THREE.Mesh(atmoGeo, atmoMat);
+    atmoMesh.renderOrder = 2;
     globeGroup.add(atmoMesh);
     disposables.push(atmoGeo, atmoMat);
 
-    // 3. Outer Brushed Silver Orbital Gimbal Ring
-    const gimbalGeo = new THREE.TorusGeometry(
-      GLOBE_RADIUS * 1.24,
-      0.014,
-      isCompactViewport ? 10 : 16,
-      isCompactViewport ? 72 : 120,
-    );
-    const gimbalMat = isCompactViewport
-      ? new THREE.MeshStandardMaterial({
-          color: 0xd9d9e0,
-          roughness: 0.28,
-          metalness: 0.82,
-          transparent: true,
-          opacity: 0.52,
-        })
-      : new THREE.MeshPhysicalMaterial({
-          color: 0xd9d9e0,
-          roughness: 0.25,
-          metalness: 0.9,
-          clearcoat: 0.5,
-          transparent: true,
-          opacity: 0.55,
-        });
-    const gimbalRing = new THREE.Mesh(gimbalGeo, gimbalMat);
-    gimbalRing.rotation.x = Math.PI * 0.44;
-    gimbalRing.rotation.y = Math.PI * 0.12;
-    globeRig.add(gimbalRing);
-    disposables.push(gimbalGeo, gimbalMat);
+    // 3. Composite Armillary Assembly (outer gimbal ring + trunnion clamps + 48 instanced ticks)
+    const GIMBAL_RADIUS = GLOBE_RADIUS * 1.24;
+    const gimbalGroup = new THREE.Group();
+    gimbalGroup.rotation.x = Math.PI * 0.44;
+    gimbalGroup.rotation.y = Math.PI * 0.12;
+    globeRig.add(gimbalGroup);
 
-    // 3b. Fine Secondary Violet Orbital Meridian Ring
+    const gimbalGeo = new THREE.TorusGeometry(
+      GIMBAL_RADIUS,
+      0.017,
+      isCompactViewport ? 12 : 18,
+      isCompactViewport ? 72 : 128,
+    );
+    const brushedSilverMat = new THREE.MeshStandardMaterial({
+      color: 0xd9d9e0,
+      roughness: 0.28,
+      metalness: 0.9,
+    });
+    const satinAccentMat = new THREE.MeshStandardMaterial({
+      color: 0x9f83d5,
+      roughness: 0.34,
+      metalness: 0.78,
+      emissive: 0x3b2861,
+      emissiveIntensity: 0.35,
+    });
+    const burgundyEnamelMat = new THREE.MeshStandardMaterial({
+      color: 0x7e1438,
+      roughness: 0.32,
+      metalness: 0.55,
+      emissive: 0x3d0618,
+      emissiveIntensity: 0.35,
+    });
+
+    const gimbalRing = new THREE.Mesh(gimbalGeo, brushedSilverMat);
+    gimbalRing.castShadow = !isSoftwareGl;
+    gimbalGroup.add(gimbalRing);
+    disposables.push(gimbalGeo, brushedSilverMat, satinAccentMat, burgundyEnamelMat);
+
+    // 3a. Instanced graduated meridian tick marks around the outer gimbal ring
+    const tickCount = 48;
+    const tickGeo = new THREE.BoxGeometry(0.012, 0.056, 0.018);
+    const tickMat = new THREE.MeshStandardMaterial({
+      color: 0xe6e6ec,
+      roughness: 0.32,
+      metalness: 0.85,
+    });
+    const tickMesh = new THREE.InstancedMesh(tickGeo, tickMat, tickCount);
+    for (let i = 0; i < tickCount; i += 1) {
+      const angle = (i / tickCount) * Math.PI * 2;
+      const isMajor = i % 4 === 0;
+      const isCardinal = i % 12 === 0;
+      const radialDist = GIMBAL_RADIUS - (isCardinal ? 0.032 : isMajor ? 0.025 : 0.02);
+      _vecA.set(Math.cos(angle) * radialDist, Math.sin(angle) * radialDist, 0);
+      _dummyQuat.setFromAxisAngle(_axisZ, angle + Math.PI / 2);
+      _dummyScale.set(
+        isCardinal ? 1.55 : isMajor ? 1.2 : 0.8,
+        isCardinal ? 1.45 : isMajor ? 1.1 : 0.65,
+        isMajor ? 1.2 : 0.85,
+      );
+      _dummyMatrix.compose(_vecA, _dummyQuat, _dummyScale);
+      tickMesh.setMatrixAt(i, _dummyMatrix);
+    }
+    tickMesh.instanceMatrix.needsUpdate = true;
+    tickMesh.computeBoundingSphere();
+    gimbalGroup.add(tickMesh);
+    disposables.push(tickGeo, tickMat);
+
+    // 3b. Opposing equatorial trunnion clamp collars on the outer ring
+    const clampGeo = new THREE.CylinderGeometry(0.038, 0.038, 0.11, 16);
+    const clampRingGeo = new THREE.TorusGeometry(0.04, 0.008, 10, 20);
+    [-1, 1].forEach((side) => {
+      const clampAssembly = new THREE.Group();
+      clampAssembly.position.set(side * GIMBAL_RADIUS, 0, 0);
+      const collar = new THREE.Mesh(clampGeo, satinAccentMat);
+      clampAssembly.add(collar);
+      const bandTop = new THREE.Mesh(clampRingGeo, burgundyEnamelMat);
+      bandTop.rotation.x = Math.PI / 2;
+      bandTop.position.y = 0.032;
+      clampAssembly.add(bandTop);
+      const bandBot = new THREE.Mesh(clampRingGeo, burgundyEnamelMat);
+      bandBot.rotation.x = Math.PI / 2;
+      bandBot.position.y = -0.032;
+      clampAssembly.add(bandBot);
+      gimbalGroup.add(clampAssembly);
+    });
+    disposables.push(clampGeo, clampRingGeo);
+
+    // 3c. Fine Secondary Violet Orbital Meridian Ring
     const secondaryRingGeo = new THREE.TorusGeometry(
       GLOBE_RADIUS * 1.15,
-      0.008,
-      isCompactViewport ? 8 : 12,
-      isCompactViewport ? 64 : 108,
+      0.011,
+      isCompactViewport ? 10 : 14,
+      isCompactViewport ? 64 : 112,
     );
-    const secondaryRingMat = new THREE.MeshBasicMaterial({
-      color: 0x8063b5,
-      transparent: true,
-      opacity: 0.28,
-    });
-    const secondaryRing = new THREE.Mesh(secondaryRingGeo, secondaryRingMat);
+    const secondaryRing = new THREE.Mesh(secondaryRingGeo, satinAccentMat);
     secondaryRing.rotation.x = -Math.PI * 0.36;
     secondaryRing.rotation.y = -Math.PI * 0.24;
     globeRig.add(secondaryRing);
-    disposables.push(secondaryRingGeo, secondaryRingMat);
+    disposables.push(secondaryRingGeo);
 
-    // 4. Country Opportunity Markers + Kenya Origin Beacon
+    // 3d. Machined Polar Axis Spindle Finials (LatheGeometry) at North & South poles
+    const finialProfile = [
+      new THREE.Vector2(0.008, 0.0),
+      new THREE.Vector2(0.058, 0.0),
+      new THREE.Vector2(0.068, 0.022),
+      new THREE.Vector2(0.038, 0.05),
+      new THREE.Vector2(0.044, 0.075),
+      new THREE.Vector2(0.018, 0.125),
+      new THREE.Vector2(0.006, 0.155),
+    ];
+    const finialGeo = new THREE.LatheGeometry(finialProfile, 24);
+    const shaftGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.18, 12);
+
+    const northFinial = new THREE.Group();
+    northFinial.position.y = GLOBE_RADIUS + 0.02;
+    const northShaft = new THREE.Mesh(shaftGeo, brushedSilverMat);
+    northShaft.position.y = 0.02;
+    northFinial.add(northShaft);
+    const northCap = new THREE.Mesh(finialGeo, brushedSilverMat);
+    northCap.position.y = 0.08;
+    northFinial.add(northCap);
+    globeRig.add(northFinial);
+
+    const southFinial = new THREE.Group();
+    southFinial.position.y = -(GLOBE_RADIUS + 0.02);
+    southFinial.rotation.z = Math.PI;
+    const southShaft = new THREE.Mesh(shaftGeo, brushedSilverMat);
+    southShaft.position.y = 0.02;
+    southFinial.add(southShaft);
+    const southCap = new THREE.Mesh(finialGeo, burgundyEnamelMat);
+    southCap.position.y = 0.08;
+    southFinial.add(southCap);
+    globeRig.add(southFinial);
+    disposables.push(finialGeo, shaftGeo);
+
+    // 4. Country Opportunity Markers + Composite Kenya Origin Beacon
     const markerGeo = new THREE.SphereGeometry(0.045, 16, 16);
-    const kenyaMarkerGeo = new THREE.SphereGeometry(0.072, 20, 20);
+    const kenyaMarkerGeo = new THREE.OctahedronGeometry(0.068, 1);
+    const kenyaBaseGeo = new THREE.CylinderGeometry(0.065, 0.088, 0.036, 18);
     const hitGeo = new THREE.SphereGeometry(0.13, 10, 10);
     const hitMat = new THREE.MeshBasicMaterial({ visible: false });
     const ringGeo = new THREE.RingGeometry(0.065, 0.095, 24);
@@ -541,22 +719,22 @@ export function SpatialScene({
       color: 0xd9d9e0,
       emissive: 0x8063b5,
       emissiveIntensity: 0.9,
-      roughness: 0.2,
-      metalness: 0.4,
+      roughness: 0.28,
+      metalness: 0.45,
     });
     const activeMarkerMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       emissive: 0xc97cff,
       emissiveIntensity: 1.5,
-      roughness: 0.15,
-      metalness: 0.3,
+      roughness: 0.25,
+      metalness: 0.35,
     });
     const kenyaMarkerMat = new THREE.MeshStandardMaterial({
       color: 0xffe4ec,
       emissive: 0xc81d4e,
       emissiveIntensity: 1.7,
-      roughness: 0.15,
-      metalness: 0.25,
+      roughness: 0.25,
+      metalness: 0.3,
     });
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x8063b5,
@@ -574,6 +752,7 @@ export function SpatialScene({
     disposables.push(
       markerGeo,
       kenyaMarkerGeo,
+      kenyaBaseGeo,
       hitGeo,
       hitMat,
       ringGeo,
@@ -590,8 +769,15 @@ export function SpatialScene({
     const kenyaRingMeshes: THREE.Mesh[] = [];
 
     GLOBAL_OPPORTUNITY_HUBS.forEach((hub) => {
-      const pos = latLngToVector3(hub.lat, hub.lng, GLOBE_RADIUS + 0.018);
+      const pos = latLngToVector3(hub.lat, hub.lng, GLOBE_RADIUS + (hub.isOrigin ? 0.056 : 0.018));
       const normal = pos.clone().normalize();
+
+      if (hub.isOrigin) {
+        const baseCollar = new THREE.Mesh(kenyaBaseGeo, burgundyEnamelMat);
+        baseCollar.position.copy(normal).multiplyScalar(GLOBE_RADIUS + 0.012);
+        baseCollar.quaternion.setFromUnitVectors(_up, normal);
+        globeGroup.add(baseCollar);
+      }
 
       const marker = new THREE.Mesh(
         hub.isOrigin ? kenyaMarkerGeo : markerGeo,
@@ -605,7 +791,7 @@ export function SpatialScene({
         hub.isOrigin ? kenyaRingGeo : ringGeo,
         hub.isOrigin ? kenyaRingMat : ringMat,
       );
-      halo.position.copy(normal).multiplyScalar(GLOBE_RADIUS + 0.008);
+      halo.position.copy(normal).multiplyScalar(GLOBE_RADIUS + 0.01);
       halo.quaternion.setFromUnitVectors(_up, normal);
       // Orient ring tangent to globe surface (RingGeometry lies on XY plane -> normal +Z)
       halo.lookAt(normal.clone().multiplyScalar(GLOBE_RADIUS + 2));
@@ -728,7 +914,13 @@ export function SpatialScene({
       return null;
     };
 
+    let resumeSpinTimer = 0;
+
     const onPointerDown = (e: PointerEvent) => {
+      if (resumeSpinTimer) {
+        window.clearTimeout(resumeSpinTimer);
+        resumeSpinTimer = 0;
+      }
       userSpinRef.current.isDragging = true;
       userSpinRef.current.autoSpinActive = false;
       userSpinRef.current.lastPointerX = e.clientX;
@@ -766,10 +958,12 @@ export function SpatialScene({
         if (picked && onSelectHubRef.current) {
           onSelectHubRef.current(picked);
         }
-      } else if (!isSoftwareGl && !prefersReducedMotion) {
+      } else if (!isSoftwareGl && !prefersReducedMotion && autoRotateRef.current) {
         // Resume gentle auto-rotation 2.5s after manual drag ends
-        window.setTimeout(() => {
-          if (!userSpinRef.current.isDragging) {
+        if (resumeSpinTimer) window.clearTimeout(resumeSpinTimer);
+        resumeSpinTimer = window.setTimeout(() => {
+          resumeSpinTimer = 0;
+          if (!userSpinRef.current.isDragging && autoRotateRef.current) {
             userSpinRef.current.autoSpinActive = true;
           }
         }, 2500);
@@ -783,6 +977,7 @@ export function SpatialScene({
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      renderOnceRef.current?.();
     };
 
     const handleContextLost = (event: Event) => {
@@ -830,7 +1025,7 @@ export function SpatialScene({
 
     const updateScene = (delta: number, elapsed: number) => {
       const spin = userSpinRef.current;
-      if (spin.autoSpinActive && !spin.isDragging) {
+      if (spin.autoSpinActive && autoRotateRef.current && !spin.isDragging) {
         spin.targetRotY += delta * 0.18;
       }
       spin.rotY = THREE.MathUtils.damp(spin.rotY, spin.targetRotY, 5.5, delta);
@@ -838,8 +1033,8 @@ export function SpatialScene({
 
       globeGroup.rotation.y = spin.rotY;
       globeGroup.rotation.x = spin.rotX;
-      gimbalRing.rotation.z = elapsed * 0.12;
-      secondaryRing.rotation.z = -elapsed * 0.08;
+      gimbalGroup.rotation.z = elapsed * 0.08;
+      secondaryRing.rotation.z = -elapsed * 0.06;
 
       // Update active marker highlight
       const activeId = selectedHubRef.current;
@@ -950,6 +1145,10 @@ export function SpatialScene({
     return () => {
       isDisposed = true;
       renderOnceRef.current = null;
+      if (resumeSpinTimer) {
+        window.clearTimeout(resumeSpinTimer);
+        resumeSpinTimer = 0;
+      }
       stopLoop();
       observer?.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
