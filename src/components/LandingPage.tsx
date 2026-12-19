@@ -7,58 +7,91 @@ interface LandingPageProps {
 
 export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
   return (
-    <main
-      id="main-content"
-      className="relative flex min-h-[100dvh] w-full items-center justify-center bg-[var(--bg-primary)] px-6 py-12 text-[var(--fg-primary)] transition-colors duration-200"
-    >
-      <div className="fixed right-4 top-4 z-30 sm:right-6 sm:top-6">
-        <ThemeToggle />
+    <div className="relative min-h-[100dvh] w-full bg-black text-white">
+      {/* Mobile-safe fixed background layer (stays anchored while content scrolls vertically) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black"
+      >
+        <picture className="block h-full w-full">
+          <source
+            media="(max-width: 767px)"
+            srcSet="/assets/photos/landing-architecture-mobile.webp"
+            type="image/webp"
+          />
+          <source
+            srcSet="/assets/photos/landing-architecture.webp"
+            type="image/webp"
+          />
+          <img
+            src="/assets/photos/landing-architecture.jpg"
+            alt=""
+            width={1600}
+            height={1067}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
+
+        {/* Strong ~78-85% black overlay + subtle vertical gradient for crisp white legibility */}
+        <div className="absolute inset-0 bg-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
-        {/* 1. Custom MM Monogram Logo */}
-        <BrandLogo variant="mark" size="lg" />
+      <div className="fixed right-4 top-4 z-30 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] sm:right-6 sm:top-6">
+        <ThemeToggle tone="light" />
+      </div>
 
-        {/* 2. Small Uppercase Eyebrow */}
-        <p className="mt-8 text-[13px] font-medium tracking-[0.28em] text-[var(--fg-secondary)] uppercase sm:text-xs">
-          PERSONAL PORTFOLIO
-        </p>
+      <main
+        id="main-content"
+        className="relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-6 py-12 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))]"
+      >
+        <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
+          {/* 1. Custom MM Monogram Logo */}
+          <BrandLogo variant="mark" size="lg" tone="light" />
 
-        {/* 3. Main Brand Name */}
-        <h1 className="mt-3.5 font-display text-3xl font-extrabold tracking-[0.06em] text-[var(--fg-primary)] sm:text-5xl md:text-6xl">
-          MICHAEL MURIUKI
-        </h1>
+          {/* 2. Small Uppercase Eyebrow */}
+          <p className="mt-8 text-[13px] font-medium tracking-[0.28em] text-white/75 uppercase sm:text-xs">
+            PERSONAL PORTFOLIO
+          </p>
 
-        {/* 4. Subtitle */}
-        <p className="mt-4 text-[13px] font-medium tracking-[0.18em] text-[var(--fg-secondary)] uppercase sm:text-xs sm:tracking-[0.22em]">
-          TECHNOLOGY, AI &amp; PHARMACEUTICAL SCIENCES
-        </p>
+          {/* 3. Main Brand Name */}
+          <h1 className="mt-3.5 font-display text-3xl font-extrabold tracking-[0.06em] text-white sm:text-5xl md:text-6xl">
+            MICHAEL MURIUKI
+          </h1>
 
-        {/* Restrained Hairline Divider */}
-        <div
-          aria-hidden="true"
-          className="mt-7 h-px w-12 bg-[var(--border-strong)]"
-        />
+          {/* 4. Subtitle */}
+          <p className="mt-4 text-[13px] font-medium tracking-[0.18em] text-white/75 uppercase sm:text-xs sm:tracking-[0.22em]">
+            TECHNOLOGY, AI &amp; PHARMACEUTICAL SCIENCES
+          </p>
 
-        {/* 5. Short Tagline */}
-        <p className="mt-7 max-w-lg font-editorial text-lg italic leading-relaxed text-[var(--fg-primary)] sm:text-2xl">
-          Building Ideas. Engineering Possibilities. Creating Impact.
-        </p>
+          {/* Restrained Hairline Divider */}
+          <div
+            aria-hidden="true"
+            className="mt-7 h-px w-12 bg-white/30"
+          />
 
-        {/* Entry Action (crawlable anchor preserving SPA navigation) */}
-        <div className="mt-10">
-          <a
-            href="/portfolio"
-            onClick={(e) => {
-              e.preventDefault();
-              onEnterPortfolio();
-            }}
-            className="action-link action-primary text-xs font-medium tracking-[0.14em] uppercase"
-          >
-            <span>Open Portfolio</span>
-          </a>
+          {/* 5. Short Tagline */}
+          <p className="mt-7 max-w-lg font-editorial text-lg italic leading-relaxed text-white sm:text-2xl">
+            Building Ideas. Engineering Possibilities. Creating Impact.
+          </p>
+
+          {/* Entry Action (crawlable anchor preserving SPA navigation) */}
+          <div className="mt-10">
+            <a
+              href="/portfolio"
+              onClick={(e) => {
+                e.preventDefault();
+                onEnterPortfolio();
+              }}
+              className="action-link action-primary text-xs font-medium tracking-[0.14em] uppercase"
+            >
+              <span>Open Portfolio</span>
+            </a>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

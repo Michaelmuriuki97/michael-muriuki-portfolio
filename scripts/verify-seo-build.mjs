@@ -35,6 +35,9 @@ const REQUIRED_DIST_ASSETS = [
   'assets/photos/trading-workstation.jpg',
   'assets/photos/financial-markets-display.jpg',
   'assets/photos/gold-gcf-historical-chart.png',
+  'assets/photos/landing-architecture.webp',
+  'assets/photos/landing-architecture-mobile.webp',
+  'assets/photos/landing-architecture.jpg',
   'assets/aistudio/1795952125785_35e909a1.jpg',
 ];
 
