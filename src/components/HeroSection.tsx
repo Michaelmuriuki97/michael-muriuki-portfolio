@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Box, MapPin, Pause, Play, Rotate3d, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO } from '../data/portfolio';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
@@ -7,76 +7,21 @@ import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { MagneticButton } from './MagneticButton';
 
-const SpatialScene = lazy(() =>
-  import('./SpatialScene').then((mod) => ({ default: mod.SpatialScene })),
-);
-
-const PORTRAIT_3D_IMAGE_SRC = '/assets/aistudio/Polish_20231116_132057461_7d094509.jpg';
+const HERO_PORTRAIT_IMAGE_SRC = '/assets/aistudio/Polish_20231116_132057461_7d094509.jpg';
 const KENYA_HORIZON_IMAGE = '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg';
 const KENYA_HORIZON_WEBP = '/assets/optimized/kenya-horizon-hero.webp';
 const KENYA_HORIZON_MOBILE_WEBP = '/assets/optimized/kenya-horizon-hero-mobile.webp';
 const PORTRAIT_THUMB_WEBP = '/assets/optimized/portrait-thumb.webp';
-
-function hasHardwareWebGl(): boolean {
-  if (typeof document === 'undefined') return false;
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return false;
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const rendererName = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
-    const lose = gl.getExtension('WEBGL_lose_context');
-    lose?.loseContext();
-    if (!rendererName) return false;
-    return !/SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererName);
-  } catch {
-    return false;
-  }
-}
 
 export function HeroSection() {
   useLanguage();
   const portfolioContent = usePortfolioContent();
   const hero = portfolioContent.hero;
   const about = portfolioContent.about;
-  const { reducedMotion, isDesktopFinePointer, enableScrollReveal } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [kenyaImgFailed, setKenyaImgFailed] = useState(false);
-  const [resetViewSignal, setResetViewSignal] = useState(0);
-  const [mountScene, setMountScene] = useState(false);
-  const [autoRotate, setAutoRotate] = useState(true);
-
-  useEffect(() => {
-    if (mountScene || reducedMotion || !isDesktopFinePointer) return;
-
-    let cancelled = false;
-    let timerId = 0;
-
-    const tryAutoMount = () => {
-      if (cancelled) return;
-      if (hasHardwareWebGl()) {
-        setMountScene(true);
-      }
-    };
-
-    const scheduleCheck = () => {
-      if (cancelled) return;
-      timerId = window.setTimeout(tryAutoMount, 350);
-    };
-
-    if (document.readyState === 'complete') {
-      scheduleCheck();
-    } else {
-      window.addEventListener('load', scheduleCheck, { once: true });
-    }
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timerId);
-      window.removeEventListener('load', scheduleCheck);
-    };
-  }, [mountScene, reducedMotion, isDesktopFinePointer]);
 
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
@@ -154,9 +99,6 @@ export function HeroSection() {
     };
   }, [enableScrollReveal, reducedMotion]);
 
-  const handleResetView = () => {
-    setResetViewSignal((prev) => prev + 1);
-  };
 
   const scrollToSection = (id: string) => {
     scrollToSectionById(id, reducedMotion);
@@ -239,7 +181,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Global Opportunities 3D Globe + Blended Kenya Showcase */}
+          {/* Right Portrait + Blended Kenya Showcase */}
           <div className="hero-stage relative lg:col-span-5">
             {/* Subtle floating architectural glass accent frame behind right corner */}
             <div
@@ -252,111 +194,21 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
               />
-              {/* Top: Interactive 3D Sculpted Portrait */}
-              <div className="relative">
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-70"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 50% 44%, rgba(74, 7, 31, 0.44) 0%, rgba(128, 99, 181, 0.14) 48%, transparent 76%)',
-                  }}
+              {/* Top: Crisp Large Portrait Photo */}
+              <div className="relative overflow-hidden bg-[#0D0D13]">
+                <img
+                  src={HERO_PORTRAIT_IMAGE_SRC}
+                  alt="Portrait of Michael Muriuki"
+                  width={461}
+                  height={580}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="block aspect-[461/580] w-full max-h-[540px] object-cover object-top sm:max-h-[580px] lg:max-h-[520px]"
                 />
-
-                <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-3.5 text-[13px] text-[#D9D9E0]/80 sm:px-5 sm:pt-4">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-white">
-                    <Box className="h-3.5 w-3.5 text-[#9F83D5]" aria-hidden="true" />
-                    <span>3D Portrait</span>
-                  </span>
-                  {!mountScene && !reducedMotion && (
-                    <button
-                      type="button"
-                      onClick={() => setMountScene(true)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[12px] font-medium text-[#E5D5FA] transition-colors hover:border-[#9F83D5]/60 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED]"
-                    >
-                      <Rotate3d className="h-3.5 w-3.5 text-[#B79CED]" aria-hidden="true" />
-                      <span>3D View</span>
-                    </button>
-                  )}
-                </div>
-
-                {mountScene ? (
-                  <Suspense
-                    fallback={
-                      <div className="relative flex h-full w-full min-h-[300px] items-center justify-center px-6 py-6 sm:min-h-[385px] lg:min-h-[420px]">
-                        <div className="relative aspect-[461/580] h-[260px] overflow-hidden rounded-2xl border border-white/20 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] sm:h-[320px]">
-                          <img
-                            src={PORTRAIT_3D_IMAGE_SRC}
-                            alt="Portrait of Michael Muriuki"
-                            width={461}
-                            height={580}
-                            className="h-full w-full object-cover object-top"
-                          />
-                        </div>
-                      </div>
-                    }
-                  >
-                    <SpatialScene
-                      imageSrc={PORTRAIT_3D_IMAGE_SRC}
-                      autoRotate={autoRotate}
-                      resetViewSignal={resetViewSignal}
-                    />
-                  </Suspense>
-                ) : (
-                  <div className="relative flex h-full w-full min-h-[300px] items-center justify-center px-6 py-6 sm:min-h-[385px] lg:min-h-[420px]">
-                    <div className="relative aspect-[461/580] h-[260px] overflow-hidden rounded-2xl border border-white/20 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] sm:h-[320px]">
-                      <img
-                        src={PORTRAIT_3D_IMAGE_SRC}
-                        alt="Portrait of Michael Muriuki"
-                        width={461}
-                        height={580}
-                        decoding="async"
-                        fetchPriority="high"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* Minimal 3D Portrait Control Strip */}
-                <div className="relative z-10 border-t border-white/10 bg-[#0D0D13]/95 px-4 py-3 sm:px-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
-                    <div className="min-w-0 flex-1">
-                      <p className="font-display text-xs font-semibold text-white truncate">
-                        {CONTACT_INFO.firstName} {CONTACT_INFO.lastName}
-                      </p>
-                      <p className="mt-0.5 text-[13px] text-[#D9D9E0]/78 truncate">
-                        {mountScene ? 'Drag to rotate 360° or move cursor to tilt' : 'Enable 3D View to rotate in space'}
-                      </p>
-                    </div>
-                    {mountScene && !reducedMotion && (
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setAutoRotate((prev) => !prev)}
-                          aria-pressed={!autoRotate}
-                          aria-label={autoRotate ? 'Pause portrait motion' : 'Resume portrait motion'}
-                          className="action-link action-subtle inline-flex items-center gap-1 text-[13px] font-medium sm:whitespace-nowrap"
-                        >
-                          {autoRotate ? (
-                            <Pause className="h-3 w-3" aria-hidden="true" />
-                          ) : (
-                            <Play className="h-3 w-3" aria-hidden="true" />
-                          )}
-                          <span>{autoRotate ? 'Pause' : 'Rotate'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleResetView}
-                          aria-label="Reset portrait angle"
-                          className="action-link action-subtle inline-flex items-center gap-1 text-[13px] font-medium sm:whitespace-nowrap"
-                        >
-                          <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                          <span>Reset</span>
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D0D13] via-[#0D0D13]/40 to-transparent"
+                />
               </div>
 
               {/* Below the Globe: Seamlessly Blended Kenya Origin Panel */}
