@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, Phone, Instagram, Github, Copy, Check } from 'lucide-react';
+import { Phone, Copy, Check } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
 import { CONTACT_INFO } from '../data/portfolio';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { trackAnalyticsEvent } from '../lib/analytics';
 import { TiltCard } from './TiltCard';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import {
+  GitHubColorIcon,
+  GmailColorIcon,
+  InstagramColorIcon,
+  WhatsAppColorIcon,
+} from './BrandSocialIcons';
 
 export function ContactSection() {
   const { analyticsConsent } = useConsent();
@@ -117,7 +122,7 @@ export function ContactSection() {
                     onClick={() => trackContact('email', 'open')}
                     className="mt-2.5 inline-flex items-center gap-2.5 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] break-all"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
+                    <GmailColorIcon className="h-5 w-5 shrink-0" />
                     <span>{CONTACT_INFO.email}</span>
                   </a>
                 </div>
@@ -209,7 +214,7 @@ export function ContactSection() {
                 className="action-link action-subtle w-full justify-start text-sm font-medium text-white"
               >
                 <span className="inline-flex min-w-0 items-center gap-2.5">
-                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#8063B5]" />
+                  <WhatsAppColorIcon className="h-5 w-5 shrink-0" />
                   <span>{contact.whatsappLabel}</span>
                 </span>
               </a>
@@ -222,7 +227,7 @@ export function ContactSection() {
                 className="action-link action-subtle w-full justify-start text-sm font-medium text-white"
               >
                 <span className="inline-flex min-w-0 items-center gap-2.5">
-                  <Github className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
+                  <GitHubColorIcon className="h-5 w-5 shrink-0" />
                   <span>{contact.githubLabel}</span>
                 </span>
               </a>
@@ -235,7 +240,7 @@ export function ContactSection() {
                 className="action-link action-subtle w-full justify-start text-sm font-medium text-white"
               >
                 <span className="inline-flex min-w-0 items-center gap-2.5">
-                  <Instagram className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
+                  <InstagramColorIcon className="h-5 w-5 shrink-0" />
                   <span>{contact.instagramLabel}</span>
                 </span>
               </a>

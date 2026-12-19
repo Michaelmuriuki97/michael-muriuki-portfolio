@@ -1,34 +1,21 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Globe2, MapPin, Pause, Play, Rotate3d } from 'lucide-react';
+import { Box, MapPin, Pause, Play, Rotate3d, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_INFO } from '../data/portfolio';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { MagneticButton } from './MagneticButton';
-import { GLOBAL_OPPORTUNITY_HUBS, OpportunityHub } from '../data/opportunityHubs';
 
 const SpatialScene = lazy(() =>
   import('./SpatialScene').then((mod) => ({ default: mod.SpatialScene })),
 );
 
+const PORTRAIT_3D_IMAGE_SRC = '/assets/aistudio/Polish_20231116_132057461_7d094509.jpg';
 const KENYA_HORIZON_IMAGE = '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg';
 const KENYA_HORIZON_WEBP = '/assets/optimized/kenya-horizon-hero.webp';
 const KENYA_HORIZON_MOBILE_WEBP = '/assets/optimized/kenya-horizon-hero-mobile.webp';
 const PORTRAIT_THUMB_WEBP = '/assets/optimized/portrait-thumb.webp';
-
-const FEATURED_HUB_IDS = ['kenya', 'uk', 'usa', 'germany', 'canada', 'singapore', 'japan', 'australia'];
-
-const PREVIEW_HUB_POINTS: Record<string, { x: number; y: number }> = {
-  kenya: { x: 172, y: 156 },
-  uk: { x: 136, y: 78 },
-  usa: { x: 76, y: 98 },
-  germany: { x: 152, y: 82 },
-  canada: { x: 82, y: 76 },
-  singapore: { x: 222, y: 152 },
-  japan: { x: 242, y: 102 },
-  australia: { x: 240, y: 186 },
-};
 
 function hasHardwareWebGl(): boolean {
   if (typeof document === 'undefined') return false;
@@ -48,7 +35,7 @@ function hasHardwareWebGl(): boolean {
 }
 
 export function HeroSection() {
-  const { language } = useLanguage();
+  useLanguage();
   const portfolioContent = usePortfolioContent();
   const hero = portfolioContent.hero;
   const about = portfolioContent.about;
@@ -56,10 +43,7 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [kenyaImgFailed, setKenyaImgFailed] = useState(false);
-  const [selectedHub, setSelectedHub] = useState<OpportunityHub>(
-    GLOBAL_OPPORTUNITY_HUBS[0],
-  );
-  const [focusKenyaSignal, setFocusKenyaSignal] = useState(0);
+  const [resetViewSignal, setResetViewSignal] = useState(0);
   const [mountScene, setMountScene] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
 
@@ -93,10 +77,6 @@ export function HeroSection() {
       window.removeEventListener('load', scheduleCheck);
     };
   }, [mountScene, reducedMotion, isDesktopFinePointer]);
-
-  const featuredHubs = GLOBAL_OPPORTUNITY_HUBS.filter((hub) =>
-    FEATURED_HUB_IDS.includes(hub.id),
-  );
 
   useEffect(() => {
     if (!enableScrollReveal || !sectionRef.current) return;
@@ -174,10 +154,8 @@ export function HeroSection() {
     };
   }, [enableScrollReveal, reducedMotion]);
 
-  const handleFocusKenya = () => {
-    setAutoRotate(false);
-    setSelectedHub(GLOBAL_OPPORTUNITY_HUBS[0]);
-    setFocusKenyaSignal((prev) => prev + 1);
+  const handleResetView = () => {
+    setResetViewSignal((prev) => prev + 1);
   };
 
   const scrollToSection = (id: string) => {
@@ -274,20 +252,20 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
               />
-              {/* Top: 3D Rotating Global Opportunities Globe */}
+              {/* Top: Interactive 3D Sculpted Portrait */}
               <div className="relative">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-70"
                   style={{
                     background:
-                      'radial-gradient(circle at 50% 44%, rgba(74, 7, 31, 0.4) 0%, rgba(128, 99, 181, 0.14) 48%, transparent 76%)',
+                      'radial-gradient(circle at 50% 44%, rgba(74, 7, 31, 0.44) 0%, rgba(128, 99, 181, 0.14) 48%, transparent 76%)',
                   }}
                 />
 
                 <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-3.5 text-[13px] text-[#D9D9E0]/80 sm:px-5 sm:pt-4">
                   <span className="inline-flex items-center gap-1.5 font-medium text-white">
-                    <Globe2 className="h-3.5 w-3.5 text-[#9F83D5]" aria-hidden="true" />
-                    <span>{hero.stageLabel}</span>
+                    <Box className="h-3.5 w-3.5 text-[#9F83D5]" aria-hidden="true" />
+                    <span>3D Portrait</span>
                   </span>
                   {!mountScene && !reducedMotion && (
                     <button
@@ -304,145 +282,59 @@ export function HeroSection() {
                 {mountScene ? (
                   <Suspense
                     fallback={
-                      <div
-                        className="relative flex h-full w-full min-h-[268px] items-center justify-center sm:min-h-[345px] lg:min-h-[380px]"
-                        aria-hidden="true"
-                      >
-                        <div className="h-44 w-44 rounded-full border border-[#8063B5]/30 bg-radial from-[#4A071F]/35 via-[#15151B]/60 to-transparent" />
+                      <div className="relative flex h-full w-full min-h-[300px] items-center justify-center px-6 py-6 sm:min-h-[385px] lg:min-h-[420px]">
+                        <div className="relative aspect-[461/580] h-[260px] overflow-hidden rounded-2xl border border-white/20 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] sm:h-[320px]">
+                          <img
+                            src={PORTRAIT_3D_IMAGE_SRC}
+                            alt="Portrait of Michael Muriuki"
+                            width={461}
+                            height={580}
+                            className="h-full w-full object-cover object-top"
+                          />
+                        </div>
                       </div>
                     }
                   >
                     <SpatialScene
-                      selectedHubId={selectedHub.id}
-                      focusKenyaSignal={focusKenyaSignal}
+                      imageSrc={PORTRAIT_3D_IMAGE_SRC}
                       autoRotate={autoRotate}
-                      onSelectHub={(hub) => setSelectedHub(hub)}
+                      resetViewSignal={resetViewSignal}
                     />
                   </Suspense>
                 ) : (
-                  <div
-                    role="img"
-                    aria-label="Global opportunities globe connecting Nairobi, Kenya to global research, technology and career hubs"
-                    className="relative flex h-full w-full min-h-[268px] items-center justify-center sm:min-h-[345px] lg:min-h-[380px]"
-                  >
-                    <svg
-                      viewBox="0 0 320 260"
-                      className="h-[246px] w-[300px] sm:h-[310px] sm:w-[360px] select-none"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <radialGradient id="mm-globe-sphere" cx="44%" cy="38%" r="62%">
-                          <stop offset="0%" stopColor="#261A33" />
-                          <stop offset="52%" stopColor="#12101B" />
-                          <stop offset="100%" stopColor="#09090D" />
-                        </radialGradient>
-                        <radialGradient id="mm-kenya-glow" cx="50%" cy="50%" r="50%">
-                          <stop offset="0%" stopColor="#F4A2B8" stopOpacity="0.6" />
-                          <stop offset="55%" stopColor="#9E1946" stopOpacity="0.22" />
-                          <stop offset="100%" stopColor="#9E1946" stopOpacity="0" />
-                        </radialGradient>
-                      </defs>
-
-                      {/* Outer orbital gimbal rings */}
-                      <ellipse
-                        cx="160"
-                        cy="130"
-                        rx="124"
-                        ry="42"
-                        transform="rotate(-18 160 130)"
-                        fill="none"
-                        stroke="rgba(217,217,224,0.28)"
-                        strokeWidth="1.2"
+                  <div className="relative flex h-full w-full min-h-[300px] items-center justify-center px-6 py-6 sm:min-h-[385px] lg:min-h-[420px]">
+                    <div className="relative aspect-[461/580] h-[260px] overflow-hidden rounded-2xl border border-white/20 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] sm:h-[320px]">
+                      <img
+                        src={PORTRAIT_3D_IMAGE_SRC}
+                        alt="Portrait of Michael Muriuki"
+                        width={461}
+                        height={580}
+                        decoding="async"
+                        fetchPriority="high"
+                        className="h-full w-full object-cover object-top"
                       />
-                      <ellipse
-                        cx="160"
-                        cy="130"
-                        rx="114"
-                        ry="52"
-                        transform="rotate(24 160 130)"
-                        fill="none"
-                        stroke="rgba(159,131,213,0.26)"
-                        strokeWidth="1"
-                      />
-
-                      {/* Core globe */}
-                      <circle
-                        cx="160"
-                        cy="130"
-                        r="90"
-                        fill="url(#mm-globe-sphere)"
-                        stroke="rgba(159,131,213,0.38)"
-                        strokeWidth="1.4"
-                      />
-
-                      {/* Latitude & meridian graticule */}
-                      <ellipse cx="160" cy="130" rx="90" ry="26" fill="none" stroke="rgba(217,217,224,0.08)" strokeWidth="0.9" />
-                      <ellipse cx="160" cy="130" rx="90" ry="56" fill="none" stroke="rgba(217,217,224,0.07)" strokeWidth="0.9" />
-                      <ellipse cx="160" cy="130" rx="34" ry="90" fill="none" stroke="rgba(217,217,224,0.08)" strokeWidth="0.9" />
-                      <ellipse cx="160" cy="130" rx="68" ry="90" fill="none" stroke="rgba(217,217,224,0.06)" strokeWidth="0.9" />
-
-                      {/* Great-circle opportunity arcs from Nairobi, Kenya */}
-                      {Object.entries(PREVIEW_HUB_POINTS).map(([id, pt]) => {
-                        if (id === 'kenya') return null;
-                        const mx = (172 + pt.x) / 2;
-                        const my = Math.min(156, pt.y) - 24;
-                        const isSelected = selectedHub.id === id;
-                        return (
-                          <path
-                            key={id}
-                            d={`M 172 156 Q ${mx} ${my} ${pt.x} ${pt.y}`}
-                            fill="none"
-                            stroke={isSelected ? 'rgba(229,213,250,0.85)' : 'rgba(155,123,212,0.34)'}
-                            strokeWidth={isSelected ? '1.8' : '1.1'}
-                          />
-                        );
-                      })}
-
-                      {/* Target hub markers */}
-                      {Object.entries(PREVIEW_HUB_POINTS).map(([id, pt]) => {
-                        if (id === 'kenya') return null;
-                        const isSelected = selectedHub.id === id;
-                        return (
-                          <g key={id}>
-                            {isSelected && (
-                              <circle cx={pt.x} cy={pt.y} r="7.5" fill="none" stroke="#E5D5FA" strokeWidth="1.2" opacity="0.8" />
-                            )}
-                            <circle
-                              cx={pt.x}
-                              cy={pt.y}
-                              r={isSelected ? 4 : 2.6}
-                              fill={isSelected ? '#FFFFFF' : '#B79CED'}
-                            />
-                          </g>
-                        );
-                      })}
-
-                      {/* Nairobi, Kenya origin glow & beacon */}
-                      <circle cx="172" cy="156" r="24" fill="url(#mm-kenya-glow)" />
-                      <circle cx="172" cy="156" r="8.5" fill="none" stroke="#F4A2B8" strokeWidth="1.2" opacity="0.8" />
-                      <circle cx="172" cy="156" r="4.5" fill="#FFE4EC" stroke="#C81D4E" strokeWidth="1.8" />
-                    </svg>
+                    </div>
                   </div>
                 )}
 
-                {/* Active Country Opportunity Readout + Quick Country Switcher */}
+                {/* Minimal 3D Portrait Control Strip */}
                 <div className="relative z-10 border-t border-white/10 bg-[#0D0D13]/95 px-4 py-3 sm:px-5">
                   <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
                     <div className="min-w-0 flex-1">
                       <p className="font-display text-xs font-semibold text-white truncate">
-                        {selectedHub.city}, {selectedHub.country}
+                        {CONTACT_INFO.firstName} {CONTACT_INFO.lastName}
                       </p>
                       <p className="mt-0.5 text-[13px] text-[#D9D9E0]/78 truncate">
-                        {selectedHub.opportunities[language]}
+                        {mountScene ? 'Drag to rotate 360° or move cursor to tilt' : 'Enable 3D View to rotate in space'}
                       </p>
                     </div>
-                    <div className="flex items-center gap-3">
-                      {mountScene && !reducedMotion && (
+                    {mountScene && !reducedMotion && (
+                      <div className="flex items-center gap-3">
                         <button
                           type="button"
                           onClick={() => setAutoRotate((prev) => !prev)}
                           aria-pressed={!autoRotate}
-                          aria-label={autoRotate ? 'Pause globe rotation' : 'Resume globe rotation'}
+                          aria-label={autoRotate ? 'Pause portrait motion' : 'Resume portrait motion'}
                           className="action-link action-subtle inline-flex items-center gap-1 text-[13px] font-medium sm:whitespace-nowrap"
                         >
                           {autoRotate ? (
@@ -452,37 +344,17 @@ export function HeroSection() {
                           )}
                           <span>{autoRotate ? 'Pause' : 'Rotate'}</span>
                         </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={handleFocusKenya}
-                        className="action-link action-subtle text-[13px] font-medium sm:whitespace-nowrap"
-                      >
-                        <span>{hero.globeResetKenyaBtn}</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="mt-2 flex items-center gap-4 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {featuredHubs.map((hub) => {
-                      const active = selectedHub.id === hub.id;
-                      return (
                         <button
-                          key={hub.id}
                           type="button"
-                          onClick={() => {
-                            setSelectedHub(hub);
-                            if (hub.id === 'kenya') {
-                              setFocusKenyaSignal((prev) => prev + 1);
-                            }
-                          }}
-                          aria-pressed={active}
-                          className="action-link action-subtle text-[13px] font-medium whitespace-nowrap"
+                          onClick={handleResetView}
+                          aria-label="Reset portrait angle"
+                          className="action-link action-subtle inline-flex items-center gap-1 text-[13px] font-medium sm:whitespace-nowrap"
                         >
-                          {hub.country}
+                          <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                          <span>Reset</span>
                         </button>
-                      );
-                    })}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

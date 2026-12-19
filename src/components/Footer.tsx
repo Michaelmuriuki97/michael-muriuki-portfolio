@@ -5,7 +5,12 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { AppRoute, ROUTE_PATHS } from '../lib/seo';
 import { BrandLogo } from './BrandLogo';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import {
+  GitHubColorIcon,
+  GmailColorIcon,
+  InstagramColorIcon,
+  WhatsAppColorIcon,
+} from './BrandSocialIcons';
 
 interface FooterProps {
   onReturnHome?: () => void;
@@ -108,17 +113,19 @@ export function Footer({
               </a>
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
-                Gmail
+                <GmailColorIcon className="h-4 w-4 shrink-0" />
+                <span>Gmail</span>
               </a>
               <a
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
-                Instagram
+                <InstagramColorIcon className="h-4 w-4 shrink-0" />
+                <span>Instagram</span>
               </a>
               <a
                 href={CONTACT_INFO.whatsappUrl}
@@ -127,16 +134,17 @@ export function Footer({
                 aria-label={`WhatsApp (${CONTACT_INFO.phoneDisplay})`}
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
-                <WhatsAppIcon className="h-3.5 w-3.5 text-[#8063B5]" />
+                <WhatsAppColorIcon className="h-4 w-4 shrink-0" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={CONTACT_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
-                GitHub
+                <GitHubColorIcon className="h-4 w-4 shrink-0" />
+                <span>GitHub</span>
               </a>
             </div>
           </div>
