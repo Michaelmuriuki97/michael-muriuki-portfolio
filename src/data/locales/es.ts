@@ -288,9 +288,9 @@ export const ES_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Tecnología de Trading y Mercados Financieros',
         stage: 'Diario en Vivo · Estudio Ilustrativo XAUUSD',
         liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
-        image: '/assets/photos/software-workspace.jpg',
+        image: '/assets/photos/trading-workstation.jpg',
         imageAlt:
-          'Espacio de trabajo moderno e iluminado con portátil para desarrollo y análisis financiero',
+          'Piso de operaciones de la Bolsa de Fráncfort con estaciones multipantalla y paneles gráficos en tiempo real',
         summary:
           "Una visión integrada de mi práctica en Forex y Oro (XAUUSD) junto con Michael's Trading Journal (PIP MINIMALIST)—una plataforma MT5 diseñada para organizar la actividad operativa, documentar decisiones, monitorear el desempeño y respaldar la mejora continua.",
         problemStatement:
@@ -897,7 +897,6 @@ return {
     gallery: [
       {
         id: 'kenya-horizons',
-        video: '/assets/videos/kenya_horizons.mp4',
         image: '/assets/photos/nairobi-skyline.jpg',
         imageAlt: 'Horizonte crepuscular de Nairobi representando a Kenia y la perspectiva global',
         theme: 'Kenia y Horizontes',
@@ -905,7 +904,6 @@ return {
       },
       {
         id: 'spatial-architecture',
-        video: '/assets/videos/spatial_architecture.mp4',
         image: '/assets/photos/modern-architecture.jpg',
         imageAlt: 'Interior arquitectónico blanco minimalista con líneas curvas y barandillas de vidrio',
         theme: 'Arquitectura y Diseño',
@@ -913,7 +911,6 @@ return {
       },
       {
         id: 'scientific-inquiry',
-        video: '/assets/videos/scientific_research.mp4',
         image: '/assets/photos/pharma-research-lab.jpg',
         imageAlt: 'Farmacéutico organizando cápsulas en un laboratorio clínico',
         theme: 'Investigación Científica',
@@ -921,9 +918,8 @@ return {
       },
       {
         id: 'creative-light',
-        video: '/assets/videos/spatial_creativity.mp4',
-        image: '/assets/photos/minimal-desk-studio.jpg',
-        imageAlt: 'Escritorio de estudio tecnológico minimalista con portátil bajo luz natural',
+        image: '/assets/photos/beyond-curiosity.jpg',
+        imageAlt: 'Escritorio de estudio de madera con luz natural, cuaderno abierto, libros, gafas, café, tableta y portátil',
         theme: 'Creatividad Espacial',
         caption: 'Luz controlada, atmósfera serena y profundidad material.',
       },

@@ -288,9 +288,9 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Teknolojia ya Biashara na Masoko ya Fedha',
         stage: 'Jarida Halisi Mtandaoni · Chati ya Kielelezo ya XAUUSD',
         liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
-        image: '/assets/photos/software-workspace.jpg',
+        image: '/assets/photos/trading-workstation.jpg',
         imageAlt:
-          'Dawati la kisasa la teknolojia lenye kompyuta mpakato kwa uchambuzi na ujenzi wa programu',
+          'Ukumbi wa biashara wa Soko la Hisa la Frankfurt wenye vituo vya skrini nyingi na chati za soko za moja kwa moja',
         summary:
           "Muunganiko wa uzoefu wangu wa kiutendaji katika masoko ya Forex na Dhahabu (XAUUSD) pamoja na Michael's Trading Journal (PIP MINIMALIST)—jukwaa la MT5 lililoundwa kupanga shughuli za biashara, kuweka kumbukumbu za maamuzi, kufuatilia utendaji na kusaidia uboreshaji endelevu.",
         problemStatement:
@@ -897,7 +897,6 @@ return {
     gallery: [
       {
         id: 'kenya-horizons',
-        video: '/assets/videos/kenya_horizons.mp4',
         image: '/assets/photos/nairobi-skyline.jpg',
         imageAlt: 'Upeo wa Nairobi jioni ukiwakilisha ubunifu na mtazamo wa Kenya',
         theme: 'Kenya na Mandhari',
@@ -905,7 +904,6 @@ return {
       },
       {
         id: 'spatial-architecture',
-        video: '/assets/videos/spatial_architecture.mp4',
         image: '/assets/photos/modern-architecture.jpg',
         imageAlt: 'Ndani ya jengo la kisasa jeupe lenye mistari iliyopinda na kioo',
         theme: 'Usanifu na Ubunifu',
@@ -913,7 +911,6 @@ return {
       },
       {
         id: 'scientific-inquiry',
-        video: '/assets/videos/scientific_research.mp4',
         image: '/assets/photos/pharma-research-lab.jpg',
         imageAlt: 'Mfamasia akipanga vidonge vya dawa katika maabara ya kitabibu',
         theme: 'Utafiti wa Kisayansi',
@@ -921,9 +918,8 @@ return {
       },
       {
         id: 'creative-light',
-        video: '/assets/videos/spatial_creativity.mp4',
-        image: '/assets/photos/minimal-desk-studio.jpg',
-        imageAlt: 'Dawati rahisi la studio ya teknolojia lenye kompyuta mpakato katika mwanga wa asili',
+        image: '/assets/photos/beyond-curiosity.jpg',
+        imageAlt: 'Dawati la mbao lenye mwanga wa asili, daftari lililo wazi, vitabu, miwani, kahawa, kompyuta kibao na kompyuta mpakato',
         theme: 'Ubunifu wa Anga',
         caption: 'Udhibiti wa mwanga, mazingira tulivu na kina cha kiufundi.',
       },

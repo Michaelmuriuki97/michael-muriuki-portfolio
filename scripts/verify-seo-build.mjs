@@ -31,7 +31,9 @@ const REQUIRED_DIST_ASSETS = [
   'assets/photos/university-library.jpg',
   'assets/photos/software-workspace.jpg',
   'assets/photos/modern-architecture.jpg',
-  'assets/photos/minimal-desk-studio.jpg',
+  'assets/photos/beyond-curiosity.jpg',
+  'assets/photos/trading-workstation.jpg',
+  'assets/photos/financial-markets-display.jpg',
   'assets/aistudio/1795952125785_35e909a1.jpg',
 ];
 

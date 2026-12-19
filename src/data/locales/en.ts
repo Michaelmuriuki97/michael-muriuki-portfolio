@@ -288,9 +288,9 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Trading Technology & Financial Markets',
         stage: 'Live Trading Journal · Illustrative XAUUSD Study',
         liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
-        image: '/assets/photos/software-workspace.jpg',
+        image: '/assets/photos/trading-workstation.jpg',
         imageAlt:
-          'Modern sunlit software engineering workspace with laptop and monitor for trading and development',
+          'Frankfurt Stock Exchange trading floor with circular multi-monitor workstations and live market chart boards',
         summary:
           "An integrated view of my practical engagement with Forex and Gold (XAUUSD) alongside Michael's Trading Journal (PIP MINIMALIST)—a dedicated MT5 platform built to organize trading activity, document trade decisions, monitor performance and support continuous improvement.",
         problemStatement:
@@ -897,7 +897,6 @@ return {
     gallery: [
       {
         id: 'kenya-horizons',
-        video: '/assets/videos/kenya_horizons.mp4',
         image: '/assets/photos/nairobi-skyline.jpg',
         imageAlt: 'Twilight horizon of Nairobi representing Kenyan innovation and perspective',
         theme: 'Kenya & Horizons',
@@ -905,7 +904,6 @@ return {
       },
       {
         id: 'spatial-architecture',
-        video: '/assets/videos/spatial_architecture.mp4',
         image: '/assets/photos/modern-architecture.jpg',
         imageAlt: 'Minimalist white architectural interior with sweeping curved lines and glass railings',
         theme: 'Architecture & Design',
@@ -913,7 +911,6 @@ return {
       },
       {
         id: 'scientific-inquiry',
-        video: '/assets/videos/scientific_research.mp4',
         image: '/assets/photos/pharma-research-lab.jpg',
         imageAlt: 'Pharmacist arranging pharmaceutical capsules in a clinical laboratory',
         theme: 'Scientific Research',
@@ -921,9 +918,8 @@ return {
       },
       {
         id: 'creative-light',
-        video: '/assets/videos/spatial_creativity.mp4',
-        image: '/assets/photos/minimal-desk-studio.jpg',
-        imageAlt: 'Minimalist technology studio desk with laptop and desktop display in natural daylight',
+        image: '/assets/photos/beyond-curiosity.jpg',
+        imageAlt: 'Warm sunlit wooden study desk with hands writing in an open journal beside books, glasses, coffee, tablet and laptop',
         theme: 'Spatial Creativity',
         caption: 'Controlled light, atmosphere and material depth.',
       },

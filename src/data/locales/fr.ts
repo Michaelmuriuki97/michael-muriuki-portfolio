@@ -288,9 +288,9 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Technologie de Trading & Marchés Financiers',
         stage: 'Journal en Ligne · Étude Illustrative XAUUSD',
         liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
-        image: '/assets/photos/software-workspace.jpg',
+        image: '/assets/photos/trading-workstation.jpg',
         imageAlt:
-          'Espace de travail logiciel lumineux avec ordinateur portable pour l’analyse et le développement',
+          'Salle des marchés de la Bourse de Francfort avec postes multi-écrans et tableaux de cotations en direct',
         summary:
           "Une présentation intégrée de mon engagement sur le Forex et l’Or (XAUUSD) et de Michael's Trading Journal (PIP MINIMALIST)—une application MT5 conçue pour organiser l’activité de trading, documenter les décisions et soutenir l’amélioration continue.",
         problemStatement:
@@ -897,7 +897,6 @@ return {
     gallery: [
       {
         id: 'kenya-horizons',
-        video: '/assets/videos/kenya_horizons.mp4',
         image: '/assets/photos/nairobi-skyline.jpg',
         imageAlt: 'Horizon crépusculaire de Nairobi évoquant le Kenya et la perspective technologique',
         theme: 'Kenya et Horizons',
@@ -905,7 +904,6 @@ return {
       },
       {
         id: 'spatial-architecture',
-        video: '/assets/videos/spatial_architecture.mp4',
         image: '/assets/photos/modern-architecture.jpg',
         imageAlt: 'Intérieur architectural blanc minimaliste aux lignes courbes et garde-corps en verre',
         theme: 'Architecture et Design',
@@ -913,7 +911,6 @@ return {
       },
       {
         id: 'scientific-inquiry',
-        video: '/assets/videos/scientific_research.mp4',
         image: '/assets/photos/pharma-research-lab.jpg',
         imageAlt: 'Pharmacien disposant des gélules pharmaceutiques en laboratoire',
         theme: 'Recherche Scientifique',
@@ -921,9 +918,8 @@ return {
       },
       {
         id: 'creative-light',
-        video: '/assets/videos/spatial_creativity.mp4',
-        image: '/assets/photos/minimal-desk-studio.jpg',
-        imageAlt: 'Bureau de studio technologique minimaliste avec ordinateur portable à la lumière naturelle',
+        image: '/assets/photos/beyond-curiosity.jpg',
+        imageAlt: 'Bureau d’étude en bois éclairé par la lumière naturelle avec carnet ouvert, livres, lunettes, café, tablette et ordinateur portable',
         theme: 'Créativité Spatiale',
         caption: 'Lumière maîtrisée, atmosphère calme et profondeur matérielle.',
       },

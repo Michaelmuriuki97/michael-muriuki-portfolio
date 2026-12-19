@@ -124,7 +124,6 @@ export interface EditorialNote {
 
 export interface BeyondGalleryItem {
   id: string;
-  video: string;
   image: string;
   imageAlt: string;
   theme: string;

@@ -1,6 +1,5 @@
 import { Check, Lock } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
-import { useTheme } from '../context/ThemeContext';
 import { TradingJournalShowcaseContent } from '../data/portfolio';
 import { trackAnalyticsEvent } from '../lib/analytics';
 import { TiltCard } from './TiltCard';
@@ -11,10 +10,6 @@ interface TradingJournalCardProps {
 
 export function TradingJournalCard({ journal }: TradingJournalCardProps) {
   const { analyticsConsent } = useConsent();
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const gridStroke = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-  const curveStroke = isDark ? '#FFFFFF' : '#000000';
   const trackJournalClick = (surface: string) => {
     trackAnalyticsEvent(
       'project_outbound_click',
@@ -161,23 +156,16 @@ export function TradingJournalCard({ journal }: TradingJournalCardProps) {
                       </span>
                     </div>
 
-                    <svg
-                      viewBox="0 0 260 66"
-                      aria-hidden="true"
-                      className="my-2.5 h-16 w-full"
-                    >
-                      <line x1="0" y1="16" x2="260" y2="16" stroke={gridStroke} />
-                      <line x1="0" y1="34" x2="260" y2="34" stroke={gridStroke} />
-                      <line x1="0" y1="52" x2="260" y2="52" stroke={gridStroke} />
-                      <path
-                        d="M6 52 L42 46 L76 49 L114 35 L148 39 L188 22 L222 25 L254 12"
-                        fill="none"
-                        stroke={curveStroke}
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <img
+                      src="/assets/photos/financial-markets-display.jpg"
+                      alt="NASDAQ stock market electronic display wall showing live financial indices"
+                      width={1280}
+                      height={853}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="my-2.5 h-24 w-full rounded-sm object-cover"
+                    />
 
                     <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--fg-muted)]">
                       <span>{journal.previewActionLabel}</span>

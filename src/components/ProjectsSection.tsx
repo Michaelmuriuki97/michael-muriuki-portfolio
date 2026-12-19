@@ -6,7 +6,6 @@ import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { trackAnalyticsEvent } from '../lib/analytics';
 import { ProjectModal } from './ProjectModal';
-import { TradingMinimalPreview } from './TradingSpotlightPreview';
 
 export function ProjectsSection() {
   const { analyticsConsent } = useConsent();
@@ -84,7 +83,6 @@ export function ProjectsSection() {
 
         <div className="projects-grid mt-10 grid grid-cols-1 gap-8 sm:mt-14 lg:grid-cols-2 lg:gap-10">
           {projectsCopy.items.map((project) => {
-            const isTrading = project.id === 'trading-financial-markets';
             const imgBroken = Boolean(failedImages[project.id]);
 
             return (
@@ -93,11 +91,9 @@ export function ProjectsSection() {
                 className="project-card flex h-full flex-col justify-between overflow-hidden rounded-md bg-[var(--bg-secondary)] transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
               >
                 <div>
-                  {/* Full-Color Authentic Photography / Live Preview Stage */}
+                  {/* Full-Color Authentic Photography Stage */}
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-elevated)]">
-                    {isTrading ? (
-                      <TradingMinimalPreview />
-                    ) : !imgBroken ? (
+                    {!imgBroken ? (
                       <img
                         src={project.image}
                         alt={project.imageAlt}

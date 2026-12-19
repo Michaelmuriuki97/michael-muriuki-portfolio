@@ -3,87 +3,19 @@ import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { TiltCard } from './TiltCard';
 
-function LoopingGalleryMedia({
-  videoSrc,
-  posterSrc,
+function GalleryPhoto({
+  src,
   alt,
-  reducedMotion,
-  enableVideoLoop,
 }: {
-  videoSrc: string;
-  posterSrc: string;
+  src: string;
   alt: string;
-  reducedMotion: boolean;
-  enableVideoLoop: boolean;
 }) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoFailed, setVideoFailed] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
-
-  const shouldRenderVideo = enableVideoLoop && !reducedMotion && !videoFailed;
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el || !shouldRenderVideo) return;
-
-    el.muted = true;
-    el.defaultMuted = true;
-
-    const tryPlay = () => {
-      const playPromise = el.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          // Browser autoplay policy blocked; poster remains visible gracefully
-        });
-      }
-    };
-
-    if (typeof IntersectionObserver === 'undefined') {
-      tryPlay();
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((entry) => entry.isIntersecting);
-        if (visible) {
-          tryPlay();
-        } else {
-          el.pause();
-        }
-      },
-      { rootMargin: '140px 0px', threshold: 0.05 },
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      el.pause();
-    };
-  }, [videoSrc, shouldRenderVideo]);
-
-  if (shouldRenderVideo) {
-    return (
-      <video
-        ref={videoRef}
-        src={videoSrc}
-        poster={posterSrc}
-        loop
-        muted
-        playsInline
-        preload="none"
-        disablePictureInPicture
-        aria-label={alt}
-        onError={() => setVideoFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-      />
-    );
-  }
 
   if (!imgFailed) {
     return (
       <img
-        src={posterSrc}
+        src={src}
         alt={alt}
         width={1280}
         height={853}
@@ -103,7 +35,7 @@ function LoopingGalleryMedia({
 
 export function BeyondSection() {
   const beyond = usePortfolioContent().beyond;
-  const { reducedMotion, isDesktopFinePointer, enableScrollReveal } = useSpatialMotion();
+  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const gallery = beyond.gallery;
@@ -223,12 +155,9 @@ export function BeyondSection() {
                     <div
                       className={`relative w-full overflow-hidden bg-[var(--bg-secondary)] ${aspectClass}`}
                     >
-                      <LoopingGalleryMedia
-                        videoSrc={item.video}
-                        posterSrc={item.image}
+                      <GalleryPhoto
+                        src={item.image}
                         alt={item.imageAlt}
-                        reducedMotion={reducedMotion}
-                        enableVideoLoop={isDesktopFinePointer}
                       />
                       <div
                         aria-hidden="true"
