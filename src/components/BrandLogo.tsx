@@ -1,8 +1,10 @@
+import { useTheme } from '../context/ThemeContext';
+
 interface BrandLogoProps {
   variant?: 'mark' | 'lockup';
   layout?: 'horizontal' | 'stacked';
   size?: 'sm' | 'md' | 'lg' | 'xl';
-  tone?: 'light' | 'dark';
+  tone?: 'light' | 'dark' | 'auto';
   className?: string;
 }
 
@@ -24,18 +26,21 @@ export function BrandLogo({
   variant = 'lockup',
   layout = 'horizontal',
   size = 'sm',
-  tone = 'light',
+  tone = 'auto',
   className = '',
 }: BrandLogoProps) {
+  const { theme } = useTheme();
+  const effectiveTone = tone === 'auto' ? (theme === 'dark' ? 'light' : 'dark') : tone;
+
   const layoutClasses =
     layout === 'stacked'
       ? 'flex-col items-center justify-center gap-5 sm:gap-6 text-center'
       : 'items-center gap-2 sm:gap-3';
 
-  const wingL = tone === 'dark' ? '#000000' : '#FFFFFF';
-  const wingR = tone === 'dark' ? '#262626' : '#D4D4D4';
-  const blade = tone === 'dark' ? '#737373' : '#737373';
-  const textColor = tone === 'dark' ? 'text-[#000000]' : 'text-[#FFFFFF]';
+  const wingL = effectiveTone === 'dark' ? '#000000' : '#FFFFFF';
+  const wingR = effectiveTone === 'dark' ? '#262626' : '#D4D4D4';
+  const blade = '#737373';
+  const textColor = effectiveTone === 'dark' ? 'text-[#000000]' : 'text-[#FFFFFF]';
 
   return (
     <span className={`inline-flex max-w-full ${layoutClasses} ${className}`}>

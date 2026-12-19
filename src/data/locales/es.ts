@@ -288,9 +288,9 @@ export const ES_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Tecnología de Trading y Mercados Financieros',
         stage: 'Diario en Vivo · Estudio Ilustrativo XAUUSD',
         liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
-        image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
+        image: '/assets/photos/software-workspace.jpg',
         imageAlt:
-          'Visualización ilustrativa de estructura de mercado XAUUSD e interfaz del diario de trading',
+          'Espacio de trabajo moderno e iluminado con portátil para desarrollo y análisis financiero',
         summary:
           "Una visión integrada de mi práctica en Forex y Oro (XAUUSD) junto con Michael's Trading Journal (PIP MINIMALIST)—una plataforma MT5 diseñada para organizar la actividad operativa, documentar decisiones, monitorear el desempeño y respaldar la mejora continua.",
         problemStatement:
@@ -358,7 +358,7 @@ export const ES_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Soporte a la Decisión Clínica y Farmacoterapia Geriátrica',
         stage: 'Prototipo Clínico en Vivo',
         liveUrl: 'https://polypharm-ade.vercel.app/',
-        image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
+        image: '/assets/photos/pharma-research-lab.jpg',
         imageAlt:
           'Visualización científica 3D de lentes ópticas de cristal e instrumentos de equilibrio clínico',
         screenshot: '/assets/aistudio/Screenshot_2026_1129_090418_ea49bee7.jpg',
@@ -431,7 +431,7 @@ export const ES_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Arquitectura de Plataforma y Descubrimiento Global',
         stage: 'Aplicación Web Activa',
         liveUrl: 'https://theopportunitybridge.vercel.app/',
-        image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+        image: '/assets/photos/university-library.jpg',
         imageAlt:
           'Visualización arquitectónica espacial de un puente de cristal translúcido que conecta plataformas iluminadas',
         screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
@@ -502,7 +502,7 @@ export const ES_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
           'Flujos inteligentes, sistemas impulsados por IA, aplicaciones agénticas y automatización de software—distinguiendo claramente lo implementado de la I+D.',
         domain: 'Automatización con IA y Sistemas Agénticos',
         stage: 'Flujos Implementados · Experimentos y Conceptos Futuros',
-        image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
+        image: '/assets/photos/software-workspace.jpg',
         imageAlt:
           'Prismas de cristal esmerilado entrelazados con finas rutas de datos plateadas sobre piedra oscura',
         summary:
@@ -898,7 +898,7 @@ return {
       {
         id: 'kenya-horizons',
         video: '/assets/videos/kenya_horizons.mp4',
-        image: '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg',
+        image: '/assets/photos/nairobi-skyline.jpg',
         imageAlt: 'Horizonte crepuscular de Nairobi representando a Kenia y la perspectiva global',
         theme: 'Kenia y Horizontes',
         caption: 'Raíces en África Oriental impulsando ambición técnica global.',
@@ -906,24 +906,24 @@ return {
       {
         id: 'spatial-architecture',
         video: '/assets/videos/spatial_architecture.mp4',
-        image: '/src/assets/images/beyond_the_code_editorial_1795929491064.jpg',
-        imageAlt: 'Pabellón arquitectónico oscuro de piedra y cristal con iluminación borgoña',
+        image: '/assets/photos/modern-architecture.jpg',
+        imageAlt: 'Interior arquitectónico blanco minimalista con líneas curvas y barandillas de vidrio',
         theme: 'Arquitectura y Diseño',
         caption: 'Proporción, superficies táctiles y serenidad espacial.',
       },
       {
         id: 'scientific-inquiry',
         video: '/assets/videos/scientific_research.mp4',
-        image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
-        imageAlt: 'Lentes ópticas de cristal e instrumentos de equilibrio clínico',
+        image: '/assets/photos/pharma-research-lab.jpg',
+        imageAlt: 'Farmacéutico organizando cápsulas en un laboratorio clínico',
         theme: 'Investigación Científica',
         caption: 'Rigor farmacológico guiando la precisión del software.',
       },
       {
         id: 'creative-light',
         video: '/assets/videos/spatial_creativity.mp4',
-        image: '/src/assets/images/spatial_environment_backdrop_1795929492397.jpg',
-        imageAlt: 'Cáusticas de luz borgoña y violeta sutil sobre pizarra oscura',
+        image: '/assets/photos/minimal-desk-studio.jpg',
+        imageAlt: 'Escritorio de estudio tecnológico minimalista con portátil bajo luz natural',
         theme: 'Creatividad Espacial',
         caption: 'Luz controlada, atmósfera serena y profundidad material.',
       },

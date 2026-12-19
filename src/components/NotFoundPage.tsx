@@ -10,20 +10,20 @@ export function NotFoundPage({ onNavigateRoute }: NotFoundPageProps) {
   return (
     <main
       id="main-content"
-      className="flex min-h-[100dvh] w-full items-center justify-center bg-[#000000] px-6 py-16"
+      className="flex min-h-[100dvh] w-full items-center justify-center bg-[var(--bg-primary)] px-6 py-16"
     >
       <div className="mx-auto flex w-full max-w-xl flex-col items-center text-center">
         <BrandLogo variant="mark" size="md" />
 
-        <p className="mt-7 font-mono text-xs font-medium tracking-[0.26em] text-[#A3A3A3] uppercase">
+        <p className="mt-7 font-mono text-xs font-medium tracking-[0.26em] text-[var(--fg-secondary)] uppercase">
           404 · Page Not Found
         </p>
 
-        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl [text-wrap:balance]">
+        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-5xl [text-wrap:balance]">
           This route does not exist.
         </h1>
 
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           The page you requested could not be found on Michael Muriuki’s portfolio. Return
           to the main entry page or open the full portfolio.
         </p>

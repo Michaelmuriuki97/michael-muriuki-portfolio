@@ -4,6 +4,7 @@ import { LandingPage } from './components/LandingPage';
 import { PortfolioChatWidget } from './components/PortfolioChatWidget';
 import { ConsentProvider, useConsent } from './context/ConsentContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { trackPageView } from './lib/analytics';
 import {
   AppRoute,
@@ -119,10 +120,10 @@ function SeoAndAnalyticsSync({ route }: { route: AppRoute }) {
 function RouteFallback() {
   return (
     <div
-      className="flex min-h-screen w-full items-center justify-center bg-[#000000]"
+      className="flex min-h-screen w-full items-center justify-center bg-[var(--bg-primary)]"
       aria-busy="true"
     >
-      <div className="h-7 w-7 animate-spin rounded-full border-2 border-white/15 border-t-white" />
+      <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--border-subtle)] border-t-[var(--fg-primary)]" />
     </div>
   );
 }
@@ -216,13 +217,14 @@ export default function App() {
     route === 'cookie-policy';
 
   return (
-    <ConsentProvider>
-      <LanguageProvider>
-        <SeoAndAnalyticsSync route={route} />
-        <div className="relative min-h-screen bg-[#000000] text-[#FFFFFF]">
-          {route === 'landing' && (
-            <LandingPage onEnterPortfolio={handleEnterPortfolio} />
-          )}
+    <ThemeProvider>
+      <ConsentProvider>
+        <LanguageProvider>
+          <SeoAndAnalyticsSync route={route} />
+          <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--fg-primary)]">
+            {route === 'landing' && (
+              <LandingPage onEnterPortfolio={handleEnterPortfolio} />
+            )}
 
           {route === 'portfolio' && (
             <Suspense fallback={<RouteFallback />}>
@@ -269,10 +271,11 @@ export default function App() {
             </Suspense>
           )}
 
-          <PortfolioChatWidget />
-          <CookieConsentBanner onNavigateRoute={navigateTo} />
-        </div>
-      </LanguageProvider>
-    </ConsentProvider>
+            <PortfolioChatWidget />
+            <CookieConsentBanner onNavigateRoute={navigateTo} />
+          </div>
+        </LanguageProvider>
+      </ConsentProvider>
+    </ThemeProvider>
   );
 }

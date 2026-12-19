@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
 
 const AMBIENT_PARTICLES = [
-  { id: 'p1', left: '9%', top: '14%', size: 2, delay: '0s', duration: '11s', color: 'bg-white/25' },
-  { id: 'p2', left: '28%', top: '21%', size: 2, delay: '1.8s', duration: '13s', color: 'bg-white/15' },
-  { id: 'p3', left: '47%', top: '12%', size: 2, delay: '3.2s', duration: '10s', color: 'bg-white/20' },
-  { id: 'p4', left: '72%', top: '18%', size: 2, delay: '2.4s', duration: '12s', color: 'bg-white/15' },
-  { id: 'p5', left: '88%', top: '34%', size: 2, delay: '0.9s', duration: '14s', color: 'bg-white/20' },
-  { id: 'p6', left: '19%', top: '64%', size: 2, delay: '4.1s', duration: '12s', color: 'bg-white/15' },
-  { id: 'p7', left: '63%', top: '72%', size: 2, delay: '1.2s', duration: '11s', color: 'bg-white/20' },
-  { id: 'p8', left: '84%', top: '82%', size: 2, delay: '2.8s', duration: '13s', color: 'bg-white/15' },
+  { id: 'p1', left: '9%', top: '14%', size: 2, delay: '0s', duration: '11s', color: 'bg-black/15 dark:bg-white/25' },
+  { id: 'p2', left: '28%', top: '21%', size: 2, delay: '1.8s', duration: '13s', color: 'bg-black/10 dark:bg-white/15' },
+  { id: 'p3', left: '47%', top: '12%', size: 2, delay: '3.2s', duration: '10s', color: 'bg-black/12 dark:bg-white/20' },
+  { id: 'p4', left: '72%', top: '18%', size: 2, delay: '2.4s', duration: '12s', color: 'bg-black/10 dark:bg-white/15' },
+  { id: 'p5', left: '88%', top: '34%', size: 2, delay: '0.9s', duration: '14s', color: 'bg-black/12 dark:bg-white/20' },
+  { id: 'p6', left: '19%', top: '64%', size: 2, delay: '4.1s', duration: '12s', color: 'bg-black/10 dark:bg-white/15' },
+  { id: 'p7', left: '63%', top: '72%', size: 2, delay: '1.2s', duration: '11s', color: 'bg-black/12 dark:bg-white/20' },
+  { id: 'p8', left: '84%', top: '82%', size: 2, delay: '2.8s', duration: '13s', color: 'bg-black/10 dark:bg-white/15' },
 ];
 
 export function AmbientMotionLayer() {
@@ -97,8 +97,8 @@ export function AmbientMotionLayer() {
       {/* Minimal neutral hairline geometric markers on desktop */}
       {enableParallax && (
         <>
-          <div className="ambient-facet-near absolute left-[6%] top-[24%] hidden h-16 w-16 rounded-sm border border-white/[0.06] lg:block" />
-          <div className="ambient-facet-far absolute right-[8%] top-[58%] hidden h-24 w-24 rounded-full border border-white/[0.05] lg:block" />
+          <div className="ambient-facet-near absolute left-[6%] top-[24%] hidden h-16 w-16 rounded-sm border border-black/[0.06] dark:border-white/[0.06] lg:block" />
+          <div className="ambient-facet-far absolute right-[8%] top-[58%] hidden h-24 w-24 rounded-full border border-black/[0.05] dark:border-white/[0.05] lg:block" />
         </>
       )}
     </div>

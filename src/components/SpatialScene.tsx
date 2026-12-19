@@ -988,14 +988,14 @@ export function SpatialScene({
 
   if (webglUnavailable) {
     return (
-      <div className="relative flex h-full w-full min-h-[320px] items-center justify-center bg-[#000000] px-6 py-6">
+      <div className="relative flex h-full w-full min-h-[320px] items-center justify-center bg-[var(--bg-primary)] px-6 py-6">
         <div className="relative aspect-[461/580] h-[280px] overflow-hidden rounded-lg sm:h-[320px]">
           <img
             src={imageSrc}
             alt="Portrait of Michael Muriuki"
             width={461}
             height={580}
-            className="h-full w-full object-cover object-top grayscale contrast-[1.06]"
+            className="h-full w-full object-cover object-top"
           />
         </div>
       </div>

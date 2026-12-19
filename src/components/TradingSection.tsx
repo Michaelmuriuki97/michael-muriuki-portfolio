@@ -138,14 +138,14 @@ export function TradingSection() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="trading-header border-b border-white/10 pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
+        <div className="trading-header border-b border-[var(--border-subtle)] pb-6 sm:pb-8">
+          <p className="text-xs font-medium tracking-[0.18em] text-[var(--fg-secondary)] uppercase">
             {trading.sectionLabel}
           </p>
-          <h2 className="mt-2 max-w-4xl font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]">
+          <h2 className="mt-2 max-w-4xl font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl [text-wrap:balance]">
             {trading.subtitle}
           </h2>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#A3A3A3]">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--fg-secondary)]">
             {trading.intro}
           </p>
         </div>
@@ -159,7 +159,7 @@ export function TradingSection() {
         <TradingJournalCard journal={trading.featuredJournal} />
 
         {/* Minimalist Unboxed Focus Area Filter Tabs */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
           <div
             role="tablist"
             aria-label="Filter trading focus areas"
@@ -203,37 +203,37 @@ export function TradingSection() {
             return (
               <div key={pillar.id} className="trading-pillar-card">
                 <TiltCard maxTiltDeg={2} className="h-full">
-                  <article className="relative flex h-full flex-col justify-between rounded-md bg-[#0A0A0A] p-6 transition-colors duration-200 hover:bg-[#111111] sm:p-8">
+                  <article className="relative flex h-full flex-col justify-between rounded-md bg-[var(--bg-secondary)] p-6 transition-colors duration-200 hover:bg-[var(--bg-elevated)] sm:p-8">
                     <div>
                       <div className="flex items-start justify-between gap-4">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center text-[#FFFFFF]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center text-[var(--fg-primary)]">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
 
-                        <span className="text-xs font-medium text-right text-[#737373]">
+                        <span className="text-xs font-medium text-right text-[var(--fg-muted)]">
                           {pillar.focusArea}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#FFFFFF]">
+                      <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[var(--fg-primary)]">
                         {pillar.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--fg-secondary)]">
                         {pillar.subtitle}
                       </p>
                     </div>
 
-                    <ul className="mt-7 divide-y divide-white/[0.08] border-t border-white/10">
+                    <ul className="mt-7 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
                       {pillar.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start justify-between gap-4 py-3 text-sm text-[#D4D4D4]"
+                          className="flex items-start justify-between gap-4 py-3 text-sm text-[var(--fg-primary)]"
                         >
-                          <span className="font-medium leading-relaxed text-[#FFFFFF]">
+                          <span className="font-medium leading-relaxed text-[var(--fg-primary)]">
                             {point}
                           </span>
                           <Check
-                            className="mt-1 h-4 w-4 shrink-0 text-[#A3A3A3]"
+                            className="mt-1 h-4 w-4 shrink-0 text-[var(--fg-secondary)]"
                             aria-hidden="true"
                           />
                         </li>

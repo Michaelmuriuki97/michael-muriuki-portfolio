@@ -288,9 +288,9 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Trading Technology & Financial Markets',
         stage: 'Live Trading Journal · Illustrative XAUUSD Study',
         liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
-        image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
+        image: '/assets/photos/software-workspace.jpg',
         imageAlt:
-          'Illustrative XAUUSD market structure analysis and dark obsidian trading interface visualization',
+          'Modern sunlit software engineering workspace with laptop and monitor for trading and development',
         summary:
           "An integrated view of my practical engagement with Forex and Gold (XAUUSD) alongside Michael's Trading Journal (PIP MINIMALIST)—a dedicated MT5 platform built to organize trading activity, document trade decisions, monitor performance and support continuous improvement.",
         problemStatement:
@@ -358,7 +358,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Clinical Decision Support & Geriatric Pharmacotherapy',
         stage: 'Live Clinical Prototype',
         liveUrl: 'https://polypharm-ade.vercel.app/',
-        image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
+        image: '/assets/photos/pharma-research-lab.jpg',
         imageAlt:
           'Precision scientific 3D visualization of optical glass lenses and clinical equilibrium instruments',
         screenshot: '/assets/aistudio/Screenshot_2026_1129_090418_ea49bee7.jpg',
@@ -431,7 +431,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Platform Architecture & Global Discovery',
         stage: 'Live Web Application',
         liveUrl: 'https://theopportunitybridge.vercel.app/',
-        image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+        image: '/assets/photos/university-library.jpg',
         imageAlt:
           'Spatial architectural visualization of a translucent glass bridge connecting illuminated platforms',
         screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
@@ -502,7 +502,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
           'Exploring intelligent workflows, AI-powered applications, automation systems and agentic technologies.',
         domain: 'AI Automation & Agentic Systems',
         stage: 'Implemented Workflows · Ongoing Experiments & Future Concepts',
-        image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
+        image: '/assets/photos/software-workspace.jpg',
         imageAlt:
           'Interlocking translucent frosted glass prisms with fine silver data pathways on dark stone',
         summary:
@@ -898,7 +898,7 @@ return {
       {
         id: 'kenya-horizons',
         video: '/assets/videos/kenya_horizons.mp4',
-        image: '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg',
+        image: '/assets/photos/nairobi-skyline.jpg',
         imageAlt: 'Twilight horizon of Nairobi representing Kenyan innovation and perspective',
         theme: 'Kenya & Horizons',
         caption: 'East African rootedness framing global technical ambition.',
@@ -906,24 +906,24 @@ return {
       {
         id: 'spatial-architecture',
         video: '/assets/videos/spatial_architecture.mp4',
-        image: '/src/assets/images/beyond_the_code_editorial_1795929491064.jpg',
-        imageAlt: 'Dark architectural pavilion of stone and glass with warm burgundy lighting',
+        image: '/assets/photos/modern-architecture.jpg',
+        imageAlt: 'Minimalist white architectural interior with sweeping curved lines and glass railings',
         theme: 'Architecture & Design',
         caption: 'Proportion, tactile surfaces and quiet spatial restraint.',
       },
       {
         id: 'scientific-inquiry',
         video: '/assets/videos/scientific_research.mp4',
-        image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
-        imageAlt: 'Optical glass lenses and clinical equilibrium visualization',
+        image: '/assets/photos/pharma-research-lab.jpg',
+        imageAlt: 'Pharmacist arranging pharmaceutical capsules in a clinical laboratory',
         theme: 'Scientific Research',
         caption: 'Methodical pharmacology discipline informing software precision.',
       },
       {
         id: 'creative-light',
         video: '/assets/videos/spatial_creativity.mp4',
-        image: '/src/assets/images/spatial_environment_backdrop_1795929492397.jpg',
-        imageAlt: 'Burgundy and subtle violet light caustics across dark slate',
+        image: '/assets/photos/minimal-desk-studio.jpg',
+        imageAlt: 'Minimalist technology studio desk with laptop and desktop display in natural daylight',
         theme: 'Spatial Creativity',
         caption: 'Controlled light, atmosphere and material depth.',
       },

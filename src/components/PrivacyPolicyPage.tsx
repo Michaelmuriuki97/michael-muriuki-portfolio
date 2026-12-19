@@ -18,21 +18,21 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
       summary="This Privacy Policy explains how personal information is handled on Michael Muriuki’s personal portfolio website in accordance with the Kenya Data Protection Act, 2019 and applicable regulations."
       onNavigateRoute={onNavigateRoute}
     >
-      <section className="rounded-md bg-[#0A0A0A] p-5 sm:p-7 space-y-3">
-        <h2 className="font-display text-lg font-bold text-[#FFFFFF] sm:text-xl">
+      <section className="rounded-md bg-[var(--bg-secondary)] p-5 sm:p-7 space-y-3">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Identity of Website Operator &amp; Privacy Contact
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-          This website (<span className="font-mono text-xs sm:text-sm text-[#FFFFFF]">https://michael-muriuki-portfolio.pages.dev/</span>)
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
+          This website (<span className="font-mono text-xs sm:text-sm text-[var(--fg-primary)]">https://michael-muriuki-portfolio.pages.dev/</span>)
           is a personal portfolio operated by <strong>Michael Muriuki</strong>, based in
           Nairobi, Kenya. It is an individual professional showcase and is not operated
           as an incorporated corporate entity.
         </p>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           For any privacy question, data access request, or complaint, contact:{' '}
           <a
             href="mailto:michaelmuriuki707@gmail.com"
-            className="font-medium text-[#FFFFFF] underline decoration-white/35 underline-offset-4 hover:opacity-75 break-all"
+            className="font-medium text-[var(--fg-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:opacity-75 break-all"
           >
             michaelmuriuki707@gmail.com
           </a>{' '}
@@ -41,16 +41,16 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </p>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Types of Information Collected
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           This portfolio is designed to keep personal data collection minimal.
           Depending on how you interact with the website, information falls into three
           categories:
         </p>
-        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           <li>
             <strong>Information you voluntarily provide:</strong> If you contact Michael
             Muriuki directly by email, phone, WhatsApp, or social platforms linked on the
@@ -60,8 +60,8 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
             <strong>Essential technical &amp; browser preference data:</strong> Core web
             delivery data processed transiently by the hosting provider (such as IP
             address, browser headers and requested URLs), plus two local preferences
-            stored strictly in your own browser (<span className="font-mono text-xs text-white">mm_portfolio_language</span>{' '}
-            and <span className="font-mono text-xs text-white">mm_portfolio_cookie_consent_v1</span>).
+            stored strictly in your own browser (<span className="font-mono text-xs text-[var(--fg-primary)]">mm_portfolio_language</span>{' '}
+            and <span className="font-mono text-xs text-[var(--fg-primary)]">mm_portfolio_cookie_consent_v1</span>).
           </li>
           <li>
             <strong>
@@ -78,16 +78,16 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </ul>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Purpose &amp; Lawful Basis of Processing
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           Under the <strong>Kenya Data Protection Act, 2019</strong> (including Section
           30 lawful bases for processing), any personal data is processed only where a
           valid basis applies:
         </p>
-        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           <li>
             <strong>Legitimate Interests:</strong> Delivering pages securely, defending
             against abuse or automated attacks, maintaining user-selected interface
@@ -106,33 +106,33 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </ul>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Active Services vs. Optional &amp; Inactive Services
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-md bg-[#0A0A0A] p-5 space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">
+          <div className="rounded-md bg-[var(--bg-secondary)] p-5 space-y-2">
+            <p className="font-mono text-xs font-semibold text-[var(--fg-primary)] uppercase tracking-wider">
               Currently Active
             </p>
-            <h3 className="font-display text-base font-bold text-white">
+            <h3 className="font-display text-base font-bold text-[var(--fg-primary)]">
               Cloudflare Pages Hosting &amp; Edge Security
             </h3>
-            <p className="text-xs leading-relaxed text-[#A3A3A3] sm:text-sm">
+            <p className="text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-sm">
               The static website is hosted on Cloudflare Pages. Cloudflare processes
               standard HTTP connection metadata (including IP address and security
               signals) at its edge network to serve content reliably and mitigate threats.
             </p>
           </div>
 
-          <div className="rounded-md bg-[#0A0A0A] p-5 space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">
+          <div className="rounded-md bg-[var(--bg-secondary)] p-5 space-y-2">
+            <p className="font-mono text-xs font-semibold text-[var(--fg-primary)] uppercase tracking-wider">
               Currently Active
             </p>
-            <h3 className="font-display text-base font-bold text-white">
+            <h3 className="font-display text-base font-bold text-[var(--fg-primary)]">
               Media &amp; Font Delivery
             </h3>
-            <p className="text-xs leading-relaxed text-[#A3A3A3] sm:text-sm">
+            <p className="text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-sm">
               Typography stylesheets load from Google Fonts (<span className="font-mono text-xs">fonts.googleapis.com</span>{' '}
               / <span className="font-mono text-xs">fonts.gstatic.com</span>) and the
               cinematic portfolio film is streamed from Cloudinary (<span className="font-mono text-xs">res.cloudinary.com</span>)
@@ -140,30 +140,30 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
             </p>
           </div>
 
-          <div className="rounded-md bg-[#0A0A0A] p-5 space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#A3A3A3] uppercase tracking-wider">
+          <div className="rounded-md bg-[var(--bg-secondary)] p-5 space-y-2">
+            <p className="font-mono text-xs font-semibold text-[var(--fg-secondary)] uppercase tracking-wider">
               {analyticsConfigured
                 ? 'Configured, Consent-Gated'
                 : 'Prepared, Not Currently Active'}
             </p>
-            <h3 className="font-display text-base font-bold text-white">
+            <h3 className="font-display text-base font-bold text-[var(--fg-primary)]">
               Google Analytics 4
             </h3>
-            <p className="text-xs leading-relaxed text-[#A3A3A3] sm:text-sm">
+            <p className="text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-sm">
               {analyticsConfigured
                 ? 'Google Analytics 4 (G-33CWW8PTL0) is configured behind explicit visitor consent. It remains off by default and loads only after you select “Accept All” or enable Optional Analytics in Cookie Settings.'
                 : 'Consent-gated integration is built using VITE_GA_MEASUREMENT_ID, which is not configured in this build. No Google Analytics script or tracking runs unless configured and consented to.'}
             </p>
           </div>
 
-          <div className="rounded-md bg-[#0A0A0A] p-5 space-y-2">
-            <p className="font-mono text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">
+          <div className="rounded-md bg-[var(--bg-secondary)] p-5 space-y-2">
+            <p className="font-mono text-xs font-semibold text-[var(--fg-primary)] uppercase tracking-wider">
               Active When Used
             </p>
-            <h3 className="font-display text-base font-bold text-white">
+            <h3 className="font-display text-base font-bold text-[var(--fg-primary)]">
               Portfolio AI Assistant (/api/chat)
             </h3>
-            <p className="text-xs leading-relaxed text-[#A3A3A3] sm:text-sm">
+            <p className="text-xs leading-relaxed text-[var(--fg-secondary)] sm:text-sm">
               If you open the optional “Ask AI” chat widget and send a question, your
               prompt text is transmitted through the server-side{' '}
               <span className="font-mono text-xs">/api/chat</span> endpoint to the Google
@@ -174,11 +174,11 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </div>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Third-Party Websites &amp; External Links
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           This portfolio contains outbound links to external applications and platforms,
           including OpportunityBridge (<span className="font-mono text-xs sm:text-sm">theopportunitybridge.vercel.app</span>),
           Polypharm ADE (<span className="font-mono text-xs sm:text-sm">polypharm-ade.vercel.app</span>),
@@ -189,11 +189,11 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </p>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Cookies &amp; Browser Storage
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           Essential browser storage is used to remember your selected language and cookie
           consent preference. Optional analytics cookies remain off by default. For full
           technical details and preference controls, see our{' '}
@@ -203,7 +203,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
               e.preventDefault();
               onNavigateRoute('cookie-policy');
             }}
-            className="font-medium text-white underline decoration-white/35 underline-offset-4 hover:opacity-75"
+            className="font-medium text-[var(--fg-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:opacity-75"
           >
             Cookie Policy
           </a>
@@ -211,11 +211,11 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </p>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           International Data Transfers
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           Because Cloudflare’s global edge network, Cloudinary media hosting, Google
           Fonts and any consented Google Analytics infrastructure operate across data
           centres outside Kenya, technical connection metadata may be processed outside
@@ -225,11 +225,11 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </p>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Data Retention &amp; Security Safeguards
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           <strong>Data retention:</strong> Local browser preferences remain stored on
           your device until you change your settings or clear browser storage. Direct
           emails or WhatsApp messages you send are kept only for as long as reasonably
@@ -237,7 +237,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
           communication, unless a longer period is required by law. Infrastructure edge
           logs are managed according to Cloudflare’s operational retention policies.
         </p>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           <strong>Security safeguards:</strong> The website enforces HTTPS/TLS encryption
           in transit, applies protective HTTP response headers (<span className="font-mono text-xs">X-Content-Type-Options</span>,{' '}
           <span className="font-mono text-xs">Referrer-Policy</span>) and isolates
@@ -247,23 +247,23 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
         </p>
       </section>
 
-      <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+      <section className="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Your Data Protection Rights &amp; How to Exercise Them
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           Under Section 26 of the Kenya Data Protection Act, 2019, you have rights
           including the right to be informed of how your personal data is used, to access
           personal data held about you, to request correction of inaccurate data, to
           request deletion or erasure where applicable and to object to or restrict
           certain processing.
         </p>
-        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           <li>
             <strong>Access, correction, deletion, or objection:</strong> Send an email to{' '}
             <a
               href="mailto:michaelmuriuki707@gmail.com?subject=Privacy%20Request"
-              className="font-medium text-white underline decoration-white/35 underline-offset-4 hover:opacity-75"
+              className="font-medium text-[var(--fg-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:opacity-75"
             >
               michaelmuriuki707@gmail.com
             </a>{' '}
@@ -279,7 +279,7 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
                 e.preventDefault();
                 onNavigateRoute('cookie-policy');
               }}
-              className="font-medium text-white underline decoration-white/35 underline-offset-4 hover:opacity-75"
+              className="font-medium text-[var(--fg-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:opacity-75"
             >
               Cookie Policy
             </a>{' '}
@@ -297,10 +297,10 @@ export function PrivacyPolicyPage({ onNavigateRoute }: PrivacyPolicyPageProps) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+        <h2 className="font-display text-lg font-bold text-[var(--fg-primary)] sm:text-xl">
           Updates to This Privacy Policy
         </h2>
-        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           This Privacy Policy may be updated when new technical services, such as Google
           Analytics, are activated or when legal requirements change. Updates take effect
           when published on this page with a revised “Last updated” date.

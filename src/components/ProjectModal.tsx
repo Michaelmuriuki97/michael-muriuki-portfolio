@@ -20,12 +20,6 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
-const WEBP_PROJECT_IMAGE_MAP: Record<string, string> = {
-  '/src/assets/images/project_polypharm_ade_1795929490381.jpg': '/assets/optimized/project-polypharm-ade.webp',
-  '/src/assets/images/project_opportunity_bridge_1795929489180.jpg': '/assets/optimized/project-opportunity-bridge.webp',
-  '/src/assets/images/project_ai_automation_1795929490892.jpg': '/assets/optimized/project-ai-automation.webp',
-};
-
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const projectsCopy = usePortfolioContent().projects;
   const [imgFailed, setImgFailed] = useState(false);
@@ -87,7 +81,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-md sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -95,11 +89,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-white/10 bg-[#0A0A0A]"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--fg-primary)]"
           >
-            <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#111111]">
+            <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#0A0A0A]">
               {project.id === 'trading-financial-markets' ? (
-                <div className="flex h-full w-full items-center justify-center bg-[#000000] px-4 pb-16 pt-4">
+                <div className="flex h-full w-full items-center justify-center bg-[var(--bg-primary)] px-4 pb-16 pt-4">
                   <TradingSpotlightPreview
                     mode="chart"
                     liveUrl={
@@ -109,51 +103,46 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   />
                 </div>
               ) : !imgFailed ? (
-                <picture className="block h-full w-full">
-                  {WEBP_PROJECT_IMAGE_MAP[project.image] && (
-                    <source srcSet={WEBP_PROJECT_IMAGE_MAP[project.image]} type="image/webp" />
-                  )}
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={1376}
-                    height={768}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover grayscale contrast-[1.06]"
-                  />
-                </picture>
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={1280}
+                  height={720}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgFailed(true)}
+                  className="h-full w-full object-cover"
+                />
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-[#111111] p-6">
-                  <Layers className="h-10 w-10 text-[#737373]" aria-hidden="true" />
-                  <p className="mt-3 font-display text-lg font-semibold text-[#FFFFFF]">
+                <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--bg-elevated)] p-6">
+                  <Layers className="h-10 w-10 text-[var(--fg-muted)]" aria-hidden="true" />
+                  <p className="mt-3 font-display text-lg font-semibold text-[var(--fg-primary)]">
                     {project.title}
                   </p>
                 </div>
               )}
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/45 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
 
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close project case study"
-                className="action-icon absolute right-4 top-4 text-[#FFFFFF]"
+                className="action-icon absolute right-4 top-4 bg-black/50 text-white hover:bg-black/70 hover:text-white"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <div className="absolute bottom-4 left-5 right-5 flex flex-col gap-3 sm:bottom-6 sm:left-8 sm:right-8 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A3A3A3]">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/80">
                     <span>{project.domain}</span>
-                    <span className="text-[#FFFFFF]">{project.stage}</span>
+                    <span className="text-white">{project.stage}</span>
                   </p>
                   <h3
                     id="project-modal-title"
-                    className="mt-1.5 font-display text-2xl font-bold text-[#FFFFFF] sm:text-3xl"
+                    className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl"
                   >
                     {project.title}
                   </h3>
@@ -165,7 +154,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${project.title} ${projectsCopy.liveWebsiteBtn} in a new tab`}
-                    className="action-link action-primary w-fit text-xs tracking-[0.08em] uppercase whitespace-nowrap"
+                    className="action-link action-primary w-fit text-xs tracking-[0.06em] uppercase whitespace-nowrap"
                   >
                     <span>{projectsCopy.liveWebsiteBtn}</span>
                   </a>
@@ -174,24 +163,24 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="space-y-8 p-5 sm:p-8">
-              {/* 1. Project Overview + Live App Mobile Preview */}
+              {/* 1. Project Overview + Full-Color Live App Mobile Screenshot */}
               <div
                 className={`grid grid-cols-1 gap-6 ${
                   project.screenshot && !screenshotFailed ? 'md:grid-cols-12 md:items-center' : ''
                 }`}
               >
                 <div className={project.screenshot && !screenshotFailed ? 'md:col-span-8' : ''}>
-                  <p className="font-editorial text-xl italic text-[#D4D4D4] sm:text-2xl">
+                  <p className="font-editorial text-xl italic text-[var(--fg-primary)] sm:text-2xl">
                     {project.fullTitle || project.tagline}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
                     {project.summary}
                   </p>
                 </div>
 
                 {project.screenshot && !screenshotFailed && (
                   <div className="flex justify-center md:col-span-4 md:justify-end">
-                    <div className="w-[158px] overflow-hidden rounded-lg bg-[#111111] p-1">
+                    <div className="w-[158px] overflow-hidden rounded-lg bg-[var(--bg-elevated)] p-1">
                       <img
                         src={project.screenshot}
                         alt={project.screenshotAlt || project.title}
@@ -200,7 +189,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() => setScreenshotFailed(true)}
-                        className={`w-full rounded-md object-cover object-top grayscale ${
+                        className={`w-full rounded-md object-cover object-top ${
                           project.id === 'polypharm-ade'
                             ? 'aspect-[524/1048]'
                             : 'aspect-[524/928]'
@@ -213,30 +202,30 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {/* 2. Problem Addressed + 3. Project Objectives */}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                <div className="rounded-md bg-[#111111] p-5 sm:p-6 lg:col-span-5">
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
-                    <AlertTriangle className="h-4 w-4 shrink-0 text-[#A3A3A3]" aria-hidden="true" />
+                <div className="rounded-md bg-[var(--bg-secondary)] p-5 sm:p-6 lg:col-span-5">
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[var(--fg-primary)] uppercase">
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--fg-secondary)]" aria-hidden="true" />
                     <h4>{projectsCopy.modalProblemHeading}</h4>
                   </div>
-                  <p className="mt-3.5 text-sm leading-relaxed text-[#A3A3A3]">
+                  <p className="mt-3.5 text-sm leading-relaxed text-[var(--fg-secondary)]">
                     {project.problemStatement}
                   </p>
                 </div>
 
-                <div className="rounded-md bg-[#111111] p-5 sm:p-6 lg:col-span-7">
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
-                    <Target className="h-4 w-4 text-[#A3A3A3]" aria-hidden="true" />
+                <div className="rounded-md bg-[var(--bg-secondary)] p-5 sm:p-6 lg:col-span-7">
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[var(--fg-primary)] uppercase">
+                    <Target className="h-4 w-4 text-[var(--fg-secondary)]" aria-hidden="true" />
                     <h4>{projectsCopy.modalObjectivesHeading}</h4>
                   </div>
                   <ul className="mt-3.5 space-y-2.5">
                     {project.objectives.map((objective) => (
                       <li
                         key={objective}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--fg-muted)]"
                         />
                         <span>{objective}</span>
                       </li>
@@ -246,21 +235,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {/* 4. Approach & Methodology + System Architecture */}
-              <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 border-t border-[var(--border-subtle)] pt-6 md:grid-cols-2">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
-                    <GitBranch className="h-4 w-4 text-[#A3A3A3]" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[var(--fg-primary)] uppercase">
+                    <GitBranch className="h-4 w-4 text-[var(--fg-secondary)]" aria-hidden="true" />
                     <h4>{projectsCopy.modalProcessHeading}</h4>
                   </div>
                   <ul className="mt-3.5 space-y-3">
                     {project.developmentProcess.map((step) => (
                       <li
                         key={step}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--fg-muted)]"
                         />
                         <span>{step}</span>
                       </li>
@@ -269,17 +258,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
+                  <h4 className="text-xs font-medium tracking-[0.15em] text-[var(--fg-primary)] uppercase">
                     {projectsCopy.modalArchitectureHeading}
                   </h4>
                   <ul className="mt-3.5 space-y-2.5">
                     {project.architectureNotes.map((note) => (
                       <li
                         key={note}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--fg-primary)]"
                           aria-hidden="true"
                         />
                         <span>{note}</span>
@@ -290,20 +279,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {/* 5. Key Features Grid */}
-              <div className="border-t border-white/10 pt-6">
-                <h4 className="mb-3.5 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
+              <div className="border-t border-[var(--border-subtle)] pt-6">
+                <h4 className="mb-3.5 text-xs font-medium tracking-[0.15em] text-[var(--fg-primary)] uppercase">
                   {projectsCopy.modalFeaturesHeading}
                 </h4>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {project.highlights.map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-md bg-[#111111] p-5"
+                      className="rounded-md bg-[var(--bg-secondary)] p-5"
                     >
-                      <h5 className="font-display text-sm font-semibold text-[#FFFFFF]">
+                      <h5 className="font-display text-sm font-semibold text-[var(--fg-primary)]">
                         {item.label}
                       </h5>
-                      <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--fg-secondary)]">
                         {item.detail}
                       </p>
                     </div>
@@ -312,20 +301,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {/* 6. Technologies + 7. Status + 8. Live Application Link */}
-              <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 border-t border-[var(--border-subtle)] pt-6 md:grid-cols-2">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
-                    <Award className="h-4 w-4 text-[#A3A3A3]" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[var(--fg-primary)] uppercase">
+                    <Award className="h-4 w-4 text-[var(--fg-secondary)]" aria-hidden="true" />
                     <h4>{projectsCopy.modalAccomplishmentsHeading}</h4>
                   </div>
                   <ul className="mt-3.5 space-y-2.5">
                     {project.accomplishments.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--fg-primary)]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -337,32 +326,32 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <div className="flex flex-col justify-between gap-6">
                   <div className="space-y-4">
                     <div>
-                      <h4 className="text-xs font-medium tracking-[0.15em] text-[#737373] uppercase">
+                      <h4 className="text-xs font-medium tracking-[0.15em] text-[var(--fg-muted)] uppercase">
                         {projectsCopy.modalTechHeading}
                       </h4>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#FFFFFF]">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--fg-primary)]">
                         {project.technologies.join(', ')}
                       </p>
                     </div>
 
-                    <div className="rounded-md bg-[#111111] px-4 py-3">
-                      <div className="flex items-center gap-2 text-[13px] font-medium tracking-[0.14em] text-[#A3A3A3] uppercase">
+                    <div className="rounded-md bg-[var(--bg-secondary)] px-4 py-3">
+                      <div className="flex items-center gap-2 text-[13px] font-medium tracking-[0.14em] text-[var(--fg-secondary)] uppercase">
                         <Activity className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{projectsCopy.modalStatusHeading}</span>
                       </div>
-                      <p className="mt-1 text-sm font-semibold text-[#FFFFFF]">
+                      <p className="mt-1 text-sm font-semibold text-[var(--fg-primary)]">
                         {project.stage}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
+                        className="action-link action-primary text-xs tracking-[0.06em] uppercase whitespace-nowrap"
                       >
                         <span>{projectsCopy.liveWebsiteBtn}</span>
                       </a>
@@ -370,7 +359,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <button
                       type="button"
                       onClick={handleDiscussProject}
-                      className={`action-link text-xs tracking-[0.08em] uppercase sm:whitespace-nowrap ${
+                      className={`action-link text-xs tracking-[0.06em] uppercase sm:whitespace-nowrap ${
                         project.liveUrl ? 'action-secondary' : 'action-primary'
                       }`}
                     >

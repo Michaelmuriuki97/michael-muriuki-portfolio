@@ -288,9 +288,9 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Teknolojia ya Biashara na Masoko ya Fedha',
         stage: 'Jarida Halisi Mtandaoni · Chati ya Kielelezo ya XAUUSD',
         liveUrl: 'https://trading-journal-kappa-six.vercel.app/',
-        image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
+        image: '/assets/photos/software-workspace.jpg',
         imageAlt:
-          'Taswira ya uchambuzi wa muundo wa soko la XAUUSD na mfumo wa jarida la biashara',
+          'Dawati la kisasa la teknolojia lenye kompyuta mpakato kwa uchambuzi na ujenzi wa programu',
         summary:
           "Muunganiko wa uzoefu wangu wa kiutendaji katika masoko ya Forex na Dhahabu (XAUUSD) pamoja na Michael's Trading Journal (PIP MINIMALIST)—jukwaa la MT5 lililoundwa kupanga shughuli za biashara, kuweka kumbukumbu za maamuzi, kufuatilia utendaji na kusaidia uboreshaji endelevu.",
         problemStatement:
@@ -358,7 +358,7 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Usaidizi wa Maamuzi ya Kitabibu na Tiba ya Wazee',
         stage: 'Mfumo wa Kliniki Mtandaoni',
         liveUrl: 'https://polypharm-ade.vercel.app/',
-        image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
+        image: '/assets/photos/pharma-research-lab.jpg',
         imageAlt:
           'Taswira ya kisayansi ya 3D ya lenzi za kioo na vifaa vya uwiano wa kitabibu',
         screenshot: '/assets/aistudio/Screenshot_2026_1129_090418_ea49bee7.jpg',
@@ -431,7 +431,7 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         domain: 'Usanifu wa Jukwaa na Ugunduzi wa Fursa',
         stage: 'Programu Inayotumika Mtandaoni',
         liveUrl: 'https://theopportunitybridge.vercel.app/',
-        image: '/src/assets/images/project_opportunity_bridge_1795929489180.jpg',
+        image: '/assets/photos/university-library.jpg',
         imageAlt:
           'Taswira ya 3D ya daraja la kioo linalounganisha majukwaa mawili yenye mwanga',
         screenshot: '/assets/aistudio/Screenshot_2026_1129_090317_0ddf86b1.jpg',
@@ -502,7 +502,7 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
           'Mtiririko wa kazi janja, mifumo inayotumia AI, programu za kiagenti na uotomatishaji wa programu—kwa kutenganisha wazi mifumo iliyotekelezwa na majaribio yanayoendelea.',
         domain: 'Uotomatishaji wa AI na Mifumo ya Kiagenti',
         stage: 'Mifumo Iliyotekelezwa · Majaribio na Dhana Zijazo',
-        image: '/src/assets/images/project_ai_automation_1795929490892.jpg',
+        image: '/assets/photos/software-workspace.jpg',
         imageAlt:
           'Prizimu za kioo zilizounganishwa na njia nyembamba za data za fedha juu ya jiwe jeusi',
         summary:
@@ -898,7 +898,7 @@ return {
       {
         id: 'kenya-horizons',
         video: '/assets/videos/kenya_horizons.mp4',
-        image: '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg',
+        image: '/assets/photos/nairobi-skyline.jpg',
         imageAlt: 'Upeo wa Nairobi jioni ukiwakilisha ubunifu na mtazamo wa Kenya',
         theme: 'Kenya na Mandhari',
         caption: 'Mizizi ya Afrika Mashariki ikichochea ubunifu wa kimataifa.',
@@ -906,24 +906,24 @@ return {
       {
         id: 'spatial-architecture',
         video: '/assets/videos/spatial_architecture.mp4',
-        image: '/src/assets/images/beyond_the_code_editorial_1795929491064.jpg',
-        imageAlt: 'Jengo la kisasa la mawe meusi na kioo chenye mwanga wa rangi ya divai',
+        image: '/assets/photos/modern-architecture.jpg',
+        imageAlt: 'Ndani ya jengo la kisasa jeupe lenye mistari iliyopinda na kioo',
         theme: 'Usanifu na Ubunifu',
         caption: 'Uwiano sahihi, nyuso maridadi na utulivu wa kisanifu.',
       },
       {
         id: 'scientific-inquiry',
         video: '/assets/videos/scientific_research.mp4',
-        image: '/src/assets/images/project_polypharm_ade_1795929490381.jpg',
-        imageAlt: 'Lenzi za kisayansi za kioo na vifaa vya uwiano wa kitabibu',
+        image: '/assets/photos/pharma-research-lab.jpg',
+        imageAlt: 'Mfamasia akipanga vidonge vya dawa katika maabara ya kitabibu',
         theme: 'Utafiti wa Kisayansi',
         caption: 'Nidhamu ya famasia ikiongoza usahihi wa mifumo ya programu.',
       },
       {
         id: 'creative-light',
         video: '/assets/videos/spatial_creativity.mp4',
-        image: '/src/assets/images/spatial_environment_backdrop_1795929492397.jpg',
-        imageAlt: 'Mionzi laini ya mwanga wa burgundy na urujuani juu ya jiwe jeusi',
+        image: '/assets/photos/minimal-desk-studio.jpg',
+        imageAlt: 'Dawati rahisi la studio ya teknolojia lenye kompyuta mpakato katika mwanga wa asili',
         theme: 'Ubunifu wa Anga',
         caption: 'Udhibiti wa mwanga, mazingira tulivu na kina cha kiufundi.',
       },

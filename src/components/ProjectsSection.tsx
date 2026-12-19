@@ -8,15 +8,6 @@ import { trackAnalyticsEvent } from '../lib/analytics';
 import { ProjectModal } from './ProjectModal';
 import { TradingMinimalPreview } from './TradingSpotlightPreview';
 
-const WEBP_PROJECT_IMAGE_MAP: Record<string, string> = {
-  '/src/assets/images/project_polypharm_ade_1795929490381.jpg':
-    '/assets/optimized/project-polypharm-ade.webp',
-  '/src/assets/images/project_opportunity_bridge_1795929489180.jpg':
-    '/assets/optimized/project-opportunity-bridge.webp',
-  '/src/assets/images/project_ai_automation_1795929490892.jpg':
-    '/assets/optimized/project-ai-automation.webp',
-};
-
 export function ProjectsSection() {
   const { analyticsConsent } = useConsent();
   const projectsCopy = usePortfolioContent().projects;
@@ -76,17 +67,17 @@ export function ProjectsSection() {
       className="relative z-20 scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="projects-header border-b border-white/10 pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#737373] uppercase">
+        <div className="projects-header border-b border-[var(--border-subtle)] pb-6 sm:pb-8">
+          <p className="text-xs font-medium tracking-[0.18em] text-[var(--fg-muted)] uppercase">
             {projectsCopy.sectionLabel}
           </p>
           <h2
             id="projects-heading"
-            className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl [text-wrap:balance]"
+            className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-5xl [text-wrap:balance]"
           >
             {projectsCopy.heading}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A3A3]">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--fg-secondary)]">
             {projectsCopy.intro}
           </p>
         </div>
@@ -99,42 +90,34 @@ export function ProjectsSection() {
             return (
               <article
                 key={project.id}
-                className="project-card flex h-full flex-col justify-between overflow-hidden rounded-md bg-[#0A0A0A] transition-colors duration-200 hover:bg-[#111111]"
+                className="project-card flex h-full flex-col justify-between overflow-hidden rounded-md bg-[var(--bg-secondary)] transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
               >
                 <div>
-                  {/* Visual Preview Stage */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#111111]">
+                  {/* Full-Color Authentic Photography / Live Preview Stage */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-elevated)]">
                     {isTrading ? (
                       <TradingMinimalPreview />
                     ) : !imgBroken ? (
-                      <picture className="block h-full w-full">
-                        {WEBP_PROJECT_IMAGE_MAP[project.image] && (
-                          <source
-                            srcSet={WEBP_PROJECT_IMAGE_MAP[project.image]}
-                            type="image/webp"
-                          />
-                        )}
-                        <img
-                          src={project.image}
-                          alt={project.imageAlt}
-                          width={1376}
-                          height={768}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={() =>
-                            setFailedImages((prev) => ({
-                              ...prev,
-                              [project.id]: true,
-                            }))
-                          }
-                          className="h-full w-full object-cover grayscale contrast-[1.06] transition-transform duration-500 hover:scale-[1.02]"
-                        />
-                      </picture>
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width={1280}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedImages((prev) => ({
+                            ...prev,
+                            [project.id]: true,
+                          }))
+                        }
+                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                      />
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#111111] p-6 text-center">
-                        <Layers className="h-8 w-8 text-[#737373]" aria-hidden="true" />
-                        <p className="mt-2 font-display text-base font-semibold text-[#FFFFFF]">
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--bg-elevated)] p-6 text-center">
+                        <Layers className="h-8 w-8 text-[var(--fg-muted)]" aria-hidden="true" />
+                        <p className="mt-2 font-display text-base font-semibold text-[var(--fg-primary)]">
                           {project.title}
                         </p>
                       </div>
@@ -143,36 +126,36 @@ export function ProjectsSection() {
 
                   {/* Editorial Card Copy */}
                   <div className="p-6 sm:p-7">
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#737373]">
-                      <span className="font-mono tabular-nums text-[#A3A3A3]">
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--fg-muted)]">
+                      <span className="font-mono tabular-nums text-[var(--fg-secondary)]">
                         {project.index}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{project.domain}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#A3A3A3]">{project.stage}</span>
+                      <span className="text-[var(--fg-secondary)]">{project.stage}</span>
                     </p>
 
-                    <h3 className="mt-2.5 font-display text-xl font-bold text-[#FFFFFF] sm:text-2xl">
+                    <h3 className="mt-2.5 font-display text-xl font-bold text-[var(--fg-primary)] sm:text-2xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
                       {project.tagline}
                     </p>
 
-                    <p className="mt-4 font-mono text-xs leading-relaxed text-[#737373]">
+                    <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--fg-muted)]">
                       {project.technologies.slice(0, 5).join(' · ')}
                     </p>
                   </div>
                 </div>
 
                 {/* Card Actions */}
-                <div className="flex flex-wrap items-center gap-x-7 gap-y-2 px-6 pb-6 pt-2 sm:px-7 sm:pb-7">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 pb-6 pt-2 sm:px-7 sm:pb-7">
                   <button
                     type="button"
                     onClick={() => handleOpenProject(project)}
-                    className="action-link action-primary text-xs tracking-[0.08em] uppercase whitespace-nowrap"
+                    className="action-link action-primary text-xs tracking-[0.06em] uppercase whitespace-nowrap"
                   >
                     <span>{projectsCopy.viewProjectBtn}</span>
                   </button>

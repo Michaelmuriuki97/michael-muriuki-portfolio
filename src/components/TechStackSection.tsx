@@ -300,12 +300,12 @@ export function TechStackSection() {
       className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="stack-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
+        <div className="stack-header flex flex-col gap-5 border-b border-[var(--border-subtle)] pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[var(--fg-secondary)] uppercase">
               {stack.sectionLabel}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl [text-wrap:balance]">
               {stack.heading}
             </h2>
           </div>
@@ -349,21 +349,21 @@ export function TechStackSection() {
           {items.map((tech) => (
             <div key={tech.id} className="tech-stack-card">
               <TiltCard maxTiltDeg={4} className="h-full">
-                <div className="group flex h-full flex-col justify-between rounded-md bg-[#0A0A0A] p-5 transition-colors duration-200 hover:bg-[#111111]">
+                <div className="group flex h-full flex-col justify-between rounded-md bg-[var(--bg-secondary)] p-5 transition-colors duration-200 hover:bg-[var(--bg-elevated)]">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center text-[#A3A3A3] transition-colors group-hover:text-[#FFFFFF]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center text-[var(--fg-secondary)] transition-colors group-hover:text-[var(--fg-primary)]">
                       <TechGlyph id={tech.id} />
                     </div>
-                    <span className="text-right text-[12px] text-[#737373]">
+                    <span className="text-right text-[12px] text-[var(--fg-muted)]">
                       {tech.category}
                     </span>
                   </div>
 
                   <div className="mt-5">
-                    <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
+                    <h3 className="font-display text-base font-semibold text-[var(--fg-primary)]">
                       {tech.name}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--fg-secondary)]">
                       {tech.role}
                     </p>
                   </div>

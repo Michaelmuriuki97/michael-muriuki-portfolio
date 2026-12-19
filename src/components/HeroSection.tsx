@@ -8,9 +8,7 @@ import { scrollToSectionById } from '../lib/scroll';
 import { MagneticButton } from './MagneticButton';
 
 const HERO_PORTRAIT_IMAGE_SRC = '/assets/aistudio/Polish_20231116_132057461_7d094509.jpg';
-const KENYA_HORIZON_IMAGE = '/src/assets/images/kenya_nairobi_horizon_1795935344137.jpg';
-const KENYA_HORIZON_WEBP = '/assets/optimized/kenya-horizon-hero.webp';
-const KENYA_HORIZON_MOBILE_WEBP = '/assets/optimized/kenya-horizon-hero-mobile.webp';
+const KENYA_HORIZON_IMAGE = '/assets/photos/nairobi-skyline.jpg';
 const PORTRAIT_THUMB_WEBP = '/assets/optimized/portrait-thumb.webp';
 
 export function HeroSection() {
@@ -117,66 +115,66 @@ export function HeroSection() {
             <div className="hero-reveal mb-5 flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="h-px w-8 bg-white/40"
+                className="h-px w-8 bg-[var(--border-strong)]"
               />
-              <p className="text-[13px] font-medium tracking-[0.22em] text-[#A3A3A3] uppercase sm:text-xs">
+              <p className="text-[13px] font-medium tracking-[0.22em] text-[var(--fg-secondary)] uppercase sm:text-xs">
                 {hero.kicker}
               </p>
             </div>
 
-            <h1 className="hero-reveal font-display text-[2.875rem] font-extrabold leading-[0.96] tracking-[-0.025em] text-[#FFFFFF] sm:text-6xl xl:text-[4.975rem] [text-wrap:balance]">
+            <h1 className="hero-reveal font-display text-[2.875rem] font-extrabold leading-[0.96] tracking-[-0.025em] text-[var(--fg-primary)] sm:text-6xl xl:text-[4.975rem] [text-wrap:balance]">
               <span className="block">
                 {CONTACT_INFO.firstName.toUpperCase()}
               </span>
-              <span className="block text-[#D4D4D4]">
+              <span className="block text-[var(--fg-secondary)]">
                 {CONTACT_INFO.lastName.toUpperCase()}
               </span>
             </h1>
 
-            <h2 className="hero-reveal mt-5 max-w-2xl font-editorial text-[1.625rem] font-medium italic leading-snug text-[#D4D4D4] sm:mt-6 sm:text-3xl lg:text-[2.275rem] [text-wrap:balance]">
+            <h2 className="hero-reveal mt-5 max-w-2xl font-editorial text-[1.625rem] font-medium italic leading-snug text-[var(--fg-primary)] sm:mt-6 sm:text-3xl lg:text-[2.275rem] [text-wrap:balance]">
               {hero.headline}
             </h2>
 
-            <p className="hero-reveal mt-4 max-w-xl text-sm leading-relaxed text-[#A3A3A3] sm:mt-5 sm:text-[19px]">
+            <p className="hero-reveal mt-4 max-w-xl text-sm leading-relaxed text-[var(--fg-secondary)] sm:mt-5 sm:text-[19px]">
               {hero.subheadline}
             </p>
 
             {/* Unboxed Interest Line separating personal domain focus cleanly */}
-            <div className="hero-reveal mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium tracking-[0.07em] text-[#737373] sm:text-[15px]">
+            <div className="hero-reveal mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium tracking-[0.07em] text-[var(--fg-muted)] sm:text-[15px]">
               {hero.pillars.map((p) => (
                 <span key={p.label}>{p.label}</span>
               ))}
             </div>
 
-            {/* Minimalist Actions */}
-            <div className="hero-reveal mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 sm:mt-10">
+            {/* Primary Burnt Orange CTA + Minimalist Monochrome Secondary */}
+            <div className="hero-reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-10">
               <MagneticButton>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('projects')}
-                  className="action-link action-primary text-sm tracking-[0.08em] uppercase sm:whitespace-nowrap"
+                  onClick={() => scrollToSection('contact')}
+                  className="action-link action-primary text-xs tracking-[0.08em] uppercase sm:whitespace-nowrap"
                 >
-                  <span>{hero.primaryCta}</span>
+                  <span>{hero.secondaryCta}</span>
                 </button>
               </MagneticButton>
 
               <MagneticButton>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('contact')}
-                  className="action-link action-secondary text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
+                  onClick={() => scrollToSection('projects')}
+                  className="action-link action-secondary text-xs tracking-[0.06em] uppercase sm:whitespace-nowrap"
                 >
-                  <span>{hero.secondaryCta}</span>
+                  <span>{hero.primaryCta}</span>
                 </button>
               </MagneticButton>
             </div>
           </div>
 
-          {/* Right Portrait + Monochrome Origin Showcase */}
+          {/* Right Full-Color Portrait + Authentic Full-Color Nairobi Origin Showcase */}
           <div className="hero-stage relative lg:col-span-5">
-            <div className="relative overflow-hidden rounded-lg bg-[#0A0A0A]">
-              {/* Top: Crisp Large Portrait Photo */}
-              <div className="relative overflow-hidden bg-[#0A0A0A]">
+            <div className="relative overflow-hidden rounded-lg bg-[var(--bg-secondary)]">
+              {/* Top: Full-Color Personal Portrait (NO filters/overlays over face) */}
+              <div className="relative overflow-hidden bg-[var(--bg-secondary)]">
                 <img
                   src={HERO_PORTRAIT_IMAGE_SRC}
                   alt="Portrait of Michael Muriuki"
@@ -184,62 +182,54 @@ export function HeroSection() {
                   height={580}
                   decoding="async"
                   fetchPriority="high"
-                  className="block aspect-[461/580] w-full max-h-[540px] object-cover object-top grayscale contrast-[1.06] sm:max-h-[580px] lg:max-h-[520px]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent"
+                  className="block aspect-[461/580] w-full max-h-[540px] object-cover object-top sm:max-h-[580px] lg:max-h-[520px]"
                 />
               </div>
 
-              {/* Below Portrait: Monochrome Kenya Origin Panel */}
+              {/* Below Portrait: Authentic Full-Color Nairobi Skyline Panel */}
               <div className="relative overflow-hidden bg-[#0A0A0A]">
                 {!kenyaImgFailed && (
-                  <picture className="pointer-events-none absolute inset-0 block h-full w-full">
-                    <source media="(max-width: 767px)" srcSet={KENYA_HORIZON_MOBILE_WEBP} type="image/webp" />
-                    <source srcSet={KENYA_HORIZON_WEBP} type="image/webp" />
-                    <img
-                      src={KENYA_HORIZON_IMAGE}
-                      alt="Nairobi Kenya twilight skyline in monochrome tones"
-                      width={1376}
-                      height={768}
-                      loading="eager"
-                      decoding="async"
-                      fetchPriority="high"
-                      referrerPolicy="no-referrer"
-                      onError={() => setKenyaImgFailed(true)}
-                      className="h-full w-full object-cover object-[50%_58%] grayscale opacity-30"
-                    />
-                  </picture>
+                  <img
+                    src={KENYA_HORIZON_IMAGE}
+                    alt="Nairobi Kenya skyline at dusk"
+                    width={1280}
+                    height={800}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    referrerPolicy="no-referrer"
+                    onError={() => setKenyaImgFailed(true)}
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_62%] opacity-80"
+                  />
                 )}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/35"
                 />
 
                 <div className="relative z-10 p-5 sm:p-6">
-                  <div className="mb-3 h-px w-10 bg-white/30" aria-hidden="true" />
+                  <div className="mb-3 h-px w-10 bg-white/40" aria-hidden="true" />
 
                   <div className="flex items-center justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <p className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.14em] text-[#A3A3A3] uppercase">
-                        <MapPin className="h-3 w-3 shrink-0 text-[#FFFFFF]" aria-hidden="true" />
+                      <p className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.14em] text-white/85 uppercase">
+                        <MapPin className="h-3 w-3 shrink-0 text-white" aria-hidden="true" />
                         <span>{hero.kenyaRegionTag}</span>
                       </p>
                       <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                        <h3 className="font-display text-lg font-bold tracking-tight text-[#FFFFFF] sm:text-xl">
+                        <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
                           {hero.kenyaTitle}
                         </h3>
-                        <span className="font-mono text-[13px] text-[#A3A3A3] tabular-nums">
+                        <span className="font-mono text-[13px] text-white/80 tabular-nums">
                           {hero.kenyaLocation}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#A3A3A3]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-white/80">
                         {hero.kenyaCaption}
                       </p>
                     </div>
 
-                    {/* Monochrome Portrait Thumbnail Link to About Section */}
+                    {/* Full-Color Portrait Thumbnail Link to About Section */}
                     <button
                       type="button"
                       onClick={() => scrollToSection('about')}
@@ -258,11 +248,11 @@ export function HeroSection() {
                             fetchPriority="high"
                             referrerPolicy="no-referrer"
                             onError={() => setPortraitFailed(true)}
-                            className="h-full w-full object-cover object-top grayscale contrast-[1.05]"
+                            className="h-full w-full object-cover object-top"
                           />
                         </picture>
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-[#FFFFFF]">
+                        <div className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-white">
                           MM
                         </div>
                       )}
@@ -275,11 +265,11 @@ export function HeroSection() {
         </div>
 
         {/* Full-Width Discipline Anchor Strip Below Hero Split */}
-        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-6 sm:mt-14 sm:grid-cols-4 sm:pt-8">
+        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-[var(--border-subtle)] pt-6 sm:mt-14 sm:grid-cols-4 sm:pt-8">
           {hero.pillars.map((pillar) => (
             <div key={pillar.label} className="hero-pillar space-y-1">
-              <p className="text-xs text-[#737373]">{pillar.label}</p>
-              <p className="text-sm font-medium text-[#FFFFFF]">{pillar.value}</p>
+              <p className="text-xs text-[var(--fg-muted)]">{pillar.label}</p>
+              <p className="text-sm font-medium text-[var(--fg-primary)]">{pillar.value}</p>
             </div>
           ))}
         </div>

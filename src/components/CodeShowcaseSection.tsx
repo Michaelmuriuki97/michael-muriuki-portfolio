@@ -80,35 +80,35 @@ function renderHighlightedLine(line: string) {
       {parts.map((part, idx) => {
         if (part.kind === 'keyword') {
           return (
-            <span key={idx} className="font-semibold text-[#FFFFFF]">
+            <span key={idx} className="font-semibold text-[var(--fg-primary)]">
               {part.text}
             </span>
           );
         }
         if (part.kind === 'string') {
           return (
-            <span key={idx} className="text-[#D4D4D4]">
+            <span key={idx} className="text-[var(--fg-primary)]">
               {part.text}
             </span>
           );
         }
         if (part.kind === 'type') {
           return (
-            <span key={idx} className="text-[#E5E5E5]">
+            <span key={idx} className="text-[var(--fg-primary)]">
               {part.text}
             </span>
           );
         }
         if (part.kind === 'number') {
           return (
-            <span key={idx} className="text-[#A3A3A3]">
+            <span key={idx} className="text-[var(--fg-secondary)]">
               {part.text}
             </span>
           );
         }
         return (
           <Fragment key={idx}>
-            <span className="text-[#A3A3A3]">{part.text}</span>
+            <span className="text-[var(--fg-secondary)]">{part.text}</span>
           </Fragment>
         );
       })}
@@ -238,15 +238,15 @@ export function CodeShowcaseSection() {
       className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="code-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
+        <div className="code-header flex flex-col gap-5 border-b border-[var(--border-subtle)] pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[var(--fg-secondary)] uppercase">
               {showcase.sectionLabel}
             </p>
-            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]">
+            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl [text-wrap:balance]">
               {showcase.heading}
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
               {showcase.subheading}
             </p>
           </div>
@@ -292,21 +292,21 @@ export function CodeShowcaseSection() {
                   }}
                   type="button"
                   onClick={() => setActiveStepIndex(idx)}
-                  className={`code-step-card block w-full rounded-md p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF] ${
+                  className={`code-step-card block w-full rounded-md p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-primary)] ${
                     isActive
-                      ? 'bg-[#111111]'
-                      : 'bg-[#0A0A0A] hover:bg-[#111111]'
+                      ? 'bg-[var(--bg-elevated)]'
+                      : 'bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <h3 className={`font-display text-lg font-bold ${isActive ? 'text-[#FFFFFF]' : 'text-[#D4D4D4]'}`}>
+                    <h3 className={`font-display text-lg font-bold ${isActive ? 'text-[var(--fg-primary)]' : 'text-[var(--fg-primary)]'}`}>
                       {step.title}
                     </h3>
-                    <span className={`font-mono text-[13px] tabular-nums shrink-0 ${isActive ? 'text-[#FFFFFF]' : 'text-[#737373]'}`}>
+                    <span className={`font-mono text-[13px] tabular-nums shrink-0 ${isActive ? 'text-[var(--fg-primary)]' : 'text-[var(--fg-muted)]'}`}>
                       L{step.startLine} to L{step.endLine}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#A3A3A3]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--fg-secondary)]">
                     {step.description}
                   </p>
                 </button>
@@ -316,23 +316,23 @@ export function CodeShowcaseSection() {
 
           {/* Right: Sticky Monochrome Code Window (inner div animated so sticky stays intact) */}
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <div className="code-window-reveal overflow-hidden rounded-lg border border-white/10 bg-[#0A0A0A]">
+            <div className="code-window-reveal overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
               {/* IDE Header Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#111111] px-5 py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/60" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/35" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--fg-muted)]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-subtle)]" />
                   </div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#FFFFFF] truncate">
-                    <Code2 className="h-3.5 w-3.5 text-[#A3A3A3] shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--fg-primary)] truncate">
+                    <Code2 className="h-3.5 w-3.5 text-[var(--fg-secondary)] shrink-0" aria-hidden="true" />
                     <span>{activeSample.filename}</span>
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="hidden text-xs text-[#737373] sm:inline">
+                  <span className="hidden text-xs text-[var(--fg-muted)] sm:inline">
                     {activeSample.language}
                   </span>
                   <button
@@ -342,7 +342,7 @@ export function CodeShowcaseSection() {
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#FFFFFF]" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-[var(--fg-primary)]" aria-hidden="true" />
                         <span>{showcase.copiedBtn}</span>
                       </>
                     ) : (
@@ -368,15 +368,15 @@ export function CodeShowcaseSection() {
                         <div
                           key={`${activeSample.id}-${lineNumber}`}
                           className={`flex items-start px-4 transition-colors duration-200 ${
-                            isHighlighted ? 'bg-white/[0.06]' : ''
+                            isHighlighted ? 'bg-[var(--surface-active)]' : ''
                           }`}
                         >
                           <span
                             aria-hidden="true"
                             className={`mr-4 w-6 shrink-0 select-none text-right tabular-nums ${
                               isHighlighted
-                                ? 'font-semibold text-[#FFFFFF]'
-                                : 'text-[#737373]'
+                                ? 'font-semibold text-[var(--fg-primary)]'
+                                : 'text-[var(--fg-muted)]'
                             }`}
                           >
                             {lineNumber}
@@ -389,11 +389,11 @@ export function CodeShowcaseSection() {
                 </pre>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#111111] px-5 py-3 text-xs text-[#A3A3A3]">
-                <span className="truncate font-medium text-[#FFFFFF]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-3 text-xs text-[var(--fg-secondary)]">
+                <span className="truncate font-medium text-[var(--fg-primary)]">
                   {activeStep.title}
                 </span>
-                <span className="font-mono text-[13px] text-[#A3A3A3] tabular-nums">
+                <span className="font-mono text-[13px] text-[var(--fg-secondary)] tabular-nums">
                   {showcase.activeLinePrefix}: {activeStep.startLine} to {activeStep.endLine}
                 </span>
               </div>

@@ -28,7 +28,7 @@ export function IntroReveal() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[1px] origin-left bg-[#FFFFFF] transition-transform duration-700 ease-out ${
+      className={`pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[1px] origin-left bg-[var(--fg-primary)] transition-transform duration-700 ease-out ${
         expanded ? 'scale-x-100' : 'scale-x-0'
       }`}
     />

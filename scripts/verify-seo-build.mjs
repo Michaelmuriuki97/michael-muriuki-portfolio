@@ -23,15 +23,15 @@ const ALLOWED_EXTERNAL_VERCEL_HOSTS = new Set([
 const REQUIRED_DIST_ASSETS = [
   'favicon.svg',
   'og-share.jpg',
-  'assets/optimized/kenya-horizon-hero.webp',
-  'assets/optimized/kenya-horizon-hero-mobile.webp',
+  'theme-init.js',
   'assets/optimized/portrait-thumb.webp',
   'assets/optimized/portrait-frame.webp',
-  'assets/optimized/beyond-editorial.webp',
-  'assets/optimized/project-ai-automation.webp',
-  'assets/optimized/project-opportunity-bridge.webp',
-  'assets/optimized/project-polypharm-ade.webp',
-  'assets/optimized/spatial-backdrop.webp',
+  'assets/photos/nairobi-skyline.jpg',
+  'assets/photos/pharma-research-lab.jpg',
+  'assets/photos/university-library.jpg',
+  'assets/photos/software-workspace.jpg',
+  'assets/photos/modern-architecture.jpg',
+  'assets/photos/minimal-desk-studio.jpg',
   'assets/aistudio/1795952125785_35e909a1.jpg',
 ];
 

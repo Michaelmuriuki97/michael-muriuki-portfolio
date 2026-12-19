@@ -229,28 +229,28 @@ export function DiscoverFilmSection() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="film-header mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 md:mb-12 md:flex-row md:items-end md:justify-between md:pb-7">
+        <div className="film-header mb-6 flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-5 md:mb-12 md:flex-row md:items-end md:justify-between md:pb-7">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[#737373] uppercase">
+            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[var(--fg-muted)] uppercase">
               <Film className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{film.eyebrow}</span>
             </p>
             <h2
               id="discover-journey-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl [text-wrap:balance]"
             >
               {film.heading}
             </h2>
           </div>
 
-          <p className="text-sm font-medium tracking-[0.04em] text-[#A3A3A3] sm:text-base md:text-right">
+          <p className="text-sm font-medium tracking-[0.04em] text-[var(--fg-secondary)] sm:text-base md:text-right">
             {film.subtitle}
           </p>
         </div>
 
         {/* Minimalist Video Frame Container */}
         <div className="film-frame relative mx-auto max-w-5xl">
-          <div className="relative overflow-hidden rounded-md bg-[#0A0A0A] p-1.5 sm:p-2">
+          <div className="relative overflow-hidden rounded-md bg-[var(--bg-secondary)] p-1.5 sm:p-2">
             <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-[#000000]">
               {!videoError ? (
                 <>
@@ -318,7 +318,7 @@ export function DiscoverFilmSection() {
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={handlePosterError}
-                        className="h-full w-full object-cover grayscale contrast-[1.06]"
+                        className="h-full w-full object-cover"
                       />
                     ) : (
                       <div
@@ -397,8 +397,8 @@ export function DiscoverFilmSection() {
                   )}
                 </>
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[#0A0A0A] p-6 text-center">
-                  <p className="max-w-md text-sm text-[#A3A3A3]">
+                <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[var(--bg-secondary)] p-6 text-center">
+                  <p className="max-w-md text-sm text-[var(--fg-secondary)]">
                     {film.errorFallback}
                   </p>
                   <a
