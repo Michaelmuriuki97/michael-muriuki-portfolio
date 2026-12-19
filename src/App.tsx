@@ -51,7 +51,6 @@ const PORTFOLIO_SECTION_IDS = new Set([
   'trading',
   'projects',
   'journey',
-  'stack',
   'code',
   'code-architecture',
   'beyond',

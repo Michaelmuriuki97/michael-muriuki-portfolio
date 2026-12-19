@@ -9,20 +9,26 @@ const KEYWORD_SET = new Set([
   'def',
   'class',
   'if',
+  'else',
+  'elif',
   'return',
   'export',
   'interface',
   'function',
   'const',
+  'let',
   'async',
   'await',
   'throw',
   'new',
-  'true',
-  'false',
   'for',
   'in',
+  'and',
+  'or',
+  'not',
 ]);
+
+const BOOLEAN_SET = new Set(['True', 'False', 'None', 'true', 'false', 'null', 'undefined']);
 
 const TYPE_SET = new Set([
   'dataclass',
@@ -41,14 +47,28 @@ const TYPE_SET = new Set([
   'str',
 ]);
 
+type TokenKind =
+  | 'comment'
+  | 'decorator'
+  | 'string'
+  | 'keyword'
+  | 'boolean'
+  | 'type'
+  | 'function'
+  | 'number'
+  | 'operator'
+  | 'identifier'
+  | 'plain';
+
 function renderHighlightedLine(line: string) {
   if (!line.trim()) {
     return <span>&nbsp;</span>;
   }
 
-  // Tokenize strings, words, numbers and symbols cleanly without raw HTML injection
-  const tokenRegex = /('[^']*'|"[^"]*"|\b[A-Za-z_][A-Za-z0-9_]*\b|\b\d+\b)/g;
-  const parts: { text: string; kind: 'string' | 'keyword' | 'type' | 'number' | 'plain' }[] = [];
+  // Tokenize comments, decorators, strings, identifiers, numbers, and operators cleanly without raw HTML injection
+  const tokenRegex =
+    /(#.*$|\/\/.*$|@[A-Za-z_][A-Za-z0-9_]*|'[^']*'|"[^"]*"|\b[A-Za-z_][A-Za-z0-9_]*\b|\b\d+\b|->|===|!==|<=|>=|=>|[+\-*/=<>!&|?:]+)/g;
+  const parts: { text: string; kind: TokenKind }[] = [];
   let lastIndex = 0;
 
   let match: RegExpExecArray | null;
@@ -57,16 +77,28 @@ function renderHighlightedLine(line: string) {
       parts.push({ text: line.slice(lastIndex, match.index), kind: 'plain' });
     }
     const token = match[0];
-    if (token.startsWith("'") || token.startsWith('"')) {
+    const nextChar = line[tokenRegex.lastIndex];
+
+    if (token.startsWith('#') || token.startsWith('//')) {
+      parts.push({ text: token, kind: 'comment' });
+    } else if (token.startsWith('@')) {
+      parts.push({ text: token, kind: 'decorator' });
+    } else if (token.startsWith("'") || token.startsWith('"')) {
       parts.push({ text: token, kind: 'string' });
     } else if (/^\d+$/.test(token)) {
       parts.push({ text: token, kind: 'number' });
+    } else if (BOOLEAN_SET.has(token)) {
+      parts.push({ text: token, kind: 'boolean' });
     } else if (KEYWORD_SET.has(token)) {
       parts.push({ text: token, kind: 'keyword' });
     } else if (TYPE_SET.has(token)) {
       parts.push({ text: token, kind: 'type' });
+    } else if (/^[A-Za-z_]/.test(token) && nextChar === '(') {
+      parts.push({ text: token, kind: 'function' });
+    } else if (/^[A-Za-z_]/.test(token)) {
+      parts.push({ text: token, kind: 'identifier' });
     } else {
-      parts.push({ text: token, kind: 'plain' });
+      parts.push({ text: token, kind: 'operator' });
     }
     lastIndex = tokenRegex.lastIndex;
   }
@@ -75,43 +107,27 @@ function renderHighlightedLine(line: string) {
     parts.push({ text: line.slice(lastIndex), kind: 'plain' });
   }
 
+  const classByKind: Record<TokenKind, string> = {
+    comment: 'italic text-[#64748B] dark:text-[#94A3B8]',
+    decorator: 'font-medium text-[#BE185D] dark:text-[#F472B6]',
+    keyword: 'font-semibold text-[#7E22CE] dark:text-[#C084FC]',
+    boolean: 'font-medium text-[#C2410C] dark:text-[#FDBA74]',
+    string: 'text-[#047857] dark:text-[#6EE7B7]',
+    type: 'font-medium text-[#0E7490] dark:text-[#67E8F9]',
+    function: 'text-[#1D4ED8] dark:text-[#7DD3FC]',
+    number: 'text-[#C2410C] dark:text-[#FDBA74]',
+    operator: 'text-[#475569] dark:text-[#CBD5E1]',
+    identifier: 'text-[#0F172A] dark:text-[#F1F5F9]',
+    plain: 'text-[#64748B] dark:text-[#94A3B8]',
+  };
+
   return (
     <>
-      {parts.map((part, idx) => {
-        if (part.kind === 'keyword') {
-          return (
-            <span key={idx} className="font-semibold text-[var(--fg-primary)]">
-              {part.text}
-            </span>
-          );
-        }
-        if (part.kind === 'string') {
-          return (
-            <span key={idx} className="text-[var(--fg-primary)]">
-              {part.text}
-            </span>
-          );
-        }
-        if (part.kind === 'type') {
-          return (
-            <span key={idx} className="text-[var(--fg-primary)]">
-              {part.text}
-            </span>
-          );
-        }
-        if (part.kind === 'number') {
-          return (
-            <span key={idx} className="text-[var(--fg-secondary)]">
-              {part.text}
-            </span>
-          );
-        }
-        return (
-          <Fragment key={idx}>
-            <span className="text-[var(--fg-secondary)]">{part.text}</span>
-          </Fragment>
-        );
-      })}
+      {parts.map((part, idx) => (
+        <Fragment key={idx}>
+          <span className={classByKind[part.kind]}>{part.text}</span>
+        </Fragment>
+      ))}
     </>
   );
 }
@@ -367,8 +383,10 @@ export function CodeShowcaseSection() {
                       return (
                         <div
                           key={`${activeSample.id}-${lineNumber}`}
-                          className={`flex items-start px-4 transition-colors duration-200 ${
-                            isHighlighted ? 'bg-[var(--surface-active)]' : ''
+                          className={`flex items-start border-l-2 px-4 transition-colors duration-200 ${
+                            isHighlighted
+                              ? 'border-[#B84700] bg-[var(--surface-active)]'
+                              : 'border-transparent'
                           }`}
                         >
                           <span

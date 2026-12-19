@@ -13,9 +13,6 @@ import { ProjectsSection } from './ProjectsSection';
 const TradingSection = lazy(() =>
   import('./TradingSection').then((mod) => ({ default: mod.TradingSection })),
 );
-const TechStackSection = lazy(() =>
-  import('./TechStackSection').then((mod) => ({ default: mod.TechStackSection })),
-);
 const CodeShowcaseSection = lazy(() =>
   import('./CodeShowcaseSection').then((mod) => ({ default: mod.CodeShowcaseSection })),
 );
@@ -120,11 +117,6 @@ export function BelowFoldPortfolio({
         <>
           <div className="cv-section-mobile">
             <JourneySection />
-          </div>
-          <div className="cv-section-mobile">
-            <Suspense fallback={null}>
-              <TechStackSection />
-            </Suspense>
           </div>
           <div className="cv-section-mobile">
             <Suspense fallback={null}>
