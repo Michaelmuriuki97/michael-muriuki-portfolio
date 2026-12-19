@@ -50,9 +50,9 @@ function createContactShadowTexture() {
   const ctx = canvas.getContext('2d')!;
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 4, half, half, half);
-  grad.addColorStop(0, 'rgba(3, 2, 7, 0.78)');
-  grad.addColorStop(0.36, 'rgba(14, 8, 22, 0.42)');
-  grad.addColorStop(0.7, 'rgba(20, 10, 32, 0.12)');
+  grad.addColorStop(0, 'rgba(0, 0, 0, 0.78)');
+  grad.addColorStop(0.36, 'rgba(0, 0, 0, 0.42)');
+  grad.addColorStop(0.7, 'rgba(0, 0, 0, 0.12)');
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -69,9 +69,9 @@ function createBokehSpriteTexture() {
   const ctx = canvas.getContext('2d')!;
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0, 'rgba(255, 240, 246, 0.95)');
-  grad.addColorStop(0.35, 'rgba(183, 156, 237, 0.5)');
-  grad.addColorStop(1, 'rgba(128, 99, 181, 0)');
+  grad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+  grad.addColorStop(0.35, 'rgba(163, 163, 163, 0.45)');
+  grad.addColorStop(1, 'rgba(115, 115, 115, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
   const tex = new THREE.CanvasTexture(canvas);
@@ -88,14 +88,14 @@ function createBackplateTexture(maxAnisotropy: number) {
   const ctx = canvas.getContext('2d')!;
 
   const grad = ctx.createLinearGradient(0, 0, width, height);
-  grad.addColorStop(0, '#12101A');
-  grad.addColorStop(0.5, '#1A0A14');
-  grad.addColorStop(1, '#0C0B12');
+  grad.addColorStop(0, '#0A0A0A');
+  grad.addColorStop(0.5, '#111111');
+  grad.addColorStop(1, '#000000');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
 
   // Subtle horizontal brushed-metal lines
-  ctx.strokeStyle = 'rgba(217, 217, 224, 0.035)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
   ctx.lineWidth = 1;
   for (let y = 0; y < height; y += 4) {
     ctx.beginPath();
@@ -105,26 +105,26 @@ function createBackplateTexture(maxAnisotropy: number) {
   }
 
   // Border inlay
-  ctx.strokeStyle = 'rgba(183, 156, 237, 0.25)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
   ctx.lineWidth = 2;
   ctx.strokeRect(36, 36, width - 72, height - 72);
 
-  ctx.strokeStyle = 'rgba(158, 25, 70, 0.45)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
   ctx.lineWidth = 1;
   ctx.strokeRect(48, 48, width - 96, height - 96);
 
   // Monogram emblem
-  ctx.fillStyle = '#E6E4EC';
+  ctx.fillStyle = '#FFFFFF';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '700 108px "Syne", system-ui, sans-serif';
   ctx.fillText('MM', width / 2, height / 2 - 22);
 
-  ctx.fillStyle = 'rgba(183, 156, 237, 0.78)';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
   ctx.font = '500 18px ui-monospace, monospace';
   ctx.fillText('MICHAEL MURIUKI', width / 2, height / 2 + 64);
 
-  ctx.fillStyle = 'rgba(217, 217, 224, 0.52)';
+  ctx.fillStyle = 'rgba(163, 163, 163, 0.72)';
   ctx.font = '400 14px ui-monospace, monospace';
   ctx.fillText('NAIROBI · KENYA', width / 2, height / 2 + 94);
 
@@ -432,7 +432,7 @@ export function SpatialScene({
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0d0d13, 0.028);
+    scene.fog = new THREE.FogExp2(0x000000, 0.028);
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
     camera.position.set(0, 0.06, 6.2);
@@ -449,11 +449,11 @@ export function SpatialScene({
     pmremGenerator.dispose();
     disposables.push(envTarget);
 
-    // Uniform studio lighting across all devices (warm key vs cool fill + rim + burgundy bounce)
-    const hemiLight = new THREE.HemisphereLight(0xc8d2eb, 0x290813, 1.0);
+    // Pure monochrome studio lighting
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x111111, 1.0);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1e4, 2.25);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.25);
     keyLight.position.set(4.5, 4.2, 5.6);
     if (!isSoftwareGl) {
       keyLight.castShadow = true;
@@ -469,13 +469,13 @@ export function SpatialScene({
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x8a6ec4, 2.1);
+    const rimLight = new THREE.DirectionalLight(0xd4d4d4, 1.8);
     rimLight.position.set(-4.8, -1.6, -4.0);
     scene.add(rimLight);
 
-    const burgundyLight = new THREE.PointLight(0xa31c49, 4.2, 14, 2);
-    burgundyLight.position.set(2.2, -1.4, 3.2);
-    scene.add(burgundyLight);
+    const accentLight = new THREE.PointLight(0xa3a3a3, 3.0, 14, 2);
+    accentLight.position.set(2.2, -1.4, 3.2);
+    scene.add(accentLight);
 
     const maxAnisotropy = Math.min(
       renderer.capabilities.getMaxAnisotropy(),
@@ -509,30 +509,26 @@ export function SpatialScene({
     const FRAME_H = PHOTO_H + FRAME_PAD * 2;
     const FRAME_DEPTH = 0.18;
 
-    // Shared brushed metallic & burgundy anodized materials
+    // Shared monochrome anodized materials
     const brushedSilverMat = new THREE.MeshStandardMaterial({
-      color: 0xd9d9e0,
+      color: 0xd4d4d4,
       roughness: 0.28,
       metalness: 0.9,
     });
     const obsidianFrameMat = new THREE.MeshStandardMaterial({
-      color: 0x16141d,
+      color: 0x111111,
       roughness: 0.34,
       metalness: 0.72,
     });
     const burgundyEnamelMat = new THREE.MeshStandardMaterial({
-      color: 0x85163b,
+      color: 0x525252,
       roughness: 0.32,
       metalness: 0.56,
-      emissive: 0x3b0718,
-      emissiveIntensity: 0.35,
     });
     const violetMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x9f83d5,
+      color: 0xa3a3a3,
       roughness: 0.34,
       metalness: 0.8,
-      emissive: 0x332057,
-      emissiveIntensity: 0.3,
     });
     disposables.push(brushedSilverMat, obsidianFrameMat, burgundyEnamelMat, violetMetalMat);
 
@@ -626,7 +622,7 @@ export function SpatialScene({
       useCompactDetail ? 66 : 120,
     );
     const portraitMat = new THREE.MeshStandardMaterial({
-      color: 0x241928,
+      color: 0x262626,
       roughness: 0.72,
       metalness: 0.06,
       displacementScale: useCompactDetail ? 0.14 : 0.22,
@@ -992,14 +988,14 @@ export function SpatialScene({
 
   if (webglUnavailable) {
     return (
-      <div className="relative flex h-full w-full min-h-[320px] items-center justify-center bg-[#0D0D13] px-6 py-6">
-        <div className="relative aspect-[461/580] h-[280px] overflow-hidden rounded-2xl border border-white/20 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] sm:h-[320px]">
+      <div className="relative flex h-full w-full min-h-[320px] items-center justify-center bg-[#000000] px-6 py-6">
+        <div className="relative aspect-[461/580] h-[280px] overflow-hidden rounded-lg sm:h-[320px]">
           <img
             src={imageSrc}
             alt="Portrait of Michael Muriuki"
             width={461}
             height={580}
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover object-top grayscale contrast-[1.06]"
           />
         </div>
       </div>

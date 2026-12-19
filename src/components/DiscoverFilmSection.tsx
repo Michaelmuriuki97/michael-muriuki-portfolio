@@ -231,45 +231,27 @@ export function DiscoverFilmSection() {
         {/* Section Header */}
         <div className="film-header mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 md:mb-12 md:flex-row md:items-end md:justify-between md:pb-7">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[#737373] uppercase">
               <Film className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{film.eyebrow}</span>
             </p>
             <h2
               id="discover-journey-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]"
             >
               {film.heading}
             </h2>
           </div>
 
-          <p className="text-sm font-medium tracking-[0.04em] text-[#D9D9E0]/80 sm:text-base md:text-right">
+          <p className="text-sm font-medium tracking-[0.04em] text-[#A3A3A3] sm:text-base md:text-right">
             {film.subtitle}
           </p>
         </div>
 
-        {/* Cinematic Glass Frame Container */}
+        {/* Minimalist Video Frame Container */}
         <div className="film-frame relative mx-auto max-w-5xl">
-          {/* Subtle Cinematic Burgundy + Violet Ambient Glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 -z-10 rounded-[2.25rem] bg-[radial-gradient(circle_at_30%_25%,rgba(74,7,31,0.42)_0%,rgba(128,99,181,0.2)_48%,transparent_78%)] opacity-80"
-          />
-
-          {/* Subtle Architectural Corner Frame Accent */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-2.5 -top-2.5 hidden h-20 w-20 rounded-2xl border border-white/12 bg-white/[0.02] lg:block"
-          />
-
-          <div className="spatial-glass-elevated relative overflow-hidden rounded-2xl border border-white/16 bg-[#0C0C12] p-2 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.92)] sm:rounded-3xl sm:p-3">
-            {/* Top Specular Edge Hairline */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-8 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
-            />
-
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/12 bg-[#09090D] sm:rounded-2xl">
+          <div className="relative overflow-hidden rounded-md bg-[#0A0A0A] p-1.5 sm:p-2">
+            <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-[#000000]">
               {!videoError ? (
                 <>
                   <video
@@ -312,7 +294,7 @@ export function DiscoverFilmSection() {
                         setVideoError(true);
                       }
                     }}
-                    className={`h-full w-full bg-[#09090D] object-contain transition-opacity duration-500 ${
+                    className={`h-full w-full bg-[#000000] object-contain transition-opacity duration-500 ${
                       hasFirstFrame ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
@@ -336,19 +318,19 @@ export function DiscoverFilmSection() {
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={handlePosterError}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover grayscale contrast-[1.06]"
                       />
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="h-full w-full bg-[radial-gradient(circle_at_50%_42%,rgba(74,7,31,0.58)_0%,rgba(41,8,19,0.52)_42%,#09090D_85%)]"
+                        className="h-full w-full bg-[#0A0A0A]"
                       />
                     )}
 
-                    {/* Refined Dark Burgundy Cinematic Vignette */}
+                    {/* Neutral Dark Vignette */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#09090D]/85 via-[#290813]/25 to-[#09090D]/35"
+                      className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30"
                     />
 
                     {/* Clickable Play Trigger Before First Frame Renders */}
@@ -358,11 +340,11 @@ export function DiscoverFilmSection() {
                           type="button"
                           onClick={handleStartPlayback}
                           aria-label={film.playLabel}
-                          className="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8063B5]"
+                          className="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                         >
-                          <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(9,9,13,0.68)_0%,transparent_72%)] text-white transition-transform duration-200 group-hover:scale-110 group-active:scale-95 sm:h-20 sm:w-20">
+                          <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-black/75 text-[#FFFFFF] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 sm:h-20 sm:w-20">
                             <Play
-                              className="ml-1 h-9 w-9 fill-white text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:h-11 sm:w-11"
+                              className="ml-1 h-8 w-8 fill-[#FFFFFF] text-[#FFFFFF] sm:h-9 sm:w-9"
                               aria-hidden="true"
                             />
                           </span>
@@ -370,10 +352,10 @@ export function DiscoverFilmSection() {
 
                         {/* Subtle Bottom Metadata Strip */}
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
-                          <span className="text-xs font-medium tracking-[0.12em] text-white/90 uppercase sm:text-[15px]">
+                          <span className="text-xs font-medium tracking-[0.12em] text-[#FFFFFF] uppercase sm:text-[15px]">
                             {film.captionLabel}
                           </span>
-                          <span className="font-mono text-[13px] font-medium text-[#D9D9E0]/85 tabular-nums sm:text-xs">
+                          <span className="font-mono text-[13px] font-medium text-[#A3A3A3] tabular-nums sm:text-xs">
                             {film.durationLabel}
                           </span>
                         </div>
@@ -383,15 +365,15 @@ export function DiscoverFilmSection() {
                       <div
                         role="status"
                         aria-live="polite"
-                        className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#09090D]/45 backdrop-blur-[2px]"
+                        className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/60 backdrop-blur-[2px]"
                       >
-                        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-[#15151B]/85 text-white shadow-lg">
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#111111] text-[#FFFFFF]">
                           <Loader2
-                            className="h-6 w-6 animate-spin text-[#D9D9E0]"
+                            className="h-6 w-6 animate-spin text-[#FFFFFF]"
                             aria-hidden="true"
                           />
                         </span>
-                        <span className="text-xs font-medium tracking-[0.12em] text-[#D9D9E0]/90 uppercase">
+                        <span className="text-xs font-medium tracking-[0.12em] text-[#FFFFFF] uppercase">
                           {film.loadingLabel}
                         </span>
                       </div>
@@ -405,9 +387,9 @@ export function DiscoverFilmSection() {
                       aria-live="polite"
                       className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
                     >
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#09090D]/75 text-white backdrop-blur-sm">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/80 text-[#FFFFFF] backdrop-blur-sm">
                         <Loader2
-                          className="h-5 w-5 animate-spin text-[#D9D9E0]"
+                          className="h-5 w-5 animate-spin text-[#FFFFFF]"
                           aria-hidden="true"
                         />
                       </span>
@@ -415,8 +397,8 @@ export function DiscoverFilmSection() {
                   )}
                 </>
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[#100D14] p-6 text-center">
-                  <p className="max-w-md text-sm text-[#D9D9E0]/85">
+                <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[#0A0A0A] p-6 text-center">
+                  <p className="max-w-md text-sm text-[#A3A3A3]">
                     {film.errorFallback}
                   </p>
                   <a

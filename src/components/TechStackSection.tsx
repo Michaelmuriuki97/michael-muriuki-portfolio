@@ -19,7 +19,7 @@ function TechGlyph({ id }: { id: string }) {
           />
           <path
             d="M8 8H16L15.6 12H9.2L9.5 15.2L12 16L14.5 15.2L14.7 13.5"
-            stroke="#8063B5"
+            stroke="currentColor"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -78,7 +78,7 @@ function TechGlyph({ id }: { id: string }) {
           />
           <path
             d="M7.5 11H12.5M10 11V17.5M16.8 12C16.4 11.4 15.8 11 15 11C14 11 13.4 11.6 13.4 12.4C13.4 14 17 13.6 17 15.7C17 16.8 16.1 17.5 14.9 17.5C13.8 17.5 13.1 16.9 12.8 16.2"
-            stroke="#8063B5"
+            stroke="currentColor"
             strokeWidth="1.4"
             strokeLinecap="round"
           />
@@ -104,7 +104,7 @@ function TechGlyph({ id }: { id: string }) {
             rx="9"
             ry="3.6"
             transform="rotate(120 12 12)"
-            stroke="#8063B5"
+            stroke="currentColor"
             strokeWidth="1.3"
           />
         </svg>
@@ -132,7 +132,7 @@ function TechGlyph({ id }: { id: string }) {
           />
           <path
             d="M12 20C15.2 20 15.5 18.6 15.5 17V15H11.5V14H17C18.8 14 20 12.8 20 10.5C20 8.2 18.8 7 17 7H15.5V9C15.5 10.6 14.4 11.8 12.7 11.8H9.5C8.1 11.8 7.5 12.5 7.5 14V17C7.5 18.8 9 20 12 20Z"
-            stroke="#8063B5"
+            stroke="currentColor"
             strokeWidth="1.4"
           />
         </svg>
@@ -143,7 +143,7 @@ function TechGlyph({ id }: { id: string }) {
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
           <path
             d="M13 6.5L8.5 13H12L11 17.5L15.5 11H12L13 6.5Z"
-            stroke="#8063B5"
+            stroke="currentColor"
             strokeWidth="1.4"
             strokeLinejoin="round"
           />
@@ -160,7 +160,7 @@ function TechGlyph({ id }: { id: string }) {
           />
           <path
             d="M5.5 12C5.5 13.5 8.4 14.8 12 14.8C15.6 14.8 18.5 13.5 18.5 12"
-            stroke="#8063B5"
+            stroke="currentColor"
             strokeWidth="1.4"
           />
         </svg>
@@ -194,7 +194,7 @@ function TechGlyph({ id }: { id: string }) {
           <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
           <path
             d="M12 3V6M12 18V21M3 12H6M18 12H21M5.6 5.6L7.8 7.8M16.2 16.2L18.4 18.4M18.4 5.6L16.2 7.8M7.8 16.2L5.6 18.4"
-            stroke="#8063B5"
+            stroke="currentColor"
             strokeWidth="1.5"
             strokeLinecap="round"
           />
@@ -302,10 +302,10 @@ export function TechStackSection() {
       <div className="mx-auto max-w-6xl">
         <div className="stack-header flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
               {stack.sectionLabel}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]">
               {stack.heading}
             </h2>
           </div>
@@ -348,22 +348,22 @@ export function TechStackSection() {
         >
           {items.map((tech) => (
             <div key={tech.id} className="tech-stack-card">
-              <TiltCard maxTiltDeg={6} className="h-full">
-                <div className="spatial-glass group flex h-full flex-col justify-between rounded-2xl p-5 transition-colors duration-200 hover:border-[#8063B5]/45 hover:bg-[#191520]">
+              <TiltCard maxTiltDeg={4} className="h-full">
+                <div className="group flex h-full flex-col justify-between rounded-md bg-[#0A0A0A] p-5 transition-colors duration-200 hover:bg-[#111111]">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-[#D9D9E0] transition-colors group-hover:border-[#8063B5]/50 group-hover:text-white">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center text-[#A3A3A3] transition-colors group-hover:text-[#FFFFFF]">
                       <TechGlyph id={tech.id} />
                     </div>
-                    <span className="text-right text-[13px] text-[#D9D9E0]/75">
+                    <span className="text-right text-[12px] text-[#737373]">
                       {tech.category}
                     </span>
                   </div>
 
                   <div className="mt-5">
-                    <h3 className="font-display text-base font-semibold text-white">
+                    <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
                       {tech.name}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#D9D9E0]/75">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
                       {tech.role}
                     </p>
                   </div>

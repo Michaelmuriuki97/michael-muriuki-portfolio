@@ -110,54 +110,45 @@ export function HeroSection() {
       id="home"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip px-4 pb-10 pt-20 sm:px-6 sm:pb-14 sm:pt-28 lg:min-h-screen lg:px-8 lg:pb-20 lg:pt-36"
     >
-      {/* Lightweight non-fixed atmospheric backdrop for mobile (desktop uses AmbientMotionLayer) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[380px] -translate-x-1/2 rounded-full opacity-55 md:hidden"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(74, 7, 31, 0.48) 0%, rgba(41, 8, 19, 0.18) 48%, transparent 74%)',
-        }}
-      />
       <div className="relative z-20 mx-auto w-full max-w-6xl">
-        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Typographic Identity Column */}
           <div className="lg:col-span-7">
-            <div className="hero-reveal mb-4 flex items-center gap-3 sm:mb-5">
+            <div className="hero-reveal mb-5 flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="h-px w-8 bg-gradient-to-r from-[#8063B5] to-transparent"
+                className="h-px w-8 bg-white/40"
               />
-              <p className="text-[13px] font-medium tracking-[0.22em] text-[#D9D9E0]/80 uppercase sm:text-xs">
+              <p className="text-[13px] font-medium tracking-[0.22em] text-[#A3A3A3] uppercase sm:text-xs">
                 {hero.kicker}
               </p>
             </div>
 
-            <h1 className="hero-reveal font-display text-[2.875rem] font-extrabold leading-[0.96] tracking-[-0.025em] sm:text-6xl xl:text-[4.975rem] [text-wrap:balance]">
-              <span className="block text-white">
+            <h1 className="hero-reveal font-display text-[2.875rem] font-extrabold leading-[0.96] tracking-[-0.025em] text-[#FFFFFF] sm:text-6xl xl:text-[4.975rem] [text-wrap:balance]">
+              <span className="block">
                 {CONTACT_INFO.firstName.toUpperCase()}
               </span>
-              <span className="block text-silver-luminous">
+              <span className="block text-[#D4D4D4]">
                 {CONTACT_INFO.lastName.toUpperCase()}
               </span>
             </h1>
 
-            <h2 className="hero-reveal mt-5 max-w-2xl font-editorial text-[1.625rem] font-medium italic leading-snug text-[#D9D9E0] sm:mt-6 sm:text-3xl lg:text-[2.275rem] [text-wrap:balance]">
+            <h2 className="hero-reveal mt-5 max-w-2xl font-editorial text-[1.625rem] font-medium italic leading-snug text-[#D4D4D4] sm:mt-6 sm:text-3xl lg:text-[2.275rem] [text-wrap:balance]">
               {hero.headline}
             </h2>
 
-            <p className="hero-reveal mt-4 max-w-xl text-sm leading-relaxed text-[#D9D9E0]/85 sm:mt-5 sm:text-[19px]">
+            <p className="hero-reveal mt-4 max-w-xl text-sm leading-relaxed text-[#A3A3A3] sm:mt-5 sm:text-[19px]">
               {hero.subheadline}
             </p>
 
             {/* Unboxed Interest Line separating personal domain focus cleanly */}
-            <div className="hero-reveal mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium tracking-[0.07em] text-[#D9D9E0]/75 sm:text-[15px]">
+            <div className="hero-reveal mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium tracking-[0.07em] text-[#737373] sm:text-[15px]">
               {hero.pillars.map((p) => (
                 <span key={p.label}>{p.label}</span>
               ))}
             </div>
 
-            {/* Minimalist Text-Based Actions */}
+            {/* Minimalist Actions */}
             <div className="hero-reveal mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 sm:mt-10">
               <MagneticButton>
                 <button
@@ -181,21 +172,11 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Portrait + Blended Kenya Showcase */}
+          {/* Right Portrait + Monochrome Origin Showcase */}
           <div className="hero-stage relative lg:col-span-5">
-            {/* Subtle floating architectural glass accent frame behind right corner */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-3 -top-3 hidden h-24 w-24 rounded-2xl border border-white/12 bg-white/[0.02] lg:block"
-            />
-            <div className="relative overflow-hidden rounded-3xl border border-white/16 bg-[#0D0D13] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.92)]">
-              {/* Top specular hairline */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
-              />
+            <div className="relative overflow-hidden rounded-lg bg-[#0A0A0A]">
               {/* Top: Crisp Large Portrait Photo */}
-              <div className="relative overflow-hidden bg-[#0D0D13]">
+              <div className="relative overflow-hidden bg-[#0A0A0A]">
                 <img
                   src={HERO_PORTRAIT_IMAGE_SRC}
                   alt="Portrait of Michael Muriuki"
@@ -203,24 +184,23 @@ export function HeroSection() {
                   height={580}
                   decoding="async"
                   fetchPriority="high"
-                  className="block aspect-[461/580] w-full max-h-[540px] object-cover object-top sm:max-h-[580px] lg:max-h-[520px]"
+                  className="block aspect-[461/580] w-full max-h-[540px] object-cover object-top grayscale contrast-[1.06] sm:max-h-[580px] lg:max-h-[520px]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D0D13] via-[#0D0D13]/40 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent"
                 />
               </div>
 
-              {/* Below the Globe: Seamlessly Blended Kenya Origin Panel */}
-              <div className="relative overflow-hidden border-t border-white/10 bg-[#0D0D13]">
-                {/* Blended Kenya Skyline & Atmospheric Mask */}
+              {/* Below Portrait: Monochrome Kenya Origin Panel */}
+              <div className="relative overflow-hidden bg-[#0A0A0A]">
                 {!kenyaImgFailed && (
                   <picture className="pointer-events-none absolute inset-0 block h-full w-full">
                     <source media="(max-width: 767px)" srcSet={KENYA_HORIZON_MOBILE_WEBP} type="image/webp" />
                     <source srcSet={KENYA_HORIZON_WEBP} type="image/webp" />
                     <img
                       src={KENYA_HORIZON_IMAGE}
-                      alt="Nairobi Kenya twilight skyline blended in deep obsidian and burgundy tones"
+                      alt="Nairobi Kenya twilight skyline in monochrome tones"
                       width={1376}
                       height={768}
                       loading="eager"
@@ -228,80 +208,64 @@ export function HeroSection() {
                       fetchPriority="high"
                       referrerPolicy="no-referrer"
                       onError={() => setKenyaImgFailed(true)}
-                      className="h-full w-full object-cover object-[50%_58%] opacity-55 mix-blend-lighten"
+                      className="h-full w-full object-cover object-[50%_58%] grayscale opacity-30"
                     />
                   </picture>
                 )}
-                {/* Edge-dissolve gradient mask blending the Kenya image cleanly into the dark design */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0D0D13] via-[#290813]/45 to-[#0D0D13]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D0D13]/95 via-[#0D0D13]/60 to-[#0D0D13]/85"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]"
                 />
 
-                <div className="relative z-10 p-4 sm:p-5">
-                  {/* Subtle Kenya Horizon Accent Bar */}
-                  <div className="mb-2.5 flex h-[2px] w-16 overflow-hidden rounded-full" aria-hidden="true">
-                    <span className="w-1/3 bg-[#15151B]" />
-                    <span className="w-1/3 bg-[#9E1946]" />
-                    <span className="w-1/3 bg-[#1E6F46]" />
-                  </div>
+                <div className="relative z-10 p-5 sm:p-6">
+                  <div className="mb-3 h-px w-10 bg-white/30" aria-hidden="true" />
 
                   <div className="flex items-center justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <p className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.14em] text-[#D9D9E0]/80 uppercase">
-                        <MapPin className="h-3 w-3 shrink-0 text-[#C81D4E]" aria-hidden="true" />
+                      <p className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.14em] text-[#A3A3A3] uppercase">
+                        <MapPin className="h-3 w-3 shrink-0 text-[#FFFFFF]" aria-hidden="true" />
                         <span>{hero.kenyaRegionTag}</span>
                       </p>
                       <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                        <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                        <h3 className="font-display text-lg font-bold tracking-tight text-[#FFFFFF] sm:text-xl">
                           {hero.kenyaTitle}
                         </h3>
-                        <span className="font-mono text-[13px] text-[#D9D9E0]/75 tabular-nums">
+                        <span className="font-mono text-[13px] text-[#A3A3A3] tabular-nums">
                           {hero.kenyaLocation}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#D9D9E0]/85">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#A3A3A3]">
                         {hero.kenyaCaption}
                       </p>
                     </div>
 
-                    {/* Refined Glass-Framed Portrait Link to About Section */}
+                    {/* Monochrome Portrait Thumbnail Link to About Section */}
                     <button
                       type="button"
                       onClick={() => scrollToSection('about')}
                       aria-label={`${CONTACT_INFO.firstName} ${CONTACT_INFO.lastName}, ${about.portraitCaptionRole}`}
-                      className="group relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-[#14131B] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.985] sm:h-20 sm:w-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED]"
+                      className="group relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md bg-[#111111] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.985] sm:h-20 sm:w-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      <div className="relative h-full w-full overflow-hidden rounded-[13px]">
-                        {!portraitFailed ? (
-                          <picture className="block h-full w-full">
-                            <source srcSet={PORTRAIT_THUMB_WEBP} type="image/webp" />
-                            <img
-                              src={CONTACT_INFO.portraitSrc}
-                              alt="Portrait of Michael Muriuki, Technology, AI & Pharmaceutical Sciences"
-                              width={80}
-                              height={80}
-                              decoding="async"
-                              fetchPriority="high"
-                              referrerPolicy="no-referrer"
-                              onError={() => setPortraitFailed(true)}
-                              className="h-full w-full object-cover object-top"
-                            />
-                          </picture>
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-white">
-                            MM
-                          </div>
-                        )}
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D13]/55 via-transparent to-transparent"
-                        />
-                      </div>
+                      {!portraitFailed ? (
+                        <picture className="block h-full w-full">
+                          <source srcSet={PORTRAIT_THUMB_WEBP} type="image/webp" />
+                          <img
+                            src={CONTACT_INFO.portraitSrc}
+                            alt="Portrait of Michael Muriuki, Technology, AI & Pharmaceutical Sciences"
+                            width={80}
+                            height={80}
+                            decoding="async"
+                            fetchPriority="high"
+                            referrerPolicy="no-referrer"
+                            onError={() => setPortraitFailed(true)}
+                            className="h-full w-full object-cover object-top grayscale contrast-[1.05]"
+                          />
+                        </picture>
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-[#FFFFFF]">
+                          MM
+                        </div>
+                      )}
                     </button>
                   </div>
                 </div>
@@ -311,11 +275,11 @@ export function HeroSection() {
         </div>
 
         {/* Full-Width Discipline Anchor Strip Below Hero Split */}
-        <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-5 sm:mt-12 sm:grid-cols-4 sm:pt-7 lg:mt-14 lg:pt-8">
+        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-6 sm:mt-14 sm:grid-cols-4 sm:pt-8">
           {hero.pillars.map((pillar) => (
             <div key={pillar.label} className="hero-pillar space-y-1">
-              <p className="text-xs text-[#D9D9E0]/75">{pillar.label}</p>
-              <p className="text-sm font-medium text-white">{pillar.value}</p>
+              <p className="text-xs text-[#737373]">{pillar.label}</p>
+              <p className="text-sm font-medium text-[#FFFFFF]">{pillar.value}</p>
             </div>
           ))}
         </div>

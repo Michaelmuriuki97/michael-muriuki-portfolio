@@ -46,11 +46,7 @@ export function Footer({
   };
 
   return (
-    <footer className="relative z-20 border-t border-white/10 bg-[#08080B] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9E1946]/65 to-transparent"
-      />
+    <footer className="relative z-20 border-t border-white/10 bg-[#000000] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
@@ -66,14 +62,14 @@ export function Footer({
                   }
                 }}
                 aria-label={CONTACT_INFO.brandName}
-                className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+                className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
               >
                 <BrandLogo variant="lockup" size="sm" />
               </a>
             ) : (
               <BrandLogo variant="lockup" size="sm" />
             )}
-            <p className="mt-2 text-sm text-[#D9D9E0]/75">
+            <p className="mt-2 text-sm text-[#737373]">
               {content.footer.tagline}
             </p>
           </div>
@@ -90,7 +86,7 @@ export function Footer({
                   e.preventDefault();
                   handleNavigateSection(item.id);
                 }}
-                className="text-sm text-[#D9D9E0]/80 transition-colors hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] rounded"
+                className="rounded-sm text-sm text-[#A3A3A3] transition-colors hover:text-[#FFFFFF] whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
               >
                 {item.label}
               </a>
@@ -98,7 +94,7 @@ export function Footer({
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-white/[0.07] pt-6 text-xs text-[#D9D9E0]/75">
+        <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-6 text-xs text-[#737373]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="tabular-nums">
               © {currentYear} {CONTACT_INFO.firstName} {CONTACT_INFO.lastName}.{' '}
@@ -107,13 +103,13 @@ export function Footer({
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="transition-colors hover:text-white tabular-nums"
+                className="text-[#A3A3A3] transition-colors hover:text-[#FFFFFF] tabular-nums"
               >
                 {CONTACT_INFO.phoneDisplay}
               </a>
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[#A3A3A3] transition-colors hover:text-[#FFFFFF]"
               >
                 <GmailColorIcon className="h-4 w-4 shrink-0" />
                 <span>Gmail</span>
@@ -122,7 +118,7 @@ export function Footer({
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[#A3A3A3] transition-colors hover:text-[#FFFFFF]"
               >
                 <InstagramColorIcon className="h-4 w-4 shrink-0" />
                 <span>Instagram</span>
@@ -132,7 +128,7 @@ export function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`WhatsApp (${CONTACT_INFO.phoneDisplay})`}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[#A3A3A3] transition-colors hover:text-[#FFFFFF]"
               >
                 <WhatsAppColorIcon className="h-4 w-4 shrink-0" />
                 <span>WhatsApp</span>
@@ -141,7 +137,7 @@ export function Footer({
                 href={CONTACT_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[#A3A3A3] transition-colors hover:text-[#FFFFFF]"
               >
                 <GitHubColorIcon className="h-4 w-4 shrink-0" />
                 <span>GitHub</span>
@@ -151,33 +147,33 @@ export function Footer({
 
           <nav
             aria-label="Legal and privacy"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.05] pt-4 text-xs text-[#D9D9E0]/75"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.06] pt-4 text-xs text-[#737373]"
           >
             <a
               href={ROUTE_PATHS['privacy-policy']}
               onClick={(e) => handleLegalLink(e, 'privacy-policy')}
-              className="inline-flex min-h-[36px] items-center rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="inline-flex min-h-[36px] items-center rounded-sm transition-colors hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
             >
               Privacy Policy
             </a>
             <a
               href={ROUTE_PATHS['terms-and-conditions']}
               onClick={(e) => handleLegalLink(e, 'terms-and-conditions')}
-              className="inline-flex min-h-[36px] items-center rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="inline-flex min-h-[36px] items-center rounded-sm transition-colors hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
             >
               Terms &amp; Conditions
             </a>
             <a
               href={ROUTE_PATHS['cookie-policy']}
               onClick={(e) => handleLegalLink(e, 'cookie-policy')}
-              className="inline-flex min-h-[36px] items-center rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+              className="inline-flex min-h-[36px] items-center rounded-sm transition-colors hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
             >
               Cookie Policy
             </a>
             <button
               type="button"
               onClick={openPreferences}
-              className="action-link action-subtle text-left text-xs font-medium text-[#B79CED] hover:text-white"
+              className="action-link action-subtle text-left text-xs font-medium text-[#A3A3A3] hover:text-[#FFFFFF]"
             >
               Cookie Settings
             </button>

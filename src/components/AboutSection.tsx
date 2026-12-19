@@ -70,36 +70,36 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 bg-[#FFFFFF] px-4 py-16 text-[#000000] sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="about-header mb-8 flex flex-col gap-3 border-b border-white/10 pb-6 md:mb-12 md:flex-row md:items-end md:justify-between md:pb-8">
+        <div className="about-header mb-10 flex flex-col gap-3 border-b border-black/10 pb-6 md:mb-14 md:flex-row md:items-end md:justify-between md:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#525252] uppercase">
               {about.sectionLabel}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#000000] sm:text-4xl [text-wrap:balance]">
               {about.heading}
             </h2>
           </div>
-          <p className="text-sm text-[#D9D9E0]/75 sm:whitespace-nowrap shrink-0">
+          <p className="text-sm text-[#525252] sm:whitespace-nowrap shrink-0">
             {about.scopeTag}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
-          {/* Left Balanced Medium-Sized Portrait Frame (sticky wrapper stays untransformed) */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Left Balanced Portrait Frame (sticky wrapper stays untransformed) */}
           <div className="relative mx-auto w-full lg:col-span-5 lg:sticky lg:top-28">
             <div className="about-portrait-reveal">
-              <TiltCard maxTiltDeg={3}>
+              <TiltCard maxTiltDeg={2.5}>
                 <PortraitFrame compact />
               </TiltCard>
             </div>
           </div>
 
-          {/* Right Editorial Narrative + Floating Glass Philosophy */}
-          <div className="about-narrative-col flex flex-col gap-8 lg:col-span-7">
-            <div className="space-y-5 text-base leading-relaxed text-[#D9D9E0]/85 sm:text-[19px]">
+          {/* Right Editorial Narrative */}
+          <div className="about-narrative-col flex flex-col gap-9 lg:col-span-7">
+            <div className="space-y-5 text-base leading-relaxed text-[#525252] sm:text-[19px]">
               {about.paragraphs.map((paragraph, idx) => (
                 <p key={idx} className="about-narrative-item">
                   {paragraph}
@@ -114,7 +114,7 @@ export function AboutSection() {
                   <a
                     href={CONTACT_INFO.cvUrl}
                     download
-                    className="action-link action-primary text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
+                    className="action-link action-primary-dark text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
                   >
                     <span>{about.cvDownloadBtn}</span>
                   </a>
@@ -124,7 +124,7 @@ export function AboutSection() {
                   <button
                     type="button"
                     onClick={handleRequestCv}
-                    className="action-link action-primary text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
+                    className="action-link action-primary-dark text-sm tracking-[0.06em] uppercase sm:whitespace-nowrap"
                   >
                     <span>{about.cvRequestBtn}</span>
                   </button>
@@ -133,29 +133,27 @@ export function AboutSection() {
             </div>
 
             <div className="about-narrative-item">
-              <TiltCard maxTiltDeg={2.5}>
-                <div className="spatial-glass-elevated rounded-3xl p-7 sm:p-8">
-                  <p className="text-xs font-medium tracking-[0.16em] text-[#D9D9E0]/75 uppercase">
-                    {about.philosophyLabel}
-                  </p>
-                  <blockquote className="mt-3 font-editorial text-2xl italic leading-snug text-white sm:text-[28px]">
-                    “{about.philosophyQuote}”
-                  </blockquote>
-                </div>
-              </TiltCard>
+              <div className="rounded-md bg-[#F5F5F5] p-7 sm:p-8">
+                <p className="text-xs font-medium tracking-[0.16em] text-[#525252] uppercase">
+                  {about.philosophyLabel}
+                </p>
+                <blockquote className="mt-3 font-editorial text-2xl italic leading-snug text-[#000000] sm:text-[28px]">
+                  “{about.philosophyQuote}”
+                </blockquote>
+              </div>
             </div>
 
             <div>
-              <p className="mb-4 text-xs font-medium tracking-[0.16em] text-[#D9D9E0]/75 uppercase">
+              <p className="mb-4 text-xs font-medium tracking-[0.16em] text-[#525252] uppercase">
                 {about.explorationsLabel}
               </p>
-              <div className="about-discipline-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="about-discipline-grid grid grid-cols-1 gap-x-8 border-t border-black/10 sm:grid-cols-2">
                 {about.disciplines.map((item) => (
                   <div
                     key={item}
-                    className="about-discipline-card spatial-glass flex items-center rounded-2xl px-4 py-3.5 transition-colors hover:border-[#8063B5]/45"
+                    className="about-discipline-card flex items-center border-b border-black/10 py-4"
                   >
-                    <span className="text-sm font-medium text-white">{item}</span>
+                    <span className="text-sm font-medium text-[#000000]">{item}</span>
                   </div>
                 ))}
               </div>

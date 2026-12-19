@@ -26,13 +26,13 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
       summary="This Cookie Policy explains what essential browser storage technologies this website uses today, how optional Google Analytics is prepared behind explicit consent and how you can manage or withdraw preferences at any time."
       onNavigateRoute={onNavigateRoute}
     >
-      <section className="spatial-glass-elevated rounded-2xl p-5 sm:p-7">
+      <section className="rounded-md bg-[#0A0A0A] p-5 sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-medium tracking-[0.14em] text-[#9F83D5] uppercase">
+            <p className="text-xs font-medium tracking-[0.14em] text-[#A3A3A3] uppercase">
               Your Current Preference
             </p>
-            <p className="text-sm font-semibold text-white sm:text-base">
+            <p className="text-sm font-semibold text-[#FFFFFF] sm:text-base">
               Optional Analytics: {currentAnalyticsStatus}
             </p>
           </div>
@@ -47,24 +47,24 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
       </section>
 
       <section className="space-y-4 border-b border-white/10 pb-8">
-        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+        <h2 className="font-display text-lg font-bold text-[#FFFFFF] sm:text-xl">
           Essential Technologies Used for Operation &amp; Security
         </h2>
-        <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
           Essential browser storage and network security technologies remain active so
           the website operates reliably and respects your chosen preferences:
         </p>
 
-        <div className="overflow-x-auto rounded-2xl border border-white/12 bg-white/[0.02]">
+        <div className="overflow-x-auto border-y border-white/10">
           <table className="w-full min-w-[460px] text-left text-xs sm:text-sm">
-            <thead className="border-b border-white/10 bg-white/[0.03] text-[#D9D9E0]/75">
+            <thead className="border-b border-white/10 bg-[#0A0A0A] text-[#A3A3A3]">
               <tr>
                 <th className="px-4 py-3 font-semibold">Storage / Mechanism</th>
                 <th className="px-4 py-3 font-semibold">Category</th>
                 <th className="px-4 py-3 font-semibold">Purpose</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08] text-[#D9D9E0]/90">
+            <tbody className="divide-y divide-white/[0.08] text-[#A3A3A3]">
               <tr>
                 <td className="px-4 py-3 font-mono text-xs text-white">
                   mm_portfolio_language
@@ -104,7 +104,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
           Optional Analytics Cookies &amp; Google Analytics 4
         </h2>
         {analyticsConfigured ? (
-          <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+          <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
             Google Analytics 4 is configured on this website strictly behind explicit
             visitor consent. Optional analytics cookies remain{' '}
             <strong>disabled by default</strong> and are not loaded unless you select{' '}
@@ -112,7 +112,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
             in Cookie Settings.
           </p>
         ) : (
-          <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+          <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
             <strong>Important status notice:</strong> Google Analytics is{' '}
             <strong>not active</strong> in this build because the measurement identifier
             (<span className="font-mono text-xs">VITE_GA_MEASUREMENT_ID</span>) is not
@@ -120,7 +120,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
             explicit visitor consent.
           </p>
         )}
-        <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
           When Google Analytics 4 is active and you grant consent, it uses identifiers
           such as <span className="font-mono text-xs">_ga</span> and{' '}
           <span className="font-mono text-xs">_ga_*</span> solely to measure aggregate
@@ -132,7 +132,7 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
           Managing Preferences &amp; Withdrawing Consent
         </h2>
-        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+        <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
           <li>
             <strong>On-site controls:</strong> Select <strong>Manage Cookie Settings</strong>{' '}
             above or <strong>Cookie Settings</strong> in the website footer at any time
@@ -156,13 +156,13 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
         <h2 className="font-display text-lg font-bold text-white sm:text-xl">
           Third-Party Services &amp; Further Information
         </h2>
-        <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
           Loading fonts from Google Fonts or streaming video from Cloudinary involves
           standard HTTP requests to those services. If you follow external links to
           OpportunityBridge, Polypharm ADE, Instagram, WhatsApp, or GitHub, those
           third-party destinations govern their own cookies independently.
         </p>
-        <p className="text-sm leading-relaxed text-[#D9D9E0]/90 sm:text-base">
+        <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
           See our{' '}
           <a
             href={ROUTE_PATHS['privacy-policy']}
@@ -170,14 +170,14 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
               e.preventDefault();
               onNavigateRoute('privacy-policy');
             }}
-            className="font-medium text-white underline decoration-[#8063B5]/70 underline-offset-4 hover:text-[#B79CED]"
+            className="font-medium text-white underline decoration-white/35 underline-offset-4 hover:opacity-75"
           >
             Privacy Policy
           </a>{' '}
           for full details on personal data handling, or email{' '}
           <a
             href="mailto:michaelmuriuki707@gmail.com"
-            className="font-medium text-white underline decoration-[#8063B5]/70 underline-offset-4 hover:text-[#B79CED]"
+            className="font-medium text-white underline decoration-white/35 underline-offset-4 hover:opacity-75"
           >
             michaelmuriuki707@gmail.com
           </a>

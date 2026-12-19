@@ -150,17 +150,17 @@ export function Navbar({ onReturnHome }: NavbarProps) {
       {enableScrollReveal && (
         <div
           ref={progressBarRef}
-          className="fixed left-0 right-0 top-0 z-50 hidden h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#4A071F] via-[#8063B5] to-[#D9D9E0] pointer-events-none lg:block"
+          className="fixed left-0 right-0 top-0 z-50 hidden h-[1px] origin-left scale-x-0 bg-[#FFFFFF] pointer-events-none lg:block"
           aria-hidden="true"
         />
       )}
 
-      <header className="fixed left-0 right-0 top-3 z-40 px-3 sm:px-6 lg:px-8">
+      <header className="fixed left-0 right-0 top-0 z-40">
         <div
-          className={`mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 rounded-2xl px-3 py-2 sm:gap-4 sm:px-5 lg:gap-4 xl:gap-6 lg:px-5 xl:px-6 lg:transition-[background-color,box-shadow,border-color] lg:duration-300 ${
+          className={`mx-auto flex w-full max-w-7xl min-w-0 items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:gap-4 xl:gap-6 lg:px-8 lg:transition-[background-color,border-color] lg:duration-200 ${
             scrolled
-              ? 'spatial-glass-elevated spatial-glass-blur bg-[#0F0F15]/92 shadow-2xl'
-              : 'spatial-glass-elevated lg:spatial-glass spatial-glass-blur bg-[#0F0F15]/92 lg:bg-[#0F0F15]/65'
+              ? 'spatial-glass-blur border-b border-white/10 bg-[#000000]/92'
+              : 'spatial-glass-blur border-b border-transparent bg-[#000000]/85 lg:bg-[#000000]/75'
           }`}
         >
           {/* Zone 1: Custom SVG Brand Logo */}
@@ -177,7 +177,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               }
             }}
             aria-label={CONTACT_INFO.brandName}
-            className="min-w-0 shrink rounded-md px-0.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+            className="min-w-0 shrink rounded-sm px-0.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <BrandLogo variant="lockup" size="sm" />
           </a>
@@ -197,16 +197,16 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                     e.preventDefault();
                     handleNavigate(item.id);
                   }}
-                  className={`relative py-1.5 text-[14px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5] rounded ${
+                  className={`relative py-1.5 text-[14px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm ${
                     isActive
-                      ? 'text-white'
-                      : 'text-[#D9D9E0]/72 hover:text-white'
+                      ? 'text-[#FFFFFF]'
+                      : 'text-[#A3A3A3] hover:text-[#FFFFFF]'
                   }`}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-[#8063B5] to-[#D9D9E0] transition-opacity duration-200 ${
+                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-[#FFFFFF] transition-opacity duration-200 ${
                       isActive ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
@@ -229,11 +229,11 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 }`}
               >
                 <span className="sr-only">Select language: </span>
-                <Globe className="h-3.5 w-3.5 text-[#B79CED]" aria-hidden="true" />
+                <Globe className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
                 <span className="font-mono tracking-wide">
                   {activeLanguageOption.shortLabel}
                 </span>
-                <span className="hidden text-[#D9D9E0]/80 sm:inline">
+                <span className="hidden text-[#A3A3A3] sm:inline">
                   {activeLanguageOption.nativeName}
                 </span>
               </button>
@@ -243,7 +243,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                   id="navbar-language-menu"
                   role="listbox"
                   aria-label="Language options"
-                  className="spatial-glass-elevated spatial-glass-blur absolute right-0 top-[calc(100%+0.5rem)] z-50 w-52 overflow-hidden rounded-2xl border border-white/18 bg-[#121119]/96 p-1.5 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.9)]"
+                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-52 overflow-hidden rounded-md border border-white/10 bg-[#111111] p-1"
                 >
                   {options.map((opt) => {
                     const selected = opt.code === language;
@@ -254,16 +254,16 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                         role="option"
                         aria-selected={selected}
                         onClick={() => handleSelectLanguage(opt.code)}
-                        className={`flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] ${
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                           selected
-                            ? 'font-semibold text-white'
-                            : 'text-[#D9D9E0]/80 hover:text-white'
+                            ? 'bg-white/[0.08] font-semibold text-[#FFFFFF]'
+                            : 'text-[#A3A3A3] hover:bg-white/[0.04] hover:text-[#FFFFFF]'
                         }`}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
                           <span
                             className={`font-mono text-[13px] font-semibold tracking-wider ${
-                              selected ? 'text-[#E5D5FA]' : 'text-[#9F83D5]'
+                              selected ? 'text-[#FFFFFF]' : 'text-[#737373]'
                             }`}
                           >
                             {opt.shortLabel}
@@ -274,7 +274,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                         </span>
                         {selected && (
                           <Check
-                            className="h-3.5 w-3.5 shrink-0 text-[#E5D5FA]"
+                            className="h-3.5 w-3.5 shrink-0 text-[#FFFFFF]"
                             aria-hidden="true"
                           />
                         )}
@@ -322,7 +322,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
         {mobileOpen && (
           <div
             id="mobile-navigation-drawer"
-            className="spatial-glass-elevated spatial-glass-blur mx-auto mt-2 max-w-6xl rounded-2xl p-5 lg:hidden"
+            className="border-b border-white/10 bg-[#0A0A0A] px-5 py-5 lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {content.navItems.map((item) => {
@@ -335,10 +335,10 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                       e.preventDefault();
                       handleNavigate(item.id);
                     }}
-                    className={`flex min-h-[44px] items-center justify-between border-b border-white/[0.05] px-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED] rounded ${
+                    className={`flex min-h-[44px] items-center justify-between border-b border-white/[0.06] px-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm ${
                       isActive
-                        ? 'text-white font-semibold'
-                        : 'text-[#D9D9E0]/75 hover:text-white'
+                        ? 'text-[#FFFFFF] font-semibold'
+                        : 'text-[#A3A3A3] hover:text-[#FFFFFF]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -346,7 +346,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 );
               })}
 
-              <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 border-t border-white/10 pt-3">
+              <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 pt-2">
                 {options.map((opt) => {
                   const selected = opt.code === language;
                   return (
@@ -358,7 +358,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                       className="action-link action-subtle min-h-[44px] w-full justify-between px-1 text-xs font-medium"
                     >
                       <span>{opt.nativeName}</span>
-                      <span className={`font-mono text-[13px] ${selected ? 'text-white' : 'text-[#B79CED]'}`}>
+                      <span className={`font-mono text-[13px] ${selected ? 'text-[#FFFFFF]' : 'text-[#737373]'}`}>
                         {opt.shortLabel}
                       </span>
                     </button>
@@ -366,11 +366,11 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 })}
               </div>
 
-              <div className="mt-3 pt-1">
+              <div className="mt-4 pt-1">
                 <button
                   type="button"
                   onClick={() => handleNavigate('contact')}
-                  className="action-link action-primary text-xs tracking-[0.12em] uppercase"
+                  className="action-link action-primary w-full text-xs tracking-[0.12em] uppercase"
                 >
                   <span>{content.navCta}</span>
                 </button>

@@ -22,41 +22,6 @@ const PILLAR_ICONS: Record<TradingFocusPillar['id'], typeof CandlestickChart> = 
   technology: Terminal,
 };
 
-const PILLAR_STYLES: Record<
-  TradingFocusPillar['id'],
-  {
-    topRule: string;
-    iconHousing: string;
-    checkTint: string;
-    focusTint: string;
-  }
-> = {
-  analysis: {
-    topRule: 'from-[#8063B5]/75 via-[#B79CED]/30 to-transparent',
-    iconHousing: 'border-[#8063B5]/45 bg-[#8063B5]/18 text-[#E5D5FA]',
-    checkTint: 'text-[#B79CED]',
-    focusTint: 'text-[#B79CED]',
-  },
-  markets: {
-    topRule: 'from-white/35 via-[#D9D9E0]/20 to-transparent',
-    iconHousing: 'border-[#D9D9E0]/25 bg-white/[0.06] text-white',
-    checkTint: 'text-[#D9D9E0]/85',
-    focusTint: 'text-[#D9D9E0]/80',
-  },
-  risk: {
-    topRule: 'from-[#9E1946]/80 via-[#4A071F]/40 to-transparent',
-    iconHousing: 'border-[#9E1946]/45 bg-[#4A071F]/65 text-[#FCE7EE]',
-    checkTint: 'text-[#D66A8E]',
-    focusTint: 'text-[#E7A2B8]',
-  },
-  technology: {
-    topRule: 'from-[#D9D9E0]/30 via-[#8063B5]/25 to-transparent',
-    iconHousing: 'border-white/20 bg-[#1B1926] text-[#D9D9E0]',
-    checkTint: 'text-[#8063B5]',
-    focusTint: 'text-[#D9D9E0]/80',
-  },
-};
-
 export function TradingSection() {
   const trading = usePortfolioContent().trading;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
@@ -174,13 +139,13 @@ export function TradingSection() {
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
         <div className="trading-header border-b border-white/10 pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+          <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
             {trading.sectionLabel}
           </p>
-          <h2 className="mt-2 max-w-4xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+          <h2 className="mt-2 max-w-4xl font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]">
             {trading.subtitle}
           </h2>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#D9D9E0]/85">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#A3A3A3]">
             {trading.intro}
           </p>
         </div>
@@ -235,48 +200,40 @@ export function TradingSection() {
         >
           {visiblePillars.map((pillar) => {
             const Icon = PILLAR_ICONS[pillar.id];
-            const style = PILLAR_STYLES[pillar.id];
             return (
               <div key={pillar.id} className="trading-pillar-card">
-                <TiltCard maxTiltDeg={3} className="h-full">
-                  <article className="spatial-glass-elevated relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 transition-colors duration-200 hover:border-white/25 sm:p-8">
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${style.topRule}`}
-                    />
-
+                <TiltCard maxTiltDeg={2} className="h-full">
+                  <article className="relative flex h-full flex-col justify-between rounded-md bg-[#0A0A0A] p-6 transition-colors duration-200 hover:bg-[#111111] sm:p-8">
                     <div>
                       <div className="flex items-start justify-between gap-4">
-                        <div
-                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${style.iconHousing}`}
-                        >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center text-[#FFFFFF]">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
 
-                        <span className={`text-xs font-medium text-right ${style.focusTint}`}>
+                        <span className="text-xs font-medium text-right text-[#737373]">
                           {pillar.focusArea}
                         </span>
                       </div>
 
-                      <h3 className="mt-6 font-display text-2xl font-bold tracking-tight text-white">
+                      <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#FFFFFF]">
                         {pillar.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#D9D9E0]/80">
+                      <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
                         {pillar.subtitle}
                       </p>
                     </div>
 
-                    <ul className="mt-7 divide-y divide-white/[0.07] border-t border-white/[0.08]">
+                    <ul className="mt-7 divide-y divide-white/[0.08] border-t border-white/10">
                       {pillar.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start justify-between gap-4 py-3 text-sm text-[#D9D9E0] transition-colors hover:text-white"
+                          className="flex items-start justify-between gap-4 py-3 text-sm text-[#D4D4D4]"
                         >
-                          <span className="font-medium leading-relaxed text-white">
+                          <span className="font-medium leading-relaxed text-[#FFFFFF]">
                             {point}
                           </span>
                           <Check
-                            className={`mt-1 h-4 w-4 shrink-0 ${style.checkTint}`}
+                            className="mt-1 h-4 w-4 shrink-0 text-[#A3A3A3]"
                             aria-hidden="true"
                           />
                         </li>

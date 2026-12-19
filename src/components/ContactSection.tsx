@@ -98,53 +98,36 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="contact-header border-b border-white/10 pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+          <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
             {contact.sectionLabel}
           </p>
-          <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-5xl [text-wrap:balance]">
+          <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl [text-wrap:balance]">
             {contact.heading}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#D9D9E0]/85">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A3A3]">
             {contact.intro}
           </p>
         </div>
 
         <div className="contact-grid mt-8 grid grid-cols-1 gap-5 sm:mt-12 md:grid-cols-2 lg:gap-6">
           <div className="contact-info-card">
-            <TiltCard maxTiltDeg={3}>
-              <div className="spatial-glass-elevated flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7">
+            <TiltCard maxTiltDeg={2}>
+              <div className="flex h-full flex-col justify-between rounded-md bg-[#0A0A0A] p-6 sm:p-8">
                 <div>
-                  <p className="text-xs font-medium tracking-[0.14em] text-[#D9D9E0]/75 uppercase">
+                  <p className="text-xs font-medium tracking-[0.14em] text-[#737373] uppercase">
                     {contact.emailLabel}
                   </p>
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
                     onClick={() => trackContact('email', 'open')}
-                    className="mt-2.5 inline-flex items-center gap-2.5 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] break-all"
+                    className="mt-2.5 inline-flex items-center gap-2.5 font-display text-lg font-semibold text-[#FFFFFF] transition-opacity hover:opacity-75 break-all"
                   >
                     <GmailColorIcon className="h-5 w-5 shrink-0" />
                     <span>{CONTACT_INFO.email}</span>
                   </a>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
-                  <button
-                    type="button"
-                    onClick={() => copyText(CONTACT_INFO.email, 'email')}
-                    className="action-link action-subtle text-xs font-medium whitespace-nowrap"
-                  >
-                    {copiedField === 'email' ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                        <span>{contact.copiedBtn}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{contact.copyBtn}</span>
-                      </>
-                    )}
-                  </button>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
                     onClick={() => trackContact('email', 'open')}
@@ -152,37 +135,14 @@ export function ContactSection() {
                   >
                     <span>{contact.openMailBtn}</span>
                   </a>
-                </div>
-              </div>
-            </TiltCard>
-          </div>
-
-          <div className="contact-info-card">
-            <TiltCard maxTiltDeg={3}>
-              <div className="spatial-glass-elevated flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7">
-                <div>
-                  <p className="text-xs font-medium tracking-[0.14em] text-[#D9D9E0]/75 uppercase">
-                    {contact.phoneLabel}
-                  </p>
-                  <a
-                    href={CONTACT_INFO.phoneHref}
-                    onClick={() => trackContact('phone', 'open')}
-                    className="mt-2.5 inline-flex items-center gap-2.5 font-display text-lg font-semibold text-white transition-colors hover:text-[#D9D9E0] tabular-nums"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[#8063B5]" aria-hidden="true" />
-                    <span>{CONTACT_INFO.phoneDisplay}</span>
-                  </a>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
                   <button
                     type="button"
-                    onClick={() => copyText(CONTACT_INFO.phoneDisplay, 'phone')}
-                    className="action-link action-subtle text-xs font-medium whitespace-nowrap"
+                    onClick={() => copyText(CONTACT_INFO.email, 'email')}
+                    className="action-link action-secondary text-xs font-medium whitespace-nowrap"
                   >
-                    {copiedField === 'phone' ? (
+                    {copiedField === 'email' ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-[#FFFFFF]" aria-hidden="true" />
                         <span>{contact.copiedBtn}</span>
                       </>
                     ) : (
@@ -192,6 +152,29 @@ export function ContactSection() {
                       </>
                     )}
                   </button>
+                </div>
+              </div>
+            </TiltCard>
+          </div>
+
+          <div className="contact-info-card">
+            <TiltCard maxTiltDeg={2}>
+              <div className="flex h-full flex-col justify-between rounded-md bg-[#0A0A0A] p-6 sm:p-8">
+                <div>
+                  <p className="text-xs font-medium tracking-[0.14em] text-[#737373] uppercase">
+                    {contact.phoneLabel}
+                  </p>
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    onClick={() => trackContact('phone', 'open')}
+                    className="mt-2.5 inline-flex items-center gap-2.5 font-display text-lg font-semibold text-[#FFFFFF] transition-opacity hover:opacity-75 tabular-nums"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[#FFFFFF]" aria-hidden="true" />
+                    <span>{CONTACT_INFO.phoneDisplay}</span>
+                  </a>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
                   <a
                     href={CONTACT_INFO.phoneHref}
                     onClick={() => trackContact('phone', 'open')}
@@ -199,19 +182,36 @@ export function ContactSection() {
                   >
                     <span>{contact.callBtn}</span>
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => copyText(CONTACT_INFO.phoneDisplay, 'phone')}
+                    className="action-link action-secondary text-xs font-medium whitespace-nowrap"
+                  >
+                    {copiedField === 'phone' ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#FFFFFF]" aria-hidden="true" />
+                        <span>{contact.copiedBtn}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{contact.copyBtn}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </TiltCard>
           </div>
 
-          <div className="contact-info-card spatial-glass rounded-2xl p-5 sm:p-6 md:col-span-2">
+          <div className="contact-info-card rounded-md bg-[#0A0A0A] px-6 py-5 sm:px-8 md:col-span-2">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
               <a
                 href={CONTACT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContact('whatsapp', 'open')}
-                className="action-link action-subtle w-full justify-start text-sm font-medium text-white"
+                className="action-link action-subtle w-full justify-start text-sm font-medium text-[#FFFFFF]"
               >
                 <span className="inline-flex min-w-0 items-center gap-2.5">
                   <WhatsAppColorIcon className="h-5 w-5 shrink-0" />
@@ -224,7 +224,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContact('github', 'open')}
-                className="action-link action-subtle w-full justify-start text-sm font-medium text-white"
+                className="action-link action-subtle w-full justify-start text-sm font-medium text-[#FFFFFF]"
               >
                 <span className="inline-flex min-w-0 items-center gap-2.5">
                   <GitHubColorIcon className="h-5 w-5 shrink-0" />
@@ -237,7 +237,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContact('instagram', 'open')}
-                className="action-link action-subtle w-full justify-start text-sm font-medium text-white"
+                className="action-link action-subtle w-full justify-start text-sm font-medium text-[#FFFFFF]"
               >
                 <span className="inline-flex min-w-0 items-center gap-2.5">
                   <InstagramColorIcon className="h-5 w-5 shrink-0" />

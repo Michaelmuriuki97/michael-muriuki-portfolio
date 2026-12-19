@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Layers } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { useConsent } from '../context/ConsentContext';
 import { ProjectItem } from '../data/portfolio';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
@@ -73,25 +73,25 @@ export function ProjectsSection() {
       ref={sectionRef}
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
+      className="relative z-20 scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <div className="projects-header border-b border-white/10 pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+          <p className="text-xs font-medium tracking-[0.18em] text-[#737373] uppercase">
             {projectsCopy.sectionLabel}
           </p>
           <h2
             id="projects-heading"
-            className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-5xl [text-wrap:balance]"
+            className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl [text-wrap:balance]"
           >
             {projectsCopy.heading}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#D9D9E0]/85">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A3A3]">
             {projectsCopy.intro}
           </p>
         </div>
 
-        <div className="projects-grid mt-8 grid grid-cols-1 gap-6 sm:mt-12 lg:grid-cols-2">
+        <div className="projects-grid mt-10 grid grid-cols-1 gap-8 sm:mt-14 lg:grid-cols-2 lg:gap-10">
           {projectsCopy.items.map((project) => {
             const isTrading = project.id === 'trading-financial-markets';
             const imgBroken = Boolean(failedImages[project.id]);
@@ -99,11 +99,11 @@ export function ProjectsSection() {
             return (
               <article
                 key={project.id}
-                className="project-card spatial-glass specular-surface flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-colors hover:border-[#8063B5]/45"
+                className="project-card flex h-full flex-col justify-between overflow-hidden rounded-md bg-[#0A0A0A] transition-colors duration-200 hover:bg-[#111111]"
               >
                 <div>
                   {/* Visual Preview Stage */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0B0B10]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#111111]">
                     {isTrading ? (
                       <TradingMinimalPreview />
                     ) : !imgBroken ? (
@@ -128,54 +128,47 @@ export function ProjectsSection() {
                               [project.id]: true,
                             }))
                           }
-                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                          className="h-full w-full object-cover grayscale contrast-[1.06] transition-transform duration-500 hover:scale-[1.02]"
                         />
                       </picture>
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#290813] via-[#15151B] to-[#09090D] p-6 text-center">
-                        <Layers className="h-8 w-8 text-[#B79CED]/75" aria-hidden="true" />
-                        <p className="mt-2 font-display text-base font-semibold text-white">
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#111111] p-6 text-center">
+                        <Layers className="h-8 w-8 text-[#737373]" aria-hidden="true" />
+                        <p className="mt-2 font-display text-base font-semibold text-[#FFFFFF]">
                           {project.title}
                         </p>
                       </div>
-                    )}
-
-                    {!isTrading && (
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111117]/80 via-[#111117]/15 to-transparent"
-                      />
                     )}
                   </div>
 
                   {/* Editorial Card Copy */}
                   <div className="p-6 sm:p-7">
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#D9D9E0]/75">
-                      <span className="font-mono tabular-nums text-[#B79CED]">
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#737373]">
+                      <span className="font-mono tabular-nums text-[#A3A3A3]">
                         {project.index}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{project.domain}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#D9D9E0]/90">{project.stage}</span>
+                      <span className="text-[#A3A3A3]">{project.stage}</span>
                     </p>
 
-                    <h3 className="mt-2.5 font-display text-xl font-bold text-white sm:text-2xl">
+                    <h3 className="mt-2.5 font-display text-xl font-bold text-[#FFFFFF] sm:text-2xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#D9D9E0]/85 sm:text-base">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
                       {project.tagline}
                     </p>
 
-                    <p className="mt-4 font-mono text-xs leading-relaxed text-[#D9D9E0]/65">
+                    <p className="mt-4 font-mono text-xs leading-relaxed text-[#737373]">
                       {project.technologies.slice(0, 5).join(' · ')}
                     </p>
                   </div>
                 </div>
 
                 {/* Card Actions */}
-                <div className="flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-white/[0.08] px-6 py-4 sm:px-7">
+                <div className="flex flex-wrap items-center gap-x-7 gap-y-2 px-6 pb-6 pt-2 sm:px-7 sm:pb-7">
                   <button
                     type="button"
                     onClick={() => handleOpenProject(project)}
@@ -200,7 +193,6 @@ export function ProjectsSection() {
                       className="action-link action-subtle text-xs font-medium whitespace-nowrap"
                     >
                       <span>{projectsCopy.liveWebsiteBtn}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#8063B5]" aria-hidden="true" />
                     </a>
                   )}
                 </div>

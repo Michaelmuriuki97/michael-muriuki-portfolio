@@ -83,7 +83,7 @@ function LoopingGalleryMedia({
         disablePictureInPicture
         aria-label={alt}
         onError={() => setVideoFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        className="h-full w-full object-cover grayscale contrast-[1.06] transition-transform duration-500 ease-out group-hover:scale-105"
       />
     );
   }
@@ -101,14 +101,14 @@ function LoopingGalleryMedia({
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="h-full w-full object-cover grayscale contrast-[1.06] transition-transform duration-500 ease-out group-hover:scale-105"
         />
       </picture>
     );
   }
 
   return (
-    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#290813] via-[#15151B] to-[#09090D] p-4" />
+    <div className="flex h-full w-full items-center justify-center bg-[#0A0A0A] p-4" />
   );
 }
 
@@ -172,7 +172,7 @@ export function BeyondSection() {
         aria-hidden="true"
       >
         <div
-          className={`flex w-max items-center gap-10 text-xs tracking-[0.22em] text-[#D9D9E0]/65 uppercase ${
+          className={`flex w-max items-center gap-10 text-xs tracking-[0.22em] text-[#737373] uppercase ${
             reducedMotion ? '' : 'animate-marquee'
           }`}
         >
@@ -192,14 +192,14 @@ export function BeyondSection() {
       <div className="mx-auto max-w-6xl">
         <div className="beyond-header flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between md:pb-8">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
               {beyond.sectionLabel}
             </p>
-            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl [text-wrap:balance]">
               {beyond.heading}
             </h2>
           </div>
-          <p className="font-mono text-[13px] tracking-[0.12em] text-[#D9D9E0]/70 uppercase shrink-0">
+          <p className="font-mono text-[13px] tracking-[0.12em] text-[#737373] uppercase shrink-0">
             {beyond.studioTag}
           </p>
         </div>
@@ -229,10 +229,10 @@ export function BeyondSection() {
                 return (
                   <figure
                     key={item.id}
-                    className={`beyond-gallery-card spatial-glass-elevated group overflow-hidden rounded-2xl p-1.5 transition-colors hover:border-white/25 ${spanClass}`}
+                    className={`beyond-gallery-card group overflow-hidden rounded-md bg-[#0A0A0A] ${spanClass}`}
                   >
                     <div
-                      className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#121218] ${aspectClass}`}
+                      className={`relative w-full overflow-hidden bg-[#0A0A0A] ${aspectClass}`}
                     >
                       <LoopingGalleryMedia
                         videoSrc={item.video}
@@ -243,13 +243,13 @@ export function BeyondSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090D]/90 via-[#09090D]/20 to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
                       />
-                      <figcaption className="pointer-events-none absolute inset-x-3 bottom-2.5">
-                        <p className="text-[12px] font-medium tracking-[0.14em] text-[#B79CED] uppercase">
+                      <figcaption className="pointer-events-none absolute inset-x-3.5 bottom-3">
+                        <p className="text-[11px] font-medium tracking-[0.14em] text-[#A3A3A3] uppercase">
                           {item.theme}
                         </p>
-                        <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white/95">
+                        <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[#FFFFFF]">
                           {item.caption}
                         </p>
                       </figcaption>
@@ -259,11 +259,11 @@ export function BeyondSection() {
               })}
             </div>
 
-            <div className="flex flex-col gap-1 border-t border-white/[0.08] pt-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-editorial text-sm italic text-[#D9D9E0]/85">
+            <div className="flex flex-col gap-1 border-t border-white/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-editorial text-sm italic text-[#A3A3A3]">
                 {beyond.photoQuote}
               </p>
-              <p className="text-[13px] text-[#D9D9E0]/60 shrink-0">
+              <p className="text-[13px] text-[#737373] shrink-0">
                 {beyond.galleryDisclaimer}
               </p>
             </div>
@@ -273,15 +273,15 @@ export function BeyondSection() {
           <div className="beyond-notes-col flex flex-col justify-between gap-4 lg:col-span-6">
             {beyond.notes.map((note) => (
               <div key={note.id} className="beyond-note-card">
-                <TiltCard maxTiltDeg={3}>
-                  <div className="spatial-glass-elevated rounded-2xl p-6 transition-colors hover:border-white/25">
-                    <p className="text-xs font-medium text-[#B79CED]">
+                <TiltCard maxTiltDeg={2}>
+                  <div className="rounded-md bg-[#0A0A0A] p-6 transition-colors hover:bg-[#111111]">
+                    <p className="text-xs font-medium text-[#A3A3A3]">
                       {note.discipline}
                     </p>
-                    <h3 className="mt-2 font-display text-xl font-bold text-white">
+                    <h3 className="mt-2 font-display text-xl font-bold text-[#FFFFFF]">
                       {note.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#D9D9E0]/85">
+                    <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
                       {note.excerpt}
                     </p>
                   </div>
@@ -289,16 +289,16 @@ export function BeyondSection() {
               </div>
             ))}
 
-            <div className="beyond-note-card spatial-glass flex items-center justify-between rounded-2xl px-6 py-4">
+            <div className="beyond-note-card flex items-center justify-between rounded-md bg-[#0A0A0A] px-6 py-4">
               <div>
-                <p className="text-[13px] font-medium tracking-[0.14em] text-[#D9D9E0]/70 uppercase">
+                <p className="text-[13px] font-medium tracking-[0.14em] text-[#737373] uppercase">
                   {beyond.studioLabel}
                 </p>
-                <p className="mt-0.5 font-display text-sm font-semibold text-white">
+                <p className="mt-0.5 font-display text-sm font-semibold text-[#FFFFFF]">
                   {beyond.studioTitle}
                 </p>
               </div>
-              <span className="font-mono text-xs text-[#B79CED]">
+              <span className="font-mono text-xs text-[#A3A3A3]">
                 {beyond.photoCaptionTag}
               </span>
             </div>

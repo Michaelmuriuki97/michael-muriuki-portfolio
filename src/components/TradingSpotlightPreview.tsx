@@ -1,4 +1,4 @@
-import { ArrowUpRight, Lock } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import {
   XAUUSD_CANDLES,
   XAUUSD_STRUCTURES,
@@ -28,15 +28,15 @@ export function TradingSpotlightThumb() {
     <svg
       viewBox={`0 0 ${w} ${h}`}
       aria-hidden="true"
-      className="h-full w-full bg-[#09090D]"
+      className="h-full w-full bg-[#0A0A0A]"
     >
-      <rect x="0" y="0" width={w} height={h} fill="#0B0B11" />
+      <rect x="0" y="0" width={w} height={h} fill="#0A0A0A" />
       <rect
         x="4"
         y={toY(2636.2)}
         width={w - 8}
         height={Math.max(4, toY(2631.4) - toY(2636.2))}
-        fill="rgba(128, 99, 181, 0.22)"
+        fill="rgba(255, 255, 255, 0.08)"
       />
       {subset.map((c, i) => {
         const cx = 6 + i * step + step / 2;
@@ -50,7 +50,7 @@ export function TradingSpotlightThumb() {
               y1={toY(c.high)}
               x2={cx}
               y2={toY(c.low)}
-              stroke={bull ? '#4CC99B' : '#E26582'}
+              stroke={bull ? '#FFFFFF' : '#737373'}
               strokeWidth={0.9}
             />
             <rect
@@ -58,7 +58,7 @@ export function TradingSpotlightThumb() {
               y={top}
               width={1.8}
               height={bodyH}
-              fill={bull ? '#2BA87A' : '#C83E5E'}
+              fill={bull ? '#FFFFFF' : '#404040'}
             />
           </g>
         );
@@ -88,17 +88,17 @@ export function TradingSpotlightPreview({
     <div className="relative z-10 flex h-full w-full flex-col justify-center gap-3.5 px-4 pb-12 pt-14 sm:px-6">
       {/* Compact Illustrative XAUUSD Candlestick Chart */}
       {(mode === 'combined' || mode === 'chart') && (
-        <div className="overflow-hidden rounded-2xl border border-white/14 bg-[#09090D]/92 p-3 shadow-2xl">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+        <div className="overflow-hidden rounded-md bg-[#0A0A0A] p-3">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <div className="flex items-center gap-2.5">
-              <span className="font-display text-xs font-bold text-white">
+              <span className="font-display text-xs font-bold text-[#FFFFFF]">
                 XAUUSD · H1
               </span>
-              <span className="font-mono text-[11px] text-[#B79CED]">
+              <span className="font-mono text-[11px] text-[#A3A3A3]">
                 CHoCH · BOS · OB · FVG
               </span>
             </div>
-            <span className="text-[11px] text-[#D9D9E0]/65">
+            <span className="text-[11px] text-[#737373]">
               Illustrative Market Analysis
             </span>
           </div>
@@ -118,13 +118,13 @@ export function TradingSpotlightPreview({
                     y1={y}
                     x2={svgW - pad.right}
                     y2={y}
-                    stroke="rgba(217,217,224,0.06)"
+                    stroke="rgba(255,255,255,0.06)"
                     strokeWidth={1}
                   />
                   <text
                     x={svgW - pad.right + 6}
                     y={y + 3.5}
-                    fill="rgba(217,217,224,0.55)"
+                    fill="rgba(163,163,163,0.72)"
                     fontSize={10}
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -147,8 +147,8 @@ export function TradingSpotlightPreview({
                     y={ty}
                     width={Math.max(10, ex - sx)}
                     height={Math.max(4, by - ty)}
-                    fill={isOb ? 'rgba(128,99,181,0.18)' : 'rgba(217,217,224,0.09)'}
-                    stroke={isOb ? 'rgba(183,156,237,0.45)' : 'rgba(217,217,224,0.34)'}
+                    fill={isOb ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.04)'}
+                    stroke={isOb ? 'rgba(255,255,255,0.36)' : 'rgba(255,255,255,0.2)'}
                     strokeWidth={1}
                     strokeDasharray={isOb ? undefined : '3 3'}
                     rx={2}
@@ -157,7 +157,7 @@ export function TradingSpotlightPreview({
                     x={ex - 6}
                     y={ty + 11}
                     textAnchor="end"
-                    fill={isOb ? '#D6C2FA' : '#D9D9E0'}
+                    fill={isOb ? '#FFFFFF' : '#A3A3A3'}
                     fontSize={9.5}
                     fontWeight={600}
                     fontFamily="JetBrains Mono, monospace"
@@ -182,23 +182,23 @@ export function TradingSpotlightPreview({
                     y={ty}
                     width={Math.max(10, ex - sx)}
                     height={Math.max(4, ey - ty)}
-                    fill="rgba(43,168,122,0.14)"
-                    stroke="rgba(95,211,162,0.35)"
+                    fill="rgba(255,255,255,0.08)"
+                    stroke="rgba(255,255,255,0.32)"
                   />
                   <rect
                     x={sx}
                     y={ey}
                     width={Math.max(10, ex - sx)}
                     height={Math.max(4, sy - ey)}
-                    fill="rgba(200,62,94,0.16)"
-                    stroke="rgba(240,122,150,0.38)"
+                    fill="rgba(115,115,115,0.12)"
+                    stroke="rgba(163,163,163,0.32)"
                   />
-                  <line x1={sx} y1={ty} x2={svgW - pad.right} y2={ty} stroke="rgba(95,211,162,0.7)" strokeDasharray="3 3" />
-                  <line x1={sx} y1={ey} x2={svgW - pad.right} y2={ey} stroke="rgba(255,255,255,0.7)" />
-                  <line x1={sx} y1={sy} x2={svgW - pad.right} y2={sy} stroke="rgba(240,122,150,0.75)" strokeDasharray="3 3" />
-                  <text x={svgW - pad.right + 6} y={ty + 3} fill="#84E6BC" fontSize={9.5} fontWeight={600} fontFamily="JetBrains Mono, monospace">TP</text>
-                  <text x={svgW - pad.right + 6} y={ey + 3} fill="#FFFFFF" fontSize={9.5} fontWeight={600} fontFamily="JetBrains Mono, monospace">EN</text>
-                  <text x={svgW - pad.right + 6} y={sy + 3} fill="#F4B6C7" fontSize={9.5} fontWeight={600} fontFamily="JetBrains Mono, monospace">SL</text>
+                  <line x1={sx} y1={ty} x2={svgW - pad.right} y2={ty} stroke="rgba(255,255,255,0.8)" strokeDasharray="3 3" />
+                  <line x1={sx} y1={ey} x2={svgW - pad.right} y2={ey} stroke="rgba(212,212,212,0.7)" />
+                  <line x1={sx} y1={sy} x2={svgW - pad.right} y2={sy} stroke="rgba(115,115,115,0.8)" strokeDasharray="3 3" />
+                  <text x={svgW - pad.right + 6} y={ty + 3} fill="#FFFFFF" fontSize={9.5} fontWeight={600} fontFamily="JetBrains Mono, monospace">TP</text>
+                  <text x={svgW - pad.right + 6} y={ey + 3} fill="#D4D4D4" fontSize={9.5} fontWeight={600} fontFamily="JetBrains Mono, monospace">EN</text>
+                  <text x={svgW - pad.right + 6} y={sy + 3} fill="#737373" fontSize={9.5} fontWeight={600} fontFamily="JetBrains Mono, monospace">SL</text>
                 </g>
               );
             })()}
@@ -215,7 +215,7 @@ export function TradingSpotlightPreview({
                     y1={toY(c.high)}
                     x2={cx}
                     y2={toY(c.low)}
-                    stroke={bull ? '#4CC99B' : '#E26582'}
+                    stroke={bull ? '#FFFFFF' : '#737373'}
                     strokeWidth={1.1}
                   />
                   <rect
@@ -223,7 +223,9 @@ export function TradingSpotlightPreview({
                     y={top}
                     width={bodyW}
                     height={h}
-                    fill={bull ? '#2BA87A' : '#C83E5E'}
+                    fill={bull ? '#FFFFFF' : '#262626'}
+                    stroke={bull ? '#FFFFFF' : '#737373'}
+                    strokeWidth={0.7}
                     rx={0.8}
                   />
                 </g>
@@ -235,7 +237,7 @@ export function TradingSpotlightPreview({
               const sx = toX(Math.max(FIRST_IDX, s.startIndex));
               const ex = toX(Math.min(LAST_IDX, s.endIndex));
               const y = toY(s.price);
-              const col = s.kind === 'CHoCH' ? '#B79CED' : '#E5E5EC';
+              const col = s.kind === 'CHoCH' ? '#FFFFFF' : '#A3A3A3';
               return (
                 <g key={s.id}>
                   <line x1={sx} y1={y} x2={ex} y2={y} stroke={col} strokeWidth={1.3} strokeDasharray="4 3" />
@@ -264,43 +266,42 @@ export function TradingSpotlightPreview({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open Michael's Trading Journal (PIP MINIMALIST) in a new tab"
-          className="group block overflow-hidden rounded-2xl border border-white/15 bg-[#070711] p-3.5 transition-colors duration-200 hover:border-[#B79CED]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED]"
+          className="group block overflow-hidden rounded-md bg-[#0A0A0A] p-3.5 transition-colors duration-200 hover:bg-[#111111] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
         >
           <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-            <span className="font-mono text-[11px] text-[#D9D9E0]/70 truncate">
+            <span className="font-mono text-[11px] text-[#737373] truncate">
               trading-journal-kappa-six.vercel.app
             </span>
-            <span className="text-[11px] text-[#B79CED] whitespace-nowrap">
+            <span className="text-[11px] text-[#A3A3A3] whitespace-nowrap">
               Illustrative Interface Preview
             </span>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#4f46e5] font-display text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(124,58,237,0.35)]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#FFFFFF] font-display text-sm font-extrabold text-[#000000]">
                 PM
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[10px] tracking-[0.18em] text-[#a78bfa] uppercase">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-[#A3A3A3] uppercase">
                   MT5 TRADING PORTFOLIO
                 </p>
-                <p className="font-display text-sm font-bold text-white truncate">
+                <p className="font-display text-sm font-bold text-[#FFFFFF] truncate">
                   PIP MINIMALIST · Michael&apos;s Trading Journal
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs font-medium text-white">
-              <Lock className="h-3.5 w-3.5 text-[#a78bfa]" aria-hidden="true" />
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#FFFFFF]">
+              <Lock className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
+              <span className="transition-opacity group-hover:opacity-75">
                 Explore
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#a78bfa]" aria-hidden="true" />
             </div>
           </div>
 
           {mode === 'journal' && (
-            <p className="mt-3 border-t border-white/[0.08] pt-2.5 text-xs leading-relaxed text-[#D9D9E0]/75">
+            <p className="mt-3 border-t border-white/[0.08] pt-2.5 text-xs leading-relaxed text-[#A3A3A3]">
               Your trades. Your data. Your journal. Private authenticated MT5 portal for structured trade logging, risk planning and post-trade review.
             </p>
           )}
@@ -325,14 +326,14 @@ export function TradingMinimalPreview() {
     pad.top + plotH - ((price - MIN_P) / (MAX_P - MIN_P)) * plotH;
 
   return (
-    <div className="flex h-full w-full flex-col justify-between bg-[#0B0B10]">
+    <div className="flex h-full w-full flex-col justify-between bg-[#0A0A0A]">
       {/* Upper: Clean Illustrative XAUUSD Candlestick Chart */}
       <div className="relative flex-1 px-3 pt-3 sm:px-4 sm:pt-3.5">
         <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px]">
-          <span className="font-mono tracking-[0.14em] text-[#D9D9E0]/80 uppercase">
+          <span className="font-mono tracking-[0.14em] text-[#FFFFFF] uppercase">
             XAUUSD · H1
           </span>
-          <span className="font-mono text-[10px] tracking-[0.1em] text-[#D9D9E0]/50 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.1em] text-[#737373] uppercase">
             CHoCH · BOS · OB · FVG
           </span>
         </div>
@@ -352,13 +353,13 @@ export function TradingMinimalPreview() {
                   y1={y}
                   x2={svgW - pad.right}
                   y2={y}
-                  stroke="rgba(217,217,224,0.055)"
+                  stroke="rgba(255,255,255,0.06)"
                   strokeWidth={1}
                 />
                 <text
                   x={svgW - pad.right + 8}
                   y={y + 3.5}
-                  fill="rgba(217,217,224,0.45)"
+                  fill="rgba(163,163,163,0.7)"
                   fontSize={10}
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -381,8 +382,8 @@ export function TradingMinimalPreview() {
                   y={ty}
                   width={Math.max(10, ex - sx)}
                   height={Math.max(4, by - ty)}
-                  fill={isOb ? 'rgba(122,28,56,0.20)' : 'rgba(217,217,224,0.07)'}
-                  stroke={isOb ? 'rgba(184,93,120,0.42)' : 'rgba(217,217,224,0.28)'}
+                  fill={isOb ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.04)'}
+                  stroke={isOb ? 'rgba(255,255,255,0.34)' : 'rgba(255,255,255,0.2)'}
                   strokeWidth={0.9}
                   strokeDasharray={isOb ? undefined : '3 3'}
                 />
@@ -390,7 +391,7 @@ export function TradingMinimalPreview() {
                   x={ex - 5}
                   y={ty + 10}
                   textAnchor="end"
-                  fill={isOb ? '#D99BAE' : 'rgba(217,217,224,0.72)'}
+                  fill={isOb ? '#FFFFFF' : '#A3A3A3'}
                   fontSize={9}
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -407,9 +408,9 @@ export function TradingMinimalPreview() {
             const ty = toY(XAUUSD_TRADE_PLAN.takeProfitPrice);
             return (
               <g>
-                <line x1={sx} y1={ty} x2={svgW - pad.right} y2={ty} stroke="rgba(76,201,155,0.55)" strokeDasharray="3 3" />
-                <line x1={sx} y1={ey} x2={svgW - pad.right} y2={ey} stroke="rgba(255,255,255,0.55)" />
-                <line x1={sx} y1={sy} x2={svgW - pad.right} y2={sy} stroke="rgba(200,62,94,0.6)" strokeDasharray="3 3" />
+                <line x1={sx} y1={ty} x2={svgW - pad.right} y2={ty} stroke="rgba(255,255,255,0.7)" strokeDasharray="3 3" />
+                <line x1={sx} y1={ey} x2={svgW - pad.right} y2={ey} stroke="rgba(212,212,212,0.55)" />
+                <line x1={sx} y1={sy} x2={svgW - pad.right} y2={sy} stroke="rgba(115,115,115,0.7)" strokeDasharray="3 3" />
               </g>
             );
           })()}
@@ -426,7 +427,7 @@ export function TradingMinimalPreview() {
                   y1={toY(c.high)}
                   x2={cx}
                   y2={toY(c.low)}
-                  stroke={bull ? '#39B286' : '#C74B69'}
+                  stroke={bull ? '#FFFFFF' : '#737373'}
                   strokeWidth={1.05}
                 />
                 <rect
@@ -434,7 +435,9 @@ export function TradingMinimalPreview() {
                   y={top}
                   width={bodyW}
                   height={h}
-                  fill={bull ? '#2A956E' : '#A93351'}
+                  fill={bull ? '#FFFFFF' : '#262626'}
+                  stroke={bull ? '#FFFFFF' : '#737373'}
+                  strokeWidth={0.7}
                 />
               </g>
             );
@@ -445,7 +448,7 @@ export function TradingMinimalPreview() {
             const sx = toX(Math.max(FIRST_IDX, s.startIndex));
             const ex = toX(Math.min(LAST_IDX, s.endIndex));
             const y = toY(s.price);
-            const col = s.kind === 'CHoCH' ? '#D99BAE' : '#D9D9E0';
+            const col = s.kind === 'CHoCH' ? '#FFFFFF' : '#A3A3A3';
             return (
               <g key={s.id}>
                 <line
@@ -475,22 +478,22 @@ export function TradingMinimalPreview() {
         </svg>
       </div>
 
-      {/* Bottom Strip: Tasteful Michael's Trading Journal Interface Preview */}
-      <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#08080C] px-3.5 py-2.5 sm:px-4">
+      {/* Bottom Strip: Monochrome Michael's Trading Journal Preview */}
+      <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#000000] px-3.5 py-2.5 sm:px-4">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[#7A1C38]/55 bg-[#290813]/70 font-display text-[10px] font-bold tracking-wide text-white">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-[#FFFFFF] font-display text-[10px] font-bold tracking-wide text-[#000000]">
             PM
           </span>
           <div className="min-w-0">
-            <p className="truncate font-display text-xs font-medium text-white">
+            <p className="truncate font-display text-xs font-medium text-[#FFFFFF]">
               Michael&apos;s Trading Journal
             </p>
-            <p className="truncate font-mono text-[10px] text-[#D9D9E0]/55">
+            <p className="truncate font-mono text-[10px] text-[#737373]">
               PIP MINIMALIST · MT5 Trade Log
             </p>
           </div>
         </div>
-        <span className="hidden shrink-0 font-mono text-[10px] text-[#D9D9E0]/45 sm:inline">
+        <span className="hidden shrink-0 font-mono text-[10px] text-[#737373] sm:inline">
           trading-journal-kappa-six.vercel.app
         </span>
       </div>

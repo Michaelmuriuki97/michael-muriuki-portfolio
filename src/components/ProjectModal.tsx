@@ -95,11 +95,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="spatial-glass-elevated relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl bg-[#111117]"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-white/10 bg-[#0A0A0A]"
           >
-            <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#15151B]">
+            <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#111111]">
               {project.id === 'trading-financial-markets' ? (
-                <div className="flex h-full w-full items-center justify-center bg-[#09090D] px-4 pb-16 pt-4">
+                <div className="flex h-full w-full items-center justify-center bg-[#000000] px-4 pb-16 pt-4">
                   <TradingSpotlightPreview
                     mode="chart"
                     liveUrl={
@@ -121,39 +121,39 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover grayscale contrast-[1.06]"
                   />
                 </picture>
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#290813] via-[#15151B] to-[#09090D] p-6">
-                  <Layers className="h-10 w-10 text-[#D9D9E0]/70" aria-hidden="true" />
-                  <p className="mt-3 font-display text-lg font-semibold text-white">
+                <div className="flex h-full w-full flex-col items-center justify-center bg-[#111111] p-6">
+                  <Layers className="h-10 w-10 text-[#737373]" aria-hidden="true" />
+                  <p className="mt-3 font-display text-lg font-semibold text-[#FFFFFF]">
                     {project.title}
                   </p>
                 </div>
               )}
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111117] via-[#111117]/45 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/45 to-transparent" />
 
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close project case study"
-                className="action-icon absolute right-4 top-4 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
+                className="action-icon absolute right-4 top-4 text-[#FFFFFF]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <div className="absolute bottom-4 left-5 right-5 flex flex-col gap-3 sm:bottom-6 sm:left-8 sm:right-8 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#D9D9E0]/85">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A3A3A3]">
                     <span>{project.domain}</span>
-                    <span className="text-[#B79CED]">{project.stage}</span>
+                    <span className="text-[#FFFFFF]">{project.stage}</span>
                   </p>
                   <h3
                     id="project-modal-title"
-                    className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl"
+                    className="mt-1.5 font-display text-2xl font-bold text-[#FFFFFF] sm:text-3xl"
                   >
                     {project.title}
                   </h3>
@@ -181,17 +181,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 }`}
               >
                 <div className={project.screenshot && !screenshotFailed ? 'md:col-span-8' : ''}>
-                  <p className="font-editorial text-xl italic text-[#D9D9E0] sm:text-2xl">
+                  <p className="font-editorial text-xl italic text-[#D4D4D4] sm:text-2xl">
                     {project.fullTitle || project.tagline}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#D9D9E0]/85 sm:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
                     {project.summary}
                   </p>
                 </div>
 
                 {project.screenshot && !screenshotFailed && (
                   <div className="flex justify-center md:col-span-4 md:justify-end">
-                    <div className="w-[158px] overflow-hidden rounded-[22px] border border-white/20 bg-[#09090D] p-1 shadow-2xl">
+                    <div className="w-[158px] overflow-hidden rounded-lg bg-[#111111] p-1">
                       <img
                         src={project.screenshot}
                         alt={project.screenshotAlt || project.title}
@@ -200,7 +200,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() => setScreenshotFailed(true)}
-                        className={`w-full rounded-[18px] object-cover object-top ${
+                        className={`w-full rounded-md object-cover object-top grayscale ${
                           project.id === 'polypharm-ade'
                             ? 'aspect-[524/1048]'
                             : 'aspect-[524/928]'
@@ -213,30 +213,30 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {/* 2. Problem Addressed + 3. Project Objectives */}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                <div className="spatial-glass rounded-2xl border-[#9E1946]/30 p-5 sm:p-6 lg:col-span-5">
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#E7A2B8] uppercase">
-                    <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <div className="rounded-md bg-[#111111] p-5 sm:p-6 lg:col-span-5">
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-[#A3A3A3]" aria-hidden="true" />
                     <h4>{projectsCopy.modalProblemHeading}</h4>
                   </div>
-                  <p className="mt-3.5 text-sm leading-relaxed text-[#D9D9E0]/90">
+                  <p className="mt-3.5 text-sm leading-relaxed text-[#A3A3A3]">
                     {project.problemStatement}
                   </p>
                 </div>
 
-                <div className="spatial-glass rounded-2xl p-5 sm:p-6 lg:col-span-7">
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#D9D9E0]/75 uppercase">
-                    <Target className="h-4 w-4 text-[#8063B5]" aria-hidden="true" />
+                <div className="rounded-md bg-[#111111] p-5 sm:p-6 lg:col-span-7">
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
+                    <Target className="h-4 w-4 text-[#A3A3A3]" aria-hidden="true" />
                     <h4>{projectsCopy.modalObjectivesHeading}</h4>
                   </div>
                   <ul className="mt-3.5 space-y-2.5">
                     {project.objectives.map((objective) => (
                       <li
                         key={objective}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D9D9E0]/90"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8063B5]"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40"
                         />
                         <span>{objective}</span>
                       </li>
@@ -248,19 +248,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {/* 4. Approach & Methodology + System Architecture */}
               <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-6 md:grid-cols-2">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#D9D9E0]/75 uppercase">
-                    <GitBranch className="h-4 w-4 text-[#8063B5]" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
+                    <GitBranch className="h-4 w-4 text-[#A3A3A3]" aria-hidden="true" />
                     <h4>{projectsCopy.modalProcessHeading}</h4>
                   </div>
                   <ul className="mt-3.5 space-y-3">
                     {project.developmentProcess.map((step) => (
                       <li
                         key={step}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D9D9E0]/85"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8063B5]"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40"
                         />
                         <span>{step}</span>
                       </li>
@@ -269,17 +269,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-medium tracking-[0.15em] text-[#D9D9E0]/75 uppercase">
+                  <h4 className="text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
                     {projectsCopy.modalArchitectureHeading}
                   </h4>
                   <ul className="mt-3.5 space-y-2.5">
                     {project.architectureNotes.map((note) => (
                       <li
                         key={note}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D9D9E0]/85"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#8063B5]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]"
                           aria-hidden="true"
                         />
                         <span>{note}</span>
@@ -291,19 +291,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {/* 5. Key Features Grid */}
               <div className="border-t border-white/10 pt-6">
-                <h4 className="mb-3.5 text-xs font-medium tracking-[0.15em] text-[#D9D9E0]/75 uppercase">
+                <h4 className="mb-3.5 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
                   {projectsCopy.modalFeaturesHeading}
                 </h4>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {project.highlights.map((item) => (
                     <div
                       key={item.label}
-                      className="spatial-glass rounded-2xl p-5"
+                      className="rounded-md bg-[#111111] p-5"
                     >
-                      <h5 className="font-display text-sm font-semibold text-white">
+                      <h5 className="font-display text-sm font-semibold text-[#FFFFFF]">
                         {item.label}
                       </h5>
-                      <p className="mt-2 text-sm leading-relaxed text-[#D9D9E0]/80">
+                      <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
                         {item.detail}
                       </p>
                     </div>
@@ -314,18 +314,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {/* 6. Technologies + 7. Status + 8. Live Application Link */}
               <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-6 md:grid-cols-2">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#D9D9E0]/75 uppercase">
-                    <Award className="h-4 w-4 text-[#8063B5]" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#FFFFFF] uppercase">
+                    <Award className="h-4 w-4 text-[#A3A3A3]" aria-hidden="true" />
                     <h4>{projectsCopy.modalAccomplishmentsHeading}</h4>
                   </div>
                   <ul className="mt-3.5 space-y-2.5">
                     {project.accomplishments.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D9D9E0]/85"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A3A3A3]"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400/80"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -337,20 +337,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <div className="flex flex-col justify-between gap-6">
                   <div className="space-y-4">
                     <div>
-                      <h4 className="text-xs font-medium tracking-[0.15em] text-[#D9D9E0]/75 uppercase">
+                      <h4 className="text-xs font-medium tracking-[0.15em] text-[#737373] uppercase">
                         {projectsCopy.modalTechHeading}
                       </h4>
-                      <p className="mt-2.5 text-sm leading-relaxed text-white">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#FFFFFF]">
                         {project.technologies.join(', ')}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                      <div className="flex items-center gap-2 text-[13px] font-medium tracking-[0.14em] text-[#B79CED] uppercase">
+                    <div className="rounded-md bg-[#111111] px-4 py-3">
+                      <div className="flex items-center gap-2 text-[13px] font-medium tracking-[0.14em] text-[#A3A3A3] uppercase">
                         <Activity className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{projectsCopy.modalStatusHeading}</span>
                       </div>
-                      <p className="mt-1 text-sm font-semibold text-white">
+                      <p className="mt-1 text-sm font-semibold text-[#FFFFFF]">
                         {project.stage}
                       </p>
                     </div>

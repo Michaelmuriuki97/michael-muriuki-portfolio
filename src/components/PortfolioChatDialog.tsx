@@ -143,20 +143,20 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
           href={href}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
-          className="text-[#E5D5FA] underline decoration-[#8063B5]/70 underline-offset-4 hover:text-white break-words"
+          className="text-[#FFFFFF] underline decoration-white/40 underline-offset-4 hover:opacity-75 break-words"
         >
           {label}
         </a>,
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
       parts.push(
-        <strong key={`b-${match.index}`} className="font-semibold text-white">
+        <strong key={`b-${match.index}`} className="font-semibold text-[#FFFFFF]">
           {token.slice(2, -2)}
         </strong>,
       );
     } else if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
       parts.push(
-        <em key={`i-${match.index}`} className="italic text-[#D9D9E0]/90">
+        <em key={`i-${match.index}`} className="italic text-[#D4D4D4]">
           {token.slice(1, -1)}
         </em>,
       );
@@ -169,7 +169,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
             href={cleanUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#E5D5FA] underline decoration-[#8063B5]/70 underline-offset-4 hover:text-white break-all"
+            className="text-[#FFFFFF] underline decoration-white/40 underline-offset-4 hover:opacity-75 break-all"
           >
             {cleanUrl}
           </a>
@@ -183,7 +183,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
         <Fragment key={`e-${match.index}`}>
           <a
             href={`mailto:${email}`}
-            className="text-[#E5D5FA] underline decoration-[#8063B5]/70 underline-offset-4 hover:text-white break-all"
+            className="text-[#FFFFFF] underline decoration-white/40 underline-offset-4 hover:opacity-75 break-all"
           >
             {email}
           </a>
@@ -220,7 +220,7 @@ function FormattedMessageText({ text }: { text: string }) {
             <div key={`li-${index}`} className="flex items-start gap-2 pl-0.5">
               <span
                 aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B79CED]"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFFFF]"
               />
               <span>{renderInlineFormatting(bulletMatch[1])}</span>
             </div>
@@ -503,15 +503,15 @@ export function PortfolioChatDialog({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="spatial-glass-elevated fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,560px)] flex-col overflow-hidden rounded-3xl border border-white/18 bg-[#0E0D15]/96 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(74dvh,580px)] sm:w-[420px]"
+          className="fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,560px)] flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A0A0A] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(74dvh,580px)] sm:w-[420px]"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
             <div className="flex min-w-0 items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B79CED]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FFFFFF]" aria-hidden="true" />
               <h2
                 id="portfolio-ai-chat-title"
-                className="font-display text-sm font-semibold tracking-tight text-white truncate sm:text-base"
+                className="font-display text-sm font-semibold tracking-tight text-[#FFFFFF] truncate sm:text-base"
               >
                 {copy.title}
               </h2>
@@ -549,14 +549,14 @@ export function PortfolioChatDialog({
             aria-live="polite"
           >
             {/* Static Welcome Bubble */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#D9D9E0]/92 sm:text-sm">
+            <div className="rounded-md bg-[#111111] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#D4D4D4] sm:text-sm">
               {copy.greeting}
             </div>
 
             {/* Starter Questions when conversation has not started */}
             {messages.length === 0 && (
               <div className="pt-1">
-                <p className="font-mono text-[13px] tracking-[0.1em] text-[#B79CED] uppercase">
+                <p className="font-mono text-[12px] tracking-[0.12em] text-[#737373] uppercase">
                   {copy.startersHeading}
                 </p>
                 <div className="mt-1.5 flex flex-col items-start gap-0.5">
@@ -586,23 +586,23 @@ export function PortfolioChatDialog({
                   className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed sm:text-sm ${
+                    className={`max-w-[88%] rounded-md px-3.5 py-2.5 text-[13.5px] leading-relaxed sm:text-sm ${
                       isUser
-                        ? 'border border-[#C81D4E]/35 bg-[#4A071F]/55 text-white'
-                        : 'border border-white/12 bg-white/[0.035] text-[#D9D9E0]/95'
+                        ? 'bg-[#FFFFFF] text-[#000000]'
+                        : 'bg-[#111111] text-[#D4D4D4]'
                     }`}
                   >
                     {msg.text ? (
                       <FormattedMessageText text={msg.text} />
                     ) : isActiveAssistant ? (
-                      <span className="font-mono text-xs text-[#B79CED]">
+                      <span className="font-mono text-xs text-[#A3A3A3]">
                         {copy.thinkingLabel}
                       </span>
                     ) : null}
                     {isActiveAssistant && msg.text && (
                       <span
                         aria-hidden="true"
-                        className="ml-1 inline-block h-3.5 w-1.5 align-middle bg-[#B79CED] animate-pulse"
+                        className="ml-1 inline-block h-3.5 w-1.5 align-middle bg-[#FFFFFF] animate-pulse"
                       />
                     )}
                   </div>
@@ -614,14 +614,14 @@ export function PortfolioChatDialog({
             {errorMessage && (
               <div
                 role="alert"
-                className="rounded-2xl border border-[#C81D4E]/45 bg-[#290813]/70 px-3.5 py-3 text-xs leading-relaxed text-[#F4B6C7]"
+                className="rounded-md border border-white/18 bg-[#111111] px-3.5 py-3 text-xs leading-relaxed text-[#FFFFFF]"
               >
                 <p>{errorMessage}</p>
                 {lastFailedPrompt && (
                   <button
                     type="button"
                     onClick={() => void sendMessage(lastFailedPrompt, true)}
-                    className="action-link action-primary mt-1 text-xs font-semibold"
+                    className="action-link action-primary mt-2 text-xs font-semibold"
                   >
                     {copy.retryLabel}
                   </button>
@@ -635,7 +635,7 @@ export function PortfolioChatDialog({
           {/* Composer */}
           <form
             onSubmit={handleSubmit}
-            className="border-t border-white/10 bg-[#0D0D13]/90 px-4 py-3 sm:px-5"
+            className="border-t border-white/10 bg-[#0A0A0A] px-4 py-3 sm:px-5"
           >
             <div className="flex items-end gap-3">
               <textarea
@@ -648,7 +648,7 @@ export function PortfolioChatDialog({
                 placeholder={copy.placeholder}
                 aria-label={copy.inputAria}
                 disabled={isStreaming}
-                className="min-h-[44px] max-h-28 w-full resize-none overflow-y-auto rounded-xl border border-white/14 bg-white/[0.04] px-3 py-2.5 text-sm leading-snug text-white placeholder:text-[#D9D9E0]/50 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:border-[#B79CED]/70 focus:outline-none disabled:opacity-60"
+                className="min-h-[44px] max-h-28 w-full resize-none overflow-y-auto rounded-md border border-white/10 bg-[#111111] px-3 py-2.5 text-sm leading-snug text-[#FFFFFF] placeholder:text-[#737373] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:border-white/40 focus:outline-none disabled:opacity-60"
               />
 
               {isStreaming ? (
@@ -670,7 +670,7 @@ export function PortfolioChatDialog({
               )}
             </div>
 
-            <p className="mt-1.5 text-[13px] text-[#D9D9E0]/60">
+            <p className="mt-1.5 text-[12px] text-[#737373]">
               {copy.disclaimer}
             </p>
           </form>

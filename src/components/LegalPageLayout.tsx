@@ -31,17 +31,8 @@ export function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="relative z-10 min-h-screen bg-[#09090D]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] opacity-60"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 55% at 50% 0%, rgba(74, 7, 31, 0.42) 0%, rgba(128, 99, 181, 0.14) 45%, transparent 78%)',
-        }}
-      />
-
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0D0D13]/92 backdrop-blur-md">
+    <div className="relative z-10 min-h-screen bg-[#000000]">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#000000]/92 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <a
             href={ROUTE_PATHS.landing}
@@ -50,7 +41,7 @@ export function LegalPageLayout({
               onNavigateRoute('landing');
             }}
             aria-label="Michael Muriuki Home"
-            className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8063B5]"
+            className="rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
           >
             <BrandLogo variant="lockup" size="sm" />
           </a>
@@ -126,16 +117,16 @@ export function LegalPageLayout({
       >
         <article>
           <header className="border-b border-white/10 pb-8">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#9F83D5] uppercase">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#A3A3A3] uppercase">
               {eyebrow}
             </p>
-            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl [text-wrap:balance]">
+            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl [text-wrap:balance]">
               {title}
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D9D9E0]/88 sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
               {summary}
             </p>
-            <p className="mt-4 font-mono text-xs text-[#D9D9E0]/70 tabular-nums">
+            <p className="mt-4 font-mono text-xs text-[#737373] tabular-nums">
               Last updated: {lastUpdated}. Applies to https://michael-muriuki-portfolio.pages.dev/
             </p>
           </header>

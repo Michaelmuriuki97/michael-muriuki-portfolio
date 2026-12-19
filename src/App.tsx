@@ -119,10 +119,10 @@ function SeoAndAnalyticsSync({ route }: { route: AppRoute }) {
 function RouteFallback() {
   return (
     <div
-      className="flex min-h-screen w-full items-center justify-center bg-[#09090D]"
+      className="flex min-h-screen w-full items-center justify-center bg-[#000000]"
       aria-busy="true"
     >
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/15 border-t-[#B79CED]" />
+      <div className="h-7 w-7 animate-spin rounded-full border-2 border-white/15 border-t-white" />
     </div>
   );
 }
@@ -219,7 +219,7 @@ export default function App() {
     <ConsentProvider>
       <LanguageProvider>
         <SeoAndAnalyticsSync route={route} />
-        <div className="relative min-h-screen bg-[#09090D] text-white">
+        <div className="relative min-h-screen bg-[#000000] text-[#FFFFFF]">
           {route === 'landing' && (
             <LandingPage onEnterPortfolio={handleEnterPortfolio} />
           )}
@@ -240,7 +240,7 @@ export default function App() {
             <Suspense fallback={<RouteFallback />}>
               <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4A071F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-[#FFFFFF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#000000]"
               >
                 Skip to content
               </a>

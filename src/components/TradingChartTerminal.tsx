@@ -26,6 +26,11 @@ const MIN_PRICE = 2628.0;
 const MAX_PRICE = 2666.0;
 const PRICE_TICKS = [2630, 2636, 2642, 2648, 2654, 2660, 2664];
 
+function isSelectedStroke(isSelected: boolean, isBull: boolean): string {
+  if (isSelected) return '#FFFFFF';
+  return isBull ? '#FFFFFF' : '#737373';
+}
+
 export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
   const [isCompact, setIsCompact] = useState(false);
   const [layers, setLayers] = useState<LayerVisibility>({
@@ -146,21 +151,15 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
   );
 
   return (
-    <div className="spatial-glass-elevated relative overflow-hidden rounded-3xl border border-white/16 bg-[#0B0B10]">
-      {/* Subtle burgundy & obsidian lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(74,7,31,0.28)_0%,transparent_48%),radial-gradient(circle_at_88%_82%,rgba(128,99,181,0.12)_0%,transparent_44%)]"
-      />
-
+    <div className="relative overflow-hidden rounded-lg border border-white/10 bg-[#0A0A0A]">
       {/* Top Terminal Header Bar */}
       <div className="relative z-10 flex flex-col gap-3 border-b border-white/10 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+          <span className="font-display text-lg font-bold tracking-tight text-[#FFFFFF] sm:text-xl">
             {chartCopy.symbol}
           </span>
-          <span className="font-mono text-xs text-[#B79CED]">{chartCopy.timeframe}</span>
-          <span className="text-xs text-[#D9D9E0]/65">{chartCopy.illustrativeTag}</span>
+          <span className="font-mono text-xs text-[#A3A3A3]">{chartCopy.timeframe}</span>
+          <span className="text-xs text-[#737373]">{chartCopy.illustrativeTag}</span>
         </div>
 
         {/* Minimalist Unboxed Layer Toggles */}
@@ -187,31 +186,31 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
       </div>
 
       {/* Live OHLC + Session Readout Strip */}
-      <div className="relative z-10 flex flex-col gap-2 border-b border-white/[0.06] bg-white/[0.02] px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="relative z-10 flex flex-col gap-2 border-b border-white/[0.08] bg-[#111111] px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums">
-          <span className="text-[#D9D9E0]/75">{activeCandle.time}</span>
-          <span className="text-[#B79CED]">{activeCandle.session}</span>
+          <span className="text-[#A3A3A3]">{activeCandle.time}</span>
+          <span className="text-[#FFFFFF]">{activeCandle.session}</span>
           <span>
-            <span className="text-[#D9D9E0]/55">{chartCopy.openLabel} </span>
-            <span className="text-white">{activeCandle.open.toFixed(2)}</span>
+            <span className="text-[#737373]">{chartCopy.openLabel} </span>
+            <span className="text-[#FFFFFF]">{activeCandle.open.toFixed(2)}</span>
           </span>
           <span>
-            <span className="text-[#D9D9E0]/55">{chartCopy.highLabel} </span>
-            <span className="text-white">{activeCandle.high.toFixed(2)}</span>
+            <span className="text-[#737373]">{chartCopy.highLabel} </span>
+            <span className="text-[#FFFFFF]">{activeCandle.high.toFixed(2)}</span>
           </span>
           <span>
-            <span className="text-[#D9D9E0]/55">{chartCopy.lowLabel} </span>
-            <span className="text-white">{activeCandle.low.toFixed(2)}</span>
+            <span className="text-[#737373]">{chartCopy.lowLabel} </span>
+            <span className="text-[#FFFFFF]">{activeCandle.low.toFixed(2)}</span>
           </span>
           <span>
-            <span className="text-[#D9D9E0]/55">{chartCopy.closeLabel} </span>
-            <span className={activeBullish ? 'text-[#5FD3A2]' : 'text-[#F07A96]'}>
+            <span className="text-[#737373]">{chartCopy.closeLabel} </span>
+            <span className={activeBullish ? 'font-semibold text-[#FFFFFF]' : 'text-[#A3A3A3]'}>
               {activeCandle.close.toFixed(2)}
             </span>
           </span>
         </div>
 
-        <p className="text-xs leading-relaxed text-[#D9D9E0]/78">
+        <p className="text-xs leading-relaxed text-[#A3A3A3]">
           {activeCandle.annotation || chartCopy.hoverPrompt}
         </p>
       </div>
@@ -228,7 +227,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
           onPointerDown={handlePointerDown}
           onPointerLeave={() => setHoveredIndex(null)}
           onKeyDown={handleKeyDown}
-          className="block h-auto w-full select-none touch-pan-y rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B79CED]"
+          className="block h-auto w-full select-none touch-pan-y rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FFFFFF]"
         >
           {/* Subtle Horizontal Grid Lines + Right Price Axis */}
           {PRICE_TICKS.map((tick) => {
@@ -248,14 +247,14 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                   y1={y}
                   x2={svgWidth - pad.right}
                   y2={y}
-                  stroke="rgba(217, 217, 224, 0.06)"
+                  stroke="rgba(255, 255, 255, 0.06)"
                   strokeWidth={1}
                 />
                 {!overlapsCallout && (
                   <text
                     x={svgWidth - pad.right + 8}
                     y={y + 4}
-                    fill="rgba(217, 217, 224, 0.55)"
+                    fill="rgba(163, 163, 163, 0.72)"
                     fontSize={isCompact ? 13 : 11}
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -276,14 +275,14 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                   y1={pad.top}
                   x2={x}
                   y2={svgHeight - pad.bottom}
-                  stroke="rgba(217, 217, 224, 0.04)"
+                  stroke="rgba(255, 255, 255, 0.04)"
                   strokeWidth={1}
                 />
                 <text
                   x={x}
                   y={svgHeight - 10}
                   textAnchor="middle"
-                  fill="rgba(217, 217, 224, 0.55)"
+                  fill="rgba(163, 163, 163, 0.72)"
                   fontSize={isCompact ? 13 : 11}
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -305,9 +304,9 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
             const rectH = Math.max(4, bottomY - topY);
 
             const isOb = zone.kind === 'OB';
-            const fill = isOb ? 'rgba(128, 99, 181, 0.16)' : 'rgba(217, 217, 224, 0.08)';
-            const stroke = isOb ? 'rgba(183, 156, 237, 0.45)' : 'rgba(217, 217, 224, 0.34)';
-            const labelColor = isOb ? '#D6C2FA' : '#D9D9E0';
+            const fill = isOb ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.04)';
+            const stroke = isOb ? 'rgba(255, 255, 255, 0.36)' : 'rgba(255, 255, 255, 0.22)';
+            const labelColor = isOb ? '#FFFFFF' : '#A3A3A3';
 
             return (
               <g key={zone.id}>
@@ -356,8 +355,8 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                       y={tpY}
                       width={boxWidth}
                       height={Math.max(4, entryY - tpY)}
-                      fill="rgba(43, 168, 122, 0.12)"
-                      stroke="rgba(95, 211, 162, 0.32)"
+                      fill="rgba(255, 255, 255, 0.08)"
+                      stroke="rgba(255, 255, 255, 0.32)"
                       strokeWidth={1}
                     />
                     {/* Risk Zone */}
@@ -366,8 +365,8 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                       y={entryY}
                       width={boxWidth}
                       height={Math.max(4, slY - entryY)}
-                      fill="rgba(200, 62, 94, 0.14)"
-                      stroke="rgba(240, 122, 150, 0.34)"
+                      fill="rgba(115, 115, 115, 0.12)"
+                      stroke="rgba(163, 163, 163, 0.32)"
                       strokeWidth={1}
                     />
 
@@ -377,7 +376,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                       y1={tpY}
                       x2={svgWidth - pad.right}
                       y2={tpY}
-                      stroke="rgba(95, 211, 162, 0.72)"
+                      stroke="rgba(255, 255, 255, 0.85)"
                       strokeWidth={1.2}
                       strokeDasharray="3 3"
                     />
@@ -386,7 +385,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                       y1={entryY}
                       x2={svgWidth - pad.right}
                       y2={entryY}
-                      stroke="rgba(255, 255, 255, 0.72)"
+                      stroke="rgba(212, 212, 212, 0.72)"
                       strokeWidth={1.2}
                     />
                     <line
@@ -394,7 +393,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                       y1={slY}
                       x2={svgWidth - pad.right}
                       y2={slY}
-                      stroke="rgba(240, 122, 150, 0.78)"
+                      stroke="rgba(115, 115, 115, 0.85)"
                       strokeWidth={1.2}
                       strokeDasharray="3 3"
                     />
@@ -406,15 +405,15 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                         y={tpY - 10}
                         width={isCompact ? 70 : 76}
                         height={20}
-                        rx={3}
-                        fill="#14382B"
-                        stroke="rgba(95, 211, 162, 0.45)"
+                        rx={2}
+                        fill="#FFFFFF"
+                        stroke="#FFFFFF"
                         strokeWidth={1}
                       />
                       <text
                         x={svgWidth - pad.right + 8}
                         y={tpY + 4}
-                        fill="#84E6BC"
+                        fill="#000000"
                         fontSize={isCompact ? 12 : 10.5}
                         fontWeight={600}
                         fontFamily="JetBrains Mono, monospace"
@@ -429,9 +428,9 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                         y={entryY - 10}
                         width={isCompact ? 70 : 76}
                         height={20}
-                        rx={3}
-                        fill="#231D2D"
-                        stroke="rgba(255, 255, 255, 0.45)"
+                        rx={2}
+                        fill="#1A1A1A"
+                        stroke="rgba(255, 255, 255, 0.5)"
                         strokeWidth={1}
                       />
                       <text
@@ -452,15 +451,15 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                         y={slY - 10}
                         width={isCompact ? 70 : 76}
                         height={20}
-                        rx={3}
-                        fill="#3D1220"
-                        stroke="rgba(240, 122, 150, 0.5)"
+                        rx={2}
+                        fill="#111111"
+                        stroke="rgba(163, 163, 163, 0.55)"
                         strokeWidth={1}
                       />
                       <text
                         x={svgWidth - pad.right + 8}
                         y={slY + 4}
-                        fill="#F4B6C7"
+                        fill="#A3A3A3"
                         fontSize={isCompact ? 12 : 10.5}
                         fontWeight={600}
                         fontFamily="JetBrains Mono, monospace"
@@ -473,7 +472,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                       <text
                         x={startX + 8}
                         y={tpY + 18}
-                        fill="#84E6BC"
+                        fill="#FFFFFF"
                         fontSize={11}
                         fontWeight={600}
                         fontFamily="JetBrains Mono, monospace"
@@ -501,9 +500,9 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
 
             const isLiq = lvl.kind === 'Liquidity';
             const stroke = isLiq
-              ? 'rgba(231, 162, 184, 0.72)'
-              : 'rgba(217, 217, 224, 0.38)';
-            const labelColor = isLiq ? '#F4B6C7' : 'rgba(217, 217, 224, 0.78)';
+              ? 'rgba(255, 255, 255, 0.65)'
+              : 'rgba(163, 163, 163, 0.45)';
+            const labelColor = isLiq ? '#FFFFFF' : '#A3A3A3';
             const shortLabel =
               lvl.id === 'sell-side-liq'
                 ? isCompact
@@ -548,8 +547,8 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                     cx={indexToX(lvl.sweepIndex)}
                     cy={y}
                     r={4}
-                    fill="#290813"
-                    stroke="#F4B6C7"
+                    fill="#000000"
+                    stroke="#FFFFFF"
                     strokeWidth={1.4}
                   />
                 )}
@@ -557,7 +556,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
             );
           })}
 
-          {/* Candlesticks */}
+          {/* Candlesticks (solid white bullish vs muted grey bearish) */}
           {visibleCandles.map((candle) => {
             const cx = indexToX(candle.index);
             const highY = priceToY(candle.high);
@@ -569,8 +568,9 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
             const bodyTop = Math.min(openY, closeY);
             const bodyHeight = Math.max(2, Math.abs(closeY - openY));
 
-            const fill = isBull ? '#2BA87A' : '#C83E5E';
-            const wickColor = isBull ? '#4CC99B' : '#E26582';
+            const fill = isBull ? '#FFFFFF' : '#262626';
+            const bodyStroke = isSelectedStroke(activeCandle.index === candle.index, isBull);
+            const wickColor = isBull ? '#FFFFFF' : '#737373';
             const isSelected = activeCandle.index === candle.index;
 
             return (
@@ -581,7 +581,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                     y={pad.top}
                     width={stepX}
                     height={plotHeight}
-                    fill="rgba(183, 156, 237, 0.06)"
+                    fill="rgba(255, 255, 255, 0.06)"
                   />
                 )}
                 <line
@@ -598,8 +598,8 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                   width={candleBodyWidth}
                   height={bodyHeight}
                   fill={fill}
-                  stroke={isSelected ? '#FFFFFF' : fill}
-                  strokeWidth={isSelected ? 1 : 0.4}
+                  stroke={bodyStroke}
+                  strokeWidth={isSelected ? 1.2 : 0.9}
                   rx={1}
                 />
               </g>
@@ -616,7 +616,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
             const endX = indexToX(Math.min(lastVisibleIndex, struct.endIndex));
             const y = priceToY(struct.price);
             const isChoch = struct.kind === 'CHoCH';
-            const color = isChoch ? '#B79CED' : '#E5E5EC';
+            const color = isChoch ? '#FFFFFF' : '#A3A3A3';
 
             return (
               <g key={struct.id}>
@@ -652,7 +652,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                 y1={pad.top}
                 x2={indexToX(activeCandle.index)}
                 y2={svgHeight - pad.bottom}
-                stroke="rgba(217, 217, 224, 0.25)"
+                stroke="rgba(255, 255, 255, 0.25)"
                 strokeWidth={1}
                 strokeDasharray="3 3"
               />
@@ -661,7 +661,7 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
                 y1={priceToY(activeCandle.close)}
                 x2={svgWidth - pad.right}
                 y2={priceToY(activeCandle.close)}
-                stroke="rgba(183, 156, 237, 0.3)"
+                stroke="rgba(255, 255, 255, 0.25)"
                 strokeWidth={1}
                 strokeDasharray="3 3"
               />
@@ -671,36 +671,36 @@ export function TradingChartTerminal({ chartCopy }: TradingChartTerminalProps) {
       </div>
 
       {/* Bottom Terminal Plan Readout & Educational Disclaimer */}
-      <div className="relative z-10 flex flex-col gap-3 border-t border-white/10 bg-[#09090D]/80 px-4 py-3.5 text-xs sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="relative z-10 flex flex-col gap-3 border-t border-white/10 bg-[#111111] px-4 py-3.5 text-xs sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 font-mono tabular-nums">
           <span>
-            <span className="text-[#D9D9E0]/60">{chartCopy.entryLabel} </span>
-            <span className="font-semibold text-white">
+            <span className="text-[#737373]">{chartCopy.entryLabel} </span>
+            <span className="font-semibold text-[#FFFFFF]">
               {XAUUSD_TRADE_PLAN.entryPrice.toFixed(2)}
             </span>
           </span>
           <span>
-            <span className="text-[#D9D9E0]/60">{chartCopy.stopLossLabel} </span>
-            <span className="font-semibold text-[#F4B6C7]">
+            <span className="text-[#737373]">{chartCopy.stopLossLabel} </span>
+            <span className="font-semibold text-[#A3A3A3]">
               {XAUUSD_TRADE_PLAN.stopLossPrice.toFixed(2)}
             </span>
           </span>
           <span>
-            <span className="text-[#D9D9E0]/60">{chartCopy.takeProfitLabel} </span>
-            <span className="font-semibold text-[#84E6BC]">
+            <span className="text-[#737373]">{chartCopy.takeProfitLabel} </span>
+            <span className="font-semibold text-[#FFFFFF]">
               {XAUUSD_TRADE_PLAN.takeProfitPrice.toFixed(2)}
             </span>
           </span>
           <span>
-            <span className="text-[#D9D9E0]/60">{chartCopy.riskRewardLabel} </span>
-            <span className="font-semibold text-[#B79CED]">
+            <span className="text-[#737373]">{chartCopy.riskRewardLabel} </span>
+            <span className="font-semibold text-[#FFFFFF]">
               {XAUUSD_TRADE_PLAN.riskRewardLabel}
             </span>
           </span>
-          <span className="text-[#D9D9E0]/75">{chartCopy.riskGuidelineLabel}</span>
+          <span className="text-[#A3A3A3]">{chartCopy.riskGuidelineLabel}</span>
         </div>
 
-        <p className="text-xs text-[#D9D9E0]/60">{chartCopy.disclaimer}</p>
+        <p className="text-xs text-[#737373]">{chartCopy.disclaimer}</p>
       </div>
     </div>
   );
