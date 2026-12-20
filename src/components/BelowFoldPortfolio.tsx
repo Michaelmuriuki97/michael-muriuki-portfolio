@@ -17,13 +17,14 @@ const TradingSection = lazy(() =>
 const CodeShowcaseSection = lazy(() =>
   import('./CodeShowcaseSection').then((mod) => ({ default: mod.CodeShowcaseSection })),
 );
-const ProfessionalDevelopmentSection = lazy(() =>
-  import('./ProfessionalDevelopmentSection').then((mod) => ({
-    default: mod.ProfessionalDevelopmentSection,
-  })),
+const CaseStudiesSection = lazy(() =>
+  import('./CaseStudiesSection').then((mod) => ({ default: mod.CaseStudiesSection })),
 );
-const InsightsSection = lazy(() =>
-  import('./InsightsSection').then((mod) => ({ default: mod.InsightsSection })),
+const ServicesSection = lazy(() =>
+  import('./ServicesSection').then((mod) => ({ default: mod.ServicesSection })),
+);
+const TestimonialsSection = lazy(() =>
+  import('./TestimonialsSection').then((mod) => ({ default: mod.TestimonialsSection })),
 );
 
 interface BelowFoldPortfolioProps {
@@ -140,6 +141,21 @@ export function BelowFoldPortfolio({
       {stage >= 4 && (
         <>
           <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <CaseStudiesSection />
+            </Suspense>
+          </div>
+          <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <ServicesSection />
+            </Suspense>
+          </div>
+          <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <TestimonialsSection />
+            </Suspense>
+          </div>
+          <div className="cv-section-mobile">
             <JourneySection />
           </div>
           <div className="cv-section-mobile">
@@ -152,16 +168,6 @@ export function BelowFoldPortfolio({
 
       {stage >= 5 && (
         <>
-          <div className="cv-section-mobile">
-            <Suspense fallback={null}>
-              <ProfessionalDevelopmentSection />
-            </Suspense>
-          </div>
-          <div className="cv-section-mobile">
-            <Suspense fallback={null}>
-              <InsightsSection />
-            </Suspense>
-          </div>
           <div className="cv-section-mobile">
             <BeyondSection />
           </div>
