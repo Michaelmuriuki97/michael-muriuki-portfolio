@@ -361,16 +361,8 @@ export interface LocalizedPortfolioContent {
     sectionLabel: string;
     heading: string;
     subtitle: string;
-    deliverablesLabel: string;
-    enquireBtn: string;
-  };
-  testimonials: {
-    sectionLabel: string;
-    heading: string;
-    subtitle: string;
-    emptyTitle: string;
-    emptyDescription: string;
-    emptyActionBtn: string;
+    focusAreasLabel: string;
+    tablistLabel: string;
   };
   footer: {
     tagline: string;

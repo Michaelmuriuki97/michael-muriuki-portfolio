@@ -8,8 +8,7 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     { id: 'trading', label: 'Trading' },
     { id: 'projects', label: 'Projets' },
     { id: 'case-studies', label: 'Études' },
-    { id: 'services', label: 'Services' },
-    { id: 'testimonials', label: 'Avis' },
+    { id: 'services', label: 'Ce que je fais' },
     { id: 'journey', label: 'Parcours' },
     { id: 'contact', label: 'Contact' },
   ],
@@ -1056,22 +1055,12 @@ return {
     },
   },
   services: {
-    sectionLabel: 'Services',
-    heading: 'Ce Que Je Peux Vous Aider à Construire',
+    sectionLabel: 'Ce que je fais',
+    heading: 'Ce que je fais',
     subtitle:
-      'Transformer des idées en solutions numériques concrètes par la technologie, un design réfléchi et une automatisation utile.',
-    deliverablesLabel: 'Exemples de livrables',
-    enquireBtn: 'Demander ce Service',
-  },
-  testimonials: {
-    sectionLabel: 'Recommandations',
-    heading: 'Ce Qu’ils En Disent',
-    subtitle:
-      'Retours d’expérience et recommandations de personnes ayant collaboré avec moi.',
-    emptyTitle: 'Les recommandations seront affichées ici',
-    emptyDescription:
-      'Seules des recommandations authentiques publiées avec accord apparaissent ici. Si nous avons collaboré, n’hésitez pas à partager votre retour.',
-    emptyActionBtn: 'Partager une Recommandation',
+      'Conception de solutions numériques pratiques grâce à la technologie et à une résolution intelligente des problèmes.',
+    focusAreasLabel: 'Axes Principaux',
+    tablistLabel: 'Services proposés',
   },
   footer: {
     tagline: 'Bâtir des Idées. Concevoir des Possibilités. Créer un Impact.',

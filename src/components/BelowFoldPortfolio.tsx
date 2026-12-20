@@ -23,9 +23,6 @@ const CaseStudiesSection = lazy(() =>
 const ServicesSection = lazy(() =>
   import('./ServicesSection').then((mod) => ({ default: mod.ServicesSection })),
 );
-const TestimonialsSection = lazy(() =>
-  import('./TestimonialsSection').then((mod) => ({ default: mod.TestimonialsSection })),
-);
 
 interface BelowFoldPortfolioProps {
   onReturnHome: () => void;
@@ -148,11 +145,6 @@ export function BelowFoldPortfolio({
           <div className="cv-section-mobile">
             <Suspense fallback={null}>
               <ServicesSection />
-            </Suspense>
-          </div>
-          <div className="cv-section-mobile">
-            <Suspense fallback={null}>
-              <TestimonialsSection />
             </Suspense>
           </div>
           <div className="cv-section-mobile">

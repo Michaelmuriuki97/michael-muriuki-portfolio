@@ -8,8 +8,7 @@ export const ES_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     { id: 'trading', label: 'Trading' },
     { id: 'projects', label: 'Proyectos' },
     { id: 'case-studies', label: 'Casos' },
-    { id: 'services', label: 'Servicios' },
-    { id: 'testimonials', label: 'Opiniones' },
+    { id: 'services', label: 'Lo que hago' },
     { id: 'journey', label: 'Trayectoria' },
     { id: 'contact', label: 'Contacto' },
   ],
@@ -1056,22 +1055,12 @@ return {
     },
   },
   services: {
-    sectionLabel: 'Servicios',
-    heading: 'En Qué Puedo Ayudarte',
+    sectionLabel: 'Lo que hago',
+    heading: 'Lo que hago',
     subtitle:
-      'Convirtiendo ideas en soluciones digitales prácticas mediante tecnología, diseño cuidado y automatización inteligente.',
-    deliverablesLabel: 'Ejemplos de entregables',
-    enquireBtn: 'Consultar Servicio',
-  },
-  testimonials: {
-    sectionLabel: 'Recomendaciones',
-    heading: 'Lo Que Dicen Quienes Han Trabajado Conmigo',
-    subtitle:
-      'Experiencias, perspectivas y recomendaciones de personas que han colaborado conmigo.',
-    emptyTitle: 'Las recomendaciones se publicarán aquí',
-    emptyDescription:
-      'Solo se muestran recomendaciones reales publicadas con permiso. Si hemos colaborado y deseas compartir una nota, puedes escribirme directamente.',
-    emptyActionBtn: 'Compartir una Recomendación',
+      'Construcción de soluciones digitales prácticas mediante tecnología y resolución inteligente de problemas.',
+    focusAreasLabel: 'Áreas de Enfoque',
+    tablistLabel: 'Servicios disponibles',
   },
   footer: {
     tagline: 'Construyendo Ideas. Diseñando Posibilidades. Creando Impacto.',

@@ -8,8 +8,7 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     { id: 'trading', label: 'Masoko' },
     { id: 'projects', label: 'Miradi' },
     { id: 'case-studies', label: 'Uchambuzi' },
-    { id: 'services', label: 'Huduma' },
-    { id: 'testimonials', label: 'Maoni' },
+    { id: 'services', label: 'Ninachofanya' },
     { id: 'journey', label: 'Safari' },
     { id: 'contact', label: 'Wasiliana' },
   ],
@@ -1056,22 +1055,12 @@ return {
     },
   },
   services: {
-    sectionLabel: 'Huduma',
-    heading: 'Ninachoweza Kukusaidia Kujenga',
+    sectionLabel: 'Ninachofanya',
+    heading: 'Ninachofanya',
     subtitle:
-      'Kugeuza mawazo kuwa suluhisho vitendo vya kidijitali kupitia teknolojia, muundo mzuri na uotomatishaji janja.',
-    deliverablesLabel: 'Mifano ya matokeo',
-    enquireBtn: 'Uliza Kuhusu Huduma',
-  },
-  testimonials: {
-    sectionLabel: 'Mapendekezo',
-    heading: 'Wanachosema Watu',
-    subtitle:
-      'Uzoefu, mitazamo na mapendekezo kutoka kwa watu waliofanya kazi nami.',
-    emptyTitle: 'Mapendekezo yataonyeshwa hapa',
-    emptyDescription:
-      'Ni mapendekezo halisi yaliyoidhinishwa pekee yanayoonyeshwa kwenye wasifu huu. Ikiwa tumeshirikiana na ungependa kutoa maoni yako, karibu kuwasiliana nami.',
-    emptyActionBtn: 'Toa Pendekezo',
+      'Kujenga suluhisho vitendo za kidijitali kupitia teknolojia na utatuzi janja wa changamoto.',
+    focusAreasLabel: 'Maeneo Makuu',
+    tablistLabel: 'Huduma zinazotolewa',
   },
   footer: {
     tagline: 'Kujenga Mawazo. Kuunda Uwezekano. Kuleta Matokeo.',
