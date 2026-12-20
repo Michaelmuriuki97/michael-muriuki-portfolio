@@ -163,14 +163,14 @@ export function BeyondSection() {
   }, [reducedMotion, revealed]);
 
   const revealClass = (variant: string) =>
-    `beyond-reveal beyond-reveal--${variant}${revealed || reducedMotion ? ' is-revealed' : ''}`;
+    `beyond-reveal beyond-${variant}${revealed || reducedMotion ? ' is-revealed' : ''}`;
 
   return (
     <section
       ref={sectionRef}
       id="beyond"
       aria-labelledby="beyond-heading"
-      className="relative z-20 scroll-mt-24 overflow-x-clip bg-[var(--bg-primary)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
+      className="relative z-20 scroll-mt-24 overflow-x-clip bg-[var(--bg-primary)] px-4 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8 lg:pb-32 lg:pt-48"
     >
       {/* Shared normalized SVG clip paths (scale cleanly on real lazy-loaded HTML images) */}
       <svg
@@ -200,7 +200,7 @@ export function BeyondSection() {
         <div className="relative mx-auto flex w-full flex-col lg:block lg:aspect-[1000/1040] lg:max-w-[960px]">
           {/* Single Heading & Subtitle (flows top on mobile/tablet, sits in lower-right negative space on desktop) */}
           <div
-            className={`${revealClass('copy')} relative z-20 mb-12 text-center sm:mb-14 lg:absolute lg:right-0 lg:top-[58%] lg:mb-0 lg:w-[32%] lg:max-w-[305px] lg:text-left`}
+            className={`${revealClass('reveal--copy')} relative z-20 mb-20 text-center sm:mb-28 lg:absolute lg:right-0 lg:top-[58%] lg:mb-0 lg:w-[32%] lg:max-w-[305px] lg:text-left`}
           >
             <h2
               id="beyond-heading"
@@ -218,7 +218,7 @@ export function BeyondSection() {
             viewBox="0 0 1000 1040"
             fill="none"
             aria-hidden="true"
-            className={`${revealClass('curves')} pointer-events-none absolute inset-0 z-0 hidden h-full w-full select-none lg:block`}
+            className={`${revealClass('loop-curves')} pointer-events-none absolute inset-0 z-0 hidden h-full w-full select-none lg:block`}
           >
             {/* Whisper-thin outer concentric architectural hairlines */}
             <path
@@ -256,9 +256,9 @@ export function BeyondSection() {
 
           {/* Sculpted 3-Stage Semicircular Photographic Sequence */}
           <div className="relative z-10 flex w-full flex-col items-center lg:contents">
-            {/* Stage 1: Rooted in Kenya — gentle falling entrance */}
+            {/* Stage 1: Rooted in Kenya — continuous falling descent with one gentle bounce */}
             <div
-              className={`${revealClass('fall')} relative aspect-square w-[82%] max-w-[310px] self-start sm:ml-[6%] sm:max-w-[350px] lg:ml-0 lg:max-w-none lg:absolute lg:left-[22.5%] lg:top-[0.96%] lg:w-[36%]`}
+              className={`${revealClass('loop-fall')} relative aspect-square w-[82%] max-w-[310px] self-start sm:ml-[6%] sm:max-w-[350px] lg:ml-0 lg:max-w-none lg:absolute lg:left-[22.5%] lg:top-[0.96%] lg:w-[36%]`}
             >
               <ClippedPhoto photo={BEYOND_PHOTOS[0]} clipId={clipTop} />
               <FacetedDisc
@@ -273,7 +273,7 @@ export function BeyondSection() {
               viewBox="0 0 320 56"
               fill="none"
               aria-hidden="true"
-              className={`${revealClass('curves')} pointer-events-none -my-3 h-14 w-full max-w-[320px] select-none lg:hidden`}
+              className={`${revealClass('loop-curves')} pointer-events-none -my-3 h-14 w-full max-w-[320px] select-none lg:hidden`}
             >
               <path
                 d="M 118 0 C 212 6, 250 28, 224 56"
@@ -283,9 +283,9 @@ export function BeyondSection() {
               />
             </svg>
 
-            {/* Stage 2: Form & craft — gentle slide from the right */}
+            {/* Stage 2: Form & craft — wide continuous side-to-side slide with subtle vertical drift */}
             <div
-              className={`${revealClass('right')} relative aspect-square w-[86%] max-w-[325px] self-end sm:mr-[6%] sm:max-w-[365px] lg:mr-0 lg:max-w-none lg:absolute lg:left-[25.2%] lg:top-[25.67%] lg:w-[37.6%]`}
+              className={`${revealClass('loop-mid')} relative aspect-square w-[86%] max-w-[325px] self-end sm:mr-[6%] sm:max-w-[365px] lg:mr-0 lg:max-w-none lg:absolute lg:left-[25.2%] lg:top-[25.67%] lg:w-[37.6%]`}
             >
               <ClippedPhoto photo={BEYOND_PHOTOS[1]} clipId={clipMid} />
               <FacetedDisc
@@ -300,7 +300,7 @@ export function BeyondSection() {
               viewBox="0 0 320 56"
               fill="none"
               aria-hidden="true"
-              className={`${revealClass('curves')} pointer-events-none -my-3 h-14 w-full max-w-[320px] select-none lg:hidden`}
+              className={`${revealClass('loop-curves')} pointer-events-none -my-3 h-14 w-full max-w-[320px] select-none lg:hidden`}
             >
               <path
                 d="M 206 0 C 122 8, 86 28, 108 56"
@@ -310,9 +310,9 @@ export function BeyondSection() {
               />
             </svg>
 
-            {/* Stage 3: Scientific inquiry — gentle slide from the left */}
+            {/* Stage 3: Scientific inquiry — alternating continuous slide with gentle vertical float */}
             <div
-              className={`${revealClass('left')} relative aspect-square w-[80%] max-w-[300px] self-start sm:ml-[6%] sm:max-w-[340px] lg:ml-0 lg:max-w-none lg:absolute lg:left-[16.3%] lg:top-[64.71%] lg:w-[34.4%]`}
+              className={`${revealClass('loop-bot')} relative aspect-square w-[80%] max-w-[300px] self-start sm:ml-[6%] sm:max-w-[340px] lg:ml-0 lg:max-w-none lg:absolute lg:left-[16.3%] lg:top-[64.71%] lg:w-[34.4%]`}
             >
               <ClippedPhoto photo={BEYOND_PHOTOS[2]} clipId={clipBot} />
               <FacetedDisc
