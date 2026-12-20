@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, X, Globe, Check, Sun, Moon } from 'lucide-react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
@@ -27,10 +27,53 @@ export function Navbar({ onReturnHome }: NavbarProps) {
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const mobileCloseBtnRef = useRef<HTMLButtonElement | null>(null);
   const mobileToggleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const desktopNavRef = useRef<HTMLElement | null>(null);
+  const desktopLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const navTimerRef = useRef<number | null>(null);
+  const [desktopIndicator, setDesktopIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
   const isDark = theme === 'dark';
 
   const activeLanguageOption =
     options.find((opt) => opt.code === language) ?? options[0];
+
+  const updateDesktopIndicator = useCallback(() => {
+    const navEl = desktopNavRef.current;
+    const linkEl = desktopLinkRefs.current[activeId];
+    if (!navEl || !linkEl) {
+      setDesktopIndicator((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+      return;
+    }
+    const navRect = navEl.getBoundingClientRect();
+    const linkRect = linkEl.getBoundingClientRect();
+    const nextLeft = Math.round((linkRect.left - navRect.left) * 10) / 10;
+    const nextWidth = Math.round(linkRect.width * 10) / 10;
+    setDesktopIndicator((prev) =>
+      prev.left === nextLeft && prev.width === nextWidth && prev.ready
+        ? prev
+        : { left: nextLeft, width: nextWidth, ready: true },
+    );
+  }, [activeId]);
+
+  useLayoutEffect(() => {
+    updateDesktopIndicator();
+  }, [updateDesktopIndicator, content.navItems]);
+
+  useEffect(() => {
+    window.addEventListener('resize', updateDesktopIndicator);
+    return () => window.removeEventListener('resize', updateDesktopIndicator);
+  }, [updateDesktopIndicator]);
+
+  useEffect(() => {
+    return () => {
+      if (navTimerRef.current !== null) {
+        window.clearTimeout(navTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!enableScrollReveal) {
@@ -155,14 +198,34 @@ export function Navbar({ onReturnHome }: NavbarProps) {
     setActiveId(current);
   };
 
-  const handleNavigate = (id: string) => {
-    setMobileOpen(false);
+  const handleNavigate = (id: string, fromMobileMenu = false) => {
+    if (navTimerRef.current !== null) {
+      window.clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
+
+    setActiveId(id);
     setLangMenuOpen(false);
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-    window.setTimeout(() => {
+
+    if (fromMobileMenu && !reducedMotion) {
+      // Allow the active highlight to slide smoothly left-to-right before closing
+      navTimerRef.current = window.setTimeout(() => {
+        setMobileOpen(false);
+        navTimerRef.current = window.setTimeout(() => {
+          scrollToSectionById(id, false);
+          navTimerRef.current = null;
+        }, 20);
+      }, 260);
+      return;
+    }
+
+    setMobileOpen(false);
+    navTimerRef.current = window.setTimeout(() => {
       scrollToSectionById(id, reducedMotion);
+      navTimerRef.current = null;
     }, 16);
   };
 
@@ -208,37 +271,51 @@ export function Navbar({ onReturnHome }: NavbarProps) {
             <BrandLogo variant="lockup" size="sm" />
           </a>
 
-          {/* Zone 2: Single-Line Navigation Links */}
+          {/* Zone 2: Single-Line Navigation Links with Sliding Active Indicator */}
           <nav
+            ref={desktopNavRef}
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-3.5 xl:gap-5"
+            className="relative hidden lg:flex items-center gap-3.5 xl:gap-5"
           >
             {content.navItems.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <a
                   key={item.id}
+                  ref={(el) => {
+                    desktopLinkRefs.current[item.id] = el;
+                  }}
                   href={`#${item.id}`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavigate(item.id);
                   }}
-                  className={`relative py-1.5 text-[14px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-sm ${
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative py-1.5 text-[14px] xl:text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-sm ${
                     isActive
                       ? 'text-[var(--fg-primary)]'
                       : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
                   }`}
                 >
                   {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-[var(--fg-primary)] transition-opacity duration-200 ${
-                      isActive ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
                 </a>
               );
             })}
+
+            <span
+              aria-hidden="true"
+              style={{
+                width: `${desktopIndicator.width}px`,
+                transform: `translate3d(${desktopIndicator.left}px, 0, 0)`,
+              }}
+              className={`pointer-events-none absolute bottom-0 left-0 h-[1.5px] bg-[var(--fg-primary)] will-change-transform ${
+                desktopIndicator.ready ? 'opacity-100' : 'opacity-0'
+              } ${
+                reducedMotion
+                  ? 'transition-none'
+                  : 'transition-[transform,width,opacity] duration-[380ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
+              }`}
+            />
           </nav>
 
           {/* Zone 3: Theme Toggle + Language Selector + Burnt Orange Primary CTA */}
@@ -391,7 +468,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
             </button>
           </div>
 
-          {/* Main Navigation Links */}
+          {/* Main Navigation Links with Smooth Left-to-Right Sliding Active Indicator */}
           <nav
             aria-label="Mobile navigation"
             className="flex flex-1 flex-col justify-start px-6 pt-8 pb-6"
@@ -404,16 +481,34 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                   href={`#${item.id}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleNavigate(item.id);
+                    handleNavigate(item.id, true);
                   }}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`flex min-h-[52px] items-center border-b border-white/[0.08] py-3 font-display text-xl tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  className={`group relative flex min-h-[54px] items-center overflow-hidden border-b border-white/[0.08] px-2 py-3 font-display text-xl tracking-tight transition-colors duration-[360ms] ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     isActive
                       ? 'font-semibold text-[#FFFFFF]'
                       : 'font-normal text-[#A3A3A3] hover:text-[#FFFFFF] active:text-[#FFFFFF]'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  {/* Subtle left-to-right background highlight sweep */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 origin-left bg-white/[0.06] ${
+                      reducedMotion
+                        ? 'transition-none'
+                        : 'transition-transform duration-[380ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
+                    } ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
+                  />
+                  <span className="relative z-10">{item.label}</span>
+                  {/* Sliding active bottom indicator line */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-[#FFFFFF] ${
+                      reducedMotion
+                        ? 'transition-none'
+                        : 'transition-transform duration-[380ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
+                    } ${isActive ? 'scale-x-100' : 'scale-x-0'}`}
+                  />
                 </a>
               );
             })}

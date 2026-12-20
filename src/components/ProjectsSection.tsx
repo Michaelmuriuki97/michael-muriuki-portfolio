@@ -121,27 +121,13 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Editorial Card Copy */}
-                  <div className="p-6 sm:p-7">
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--fg-muted)]">
-                      <span className="font-mono tabular-nums text-[var(--fg-secondary)]">
-                        {project.index}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.domain}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="text-[var(--fg-secondary)]">{project.stage}</span>
-                    </p>
-
-                    <h3 className="mt-2.5 font-display text-xl font-bold text-[var(--fg-primary)] sm:text-2xl">
+                  <div className="p-6 pb-4 sm:p-7 sm:pb-5">
+                    <h3 className="font-display text-xl font-bold text-[var(--fg-primary)] sm:text-2xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
                       {project.tagline}
-                    </p>
-
-                    <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--fg-muted)]">
-                      {project.technologies.slice(0, 5).join(' · ')}
                     </p>
                   </div>
                 </div>
