@@ -110,6 +110,16 @@
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
+  .landing-viewport {
+    min-height: 100vh;
+  }
+
+  @supports (min-height: 100svh) {
+    .landing-viewport {
+      min-height: 100svh;
+    }
+  }
+
   @media (max-width: 1023px) {
     .cv-section-mobile {
       content-visibility: auto;

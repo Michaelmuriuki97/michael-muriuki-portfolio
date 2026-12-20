@@ -7,11 +7,11 @@ interface LandingPageProps {
 
 export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
   return (
-    <div className="relative min-h-[100dvh] w-full bg-black text-white">
-      {/* Mobile-safe fixed background layer (stays anchored while content scrolls vertically) */}
+    <div className="landing-viewport relative w-full overflow-x-clip bg-black text-white">
+      {/* Static full-bleed background layer anchored to the landing container (no fixed viewport resize jump, no parallax, no zoom) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black"
       >
         <picture className="block h-full w-full">
           <source
@@ -30,7 +30,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
             height={1067}
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-center"
+            className="block h-full w-full select-none object-cover object-center"
           />
         </picture>
 
@@ -39,53 +39,57 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45" />
       </div>
 
-      <div className="fixed right-4 top-4 z-30 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] sm:right-6 sm:top-6">
+      {/* Theme toggle anchored statically to the top-right corner of the landing canvas */}
+      <div className="absolute right-3 top-3 z-30 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] sm:right-6 sm:top-5">
         <ThemeToggle tone="light" />
       </div>
 
+      {/* Static CSS Grid container centered horizontally & vertically within 100svh (with 100vh fallback) */}
       <main
         id="main-content"
-        className="relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-6 py-12 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))]"
+        className="landing-viewport relative z-10 grid w-full grid-cols-1 place-items-center pt-[max(4rem,calc(env(safe-area-inset-top)+3.5rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:pt-[max(5rem,calc(env(safe-area-inset-top)+4rem))] sm:pb-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]"
       >
-        <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
-          {/* 1. Custom MM Monogram Logo */}
-          <BrandLogo variant="mark" size="lg" tone="light" />
+        <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-col items-center text-center">
+          {/* 1. Personal MM Monogram Logo */}
+          <div className="flex w-full justify-center">
+            <BrandLogo variant="mark" size="lg" tone="light" />
+          </div>
 
-          {/* 2. Small Uppercase Eyebrow */}
-          <p className="mt-8 text-[13px] font-medium tracking-[0.28em] text-white/75 uppercase sm:text-xs">
+          {/* 2. Eyebrow Label (pl compensates trailing letter-spacing for optical centering) */}
+          <p className="mt-6 w-full text-center font-sans text-[clamp(0.7rem,2.4vw,0.8rem)] font-medium leading-snug tracking-[0.24em] pl-[0.24em] text-white/75 uppercase sm:mt-8">
             PERSONAL PORTFOLIO
           </p>
 
           {/* 3. Main Brand Name */}
-          <h1 className="mt-3.5 font-display text-3xl font-extrabold tracking-[0.06em] text-white sm:text-5xl md:text-6xl">
+          <h1 className="mt-3 w-full text-center font-display text-[clamp(1.75rem,7.2vw,3.875rem)] font-extrabold leading-[1.08] tracking-[0.06em] pl-[0.06em] text-white [text-wrap:balance] sm:mt-3.5">
             MICHAEL MURIUKI
           </h1>
 
           {/* 4. Subtitle */}
-          <p className="mt-4 text-[13px] font-medium tracking-[0.18em] text-white/75 uppercase sm:text-xs sm:tracking-[0.22em]">
+          <p className="mt-3.5 w-full max-w-[36rem] text-center font-sans text-[clamp(0.7rem,2.3vw,0.82rem)] font-medium leading-relaxed tracking-[0.16em] pl-[0.16em] text-white/75 uppercase [text-wrap:balance] sm:mt-4 sm:tracking-[0.2em] sm:pl-[0.2em]">
             TECHNOLOGY, AI &amp; PHARMACEUTICAL SCIENCES
           </p>
 
           {/* Restrained Hairline Divider */}
           <div
             aria-hidden="true"
-            className="mt-7 h-px w-12 bg-white/30"
+            className="mx-auto mt-6 h-px w-12 shrink-0 bg-white/30 sm:mt-7"
           />
 
-          {/* 5. Short Tagline */}
-          <p className="mt-7 max-w-lg font-editorial text-lg italic leading-relaxed text-white sm:text-2xl">
+          {/* 5. Tagline */}
+          <p className="mt-6 w-full max-w-lg text-center font-editorial text-[clamp(1.125rem,4.5vw,1.625rem)] italic leading-relaxed text-white [text-wrap:balance] sm:mt-7">
             Building Ideas. Engineering Possibilities. Creating Impact.
           </p>
 
-          {/* Entry Action (crawlable anchor preserving SPA navigation) */}
-          <div className="mt-10">
+          {/* 6. Primary Entry CTA */}
+          <div className="mt-8 flex w-full justify-center sm:mt-10">
             <a
               href="/portfolio"
               onClick={(e) => {
                 e.preventDefault();
                 onEnterPortfolio();
               }}
-              className="action-link action-primary text-xs font-medium tracking-[0.14em] uppercase"
+              className="action-link action-primary text-xs font-medium tracking-[0.14em] uppercase whitespace-nowrap"
             >
               <span>Open Portfolio</span>
             </a>
