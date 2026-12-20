@@ -291,7 +291,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                     handleNavigate(item.id);
                   }}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-1.5 text-[12px] xl:text-[13px] 2xl:text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-sm ${
+                  className={`relative py-1.5 text-[12px] xl:text-[13px] 2xl:text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-[0.625rem] ${
                     isActive
                       ? 'text-[var(--fg-primary)]'
                       : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
@@ -348,7 +348,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                   id="navbar-language-menu"
                   role="listbox"
                   aria-label="Language options"
-                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-52 overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1 shadow-sm"
+                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-52 overflow-hidden rounded-[0.875rem] border border-[var(--btn-glass-border)] bg-[var(--bg-elevated)] p-1.5 shadow-[var(--btn-glass-shadow-hover)] backdrop-blur-md"
                 >
                   {options.map((opt) => {
                     const selected = opt.code === language;
@@ -359,7 +359,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                         role="option"
                         aria-selected={selected}
                         onClick={() => handleSelectLanguage(opt.code)}
-                        className={`flex min-h-[40px] w-full items-center justify-between gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] ${
+                        className={`flex min-h-[40px] w-full items-center justify-between gap-2.5 rounded-[0.625rem] px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] ${
                           selected
                             ? 'bg-[var(--surface-active)] font-semibold text-[var(--fg-primary)]'
                             : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-primary)]'
@@ -462,7 +462,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 window.setTimeout(() => mobileToggleBtnRef.current?.focus(), 20);
               }}
               aria-label="Close menu"
-              className="inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-sm bg-transparent text-[#A3A3A3] transition-colors hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[0.6875rem] bg-transparent text-[#A3A3A3] transition-[color,background-color,transform] duration-200 hover:bg-white/10 hover:text-[#FFFFFF] active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

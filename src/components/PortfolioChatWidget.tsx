@@ -59,7 +59,7 @@ export function PortfolioChatWidget() {
             }}
             aria-expanded={isOpen}
             aria-controls="portfolio-ai-chatbox"
-            className="action-link rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-medium tracking-[0.06em] uppercase text-[var(--fg-primary)] shadow-md whitespace-nowrap hover:border-[var(--border-strong)] hover:bg-[var(--bg-secondary)]"
+            className="action-link action-secondary px-4 py-2 text-xs font-medium tracking-[0.06em] uppercase text-[var(--fg-primary)] whitespace-nowrap"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{copy.label}</span>

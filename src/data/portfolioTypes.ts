@@ -105,7 +105,6 @@ export interface JourneyMilestone {
   discipline: string;
   title: string;
   summary: string;
-  focusPoints: string[];
 }
 
 export interface TechStackItem {
@@ -225,7 +224,6 @@ export interface LocalizedPortfolioContent {
   journey: {
     sectionLabel: string;
     heading: string;
-    focusAreasLabel: string;
     milestones: JourneyMilestone[];
   };
   stack: {
@@ -361,7 +359,6 @@ export interface LocalizedPortfolioContent {
     sectionLabel: string;
     heading: string;
     subtitle: string;
-    focusAreasLabel: string;
     tablistLabel: string;
   };
   footer: {

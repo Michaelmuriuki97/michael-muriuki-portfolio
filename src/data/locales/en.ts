@@ -567,7 +567,6 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     sectionLabel: 'My Journey',
     heading:
       'An evolving trajectory from clinical sciences to intelligent systems.',
-    focusAreasLabel: 'Key Focus Areas',
     milestones: [
       {
         id: 'foundation',
@@ -576,11 +575,6 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Clinical & Pharmacological Foundation',
         summary:
           'Built deep grounding in pharmacology, clinical pharmacy, medication safety and evidence-based research methodologies.',
-        focusPoints: [
-          'Pharmacology',
-          'Clinical Pharmacy',
-          'Pharmaceutical Research',
-        ],
       },
       {
         id: 'engineering',
@@ -589,11 +583,6 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Full-Stack Web & Systems Architecture',
         summary:
           'Expanded into modern frontend engineering, backend API design, relational databases and scalable web architecture.',
-        focusPoints: [
-          'Frontend & UI Systems',
-          'Backend APIs',
-          'Database Design',
-        ],
       },
       {
         id: 'intelligence',
@@ -602,11 +591,6 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'AI Systems & Intelligent Automation',
         summary:
           'Explored LLM integrations, workflow automation and human-centered intelligent systems solving real operational problems.',
-        focusPoints: [
-          'LLM Integrations',
-          'Workflow Automation',
-          'Data-Driven Systems',
-        ],
       },
       {
         id: 'ventures',
@@ -615,11 +599,6 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'OpportunityBridge & Polypharm ADE',
         summary:
           'Synthesized technology and domain rigor into flagship initiatives spanning opportunity access and geriatric medication safety.',
-        focusPoints: [
-          'OpportunityBridge',
-          'Polypharm ADE',
-          'Clinical Decision Support',
-        ],
       },
       {
         id: 'horizon',
@@ -628,11 +607,6 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Advancing Healthcare, AI & Human Potential',
         summary:
           'Continuing to architect impactful platforms and clinical intelligence systems that scale thoughtful design and real-world utility.',
-        focusPoints: [
-          'HealthTech Innovation',
-          'Spatial Interfaces',
-          'Research Collaboration',
-        ],
       },
     ],
   },
@@ -1059,7 +1033,6 @@ return {
     heading: 'What I Do',
     subtitle:
       'Building practical digital solutions through technology and intelligent problem solving.',
-    focusAreasLabel: 'Key Focus Areas',
     tablistLabel: 'Services offered',
   },
   footer: {

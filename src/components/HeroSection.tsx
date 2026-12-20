@@ -234,7 +234,7 @@ export function HeroSection() {
                       type="button"
                       onClick={() => scrollToSection('about')}
                       aria-label={`${CONTACT_INFO.firstName} ${CONTACT_INFO.lastName}, ${about.portraitCaptionRole}`}
-                      className="group relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-md bg-[#111111] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.985] sm:h-20 sm:w-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="group relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[0.75rem] bg-[#111111] shadow-[var(--btn-glass-shadow)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.975] motion-reduce:transform-none sm:h-20 sm:w-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       {!portraitFailed ? (
                         <picture className="block h-full w-full">

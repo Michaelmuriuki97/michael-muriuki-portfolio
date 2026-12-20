@@ -567,7 +567,6 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     sectionLabel: 'Safari Yangu',
     heading:
       'Mwelekeo unaokua kutoka sayansi ya kliniki hadi mifumo janja.',
-    focusAreasLabel: 'Maeneo Makuu ya Msisitizo',
     milestones: [
       {
         id: 'foundation',
@@ -576,11 +575,6 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Msingi wa Kliniki na Famokolojia',
         summary:
           'Alijenga msingi thabiti katika famokolojia, famasia ya kliniki, usalama wa dawa na mbinu za utafiti wa kisayansi.',
-        focusPoints: [
-          'Famokolojia',
-          'Famasia ya Kliniki',
-          'Utafiti wa Dawa',
-        ],
       },
       {
         id: 'engineering',
@@ -589,11 +583,6 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Usanifu wa Tovuti na Mifumo Kamili',
         summary:
           'Alipanua ujuzi katika uhandisi wa frontend, usanifu wa API, hifadhidata za uhusiano na mifumo imara ya wavuti.',
-        focusPoints: [
-          'Mifumo ya Frontend na UI',
-          'Backend APIs',
-          'Usanifu wa Hifadhidata',
-        ],
       },
       {
         id: 'intelligence',
@@ -602,11 +591,6 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Mifumo ya AI na Uotomatishaji Janja',
         summary:
           'Alichunguza uunganishaji wa LLM, uotomatishaji wa kazi na mifumo inayolenga binadamu kutatua changamoto halisi.',
-        focusPoints: [
-          'Uunganishaji wa LLM',
-          'Uotomatishaji wa Kazi',
-          'Mifumo ya Data',
-        ],
       },
       {
         id: 'ventures',
@@ -615,11 +599,6 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'OpportunityBridge na Polypharm ADE',
         summary:
           'Aliunganisha teknolojia na utaalamu wa kikoa kuunda miradi kinara ya upatikanaji wa fursa na usalama wa dawa kwa wazee.',
-        focusPoints: [
-          'OpportunityBridge',
-          'Polypharm ADE',
-          'Usaidizi wa Kliniki',
-        ],
       },
       {
         id: 'horizon',
@@ -628,11 +607,6 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Kuendeleza Afya, AI na Uwezo wa Binadamu',
         summary:
           'Kuendelea kubuni majukwaa yenye tija na mifumo ya akili ya kitabibu inayopanua ubora wa maisha na ufanisi halisi.',
-        focusPoints: [
-          'Ubunifu wa HealthTech',
-          'Miingiliano ya Anga',
-          'Ushirikiano wa Utafiti',
-        ],
       },
     ],
   },
@@ -1059,7 +1033,6 @@ return {
     heading: 'Ninachofanya',
     subtitle:
       'Kujenga suluhisho vitendo za kidijitali kupitia teknolojia na utatuzi janja wa changamoto.',
-    focusAreasLabel: 'Maeneo Makuu',
     tablistLabel: 'Huduma zinazotolewa',
   },
   footer: {

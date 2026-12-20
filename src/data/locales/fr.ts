@@ -567,7 +567,6 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     sectionLabel: 'Mon Parcours',
     heading:
       'Une trajectoire évolutive des sciences cliniques vers les systèmes intelligents.',
-    focusAreasLabel: 'Axes Principaux',
     milestones: [
       {
         id: 'foundation',
@@ -576,11 +575,6 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Fondements Cliniques et Pharmacologiques',
         summary:
           'Solide formation en pharmacologie, pharmacie clinique, sécurité médicamenteuse et méthodologies de recherche fondées sur les preuves.',
-        focusPoints: [
-          'Pharmacologie',
-          'Pharmacie Clinique',
-          'Recherche Pharmaceutique',
-        ],
       },
       {
         id: 'engineering',
@@ -589,11 +583,6 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Architecture Web Full-Stack et Systèmes',
         summary:
           'Développement d’une expertise en ingénierie frontend, conception d’API backend, bases relationnelles et architecture web évolutive.',
-        focusPoints: [
-          'Systèmes Frontend et UI',
-          'API Backend',
-          'Conception de Bases',
-        ],
       },
       {
         id: 'intelligence',
@@ -602,11 +591,6 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Systèmes d’IA et Automatisation Intelligente',
         summary:
           'Exploration des intégrations LLM, de l’automatisation des flux et de systèmes centrés sur l’humain résolvant des problèmes concrets.',
-        focusPoints: [
-          'Intégrations LLM',
-          'Automatisation des Flux',
-          'Systèmes Orientés Données',
-        ],
       },
       {
         id: 'ventures',
@@ -615,11 +599,6 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'OpportunityBridge et Polypharm ADE',
         summary:
           'Synthèse de la technologie et de la rigueur clinique dans des initiatives phares dédiées à l’accès aux opportunités et à la sécurité gériatrique.',
-        focusPoints: [
-          'OpportunityBridge',
-          'Polypharm ADE',
-          'Aide à la Décision Clinique',
-        ],
       },
       {
         id: 'horizon',
@@ -628,11 +607,6 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         title: 'Faire Progresser la Santé, l’IA et le Potentiel Humain',
         summary:
           'Poursuivre la conception de plateformes à fort impact et de systèmes d’intelligence clinique alliant design réfléchi et utilité réelle.',
-        focusPoints: [
-          'Innovation HealthTech',
-          'Interfaces Spatiales',
-          'Collaboration Scientifique',
-        ],
       },
     ],
   },
@@ -1059,7 +1033,6 @@ return {
     heading: 'Ce que je fais',
     subtitle:
       'Conception de solutions numériques pratiques grâce à la technologie et à une résolution intelligente des problèmes.',
-    focusAreasLabel: 'Axes Principaux',
     tablistLabel: 'Services proposés',
   },
   footer: {

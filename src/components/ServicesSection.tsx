@@ -186,9 +186,9 @@ export function ServicesSection() {
                       setActiveIndex(idx);
                     }}
                     onKeyDown={(event) => handleTabKeyDown(event, idx)}
-                    className={`services-list-item group relative flex min-h-[64px] w-full items-start gap-4 rounded-md p-4 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-primary)] ${
+                    className={`services-list-item group relative flex min-h-[64px] w-full items-start gap-4 rounded-[0.875rem] p-4 text-left transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-primary)] motion-reduce:transform-none ${
                       isActive
-                        ? 'bg-[var(--bg-elevated)]'
+                        ? 'bg-[var(--bg-elevated)] shadow-[var(--btn-glass-shadow)]'
                         : 'bg-transparent hover:bg-[var(--bg-secondary)]'
                     }`}
                   >
@@ -239,7 +239,7 @@ export function ServicesSection() {
             <TiltCard maxTiltDeg={2} className="h-full">
               <div
                 ref={detailPanelRef}
-                className="flex h-full flex-col justify-between rounded-lg bg-[var(--bg-secondary)] p-7 sm:p-10"
+                className="flex h-full flex-col justify-start rounded-lg bg-[var(--bg-secondary)] p-7 sm:p-10"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-5">
@@ -255,17 +255,6 @@ export function ServicesSection() {
                   <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-[18px]">
                     {activeLocalized.description}
                   </p>
-                </div>
-
-                <div className="mt-8 border-t border-[var(--border-subtle)] pt-6 sm:mt-10">
-                  <p className="text-xs font-medium tracking-[0.15em] text-[var(--fg-muted)] uppercase">
-                    {copy.focusAreasLabel}
-                  </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-[var(--fg-primary)]">
-                    {activeLocalized.focusPoints.map((point) => (
-                      <span key={point}>{point}</span>
-                    ))}
-                  </div>
                 </div>
               </div>
             </TiltCard>
