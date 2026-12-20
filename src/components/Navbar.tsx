@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Globe, Check } from 'lucide-react';
+import { Menu, X, Globe, Check, Sun, Moon } from 'lucide-react';
 import { Language, useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import { CONTACT_INFO } from '../data/portfolio';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
 import { useSpatialMotion } from '../hooks/useSpatialMotion';
@@ -15,6 +16,7 @@ interface NavbarProps {
 
 export function Navbar({ onReturnHome }: NavbarProps) {
   const { language, setLanguage, options } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const content = usePortfolioContent();
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [activeId, setActiveId] = useState<string>('home');
@@ -23,6 +25,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const mobileCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const mobileToggleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const isDark = theme === 'dark';
 
   const activeLanguageOption =
     options.find((opt) => opt.code === language) ?? options[0];
@@ -117,6 +122,26 @@ export function Navbar({ onReturnHome }: NavbarProps) {
       document.removeEventListener('mousedown', onPointerDown);
     };
   }, [mobileOpen, langMenuOpen]);
+
+  // Lock background scrolling and manage focus while the full-screen mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      mobileCloseBtnRef.current?.focus();
+    }, 20);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [mobileOpen]);
 
   const syncActiveSectionSnapshot = () => {
     let current = content.navItems[0]?.id ?? 'home';
@@ -299,6 +324,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
             </MagneticButton>
 
             <button
+              ref={mobileToggleBtnRef}
               type="button"
               onClick={() => {
                 setLangMenuOpen(false);
@@ -320,68 +346,96 @@ export function Navbar({ onReturnHome }: NavbarProps) {
             </button>
           </div>
         </div>
-
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <div
-            id="mobile-navigation-drawer"
-            className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-5 lg:hidden"
-          >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              {content.navItems.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavigate(item.id);
-                    }}
-                    className={`flex min-h-[44px] items-center justify-between border-b border-[var(--border-subtle)] px-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-sm ${
-                      isActive
-                        ? 'text-[var(--fg-primary)] font-semibold'
-                        : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                  </a>
-                );
-              })}
-
-              <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 pt-2">
-                {options.map((opt) => {
-                  const selected = opt.code === language;
-                  return (
-                    <button
-                      key={opt.code}
-                      type="button"
-                      onClick={() => handleSelectLanguage(opt.code)}
-                      aria-pressed={selected}
-                      className="action-link action-subtle min-h-[44px] w-full justify-between px-1 text-xs font-medium"
-                    >
-                      <span>{opt.nativeName}</span>
-                      <span className={`font-mono text-[13px] ${selected ? 'text-[var(--fg-primary)]' : 'text-[var(--fg-muted)]'}`}>
-                        {opt.shortLabel}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-4 pt-1">
-                <button
-                  type="button"
-                  onClick={() => handleNavigate('contact')}
-                  className="action-link action-primary w-full text-xs tracking-[0.08em]"
-                >
-                  <span>{content.navCta}</span>
-                </button>
-              </div>
-            </nav>
-          </div>
-        )}
       </header>
+
+      {/* Full-Screen Pure Black Mobile Navigation Overlay */}
+      {mobileOpen && (
+        <div
+          id="mobile-navigation-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+          className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col overflow-x-hidden overflow-y-auto bg-[#000000] text-[#FFFFFF] lg:hidden"
+        >
+          {/* Compact Top Header */}
+          <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
+            <a
+              href={onReturnHome ? '/' : '#home'}
+              onClick={(e) => {
+                e.preventDefault();
+                if (onReturnHome) {
+                  setMobileOpen(false);
+                  setLangMenuOpen(false);
+                  onReturnHome();
+                } else {
+                  handleNavigate('home');
+                }
+              }}
+              aria-label={CONTACT_INFO.brandName}
+              className="min-w-0 shrink rounded-sm px-0.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <BrandLogo variant="lockup" size="sm" tone="light" />
+            </a>
+
+            <button
+              ref={mobileCloseBtnRef}
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                window.setTimeout(() => mobileToggleBtnRef.current?.focus(), 20);
+              }}
+              aria-label="Close menu"
+              className="inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-sm bg-transparent text-[#A3A3A3] transition-colors hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Main Navigation Links */}
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-1 flex-col justify-start px-6 pt-8 pb-6"
+          >
+            {content.navItems.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigate(item.id);
+                  }}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`flex min-h-[52px] items-center border-b border-white/[0.08] py-3 font-display text-xl tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                    isActive
+                      ? 'font-semibold text-[#FFFFFF]'
+                      : 'font-normal text-[#A3A3A3] hover:text-[#FFFFFF] active:text-[#FFFFFF]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Discreet Transparent Theme Switch Anchored at Bottom */}
+          <div className="mt-auto shrink-0 px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex min-h-[44px] items-center gap-2.5 bg-transparent p-0 text-sm font-normal text-[#A3A3A3] transition-colors duration-200 hover:text-[#FFFFFF] active:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
