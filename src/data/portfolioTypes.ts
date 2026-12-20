@@ -329,9 +329,6 @@ export interface LocalizedPortfolioContent {
     rightsReserved: string;
   };
   caseStudies: {
-    sectionLabel: string;
-    heading: string;
-    subtitle: string;
     openStudyBtn: string;
     liveLinkBtn: string;
     githubLinkBtn: string;

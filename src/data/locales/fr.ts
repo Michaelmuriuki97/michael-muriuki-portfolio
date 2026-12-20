@@ -1001,10 +1001,6 @@ return {
     rightsReserved: 'Tous droits réservés.',
   },
   caseStudies: {
-    sectionLabel: 'Études Détaillées',
-    heading: 'Projets Choisis et Études de Cas',
-    subtitle:
-      'Découvrez la réflexion, la technologie et les choix derrière les solutions que je construis.',
     openStudyBtn: 'Explorer l’Étude',
     liveLinkBtn: 'Projet en Ligne',
     githubLinkBtn: 'Dépôt GitHub',

@@ -1001,10 +1001,6 @@ return {
     rightsReserved: 'Todos los derechos reservados.',
   },
   caseStudies: {
-    sectionLabel: 'Análisis de Proyectos',
-    heading: 'Trabajo Seleccionado y Casos de Estudio',
-    subtitle:
-      'Explora el pensamiento, la tecnología y las decisiones detrás de las soluciones que construyo.',
     openStudyBtn: 'Ver Caso de Estudio',
     liveLinkBtn: 'Proyecto en Vivo',
     githubLinkBtn: 'Repositorio GitHub',

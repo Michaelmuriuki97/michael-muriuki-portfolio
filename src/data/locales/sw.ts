@@ -1001,10 +1001,6 @@ return {
     rightsReserved: 'Haki zote zimehifadhiwa.',
   },
   caseStudies: {
-    sectionLabel: 'Uchambuzi wa Miradi',
-    heading: 'Kazi Teule na Uchambuzi wa Miradi',
-    subtitle:
-      'Chunguza fikra, teknolojia na maamuzi yaliyo nyuma ya suluhisho ninazojenga.',
     openStudyBtn: 'Soma Uchambuzi',
     liveLinkBtn: 'Mradi Hai',
     githubLinkBtn: 'Hifadhi ya GitHub',

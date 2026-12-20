@@ -1001,10 +1001,6 @@ return {
     rightsReserved: 'All rights reserved.',
   },
   caseStudies: {
-    sectionLabel: 'Project Deep Dives',
-    heading: 'Selected Work and Case Studies',
-    subtitle:
-      'Explore the thinking, technology and decisions behind the solutions I build.',
     openStudyBtn: 'Explore Case Study',
     liveLinkBtn: 'Live Project',
     githubLinkBtn: 'GitHub Repository',

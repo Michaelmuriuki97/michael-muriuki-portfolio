@@ -13,26 +13,11 @@ export function CaseStudiesSection() {
   return (
     <section
       id="case-studies"
-      aria-labelledby="case-studies-heading"
-      className="relative z-20 scroll-mt-24 bg-[var(--bg-primary)] px-4 py-16 text-[var(--fg-primary)] transition-colors duration-200 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
+      aria-label="Case Studies"
+      className="relative z-20 scroll-mt-24 bg-[var(--bg-primary)] px-4 pt-6 pb-16 text-[var(--fg-primary)] transition-colors duration-200 sm:px-6 sm:pt-8 sm:pb-24 lg:px-8 lg:pt-10 lg:pb-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="border-b border-[var(--border-subtle)] pb-6 sm:pb-8">
-          <p className="text-xs font-medium tracking-[0.18em] text-[var(--fg-secondary)] uppercase">
-            {copy.sectionLabel}
-          </p>
-          <h2
-            id="case-studies-heading"
-            className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl [text-wrap:balance]"
-          >
-            {copy.heading}
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
-            {copy.subtitle}
-          </p>
-        </div>
-
-        <div className="divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)]">
+        <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
           {CASE_STUDIES.map((study) => {
             const localized = study.localized[language] ?? study.localized.en;
 
