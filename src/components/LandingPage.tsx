@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrandLogo } from './BrandLogo';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -6,8 +7,18 @@ interface LandingPageProps {
 }
 
 export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('landing-active');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    return () => {
+      root.classList.remove('landing-active');
+    };
+  }, []);
+
   return (
-    <div className="landing-viewport relative w-full overflow-x-clip bg-black text-white">
+    <div className="landing-viewport relative w-full overflow-x-clip overscroll-none bg-black text-white">
       {/* Static full-bleed background layer anchored to the landing container (no fixed viewport resize jump, no parallax, no zoom) */}
       <div
         aria-hidden="true"
@@ -47,7 +58,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
       {/* Static CSS Grid container centered horizontally & vertically within 100svh (with 100vh fallback) */}
       <main
         id="main-content"
-        className="landing-viewport relative z-10 grid w-full grid-cols-1 place-items-center pt-[max(4rem,calc(env(safe-area-inset-top)+3.5rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:pt-[max(5rem,calc(env(safe-area-inset-top)+4rem))] sm:pb-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]"
+        className="landing-viewport landing-main relative z-10 grid w-full grid-cols-1 place-items-center pt-[max(4rem,calc(env(safe-area-inset-top)+3.5rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:pt-[max(5rem,calc(env(safe-area-inset-top)+4rem))] sm:pb-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]"
       >
         <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-col items-center text-center">
           {/* 1. Personal MM Monogram Logo */}
@@ -56,7 +67,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
           </div>
 
           {/* 2. Eyebrow Label (pl compensates trailing letter-spacing for optical centering) */}
-          <p className="mt-6 w-full text-center font-sans text-[clamp(0.7rem,2.4vw,0.8rem)] font-medium leading-snug tracking-[0.24em] pl-[0.24em] text-white/75 uppercase sm:mt-8">
+          <p className="landing-eyebrow mt-6 w-full text-center font-sans text-[clamp(0.7rem,2.4vw,0.8rem)] font-medium leading-snug tracking-[0.24em] pl-[0.24em] text-white/75 uppercase sm:mt-8">
             PERSONAL PORTFOLIO
           </p>
 
@@ -73,16 +84,16 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
           {/* Restrained Hairline Divider */}
           <div
             aria-hidden="true"
-            className="mx-auto mt-6 h-px w-12 shrink-0 bg-white/30 sm:mt-7"
+            className="landing-divider mx-auto mt-6 h-px w-12 shrink-0 bg-white/30 sm:mt-7"
           />
 
           {/* 5. Tagline */}
-          <p className="mt-6 w-full max-w-lg text-center font-editorial text-[clamp(1.125rem,4.5vw,1.625rem)] italic leading-relaxed text-white [text-wrap:balance] sm:mt-7">
+          <p className="landing-tagline mt-6 w-full max-w-lg text-center font-editorial text-[clamp(1.125rem,4.5vw,1.625rem)] italic leading-relaxed text-white [text-wrap:balance] sm:mt-7">
             Building Ideas. Engineering Possibilities. Creating Impact.
           </p>
 
           {/* 6. Primary Entry CTA */}
-          <div className="mt-8 flex w-full justify-center sm:mt-10">
+          <div className="landing-cta mt-8 flex w-full justify-center sm:mt-10">
             <a
               href="/portfolio"
               onClick={(e) => {

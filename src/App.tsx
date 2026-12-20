@@ -220,7 +220,13 @@ export default function App() {
       <ConsentProvider>
         <LanguageProvider>
           <SeoAndAnalyticsSync route={route} />
-          <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--fg-primary)]">
+          <div
+            className={
+              route === 'landing'
+                ? 'landing-viewport relative overscroll-none bg-black text-white'
+                : 'relative min-h-screen bg-[var(--bg-primary)] text-[var(--fg-primary)]'
+            }
+          >
             {route === 'landing' && (
               <LandingPage onEnterPortfolio={handleEnterPortfolio} />
             )}
