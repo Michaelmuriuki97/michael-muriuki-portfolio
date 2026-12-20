@@ -142,7 +142,16 @@ export function CodeShowcaseSection() {
   const [copied, setCopied] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const copyTimerRef = useRef<number | null>(null);
   const hasSwitchedSampleRef = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const activeSample =
     showcase.samples.find((s) => s.id === selectedSampleId) ??
@@ -238,12 +247,40 @@ export function CodeShowcaseSection() {
   }, [selectedSampleId, enableScrollReveal]);
 
   const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(activeSample.code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
+    let ok = false;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(activeSample.code);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) {
+      const textarea = document.createElement('textarea');
+      textarea.value = activeSample.code;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      textarea.style.pointerEvents = 'none';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      textarea.remove();
+    }
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    setCopied(ok);
+    if (ok) {
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     }
   };
 
@@ -307,6 +344,7 @@ export function CodeShowcaseSection() {
                     stepRefs.current[idx] = el;
                   }}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => setActiveStepIndex(idx)}
                   className={`code-step-card block w-full rounded-md p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-primary)] ${
                     isActive
@@ -315,7 +353,7 @@ export function CodeShowcaseSection() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <h3 className={`font-display text-lg font-bold ${isActive ? 'text-[var(--fg-primary)]' : 'text-[var(--fg-primary)]'}`}>
+                    <h3 className="font-display text-lg font-bold text-[var(--fg-primary)]">
                       {step.title}
                     </h3>
                     <span className={`font-mono text-[13px] tabular-nums shrink-0 ${isActive ? 'text-[var(--fg-primary)]' : 'text-[var(--fg-muted)]'}`}>
@@ -354,6 +392,7 @@ export function CodeShowcaseSection() {
                   <button
                     type="button"
                     onClick={handleCopyCode}
+                    aria-label={`${showcase.copyBtn}: ${activeSample.filename}`}
                     className="action-link action-subtle text-xs font-medium whitespace-nowrap"
                   >
                     {copied ? (
@@ -368,6 +407,9 @@ export function CodeShowcaseSection() {
                       </>
                     )}
                   </button>
+                  <span className="sr-only" role="status" aria-live="polite">
+                    {copied ? `${activeSample.filename}: ${showcase.copiedBtn}` : ''}
+                  </span>
                 </div>
               </div>
 

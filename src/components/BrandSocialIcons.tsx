@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 interface BrandIconProps {
   className?: string;
 }
@@ -36,6 +38,7 @@ export function GitHubColorIcon({ className = 'h-5 w-5' }: BrandIconProps) {
 }
 
 export function InstagramColorIcon({ className = 'h-5 w-5' }: BrandIconProps) {
+  const gradId = `ig-brand-grad-${useId().replace(/:/g, '')}`;
   return (
     <svg
       viewBox="0 0 24 24"
@@ -44,7 +47,7 @@ export function InstagramColorIcon({ className = 'h-5 w-5' }: BrandIconProps) {
       className={className}
     >
       <defs>
-        <radialGradient id="ig-brand-grad" cx="30%" cy="107%" r="150%">
+        <radialGradient id={gradId} cx="30%" cy="107%" r="150%">
           <stop offset="0%" stopColor="#FDF497" />
           <stop offset="5%" stopColor="#FDF497" />
           <stop offset="45%" stopColor="#FD5949" />
@@ -52,7 +55,7 @@ export function InstagramColorIcon({ className = 'h-5 w-5' }: BrandIconProps) {
           <stop offset="90%" stopColor="#285AEB" />
         </radialGradient>
       </defs>
-      <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#ig-brand-grad)" />
+      <rect x="2" y="2" width="20" height="20" rx="5.5" fill={`url(#${gradId})`} />
       <rect
         x="5.75"
         y="5.75"

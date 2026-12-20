@@ -278,6 +278,7 @@ export interface LocalizedPortfolioContent {
     callBtn: string;
     emailLabel: string;
     copyBtn: string;
+    copyPhoneBtn: string;
     copiedBtn: string;
     openMailBtn: string;
     instagramLabel: string;

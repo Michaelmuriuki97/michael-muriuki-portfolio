@@ -958,6 +958,7 @@ return {
     callBtn: 'Piga Simu',
     emailLabel: 'Barua Pepe (Gmail)',
     copyBtn: 'Nakili Anwani',
+    copyPhoneBtn: 'Nakili Nambari',
     copiedBtn: 'Imenakiliwa',
     openMailBtn: 'Fungua Barua Pepe',
     instagramLabel: 'Instagram',

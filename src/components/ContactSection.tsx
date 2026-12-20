@@ -19,6 +19,7 @@ export function ContactSection() {
   const contact = content.contact;
   const { reducedMotion, enableScrollReveal } = useSpatialMotion();
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+  const [statusMessage, setStatusMessage] = useState('');
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -73,20 +74,58 @@ export function ContactSection() {
     );
   };
 
-  const copyText = async (value: string, field: 'email' | 'phone') => {
+  const fallbackCopyText = (value: string): boolean => {
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(value);
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    textarea.remove();
+    return ok;
+  };
+
+  const copyText = async (value: string, field: 'email' | 'phone') => {
+    let copied = false;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch {
+        copied = fallbackCopyText(value);
+      }
+    } else {
+      copied = fallbackCopyText(value);
+    }
+
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+
+    if (copied) {
       trackContact(field, 'copy');
       setCopiedField(field);
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
+      setStatusMessage(
+        field === 'email'
+          ? `${contact.emailLabel}: ${contact.copiedBtn}`
+          : `${contact.phoneLabel}: ${contact.copiedBtn}`,
+      );
       copyTimerRef.current = window.setTimeout(() => {
         setCopiedField(null);
+        setStatusMessage('');
         copyTimerRef.current = null;
       }, 2200);
-    } catch {
+    } else {
       setCopiedField(null);
+      setStatusMessage('');
     }
   };
 
@@ -97,6 +136,9 @@ export function ContactSection() {
       className="relative z-20 scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
+        <span className="sr-only" role="status" aria-live="polite">
+          {statusMessage}
+        </span>
         <div className="contact-header border-b border-[var(--border-subtle)] pb-6 sm:pb-8">
           <p className="text-xs font-medium tracking-[0.18em] text-[var(--fg-secondary)] uppercase">
             {contact.sectionLabel}
@@ -138,6 +180,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={() => copyText(CONTACT_INFO.email, 'email')}
+                    aria-label={`${contact.copyBtn} (${CONTACT_INFO.email})`}
                     className="action-link action-secondary text-xs font-medium whitespace-nowrap"
                   >
                     {copiedField === 'email' ? (
@@ -185,6 +228,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={() => copyText(CONTACT_INFO.phoneDisplay, 'phone')}
+                    aria-label={`${contact.copyPhoneBtn} (${CONTACT_INFO.phoneDisplay})`}
                     className="action-link action-secondary text-xs font-medium whitespace-nowrap"
                   >
                     {copiedField === 'phone' ? (
@@ -195,7 +239,7 @@ export function ContactSection() {
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{contact.copyBtn}</span>
+                        <span>{contact.copyPhoneBtn}</span>
                       </>
                     )}
                   </button>

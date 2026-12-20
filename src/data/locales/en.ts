@@ -958,6 +958,7 @@ return {
     callBtn: 'Call Now',
     emailLabel: 'Direct Email',
     copyBtn: 'Copy Address',
+    copyPhoneBtn: 'Copy Number',
     copiedBtn: 'Copied',
     openMailBtn: 'Open Mail App',
     instagramLabel: 'Instagram',
