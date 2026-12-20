@@ -13,11 +13,11 @@ interface SemicirclePhoto {
 
 const BEYOND_PHOTOS: SemicirclePhoto[] = [
   {
-    id: 'study-inquiry',
-    src: '/assets/photos/beyond-study.webp',
-    alt: 'Hands writing in an open journal beside books, glasses, coffee and laptop on a sunlit wooden desk',
-    objectPosition: 'center center',
-    narration: 'Curiosity & study',
+    id: 'kenya-horizons',
+    src: '/assets/photos/beyond-kenya.webp',
+    alt: 'Wild elephants grazing beneath acacia trees in Amboseli National Park, Kenya, with mist and Mount Kilimanjaro in the distance',
+    objectPosition: '28% 58%',
+    narration: 'Rooted in Kenya',
     narrationClass: 'left-[13%] top-[69%] max-w-[54%] text-left',
     scrimClass: 'inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 via-black/35 to-transparent',
   },
