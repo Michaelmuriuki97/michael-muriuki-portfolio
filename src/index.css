@@ -60,6 +60,10 @@
   --cta-bg: #B84700;
   --cta-bg-hover: #CE5306;
   --cta-fg: #FFFFFF;
+  --beyond-disc-mono-a: #111111;
+  --beyond-disc-mono-b: #2E2E2E;
+  --beyond-disc-stone-a: #525252;
+  --beyond-disc-stone-b: #737373;
 }
 
 /* Dark Theme */
@@ -84,6 +88,10 @@
   --cta-bg: #B84700;
   --cta-bg-hover: #CE5306;
   --cta-fg: #FFFFFF;
+  --beyond-disc-mono-a: #FFFFFF;
+  --beyond-disc-mono-b: #D4D4D4;
+  --beyond-disc-stone-a: #737373;
+  --beyond-disc-stone-b: #525252;
 }
 
 @layer base {

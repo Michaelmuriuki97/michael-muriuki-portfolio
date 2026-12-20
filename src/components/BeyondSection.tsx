@@ -1,224 +1,244 @@
-import { useEffect, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { usePortfolioContent } from '../hooks/usePortfolioContent';
-import { useSpatialMotion } from '../hooks/useSpatialMotion';
-import { TiltCard } from './TiltCard';
 
-function GalleryPhoto({
-  src,
-  alt,
-}: {
+interface SemicirclePhoto {
+  id: string;
   src: string;
   alt: string;
-}) {
-  const [imgFailed, setImgFailed] = useState(false);
+  objectPosition: string;
+}
 
-  if (!imgFailed) {
-    return (
-      <img
-        src={src}
-        alt={alt}
-        width={1280}
-        height={853}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        onError={() => setImgFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-      />
-    );
-  }
+const BEYOND_PHOTOS: SemicirclePhoto[] = [
+  {
+    id: 'study-inquiry',
+    src: '/assets/photos/beyond-study.webp',
+    alt: 'Hands writing in an open journal beside books, glasses, coffee and laptop on a sunlit wooden desk',
+    objectPosition: 'center center',
+  },
+  {
+    id: 'spatial-craft',
+    src: '/assets/photos/beyond-architecture.webp',
+    alt: 'Sweeping white curved architectural interior with glass railings and warm recessed lighting',
+    objectPosition: 'center center',
+  },
+  {
+    id: 'scientific-inquiry',
+    src: '/assets/photos/beyond-science.webp',
+    alt: 'Botanical specimens arranged in glass laboratory flasks in natural daylight',
+    objectPosition: 'center 70%',
+  },
+];
+
+function FacetedDisc({
+  colorA,
+  colorB,
+  className = '',
+}: {
+  colorA: string;
+  colorB: string;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <circle cx="50" cy="50" r="50" fill={colorA} />
+      <path d="M 14.6 14.6 A 50 50 0 0 1 85.4 85.4 L 50 50 Z" fill={colorB} />
+    </svg>
+  );
+}
+
+function ClippedPhoto({
+  photo,
+  clipId,
+}: {
+  photo: SemicirclePhoto;
+  clipId: string;
+}) {
+  const [failed, setFailed] = useState(false);
 
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[var(--bg-secondary)] p-4" />
+    <div
+      style={{ clipPath: `url(#${clipId})` }}
+      className="h-full w-full overflow-hidden bg-[var(--bg-secondary)]"
+    >
+      {!failed ? (
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          width={1000}
+          height={667}
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: photo.objectPosition }}
+          onError={() => setFailed(true)}
+          className="block h-full w-full select-none object-cover"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="h-full w-full bg-[var(--bg-elevated)]"
+        />
+      )}
+    </div>
   );
 }
 
 export function BeyondSection() {
   const beyond = usePortfolioContent().beyond;
-  const { reducedMotion, enableScrollReveal } = useSpatialMotion();
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  const gallery = beyond.gallery;
-
-  useEffect(() => {
-    if (!enableScrollReveal || !sectionRef.current) return;
-
-    let cancelled = false;
-    let revertCtx: (() => void) | undefined;
-
-    import('../lib/gsap').then(
-      ({ animateScrollReveal, ensureGsapRegistered, getGsapMotionProfile, gsap }) => {
-        if (cancelled || !sectionRef.current) return;
-        ensureGsapRegistered();
-        const profile = getGsapMotionProfile(reducedMotion);
-
-        const ctx = gsap.context(() => {
-          animateScrollReveal('.beyond-header', profile, {
-            y: Math.round(profile.yOffset * 0.8),
-          });
-
-          animateScrollReveal('.beyond-gallery-card', profile, {
-            trigger: '.beyond-gallery-grid',
-            y: Math.round(profile.yOffset * 0.8),
-            scale: profile.scaleFrom,
-            stagger: profile.stagger,
-          });
-
-          animateScrollReveal('.beyond-note-card', profile, {
-            trigger: '.beyond-notes-col',
-            y: Math.round(profile.yOffset * 0.8),
-            stagger: profile.stagger,
-          });
-        }, sectionRef);
-
-        revertCtx = () => ctx.revert();
-      },
-    );
-
-    return () => {
-      cancelled = true;
-      revertCtx?.();
-    };
-  }, [enableScrollReveal, reducedMotion]);
+  const uid = useId().replace(/:/g, '');
+  const clipTop = `${uid}-semi-top`;
+  const clipMid = `${uid}-semi-mid`;
+  const clipBot = `${uid}-semi-bot`;
 
   return (
     <section
-      ref={sectionRef}
       id="beyond"
-      className="relative z-20 scroll-mt-24 overflow-x-clip px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28"
+      aria-labelledby="beyond-heading"
+      className="relative z-20 scroll-mt-24 overflow-x-clip bg-[var(--bg-primary)] px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
-      <div
-        style={{ contain: 'layout paint' }}
-        className="mb-8 overflow-hidden border-y border-[var(--border-subtle)] py-3.5 sm:mb-14 lg:mb-20"
+      {/* Shared normalized SVG clip paths (scale cleanly on real lazy-loaded HTML images) */}
+      <svg
+        width="0"
+        height="0"
         aria-hidden="true"
+        className="pointer-events-none absolute"
       >
-        <div
-          className={`flex w-max items-center gap-10 text-xs tracking-[0.22em] text-[var(--fg-muted)] uppercase ${
-            reducedMotion ? '' : 'animate-marquee'
-          }`}
-        >
-          {Array.from({ length: 4 }).map((_, idx) => (
-            <div key={idx} className="flex items-center gap-10 whitespace-nowrap">
-              {beyond.marqueeText
-                .split(/\s*[|·•]\s*/)
-                .filter(Boolean)
-                .map((phrase, pIdx) => (
-                  <span key={`${idx}-${pIdx}`}>{phrase}</span>
-                ))}
-            </div>
-          ))}
-        </div>
-      </div>
+        <defs>
+          {/* Top semicircle: flat edge upper-right, rounded arc down-left */}
+          <clipPath id={clipTop} clipPathUnits="objectBoundingBox">
+            <path d="M 0.8830 0.8214 A 0.5 0.5 0 0 1 0.1170 0.1786 Z" />
+          </clipPath>
+          {/* Middle semicircle: flat edge upper-left, rounded arc down-right */}
+          <clipPath id={clipMid} clipPathUnits="objectBoundingBox">
+            <path d="M 0.8716 0.1654 A 0.5 0.5 0 0 1 0.1284 0.8346 Z" />
+          </clipPath>
+          {/* Bottom semicircle: flat edge lower-left, rounded dome up-right */}
+          <clipPath id={clipBot} clipPathUnits="objectBoundingBox">
+            <path d="M 0.1284 0.1654 A 0.5 0.5 0 0 1 0.8716 0.8346 Z" />
+          </clipPath>
+        </defs>
+      </svg>
 
-      <div className="mx-auto max-w-6xl">
-        <div className="beyond-header flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-6 md:flex-row md:items-end md:justify-between md:pb-8">
-          <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-[var(--fg-secondary)] uppercase">
+      <div className="mx-auto max-w-5xl">
+        {/* Single responsive canvas: vertical editorial flow on mobile/tablet, sculpted S-curve on desktop */}
+        <div className="relative mx-auto flex w-full flex-col lg:block lg:aspect-[1000/1040] lg:max-w-[960px]">
+          {/* Single Heading & Subtitle (flows top on mobile/tablet, sits in lower-right negative space on desktop) */}
+          <div className="relative z-20 mb-12 text-center sm:mb-14 lg:absolute lg:right-0 lg:top-[58%] lg:mb-0 lg:w-[32%] lg:max-w-[305px] lg:text-left">
+            <h2
+              id="beyond-heading"
+              className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl [text-wrap:balance]"
+            >
               {beyond.sectionLabel}
-            </p>
-            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl [text-wrap:balance]">
-              {beyond.heading}
             </h2>
-          </div>
-          <p className="font-mono text-[13px] tracking-[0.12em] text-[var(--fg-muted)] uppercase shrink-0">
-            {beyond.studioTag}
-          </p>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Full-Color Authentic Motion Study Gallery */}
-          <div className="space-y-4 lg:col-span-6">
-            <div className="beyond-gallery-grid grid grid-cols-12 gap-4">
-              {gallery.map((item, idx) => {
-                const spanClass =
-                  idx === 0
-                    ? 'col-span-12 sm:col-span-7'
-                    : idx === 1
-                      ? 'col-span-12 sm:col-span-5'
-                      : idx === 2
-                        ? 'col-span-12 sm:col-span-5'
-                        : 'col-span-12 sm:col-span-7';
-                const aspectClass =
-                  idx === 0
-                    ? 'aspect-[16/10]'
-                    : idx === 1
-                      ? 'aspect-[4/3.6]'
-                      : idx === 2
-                        ? 'aspect-[4/3.6]'
-                        : 'aspect-[16/10]';
-
-                return (
-                  <figure
-                    key={item.id}
-                    className={`beyond-gallery-card group overflow-hidden rounded-md bg-[var(--bg-secondary)] ${spanClass}`}
-                  >
-                    <div
-                      className={`relative w-full overflow-hidden bg-[var(--bg-secondary)] ${aspectClass}`}
-                    >
-                      <GalleryPhoto
-                        src={item.image}
-                        alt={item.imageAlt}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-                      />
-                      <figcaption className="pointer-events-none absolute inset-x-3.5 bottom-3">
-                        <p className="text-[11px] font-medium tracking-[0.14em] text-white/80 uppercase">
-                          {item.theme}
-                        </p>
-                        <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white">
-                          {item.caption}
-                        </p>
-                      </figcaption>
-                    </div>
-                  </figure>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-col gap-1 border-t border-[var(--border-subtle)] pt-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-editorial text-sm italic text-[var(--fg-secondary)]">
-                {beyond.photoQuote}
-              </p>
-              <p className="text-[13px] text-[var(--fg-muted)] shrink-0">
-                {beyond.galleryDisclaimer}
-              </p>
-            </div>
+            <p className="mt-3 font-editorial text-lg italic leading-relaxed text-[var(--fg-secondary)] sm:text-xl [text-wrap:balance]">
+              {beyond.heading}
+            </p>
           </div>
 
-          {/* Right: Editorial Inquiry & Synthesis Notes */}
-          <div className="beyond-notes-col flex flex-col justify-between gap-4 lg:col-span-6">
-            {beyond.notes.map((note) => (
-              <div key={note.id} className="beyond-note-card">
-                <TiltCard maxTiltDeg={2}>
-                  <div className="rounded-md bg-[var(--bg-secondary)] p-6 transition-colors hover:bg-[var(--bg-elevated)]">
-                    <p className="text-xs font-medium text-[var(--fg-secondary)]">
-                      {note.discipline}
-                    </p>
-                    <h3 className="mt-2 font-display text-xl font-bold text-[var(--fg-primary)]">
-                      {note.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--fg-secondary)]">
-                      {note.excerpt}
-                    </p>
-                  </div>
-                </TiltCard>
-              </div>
-            ))}
+          {/* Desktop Sweeping Connecting Curves & Outer Concentric Hairline Arcs */}
+          <svg
+            viewBox="0 0 1000 1040"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full select-none lg:block"
+          >
+            {/* Whisper-thin outer concentric architectural hairlines */}
+            <path
+              d="M 501 356 A 192 192 0 0 1 225 124"
+              stroke="var(--border-strong)"
+              strokeWidth="1.25"
+            />
+            <path
+              d="M 625 380 A 200 200 0 0 1 346 632"
+              stroke="var(--border-strong)"
+              strokeWidth="1.25"
+            />
+            <path
+              d="M 249 683 A 184 184 0 0 1 506 914"
+              stroke="var(--border-strong)"
+              strokeWidth="1.25"
+            />
 
-            <div className="beyond-note-card flex items-center justify-between rounded-md bg-[var(--bg-secondary)] px-6 py-4">
-              <div>
-                <p className="text-[13px] font-medium tracking-[0.14em] text-[var(--fg-muted)] uppercase">
-                  {beyond.studioLabel}
-                </p>
-                <p className="mt-0.5 font-display text-sm font-semibold text-[var(--fg-primary)]">
-                  {beyond.studioTitle}
-                </p>
-              </div>
-              <span className="font-mono text-xs text-[var(--fg-secondary)]">
-                {beyond.photoCaptionTag}
-              </span>
+            {/* Primary burnt-orange sweeping curve connecting top disc to middle arc */}
+            <path
+              d="M 446 197 C 600 202, 680 302, 619 397"
+              stroke="#B84700"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+
+            {/* Secondary restrained neutral curve sweeping from bottom disc toward lower edge */}
+            <path
+              d="M 296 852 C 185 868, 130 940, 128 1038"
+              stroke="var(--fg-muted)"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Sculpted 3-Stage Semicircular Photographic Sequence */}
+          <div className="relative z-10 flex w-full flex-col items-center lg:contents">
+            {/* Stage 1: Curiosity, Reading & Independent Study */}
+            <div className="relative aspect-square w-[82%] max-w-[310px] self-start sm:ml-[6%] sm:max-w-[350px] lg:ml-0 lg:max-w-none lg:absolute lg:left-[22.5%] lg:top-[0.96%] lg:w-[36%]">
+              <ClippedPhoto photo={BEYOND_PHOTOS[0]} clipId={clipTop} />
+              <FacetedDisc
+                colorA="#B84700"
+                colorB="#963900"
+                className="absolute left-1/2 top-1/2 h-[23.3%] w-[23.3%] -translate-x-1/2 -translate-y-1/2"
+              />
+            </div>
+
+            {/* Mobile/Tablet Connecting Curve 1 */}
+            <svg
+              viewBox="0 0 320 56"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none -my-3 h-14 w-full max-w-[320px] select-none lg:hidden"
+            >
+              <path
+                d="M 118 0 C 212 6, 250 28, 224 56"
+                stroke="#B84700"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Stage 2: Creative Craft & Spatial Architecture */}
+            <div className="relative aspect-square w-[86%] max-w-[325px] self-end sm:mr-[6%] sm:max-w-[365px] lg:mr-0 lg:max-w-none lg:absolute lg:left-[25.2%] lg:top-[25.67%] lg:w-[37.6%]">
+              <ClippedPhoto photo={BEYOND_PHOTOS[1]} clipId={clipMid} />
+              <FacetedDisc
+                colorA="var(--beyond-disc-mono-a)"
+                colorB="var(--beyond-disc-mono-b)"
+                className="absolute left-1/2 top-1/2 h-[23.4%] w-[23.4%] -translate-x-1/2 -translate-y-1/2"
+              />
+            </div>
+
+            {/* Mobile/Tablet Connecting Curve 2 */}
+            <svg
+              viewBox="0 0 320 56"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none -my-3 h-14 w-full max-w-[320px] select-none lg:hidden"
+            >
+              <path
+                d="M 206 0 C 122 8, 86 28, 108 56"
+                stroke="var(--fg-muted)"
+                strokeWidth="2.25"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Stage 3: Scientific Inquiry & Research */}
+            <div className="relative aspect-square w-[80%] max-w-[300px] self-start sm:ml-[6%] sm:max-w-[340px] lg:ml-0 lg:max-w-none lg:absolute lg:left-[16.3%] lg:top-[64.71%] lg:w-[34.4%]">
+              <ClippedPhoto photo={BEYOND_PHOTOS[2]} clipId={clipBot} />
+              <FacetedDisc
+                colorA="var(--beyond-disc-stone-a)"
+                colorB="var(--beyond-disc-stone-b)"
+                className="absolute left-1/2 top-1/2 h-[23.3%] w-[23.3%] -translate-x-1/2 -translate-y-1/2"
+              />
             </div>
           </div>
         </div>
