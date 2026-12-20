@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { AppRoute } from '../lib/seo';
 import { AboutSection } from './AboutSection';
 import { BeyondSection } from './BeyondSection';
-import { ContactSection } from './ContactSection';
+import { ContactPrefill, ContactSection } from './ContactSection';
 import { DiscoverFilmSection } from './DiscoverFilmSection';
 import { ExpertiseSection } from './ExpertiseSection';
 import { Footer } from './Footer';
@@ -32,18 +33,33 @@ export function BelowFoldPortfolio({
   onNavigateRoute,
   eager = false,
 }: BelowFoldPortfolioProps) {
+  const reducedMotion = usePrefersReducedMotion();
   const [stage, setStage] = useState<number>(eager ? 5 : 1);
+  const [pendingPrefill, setPendingPrefill] = useState<ContactPrefill | null>(null);
 
   useEffect(() => {
-    const onPrefill = () => {
+    let scrollTimer = 0;
+    const onPrefill = (event: Event) => {
+      const custom = event as CustomEvent<Partial<ContactPrefill>>;
+      if (custom.detail?.subject) {
+        setPendingPrefill({
+          subject: custom.detail.subject,
+          intent: custom.detail.intent === 'cv' ? 'cv' : 'inquiry',
+          requestedAt: Date.now(),
+        });
+      }
       setStage(5);
-      window.setTimeout(() => {
-        scrollToSectionById('contact', false);
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrollToSectionById('contact', reducedMotion);
       }, 60);
     };
     window.addEventListener('mm:prefill-contact', onPrefill);
-    return () => window.removeEventListener('mm:prefill-contact', onPrefill);
-  }, []);
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.removeEventListener('mm:prefill-contact', onPrefill);
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (eager) {
@@ -132,7 +148,10 @@ export function BelowFoldPortfolio({
             <BeyondSection />
           </div>
           <div className="cv-section-mobile">
-            <ContactSection />
+            <ContactSection
+              prefill={pendingPrefill}
+              onClearPrefill={() => setPendingPrefill(null)}
+            />
           </div>
           <Footer onReturnHome={onReturnHome} onNavigateRoute={onNavigateRoute} />
         </>

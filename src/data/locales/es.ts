@@ -964,6 +964,19 @@ return {
     instagramLabel: 'Instagram',
     whatsappLabel: 'WhatsApp',
     githubLabel: 'GitHub',
+    prefill: {
+      eyebrow: 'Listo para Enviar',
+      description:
+        'El asunto y el mensaje de tu solicitud están preparados. Envíalos directamente por correo o WhatsApp, o copia el mensaje.',
+      emailBtn: 'Enviar por Correo',
+      whatsappBtn: 'Enviar por WhatsApp',
+      copyMessageBtn: 'Copiar Mensaje',
+      copiedMessageBtn: 'Mensaje Copiado',
+      dismissLabel: 'Cerrar solicitud preparada',
+      cvBody:
+        'Hola Michael,\n\nMe gustaría solicitar una copia de tu CV más reciente.\n\nSaludos cordiales,',
+      defaultBodyPrefix: 'Hola Michael,\n\nTe escribo en relación con:',
+    },
     form: {
       nameLabel: 'Nombre Completo',
       namePlaceholder: 'Tu nombre',

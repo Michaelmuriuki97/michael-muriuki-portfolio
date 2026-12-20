@@ -964,6 +964,19 @@ return {
     instagramLabel: 'Instagram',
     whatsappLabel: 'WhatsApp',
     githubLabel: 'GitHub',
+    prefill: {
+      eyebrow: 'Tayari Kutuma',
+      description:
+        'Mada na ujumbe wa ombi lako vimeandaliwa hapa chini. Tuma moja kwa moja kupitia barua pepe au WhatsApp, au nakili ujumbe.',
+      emailBtn: 'Tuma kwa Barua Pepe',
+      whatsappBtn: 'Tuma kwa WhatsApp',
+      copyMessageBtn: 'Nakili Ujumbe',
+      copiedMessageBtn: 'Ujumbe Umenakiliwa',
+      dismissLabel: 'Funga ombi lililoandaliwa',
+      cvBody:
+        'Habari Michael,\n\nNingependa kuomba nakala ya wasifu wako (CV) wa hivi karibuni.\n\nAsante,',
+      defaultBodyPrefix: 'Habari Michael,\n\nNinawasiliana kuhusu:',
+    },
     form: {
       nameLabel: 'Jina Kamili',
       namePlaceholder: 'Jina lako',

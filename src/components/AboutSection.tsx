@@ -60,7 +60,7 @@ export function AboutSection() {
   const handleRequestCv = () => {
     window.dispatchEvent(
       new CustomEvent('mm:prefill-contact', {
-        detail: { subject: about.cvPrefillSubject },
+        detail: { subject: about.cvPrefillSubject, intent: 'cv' },
       }),
     );
     scrollToSectionById('contact', reducedMotion);

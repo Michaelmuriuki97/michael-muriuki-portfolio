@@ -284,6 +284,17 @@ export interface LocalizedPortfolioContent {
     instagramLabel: string;
     whatsappLabel: string;
     githubLabel: string;
+    prefill: {
+      eyebrow: string;
+      description: string;
+      emailBtn: string;
+      whatsappBtn: string;
+      copyMessageBtn: string;
+      copiedMessageBtn: string;
+      dismissLabel: string;
+      cvBody: string;
+      defaultBodyPrefix: string;
+    };
     form: {
       nameLabel: string;
       namePlaceholder: string;
