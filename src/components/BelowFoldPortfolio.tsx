@@ -17,6 +17,14 @@ const TradingSection = lazy(() =>
 const CodeShowcaseSection = lazy(() =>
   import('./CodeShowcaseSection').then((mod) => ({ default: mod.CodeShowcaseSection })),
 );
+const ProfessionalDevelopmentSection = lazy(() =>
+  import('./ProfessionalDevelopmentSection').then((mod) => ({
+    default: mod.ProfessionalDevelopmentSection,
+  })),
+);
+const InsightsSection = lazy(() =>
+  import('./InsightsSection').then((mod) => ({ default: mod.InsightsSection })),
+);
 
 interface BelowFoldPortfolioProps {
   onReturnHome: () => void;
@@ -144,6 +152,16 @@ export function BelowFoldPortfolio({
 
       {stage >= 5 && (
         <>
+          <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <ProfessionalDevelopmentSection />
+            </Suspense>
+          </div>
+          <div className="cv-section-mobile">
+            <Suspense fallback={null}>
+              <InsightsSection />
+            </Suspense>
+          </div>
           <div className="cv-section-mobile">
             <BeyondSection />
           </div>

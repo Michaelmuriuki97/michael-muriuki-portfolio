@@ -1,3 +1,6 @@
+import type { DevelopmentCategoryId } from './professionalDevelopment';
+import type { InsightCategoryId } from './insightsArticles';
+
 export interface NavItem {
   id: string;
   label: string;
@@ -329,6 +332,43 @@ export interface LocalizedPortfolioContent {
     pillars: string[];
     footerNote: string;
     rightsReserved: string;
+  };
+  development: {
+    sectionLabel: string;
+    heading: string;
+    subtitle: string;
+    filterAriaLabel: string;
+    allLabel: string;
+    statusCompleted: string;
+    statusInProgress: string;
+    datePending: string;
+    placeholderTag: string;
+    verificationNote: string;
+    viewCertificateBtn: string;
+    categories: Record<DevelopmentCategoryId, string>;
+  };
+  insights: {
+    sectionLabel: string;
+    heading: string;
+    subtitle: string;
+    filterAriaLabel: string;
+    allLabel: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    clearSearchLabel: string;
+    clearFiltersBtn: string;
+    emptyState: string;
+    draftNotice: string;
+    draftDateLabel: string;
+    statusDraft: string;
+    statusPublished: string;
+    readTimeSuffix: string;
+    readDraftBtn: string;
+    readArticleBtn: string;
+    backToListBtn: string;
+    closeReaderLabel: string;
+    referencesHeading: string;
+    categories: Record<InsightCategoryId, string>;
   };
   footer: {
     tagline: string;

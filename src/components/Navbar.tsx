@@ -275,7 +275,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
           <nav
             ref={desktopNavRef}
             aria-label="Primary navigation"
-            className="relative hidden lg:flex items-center gap-3.5 xl:gap-5"
+            className="relative hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-5"
           >
             {content.navItems.map((item) => {
               const isActive = activeId === item.id;
@@ -291,7 +291,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                     handleNavigate(item.id);
                   }}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-1.5 text-[14px] xl:text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-sm ${
+                  className={`relative py-1.5 text-[13px] xl:text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-sm ${
                     isActive
                       ? 'text-[var(--fg-primary)]'
                       : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
@@ -338,7 +338,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 <span className="font-mono tracking-wide">
                   {activeLanguageOption.shortLabel}
                 </span>
-                <span className="hidden text-[var(--fg-secondary)] sm:inline">
+                <span className="hidden text-[var(--fg-secondary)] sm:inline lg:hidden xl:inline">
                   {activeLanguageOption.nativeName}
                 </span>
               </button>
