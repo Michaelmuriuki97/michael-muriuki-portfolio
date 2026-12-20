@@ -6,6 +6,9 @@ interface SemicirclePhoto {
   src: string;
   alt: string;
   objectPosition: string;
+  narration: string;
+  narrationClass: string;
+  scrimClass: string;
 }
 
 const BEYOND_PHOTOS: SemicirclePhoto[] = [
@@ -14,18 +17,27 @@ const BEYOND_PHOTOS: SemicirclePhoto[] = [
     src: '/assets/photos/beyond-study.webp',
     alt: 'Hands writing in an open journal beside books, glasses, coffee and laptop on a sunlit wooden desk',
     objectPosition: 'center center',
+    narration: 'Curiosity & study',
+    narrationClass: 'left-[13%] top-[69%] max-w-[54%] text-left',
+    scrimClass: 'inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 via-black/35 to-transparent',
   },
   {
     id: 'spatial-craft',
     src: '/assets/photos/beyond-architecture.webp',
     alt: 'Sweeping white curved architectural interior with glass railings and warm recessed lighting',
     objectPosition: 'center center',
+    narration: 'Form & craft',
+    narrationClass: 'right-[14%] top-[69%] max-w-[54%] text-right',
+    scrimClass: 'inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 via-black/35 to-transparent',
   },
   {
     id: 'scientific-inquiry',
     src: '/assets/photos/beyond-science.webp',
     alt: 'Botanical specimens arranged in glass laboratory flasks in natural daylight',
     objectPosition: 'center 70%',
+    narration: 'Scientific inquiry',
+    narrationClass: 'right-[14%] top-[24%] max-w-[56%] text-right',
+    scrimClass: 'inset-x-0 top-0 h-[52%] bg-gradient-to-b from-black/70 via-black/30 to-transparent',
   },
 ];
 
@@ -60,29 +72,43 @@ function ClippedPhoto({
   const [failed, setFailed] = useState(false);
 
   return (
-    <div
-      style={{ clipPath: `url(#${clipId})` }}
-      className="h-full w-full overflow-hidden bg-[var(--bg-secondary)]"
-    >
-      {!failed ? (
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          width={1000}
-          height={667}
-          loading="lazy"
-          decoding="async"
-          style={{ objectPosition: photo.objectPosition }}
-          onError={() => setFailed(true)}
-          className="block h-full w-full select-none object-cover"
-        />
-      ) : (
+    <figure className="relative h-full w-full">
+      <div
+        style={{ clipPath: `url(#${clipId})` }}
+        className="relative h-full w-full overflow-hidden bg-[var(--bg-secondary)]"
+      >
+        {!failed ? (
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={1000}
+            height={667}
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: photo.objectPosition }}
+            onError={() => setFailed(true)}
+            className="block h-full w-full select-none object-cover"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="h-full w-full bg-[var(--bg-elevated)]"
+          />
+        )}
+
+        {/* Subtle gradient scrim purely behind the narration text for crisp readability */}
         <div
           aria-hidden="true"
-          className="h-full w-full bg-[var(--bg-elevated)]"
+          className={`pointer-events-none absolute ${photo.scrimClass}`}
         />
-      )}
-    </div>
+
+        <figcaption
+          className={`pointer-events-none absolute font-editorial text-[clamp(0.8125rem,1.4vw,1.0625rem)] italic leading-tight tracking-[0.02em] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] ${photo.narrationClass}`}
+        >
+          {photo.narration}
+        </figcaption>
+      </div>
+    </figure>
   );
 }
 
