@@ -340,7 +340,7 @@ export function DiscoverFilmSection() {
                           type="button"
                           onClick={handleStartPlayback}
                           aria-label={film.playLabel}
-                          className="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                          className="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[-2px]"
                         >
                           <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-black/75 text-[#FFFFFF] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 sm:h-20 sm:w-20">
                             <Play

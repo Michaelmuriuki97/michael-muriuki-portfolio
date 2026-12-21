@@ -186,9 +186,9 @@ export function ServicesSection() {
                       setActiveIndex(idx);
                     }}
                     onKeyDown={(event) => handleTabKeyDown(event, idx)}
-                    className={`services-list-item group relative flex min-h-[64px] w-full items-start gap-4 rounded-[0.875rem] p-4 text-left transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-primary)] motion-reduce:transform-none ${
+                    className={`services-list-item group relative flex min-h-[64px] w-full items-start gap-4 rounded-[1rem] p-4 text-left transition-[background-color,transform] duration-200 active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg-primary)] focus-visible:outline-offset-2 motion-reduce:transform-none ${
                       isActive
-                        ? 'bg-[var(--bg-elevated)] shadow-[var(--btn-glass-shadow)]'
+                        ? 'bg-[var(--bg-elevated)]'
                         : 'bg-transparent hover:bg-[var(--bg-secondary)]'
                     }`}
                   >

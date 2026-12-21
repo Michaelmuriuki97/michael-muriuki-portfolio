@@ -346,7 +346,7 @@ export function CodeShowcaseSection() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveStepIndex(idx)}
-                  className={`code-step-card block w-full rounded-md p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-primary)] ${
+                  className={`code-step-card block w-full rounded-[1rem] p-5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg-primary)] focus-visible:outline-offset-2 ${
                     isActive
                       ? 'bg-[var(--bg-elevated)]'
                       : 'bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)]'

@@ -235,7 +235,7 @@ export function ProjectsSection() {
                         type="button"
                         onClick={() => handleOpenProject(project)}
                         aria-label={`${projectsCopy.viewProjectBtn}: ${project.title}`}
-                        className="text-left after:absolute after:inset-0 after:rounded-[24px] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#B84700] focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-[var(--bg-primary)]"
+                        className="text-left after:absolute after:inset-0 after:rounded-[24px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-[#B84700] focus-visible:after:outline-offset-2"
                       >
                         {project.title}
                       </button>
@@ -247,7 +247,7 @@ export function ProjectsSection() {
 
                   <span
                     aria-hidden="true"
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#0D0D0F] shadow-[0_8px_20px_-10px_rgba(0,0,0,0.65)] transition-[background-color,color,transform] duration-200 ease-out group-hover:scale-105 group-hover:bg-[#B84700] group-hover:text-white group-active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#0D0D0F] transition-[background-color,color,transform] duration-200 ease-out group-hover:scale-105 group-hover:bg-[#B84700] group-hover:text-white group-active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
                   >
                     <ArrowRight className="h-5 w-5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
                   </span>

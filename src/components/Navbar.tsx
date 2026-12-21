@@ -291,7 +291,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                     handleNavigate(item.id);
                   }}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-1.5 text-[12px] xl:text-[13px] 2xl:text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] rounded-[0.625rem] ${
+                  className={`relative py-1.5 text-[12px] xl:text-[13px] 2xl:text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg-primary)] focus-visible:outline-offset-2 rounded-[0.8125rem] ${
                     isActive
                       ? 'text-[var(--fg-primary)]'
                       : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
@@ -359,7 +359,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                         role="option"
                         aria-selected={selected}
                         onClick={() => handleSelectLanguage(opt.code)}
-                        className={`flex min-h-[40px] w-full items-center justify-between gap-2.5 rounded-[0.625rem] px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] ${
+                        className={`flex min-h-[40px] w-full items-center justify-between gap-2.5 rounded-[0.8125rem] px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg-primary)] focus-visible:outline-offset-[-2px] ${
                           selected
                             ? 'bg-[var(--surface-active)] font-semibold text-[var(--fg-primary)]'
                             : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-primary)]'
@@ -462,7 +462,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 window.setTimeout(() => mobileToggleBtnRef.current?.focus(), 20);
               }}
               aria-label="Close menu"
-              className="inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[0.6875rem] bg-transparent text-[#A3A3A3] transition-[color,background-color,transform] duration-200 hover:bg-white/10 hover:text-[#FFFFFF] active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[0.875rem] bg-transparent text-[#A3A3A3] transition-[color,background-color,transform] duration-200 hover:bg-white/10 hover:text-[#FFFFFF] active:scale-[0.94] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -519,7 +519,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="inline-flex min-h-[44px] items-center gap-2.5 bg-transparent p-0 text-sm font-normal text-[#A3A3A3] transition-colors duration-200 hover:text-[#FFFFFF] active:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[0.8125rem] bg-transparent px-1 py-0 text-sm font-normal text-[#A3A3A3] transition-colors duration-200 hover:text-[#FFFFFF] active:text-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               {isDark ? (
                 <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />

@@ -119,7 +119,7 @@ export function PortfolioChatWidget() {
             }}
             aria-expanded={isOpen}
             aria-controls="portfolio-ai-chatbox"
-            className="action-link action-secondary rounded-2xl px-4 py-2 text-xs font-medium tracking-[0.04em] text-[var(--fg-primary)] whitespace-nowrap"
+            className="action-link action-secondary px-4 py-2 text-xs font-medium tracking-[0.04em] text-[var(--fg-primary)] whitespace-nowrap"
           >
             <span className="spatial-orb-badge" aria-hidden="true">
               <span className="spatial-orb-badge-core" />

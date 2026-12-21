@@ -197,7 +197,7 @@ export function CookieConsentBanner({ onNavigateRoute }: CookieConsentBannerProp
                     aria-checked={draftAnalytics}
                     aria-labelledby="analytics-toggle-label"
                     onClick={() => setDraftAnalytics((prev) => !prev)}
-                    className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors before:absolute before:-inset-2 before:content-[''] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--fg-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-elevated)] ${
+                    className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors before:absolute before:-inset-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg-primary)] focus-visible:outline-offset-2 ${
                       draftAnalytics
                         ? 'bg-[var(--fg-primary)]'
                         : 'bg-[var(--border-strong)] hover:bg-[var(--border-strong)]'
