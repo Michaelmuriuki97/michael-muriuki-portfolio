@@ -550,7 +550,7 @@ export function PortfolioChatDialog({
           className="spatial-chat-panel fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,560px)] flex-col overflow-hidden rounded-[22px] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(74dvh,580px)] sm:w-[420px]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5 sm:px-5">
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[#000000] px-4 py-3.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="spatial-orb-badge" aria-hidden="true">
                 <span className="spatial-orb-badge-core" />
@@ -591,7 +591,7 @@ export function PortfolioChatDialog({
 
           {/* Conversation Feed */}
           <div
-            className="flex-1 space-y-3.5 overflow-y-auto px-4 py-4 text-sm leading-relaxed sm:px-5"
+            className="flex-1 space-y-3.5 overflow-y-auto bg-[#000000] px-4 py-4 text-sm leading-relaxed sm:px-5"
             aria-live="polite"
           >
             {/* Static Welcome Bubble */}
@@ -689,7 +689,7 @@ export function PortfolioChatDialog({
           {/* Composer */}
           <form
             onSubmit={handleSubmit}
-            className="border-t border-[var(--border-subtle)] bg-transparent px-4 py-3 sm:px-5"
+            className="border-t border-[var(--border-subtle)] bg-[#000000] px-4 py-3 sm:px-5"
           >
             <div className="flex items-end gap-3">
               <textarea
@@ -702,7 +702,7 @@ export function PortfolioChatDialog({
                 placeholder={copy.placeholder}
                 aria-label={copy.inputAria}
                 disabled={isStreaming}
-                className="min-h-[44px] max-h-28 w-full resize-none overflow-y-auto rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm leading-snug text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:border-[var(--border-strong)] focus:outline-none disabled:opacity-60"
+                className="min-h-[44px] max-h-28 w-full resize-none overflow-y-auto rounded-[14px] border border-[var(--border-subtle)] bg-[#000000] px-3.5 py-2.5 text-sm leading-snug text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:border-[var(--border-strong)] focus:outline-none disabled:opacity-60"
               />
 
               {isStreaming ? (

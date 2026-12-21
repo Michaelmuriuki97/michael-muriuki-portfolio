@@ -691,36 +691,44 @@ html.landing-active body {
   }
 }
 
-/* iOS Spatial AI Assistant Surface & Orb Loader (compositor-only transform & opacity) */
+/* AI Assistant Pure Solid Black Panel & Spatial Orb Loader */
 .spatial-chat-panel {
-  background-color: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(0, 0, 0, 0.10);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 24px 64px -18px rgba(0, 0, 0, 0.22),
-    0 6px 18px -6px rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-}
+  /* Force pure black foundation & crisp white/grey tokens in both light and dark site themes */
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-elevated: #0D0D0F;
+  --fg-primary: #FFFFFF;
+  --fg-secondary: #A3A3A3;
+  --fg-muted: #8A8A8A;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --btn-glass-bg: #121214;
+  --btn-glass-bg-hover: #1B1B1E;
+  --btn-glass-bg-active: #0E0E10;
+  --btn-glass-border: rgba(255, 255, 255, 0.14);
+  --btn-glass-border-hover: rgba(255, 255, 255, 0.24);
+  --btn-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 6px rgba(0, 0, 0, 0.55);
+  --btn-glass-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.65);
+  --btn-glass-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.50);
+  --btn-subtle-hover-bg: rgba(255, 255, 255, 0.08);
+  --btn-subtle-active-bg: rgba(255, 255, 255, 0.12);
+  --btn-icon-hover-bg: rgba(255, 255, 255, 0.10);
 
-.dark .spatial-chat-panel {
-  background-color: rgba(12, 12, 14, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
     0 28px 80px -18px rgba(0, 0, 0, 0.92),
-    0 0 0 1px rgba(184, 71, 0, 0.08);
+    0 8px 24px -10px rgba(0, 0, 0, 0.72);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .spatial-chat-bubble-assistant {
-  background-color: rgba(0, 0, 0, 0.045);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-}
-
-.dark .spatial-chat-bubble-assistant {
-  background-color: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  background-color: #0D0D0F;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .spatial-orb-stage {
@@ -741,21 +749,12 @@ html.landing-active body {
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(184, 71, 0, 0.34) 0%,
-    rgba(184, 71, 0, 0.14) 42%,
-    rgba(184, 71, 0, 0) 74%
-  );
-  will-change: transform, opacity;
-  animation: spatial-orb-breathe 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-}
-
-.dark .spatial-orb-halo {
-  background: radial-gradient(
-    circle,
     rgba(184, 71, 0, 0.44) 0%,
     rgba(184, 71, 0, 0.16) 44%,
     rgba(184, 71, 0, 0) 76%
   );
+  will-change: transform, opacity;
+  animation: spatial-orb-breathe 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
 
 .spatial-orb-shell {
@@ -768,22 +767,6 @@ html.landing-active body {
   border-radius: 9999px;
   background: radial-gradient(
     circle at 32% 28%,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.22) 52%,
-    rgba(184, 71, 0, 0.10) 100%
-  );
-  border: 1px solid rgba(0, 0, 0, 0.10);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 5px rgba(184, 71, 0, 0.18),
-    0 6px 14px -6px rgba(184, 71, 0, 0.32);
-  will-change: transform;
-  animation: spatial-orb-float 4.2s ease-in-out infinite;
-}
-
-.dark .spatial-orb-shell {
-  background: radial-gradient(
-    circle at 32% 28%,
     rgba(255, 255, 255, 0.28) 0%,
     rgba(255, 255, 255, 0.08) 55%,
     rgba(184, 71, 0, 0.16) 100%
@@ -793,6 +776,8 @@ html.landing-active body {
     inset 0 1px 2px rgba(255, 255, 255, 0.34),
     inset 0 -3px 6px rgba(184, 71, 0, 0.28),
     0 6px 16px -6px rgba(184, 71, 0, 0.45);
+  will-change: transform;
+  animation: spatial-orb-float 4.2s ease-in-out infinite;
 }
 
 .spatial-orb-core {
@@ -807,7 +792,7 @@ html.landing-active body {
     #5A2200 100%
   );
   box-shadow:
-    0 0 10px rgba(184, 71, 0, 0.42),
+    0 0 10px rgba(184, 71, 0, 0.48),
     inset 0 1px 1px rgba(255, 255, 255, 0.65);
   will-change: transform, opacity;
   animation: spatial-orb-core-pulse 2.6s ease-in-out infinite;
@@ -823,13 +808,9 @@ html.landing-active body {
 .spatial-orb-ring-a {
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(184, 71, 0, 0.38);
+  border: 1px solid rgba(255, 166, 114, 0.34);
   transform-style: preserve-3d;
   animation: spatial-orb-orbit-a 3.8s linear infinite;
-}
-
-.dark .spatial-orb-ring-a {
-  border-color: rgba(255, 166, 114, 0.32);
 }
 
 .spatial-orb-ring-a::after {
@@ -841,11 +822,6 @@ html.landing-active body {
   height: 4.5px;
   margin-left: -2.25px;
   border-radius: 9999px;
-  background-color: #B84700;
-  box-shadow: 0 0 6px rgba(184, 71, 0, 0.72);
-}
-
-.dark .spatial-orb-ring-a::after {
   background-color: #FF9C66;
   box-shadow: 0 0 7px rgba(255, 138, 76, 0.8);
 }
@@ -853,13 +829,9 @@ html.landing-active body {
 .spatial-orb-ring-b {
   width: 38px;
   height: 38px;
-  border: 1px solid rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   transform-style: preserve-3d;
   animation: spatial-orb-orbit-b 5.4s linear infinite reverse;
-}
-
-.dark .spatial-orb-ring-b {
-  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .spatial-orb-ring-b::after {
@@ -871,11 +843,7 @@ html.landing-active body {
   height: 3.5px;
   margin-left: -1.75px;
   border-radius: 9999px;
-  background-color: rgba(0, 0, 0, 0.52);
-}
-
-.dark .spatial-orb-ring-b::after {
-  background-color: rgba(255, 255, 255, 0.82);
+  background-color: rgba(255, 255, 255, 0.84);
 }
 
 .spatial-orb-badge {
@@ -897,7 +865,8 @@ html.landing-active body {
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
-.dark .spatial-orb-badge {
+.dark .spatial-orb-badge,
+.spatial-chat-panel .spatial-orb-badge {
   background: radial-gradient(
     circle at 32% 28%,
     rgba(255, 255, 255, 0.34) 0%,
