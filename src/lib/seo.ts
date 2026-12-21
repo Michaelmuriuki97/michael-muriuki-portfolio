@@ -10,7 +10,7 @@ export type AppRoute =
   | 'not-found';
 
 export const CANONICAL_ORIGIN = 'https://michael-muriuki-portfolio.pages.dev';
-export const CANONICAL_OG_IMAGE = `${CANONICAL_ORIGIN}/og-share.jpg`;
+export const CANONICAL_OG_IMAGE = `${CANONICAL_ORIGIN}/assets/photos/software-workspace.jpg`;
 
 export const ROUTE_PATHS: Record<AppRoute, string> = {
   landing: '/',
@@ -45,7 +45,7 @@ const PORTFOLIO_TITLES: Record<Language, string> = {
 };
 
 const LANDING_DESCRIPTIONS: Record<Language, string> = {
-  en: 'Personal portfolio of Michael Muriuki covering software engineering, artificial intelligence systems, clinical pharmacy, OpportunityBridge and Polypharm ADE.',
+  en: 'Personal portfolio of Michael Muriuki covering software engineering, artificial intelligence systems, clinical technology and pharmaceutical sciences.',
   sw: 'Wasifu binafsi wa Michael Muriuki kuhusu uhandisi wa programu, mifumo ya akili bandia, famasia ya kliniki, OpportunityBridge na Polypharm ADE.',
   fr: 'Portfolio personnel de Michael Muriuki consacré au génie logiciel, aux systèmes d’intelligence artificielle, à la pharmacie clinique, à OpportunityBridge et à Polypharm ADE.',
   es: 'Portafolio personal de Michael Muriuki sobre ingeniería de software, inteligencia artificial, farmacia clínica, OpportunityBridge y Polypharm ADE.',
@@ -184,6 +184,7 @@ export function applyRouteSeoMetadata(route: AppRoute, language: Language) {
   upsertMetaByProperty('og:title', meta.title);
   upsertMetaByProperty('og:description', meta.description);
   upsertMetaByProperty('og:image', CANONICAL_OG_IMAGE);
+  upsertMetaByProperty('og:image:secure_url', CANONICAL_OG_IMAGE);
 
   upsertMetaByName('twitter:url', ogUrl);
   upsertMetaByName('twitter:title', meta.title);

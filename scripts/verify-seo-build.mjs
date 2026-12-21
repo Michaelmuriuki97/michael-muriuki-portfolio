@@ -109,6 +109,16 @@ for (const route of EXPECTED_INDEXABLE_ROUTES) {
     fail(`dist/${route.file}: og:url "${ogUrlMatch?.[1] ?? 'missing'}" !== "${route.url}"`);
   }
 
+  const expectedOgImage = `${PERMANENT_ORIGIN}/assets/photos/software-workspace.jpg`;
+  const ogImageMatches = [...html.matchAll(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/gi)];
+  const twitterImageMatches = [...html.matchAll(/<meta\s+name=["']twitter:image["']\s+content=["']([^"']+)["']/gi)];
+  if (ogImageMatches.length !== 1 || ogImageMatches[0][1] !== expectedOgImage) {
+    fail(`dist/${route.file}: expected 1 og:image="${expectedOgImage}", found ${ogImageMatches.length} (${ogImageMatches[0]?.[1] ?? 'missing'})`);
+  }
+  if (twitterImageMatches.length !== 1 || twitterImageMatches[0][1] !== expectedOgImage) {
+    fail(`dist/${route.file}: expected 1 twitter:image="${expectedOgImage}", found ${twitterImageMatches.length} (${twitterImageMatches[0]?.[1] ?? 'missing'})`);
+  }
+
   const ldScripts = [...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (ldScripts.length === 0) {
     fail(`dist/${route.file}: missing JSON-LD structured data`);
