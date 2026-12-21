@@ -203,6 +203,7 @@ async function createServer() {
         'privacy-policy',
         'terms-and-conditions',
         'cookie-policy',
+        'admin',
       ]);
 
       if (knownRouteHtml.has(routeKey)) {

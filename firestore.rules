@@ -1,0 +1,130 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable zero-trust primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Verified owner gate: requires matching email AND verified token claim
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'michaelmuriuki707@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Allow only empty string, http(s) URL without whitespace, relative site path, or #section anchor
+    function isSafeLink(url) {
+      return url is string
+        && url.size() <= 300
+        && (
+          url == ''
+          || url.matches('^https?://[^\\s]+$')
+          || url.matches('^/[a-zA-Z0-9_\\-#/?=&.%]*$')
+          || url.matches('^#[a-zA-Z0-9_\\-]+$')
+        );
+    }
+
+    // Standalone validation blueprint matching firebase-blueprint.json verbatim
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll([
+          'title',
+          'summary',
+          'category',
+          'linkUrl',
+          'linkLabel',
+          'published',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'summary',
+          'category',
+          'linkUrl',
+          'linkLabel',
+          'published',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 120
+        && data.summary is string
+        && data.summary.size() >= 1
+        && data.summary.size() <= 500
+        && data.category is string
+        && data.category in ['project', 'announcement']
+        && isSafeLink(data.linkUrl)
+        && data.linkLabel is string
+        && data.linkLabel.size() <= 60
+        && data.published is bool
+        && data.authorUid is string
+        && data.authorUid.size() >= 1
+        && data.authorUid.size() <= 128
+        && data.authorUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /announcements/{announcementId} {
+      // Public read-only for published announcements; drafts readable only by verified owner
+      allow get: if isValidId(announcementId)
+        && (existing().published == true || isAdmin());
+
+      allow list: if existing().published == true || isAdmin();
+
+      // Create: verified owner only, strict keys, valid schema, server timestamps, own UID
+      allow create: if isAdmin()
+        && isValidId(announcementId)
+        && isValidAnnouncement(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Update: validation helper wraps entire logic; immutable authorUid & createdAt; server updatedAt
+      allow update: if isAdmin()
+        && isValidId(announcementId)
+        && isValidAnnouncement(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'summary',
+          'category',
+          'linkUrl',
+          'linkLabel',
+          'published',
+          'updatedAt'
+        ])
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      // Delete: verified owner only with valid ID
+      allow delete: if isAdmin()
+        && isValidId(announcementId);
+    }
+  }
+}

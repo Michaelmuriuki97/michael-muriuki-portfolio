@@ -209,12 +209,19 @@ for (const relPath of REQUIRED_DIST_ASSETS) {
 }
 
 // 7. Scan built JS/HTML for unintended domains or secret patterns
+const firebaseConfigPath = path.join(ROOT_DIR, 'firebase-applet-config.json');
+const allowedPublicFirebaseApiKey = fs.existsSync(firebaseConfigPath)
+  ? JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8')).apiKey || ''
+  : '';
 const assetsJsDir = path.join(DIST_DIR, 'assets');
 if (fs.existsSync(assetsJsDir)) {
   const jsFiles = fs.readdirSync(assetsJsDir).filter((f) => f.endsWith('.js'));
   for (const file of jsFiles) {
     const content = fs.readFileSync(path.join(assetsJsDir, file), 'utf-8');
-    if (/AIza[0-9A-Za-z_-]{20,}|xkeysib-[0-9A-Za-z_-]+/.test(content)) {
+    const scrubbed = allowedPublicFirebaseApiKey
+      ? content.split(allowedPublicFirebaseApiKey).join('')
+      : content;
+    if (/AIza[0-9A-Za-z_-]{20,}|xkeysib-[0-9A-Za-z_-]+/.test(scrubbed)) {
       fail(`Potential credential leaked in dist/assets/${file}`);
     }
     const vercelUrls = content.match(/https?:\/\/[a-z0-9.-]+\.vercel\.app/gi) ?? [];

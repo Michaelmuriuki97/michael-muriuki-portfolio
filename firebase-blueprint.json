@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Announcement": {
+      "title": "Announcement",
+      "description": "A live portfolio update or announcement published by the portfolio owner and delivered read-only to visitors.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Short headline for the announcement or project update.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "description": "Concise body text describing the update.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "description": "Type of update shown in the notification panel.",
+          "enum": ["project", "announcement"]
+        },
+        "linkUrl": {
+          "type": "string",
+          "description": "Optional safe destination URL (empty, https://, http://, relative path, or #section hash).",
+          "maxLength": 300,
+          "pattern": "^(|https?://[^\\s]+|/[a-zA-Z0-9_\\-#/?=&.%]*|#[a-zA-Z0-9_\\-]+)$"
+        },
+        "linkLabel": {
+          "type": "string",
+          "description": "Optional short label for the linked destination.",
+          "maxLength": 60
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Controls public visibility. Draft items (false) are visible only to the verified owner."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Immutable Firebase Auth UID of the owner who created the announcement.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp recorded when the announcement was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated whenever the announcement is edited or visibility changes."
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "category",
+        "linkUrl",
+        "linkLabel",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/announcements/{announcementId}": {
+      "schema": {
+        "$ref": "#/entities/Announcement"
+      },
+      "description": "Portfolio live announcements and project updates. Public read-only when published == true; owner-only write and draft read."
+    }
+  }
+}

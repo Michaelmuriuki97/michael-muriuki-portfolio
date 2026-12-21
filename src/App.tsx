@@ -33,6 +33,11 @@ const CookiePolicyPage = lazy(() =>
     default: mod.CookiePolicyPage,
   })),
 );
+const UpdatesAdminPage = lazy(() =>
+  import('./components/UpdatesAdminPage').then((mod) => ({
+    default: mod.UpdatesAdminPage,
+  })),
+);
 const NotFoundPage = lazy(() =>
   import('./components/NotFoundPage').then((mod) => ({
     default: mod.NotFoundPage,
@@ -74,6 +79,9 @@ function resolveInitialRoute(): AppRoute {
   if (normalizedPath === '/cookie-policy') {
     return 'cookie-policy';
   }
+  if (normalizedPath === '/admin') {
+    return 'admin';
+  }
   if (normalizedPath === '/' || normalizedPath === '/index') {
     const hashId = window.location.hash.replace('#', '');
     if (hashId && PORTFOLIO_SECTION_IDS.has(hashId)) {
@@ -98,7 +106,7 @@ function SeoAndAnalyticsSync({ route }: { route: AppRoute }) {
       lastTrackedPathRef.current = null;
       return;
     }
-    if (route === 'not-found') {
+    if (route === 'not-found' || route === 'admin') {
       return;
     }
 
@@ -267,6 +275,12 @@ export default function App() {
                 onNavigateRoute={navigateTo}
                 isLegalPage
               />
+            </Suspense>
+          )}
+
+          {route === 'admin' && (
+            <Suspense fallback={<RouteFallback />}>
+              <UpdatesAdminPage onNavigateRoute={navigateTo} />
             </Suspense>
           )}
 

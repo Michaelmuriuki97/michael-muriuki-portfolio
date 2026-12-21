@@ -8,6 +8,7 @@ import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { scrollToSectionById } from '../lib/scroll';
 import { BrandLogo } from './BrandLogo';
 import { MagneticButton } from './MagneticButton';
+import { NotificationBell } from './NotificationBell';
 import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
@@ -318,8 +319,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
             />
           </nav>
 
-          {/* Zone 3: Theme Toggle + Language Selector + Burnt Orange Primary CTA */}
+          {/* Zone 3: Updates Bell + Theme Toggle + Language Selector + Burnt Orange Primary CTA */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <NotificationBell />
             <ThemeToggle />
 
             <div ref={langDropdownRef} className="relative">

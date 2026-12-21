@@ -177,6 +177,22 @@ export default defineConfig(() => {
                 '<meta name="description" content="The requested page could not be found on Michael Muriuki’s portfolio." />',
               );
 
+            const adminHtml = baseHtml
+              .replace(
+                /<title>[\s\S]*?<\/title>/i,
+                '<title>Updates Manager: Michael Muriuki</title>',
+              )
+              .replace(
+                /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+                '<meta name="robots" content="noindex, nofollow" />',
+              )
+              .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i, '')
+              .replace(
+                /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+                '<meta name="description" content="Private updates administration page." />',
+              );
+
+            fs.writeFileSync(path.join(distDir, 'admin.html'), adminHtml, 'utf-8');
             fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
           }
         },

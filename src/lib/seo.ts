@@ -6,6 +6,7 @@ export type AppRoute =
   | 'privacy-policy'
   | 'terms-and-conditions'
   | 'cookie-policy'
+  | 'admin'
   | 'not-found';
 
 export const CANONICAL_ORIGIN = 'https://michael-muriuki-portfolio.pages.dev';
@@ -17,6 +18,7 @@ export const ROUTE_PATHS: Record<AppRoute, string> = {
   'privacy-policy': '/privacy-policy',
   'terms-and-conditions': '/terms-and-conditions',
   'cookie-policy': '/cookie-policy',
+  admin: '/admin',
   'not-found': '/404',
 };
 
@@ -101,6 +103,13 @@ export function getRouteSeoMeta(route: AppRoute, language: Language): RouteSeoMe
           'Cookie Policy explaining essential browser storage, consent-gated Google Analytics preparation and privacy preference controls on Michael Muriuki’s portfolio.',
         canonicalUrl: `${CANONICAL_ORIGIN}/cookie-policy`,
         robots: DEFAULT_ROBOTS,
+        ogType: 'website',
+      };
+    case 'admin':
+      return {
+        title: 'Updates Manager: Michael Muriuki',
+        description: 'Private updates administration page.',
+        robots: 'noindex, nofollow',
         ogType: 'website',
       };
     case 'not-found':
