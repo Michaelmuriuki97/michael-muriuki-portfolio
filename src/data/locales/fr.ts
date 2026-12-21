@@ -7,7 +7,6 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     { id: 'expertise', label: 'Expertise' },
     { id: 'trading', label: 'Trading' },
     { id: 'projects', label: 'Projets' },
-    { id: 'case-studies', label: 'Études' },
     { id: 'services', label: 'Ce que je fais' },
     { id: 'journey', label: 'Parcours' },
     { id: 'contact', label: 'Contact' },

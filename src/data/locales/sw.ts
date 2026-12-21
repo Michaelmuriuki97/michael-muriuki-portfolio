@@ -7,7 +7,6 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     { id: 'expertise', label: 'Utaalamu' },
     { id: 'trading', label: 'Masoko' },
     { id: 'projects', label: 'Miradi' },
-    { id: 'case-studies', label: 'Uchambuzi' },
     { id: 'services', label: 'Ninachofanya' },
     { id: 'journey', label: 'Safari' },
     { id: 'contact', label: 'Wasiliana' },
