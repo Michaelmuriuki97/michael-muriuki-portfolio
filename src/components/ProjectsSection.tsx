@@ -157,22 +157,43 @@ export function ProjectsSection() {
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-black/10 to-black/35" />
                         <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-4">
-                          <img
-                            src={project.screenshot}
-                            alt={project.screenshotAlt || project.imageAlt}
-                            width={524}
-                            height={project.id === 'polypharm-ade' ? 1048 : 928}
-                            loading="lazy"
-                            decoding="async"
-                            referrerPolicy="no-referrer"
-                            onError={() =>
-                              setFailedImages((prev) => ({
-                                ...prev,
-                                [`shot:${project.id}`]: true,
-                              }))
-                            }
-                            className="h-full w-auto max-w-[85%] rounded-lg object-cover object-top shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
-                          />
+                          {project.id === 'trading-financial-markets' ? (
+                            <div className="aspect-[524/490] h-full max-w-[92%] overflow-hidden rounded-xl bg-[#090B12] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)] ring-1 ring-white/10 transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none">
+                              <img
+                                src={project.screenshot}
+                                alt={project.screenshotAlt || project.imageAlt}
+                                width={524}
+                                height={1050}
+                                loading="lazy"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                onError={() =>
+                                  setFailedImages((prev) => ({
+                                    ...prev,
+                                    [`shot:${project.id}`]: true,
+                                  }))
+                                }
+                                className="h-full w-full object-cover object-[50%_45.5%]"
+                              />
+                            </div>
+                          ) : (
+                            <img
+                              src={project.screenshot}
+                              alt={project.screenshotAlt || project.imageAlt}
+                              width={524}
+                              height={project.id === 'polypharm-ade' ? 1048 : 928}
+                              loading="lazy"
+                              decoding="async"
+                              referrerPolicy="no-referrer"
+                              onError={() =>
+                                setFailedImages((prev) => ({
+                                  ...prev,
+                                  [`shot:${project.id}`]: true,
+                                }))
+                              }
+                              className="h-full w-auto max-w-[85%] rounded-lg object-cover object-top shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)] ring-1 ring-white/15 transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
+                            />
+                          )}
                         </div>
                       </>
                     ) : hasCoverImage ? (

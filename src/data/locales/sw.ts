@@ -292,6 +292,9 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         image: '/assets/photos/trading-workstation.jpg',
         imageAlt:
           'Ukumbi wa biashara wa Soko la Hisa la Frankfurt wenye vituo vya skrini nyingi na chati za soko za moja kwa moja',
+        screenshot: '/assets/aistudio/WhatsApp_Image_2026-12-21_at_11.36.46_52610e90.jpeg',
+        screenshotAlt:
+          'Mwonekano wa PIP MINIMALIST MT5 Trading Portfolio wenye kitufe cha Open Portfolio',
         summary:
           "Muunganiko wa uzoefu wangu wa kiutendaji katika masoko ya Forex na Dhahabu (XAUUSD) pamoja na Michael's Trading Journal (PIP MINIMALIST)—jukwaa la MT5 lililoundwa kupanga shughuli za biashara, kuweka kumbukumbu za maamuzi, kufuatilia utendaji na kusaidia uboreshaji endelevu.",
         problemStatement:

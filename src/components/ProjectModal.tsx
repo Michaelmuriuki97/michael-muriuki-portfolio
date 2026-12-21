@@ -194,14 +194,22 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         src={project.screenshot}
                         alt={project.screenshotAlt || project.title}
                         width={524}
-                        height={project.id === 'polypharm-ade' ? 1048 : 928}
+                        height={
+                          project.id === 'trading-financial-markets'
+                            ? 1050
+                            : project.id === 'polypharm-ade'
+                              ? 1048
+                              : 928
+                        }
                         decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() => setScreenshotFailed(true)}
                         className={`w-full rounded-md object-cover object-top ${
-                          project.id === 'polypharm-ade'
-                            ? 'aspect-[524/1048]'
-                            : 'aspect-[524/928]'
+                          project.id === 'trading-financial-markets'
+                            ? 'aspect-[524/1050]'
+                            : project.id === 'polypharm-ade'
+                              ? 'aspect-[524/1048]'
+                              : 'aspect-[524/928]'
                         }`}
                       />
                     </div>

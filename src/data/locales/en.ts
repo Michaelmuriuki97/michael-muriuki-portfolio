@@ -292,6 +292,9 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         image: '/assets/photos/trading-workstation.jpg',
         imageAlt:
           'Frankfurt Stock Exchange trading floor with circular multi-monitor workstations and live market chart boards',
+        screenshot: '/assets/aistudio/WhatsApp_Image_2026-12-21_at_11.36.46_52610e90.jpeg',
+        screenshotAlt:
+          'PIP MINIMALIST MT5 Trading Portfolio interface showing launch card with Open Portfolio action',
         summary:
           "An integrated view of my practical engagement with Forex and Gold (XAUUSD) alongside Michael's Trading Journal (PIP MINIMALIST)—a dedicated MT5 platform built to organize trading activity, document trade decisions, monitor performance and support continuous improvement.",
         problemStatement:

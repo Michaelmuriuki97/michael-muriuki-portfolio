@@ -292,6 +292,9 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
         image: '/assets/photos/trading-workstation.jpg',
         imageAlt:
           'Salle des marchés de la Bourse de Francfort avec postes multi-écrans et tableaux de cotations en direct',
+        screenshot: '/assets/aistudio/WhatsApp_Image_2026-12-21_at_11.36.46_52610e90.jpeg',
+        screenshotAlt:
+          'Interface PIP MINIMALIST MT5 Trading Portfolio affichant la carte de lancement Open Portfolio',
         summary:
           "Une présentation intégrée de mon engagement sur le Forex et l’Or (XAUUSD) et de Michael's Trading Journal (PIP MINIMALIST)—une application MT5 conçue pour organiser l’activité de trading, documenter les décisions et soutenir l’amélioration continue.",
         problemStatement:
