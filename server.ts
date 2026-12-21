@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { onRequestPost } from './functions/api/contact.ts';
-import { onRequestPost as onChatRequestPost } from './functions/api/chat.ts';
+import { onRequest as onChatRequest } from './functions/api/chat.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,7 +12,11 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
-function buildWebRequest(req: express.Request, routePath: string): Request {
+function buildWebRequest(
+  req: express.Request,
+  res: express.Response,
+  routePath: string,
+): Request {
   const forwardedHost = (req.headers['x-forwarded-host'] as string | undefined)
     ?.split(',')[0]
     ?.trim();
@@ -38,16 +42,30 @@ function buildWebRequest(req: express.Request, routePath: string): Request {
     'unknown';
   headers.set('X-Forwarded-For', clientIp);
 
-  const rawBody = typeof req.body === 'string' ? req.body : '';
+  const method = req.method.toUpperCase();
+  const rawBody =
+    method === 'GET' || method === 'HEAD' || typeof req.body !== 'string' ? undefined : req.body;
+  const hostHeader = req.get('host');
+  if (hostHeader) {
+    headers.set('Host', hostHeader);
+  }
+  const abortController = new AbortController();
+  res.on('close', () => {
+    if (!res.writableEnded) {
+      abortController.abort();
+    }
+  });
+
   return new Request(`${proto}://${host}${routePath}`, {
-    method: 'POST',
+    method,
     headers,
     body: rawBody,
+    signal: abortController.signal,
   });
 }
 
 async function sendWebResponse(
-  req: express.Request,
+  _req: express.Request,
   res: express.Response,
   response: Response,
 ) {
@@ -63,22 +81,33 @@ async function sendWebResponse(
     res.flushHeaders?.();
     const reader = response.body.getReader();
     let closed = false;
-    req.on('close', () => {
-      closed = true;
-      reader.cancel().catch(() => {});
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        closed = true;
+        reader.cancel().catch(() => {});
+      }
     });
 
     try {
       while (!closed) {
         const { done, value } = await reader.read();
         if (done) break;
-        if (value) {
+        if (value && !res.writableEnded) {
           res.write(Buffer.from(value));
         }
       }
+    } catch {
+      // Client disconnected mid-stream.
     } finally {
-      res.end();
+      if (!res.writableEnded) {
+        res.end();
+      }
     }
+    return;
+  }
+
+  if (response.status === 204 || response.status === 499) {
+    res.end();
     return;
   }
 
@@ -122,7 +151,7 @@ async function createServer() {
       return;
     }
 
-    const webRequest = buildWebRequest(req, '/api/contact');
+    const webRequest = buildWebRequest(req, res, '/api/contact');
     const response = await onRequestPost({
       request: webRequest,
       env: {
@@ -134,22 +163,10 @@ async function createServer() {
     await sendWebResponse(req, res, response);
   });
 
-  // Development/preview mirror of functions/api/chat.ts for the free Gemini AI chatbox.
+  // Development/preview mirror of functions/api/chat.ts for the Gemini AI assistant.
   app.all('/api/chat', async (req, res) => {
-    const method = req.method.toUpperCase();
-    if (method === 'OPTIONS') {
-      res.setHeader('Allow', 'POST, OPTIONS');
-      res.status(204).end();
-      return;
-    }
-    if (method !== 'POST') {
-      res.setHeader('Allow', 'POST, OPTIONS');
-      res.status(405).json({ ok: false, error: 'Method not allowed. Use POST.' });
-      return;
-    }
-
-    const webRequest = buildWebRequest(req, '/api/chat');
-    const response = await onChatRequestPost({
+    const webRequest = buildWebRequest(req, res, '/api/chat');
+    const response = await onChatRequest({
       request: webRequest,
       env: {
         GEMINI_API_KEY: process.env.GEMINI_API_KEY,

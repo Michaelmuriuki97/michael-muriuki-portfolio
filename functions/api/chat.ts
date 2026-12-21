@@ -19,21 +19,50 @@ interface ChatRequestPayload {
   language?: unknown;
 }
 
-const PRIMARY_GEMINI_MODEL = 'gemini-3.1-flash-lite';
-const FALLBACK_GEMINI_MODEL = 'gemini-4-hydrogen';
-const GEMINI_REQUEST_TIMEOUT_MS = 20_000;
+const PRIMARY_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_GEMINI_MODEL = 'gemini-helium';
+const PRIMARY_TIMEOUT_MS = 10_000;
+const FALLBACK_TIMEOUT_MS = 12_000;
 const MAX_BODY_BYTES = 24_576;
-const MAX_HISTORY_MESSAGES = 16;
-const MAX_MESSAGE_CHARS = 800;
+const MAX_HISTORY_MESSAGES = 12;
+const MAX_MESSAGE_CHARS = 650;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 15;
+const TRANSIENT_RETRY_BASE_MS = 280;
 
 const recentChatRequests = new Map<string, number[]>();
+
+// Reuse client instances per API key across warm isolates and server requests
+let cachedApiKey = '';
+let cachedPrimaryClient: GoogleGenAI | null = null;
+let cachedFallbackClient: GoogleGenAI | null = null;
+
+function getGeminiClients(apiKey: string): { primary: GoogleGenAI; fallback: GoogleGenAI } {
+  if (cachedApiKey !== apiKey || !cachedPrimaryClient || !cachedFallbackClient) {
+    cachedApiKey = apiKey;
+    cachedPrimaryClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        timeout: PRIMARY_TIMEOUT_MS,
+        headers: { 'User-Agent': 'aistudio-build' },
+      },
+    });
+    cachedFallbackClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        timeout: FALLBACK_TIMEOUT_MS,
+        headers: { 'User-Agent': 'aistudio-build' },
+      },
+    });
+  }
+  return { primary: cachedPrimaryClient, fallback: cachedFallbackClient };
+}
 
 const JSON_SECURITY_HEADERS: Record<string, string> = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
+  Vary: 'Origin',
 };
 
 const PORTFOLIO_SYSTEM_INSTRUCTION = `
@@ -116,9 +145,11 @@ function isSameOriginRequest(request: Request): boolean {
     const originUrl = new URL(origin);
     const requestUrl = new URL(request.url);
     const forwardedHost = request.headers.get('X-Forwarded-Host')?.split(',')[0]?.trim();
+    const hostHeader = request.headers.get('Host')?.split(',')[0]?.trim();
     return (
       originUrl.host === requestUrl.host ||
-      Boolean(forwardedHost && originUrl.host === forwardedHost)
+      Boolean(forwardedHost && originUrl.host === forwardedHost) ||
+      Boolean(hostHeader && originUrl.host === hostHeader)
     );
   } catch {
     return false;
@@ -171,60 +202,140 @@ function resolveLanguageName(language: unknown): string {
   }
 }
 
+function extractErrorStatus(err: unknown): number | undefined {
+  if (!err || typeof err !== 'object') return undefined;
+  const candidate = err as { status?: unknown; code?: unknown };
+  if (typeof candidate.status === 'number') return candidate.status;
+  if (typeof candidate.code === 'number') return candidate.code;
+  return undefined;
+}
+
 function isNonRetryableGeminiError(err: unknown): boolean {
+  const status = extractErrorStatus(err);
+  if (status === 400 || status === 401 || status === 403) return true;
   const raw = err instanceof Error ? err.message : String(err ?? '');
   const lower = raw.toLowerCase();
   return (
     lower.includes('api_key_invalid') ||
     lower.includes('api key not valid') ||
-    lower.includes('permission_denied') ||
-    lower.includes('400') ||
-    lower.includes('403')
+    lower.includes('permission_denied')
   );
 }
 
-function mapGeminiError(err: unknown): { status: number; message: string } {
+function mapGeminiError(err: unknown): {
+  status: number;
+  message: string;
+  retryable: boolean;
+  code: string;
+} {
+  const numericStatus = extractErrorStatus(err);
   const raw = err instanceof Error ? err.message : String(err ?? 'Unknown error');
   const lower = raw.toLowerCase();
 
-  if (lower.includes('api_key_invalid') || lower.includes('api key not valid') || lower.includes('400')) {
+  if (
+    numericStatus === 400 ||
+    lower.includes('api_key_invalid') ||
+    lower.includes('api key not valid')
+  ) {
     return {
       status: 400,
-      message: 'The AI service rejected the API key configuration. Please verify GEMINI_API_KEY in Settings > Secrets.',
+      message: 'The AI service rejected the request configuration. Please try again shortly.',
+      retryable: false,
+      code: 'invalid_configuration',
     };
   }
-  if (lower.includes('permission_denied') || lower.includes('403')) {
+  if (numericStatus === 401 || numericStatus === 403 || lower.includes('permission_denied')) {
     return {
       status: 403,
-      message: 'Permission denied by the AI service. Please verify your Gemini API key in Settings > Secrets.',
+      message: 'The AI service is temporarily unavailable due to access configuration.',
+      retryable: false,
+      code: 'permission_denied',
     };
   }
-  if (lower.includes('resource_exhausted') || lower.includes('429') || lower.includes('quota')) {
+  if (
+    numericStatus === 429 ||
+    lower.includes('resource_exhausted') ||
+    lower.includes('quota')
+  ) {
     return {
       status: 429,
-      message: 'The free AI assistant quota is temporarily busy. Please wait a moment and try again.',
+      message: 'The AI assistant is busy right now. Please wait a moment and try again.',
+      retryable: false,
+      code: 'rate_limited',
     };
   }
-  if (lower.includes('not_found') || lower.includes('404')) {
+  if (numericStatus === 404 || lower.includes('not_found')) {
     return {
       status: 502,
       message: 'The configured AI model is currently unavailable. Please try again shortly.',
+      retryable: true,
+      code: 'model_unavailable',
+    };
+  }
+  if (
+    numericStatus === 503 ||
+    numericStatus === 504 ||
+    lower.includes('high demand') ||
+    lower.includes('unavailable') ||
+    lower.includes('timeout') ||
+    lower.includes('aborted')
+  ) {
+    return {
+      status: 503,
+      message: 'The AI service is temporarily busy. Please try again in a moment.',
+      retryable: true,
+      code: 'service_busy',
     };
   }
   return {
     status: 502,
     message: 'Unable to reach the AI assistant right now. Please try again or email michaelmuriuki707@gmail.com.',
+    retryable: true,
+    code: 'upstream_error',
   };
+}
+
+function waitWithJitter(baseMs: number, signal?: AbortSignal): Promise<void> {
+  const delay = Math.round(baseMs + Math.random() * 160);
+  return new Promise((resolve) => {
+    if (signal?.aborted) {
+      resolve();
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, delay);
+    const onAbort = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 export async function onRequestOptions(): Promise<Response> {
   return new Response(null, {
     status: 204,
     headers: {
-      Allow: 'POST, OPTIONS',
+      Allow: 'GET, POST, OPTIONS',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
+      Vary: 'Origin',
     },
+  });
+}
+
+export async function onRequestGet(context: PagesChatContext): Promise<Response> {
+  const apiKey = cleanEnvValue(context.env.GEMINI_API_KEY);
+  const configured = Boolean(apiKey && apiKey !== 'MY_GEMINI_API_KEY');
+  if (configured) {
+    // Prepare reusable SDK client without making any billed/network API request.
+    getGeminiClients(apiKey);
+  }
+  return jsonResponse(configured ? 200 : 503, {
+    ok: configured,
+    status: configured ? 'ready' : 'unconfigured',
   });
 }
 
@@ -235,6 +346,8 @@ export async function onRequestPost(context: PagesChatContext): Promise<Response
     console.error('Unhandled error in /api/chat:', err instanceof Error ? err.message : 'unknown');
     return jsonResponse(500, {
       ok: false,
+      retryable: true,
+      code: 'internal_error',
       error: 'Unexpected error while processing your chat request. Please try again.',
     });
   }
@@ -246,6 +359,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   if (!isSameOriginRequest(request)) {
     return jsonResponse(403, {
       ok: false,
+      retryable: false,
+      code: 'forbidden_origin',
       error: 'Cross-origin chat requests are not permitted.',
     });
   }
@@ -254,6 +369,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   if (!contentType.toLowerCase().includes('application/json')) {
     return jsonResponse(415, {
       ok: false,
+      retryable: false,
+      code: 'unsupported_media_type',
       error: 'Unsupported content type. Expected application/json.',
     });
   }
@@ -268,6 +385,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
       429,
       {
         ok: false,
+        retryable: false,
+        code: 'rate_limited',
         error: 'Too many messages in a short window. Please wait a minute before sending another message.',
       },
       { 'Retry-After': '60' },
@@ -280,6 +399,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   } catch {
     return jsonResponse(400, {
       ok: false,
+      retryable: false,
+      code: 'unreadable_body',
       error: 'Unable to read request body.',
     });
   }
@@ -287,6 +408,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   if (rawBody.length > MAX_BODY_BYTES) {
     return jsonResponse(413, {
       ok: false,
+      retryable: false,
+      code: 'payload_too_large',
       error: 'Chat request payload is too large.',
     });
   }
@@ -297,6 +420,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return jsonResponse(400, {
         ok: false,
+        retryable: false,
+        code: 'invalid_payload',
         error: 'Invalid JSON chat payload.',
       });
     }
@@ -304,6 +429,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   } catch {
     return jsonResponse(400, {
       ok: false,
+      retryable: false,
+      code: 'malformed_json',
       error: 'Malformed JSON chat payload.',
     });
   }
@@ -311,6 +438,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
     return jsonResponse(400, {
       ok: false,
+      retryable: false,
+      code: 'empty_message',
       error: 'Please enter a message before sending.',
     });
   }
@@ -332,7 +461,6 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
     }
   }
 
-  // Gemini conversation history should start with a user turn and end with a user turn
   while (sanitizedMessages.length > 0 && sanitizedMessages[0].role !== 'user') {
     sanitizedMessages.shift();
   }
@@ -343,6 +471,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   ) {
     return jsonResponse(400, {
       ok: false,
+      retryable: false,
+      code: 'invalid_message',
       error: 'Please enter a valid question for the assistant.',
     });
   }
@@ -351,8 +481,10 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     return jsonResponse(503, {
       ok: false,
+      retryable: false,
+      code: 'unconfigured',
       error:
-        'AI chat is not configured yet. Set GEMINI_API_KEY in Settings > Secrets (or Cloudflare environment variables) to enable live replies.',
+        'AI chat is not configured yet. Please check back shortly or email michaelmuriuki707@gmail.com.',
     });
   }
 
@@ -364,27 +496,37 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   const preferredLanguage = resolveLanguageName(payload.language);
   const systemInstruction = `${PORTFOLIO_SYSTEM_INSTRUCTION}\n\nDefault interface language: ${preferredLanguage}. If the visitor writes in another language, match the language of their latest message.`;
 
-  const ai = new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      timeout: GEMINI_REQUEST_TIMEOUT_MS,
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+  const { primary, fallback } = getGeminiClients(apiKey);
 
-  const modelAttempts: { model: string; thinkingLevel: ThinkingLevel }[] = [
-    { model: PRIMARY_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL },
-    { model: FALLBACK_GEMINI_MODEL, thinkingLevel: ThinkingLevel.LOW },
+  // Prioritize the fast gemini-3.5-flash-lite model with one quick jittered retry,
+  // then fall back to gemini-helium if the primary model experiences a spike.
+  const modelAttempts: {
+    client: GoogleGenAI;
+    model: string;
+    thinkingLevel: ThinkingLevel;
+    waitBeforeMs: number;
+  }[] = [
+    { client: primary, model: PRIMARY_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, waitBeforeMs: 0 },
+    { client: primary, model: PRIMARY_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, waitBeforeMs: TRANSIENT_RETRY_BASE_MS },
+    { client: fallback, model: FALLBACK_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, waitBeforeMs: 180 },
   ];
 
   let streamResult: AsyncIterable<{ text?: string }> | null = null;
   let lastError: unknown = null;
 
   for (const attempt of modelAttempts) {
+    if (request.signal.aborted) {
+      return new Response(null, { status: 499 });
+    }
+    if (attempt.waitBeforeMs > 0) {
+      await waitWithJitter(attempt.waitBeforeMs, request.signal);
+      if (request.signal.aborted) {
+        return new Response(null, { status: 499 });
+      }
+    }
+
     try {
-      streamResult = await ai.models.generateContentStream({
+      streamResult = await attempt.client.models.generateContentStream({
         model: attempt.model,
         contents,
         config: {
@@ -412,6 +554,8 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
     const mapped = mapGeminiError(lastError);
     return jsonResponse(mapped.status, {
       ok: false,
+      retryable: mapped.retryable,
+      code: mapped.code,
       error: mapped.message,
     });
   }
@@ -421,33 +565,55 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
   const sseStream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const sendEvent = (event: string, data: Record<string, unknown>) => {
-        controller.enqueue(
-          encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
-        );
+        try {
+          controller.enqueue(
+            encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
+          );
+        } catch {
+          // Stream already closed by client disconnect.
+        }
       };
 
       try {
         let emittedAny = false;
         for await (const chunk of activeStream) {
+          if (request.signal.aborted) {
+            break;
+          }
           const text = typeof chunk.text === 'string' ? chunk.text : '';
           if (text) {
             emittedAny = true;
             sendEvent('delta', { text });
           }
         }
+        if (request.signal.aborted) {
+          return;
+        }
         if (!emittedAny) {
           sendEvent('error', {
-            error: 'No response was generated. Please try rephrasing your question.',
+            retryable: true,
+            code: 'empty_stream',
+            error: 'No response was generated. Please try again.',
           });
         } else {
           sendEvent('done', { ok: true });
         }
       } catch (err) {
-        console.error('Gemini stream interrupted:', err instanceof Error ? err.message : 'unknown');
-        const mapped = mapGeminiError(err);
-        sendEvent('error', { error: mapped.message });
+        if (!request.signal.aborted) {
+          console.error('Gemini stream interrupted:', err instanceof Error ? err.message : 'unknown');
+          const mapped = mapGeminiError(err);
+          sendEvent('error', {
+            retryable: mapped.retryable,
+            code: mapped.code,
+            error: mapped.message,
+          });
+        }
       } finally {
-        controller.close();
+        try {
+          controller.close();
+        } catch {
+          // Controller already closed.
+        }
       }
     },
   });
@@ -460,12 +626,16 @@ async function handleChatPost(context: PagesChatContext): Promise<Response> {
       'X-Accel-Buffering': 'no',
       Connection: 'keep-alive',
       'X-Content-Type-Options': 'nosniff',
+      Vary: 'Origin',
     },
   });
 }
 
 export async function onRequest(context: PagesChatContext): Promise<Response> {
   const method = context.request.method.toUpperCase();
+  if (method === 'GET') {
+    return onRequestGet(context);
+  }
   if (method === 'POST') {
     return onRequestPost(context);
   }
@@ -476,8 +646,10 @@ export async function onRequest(context: PagesChatContext): Promise<Response> {
     405,
     {
       ok: false,
-      error: 'Method not allowed. Use POST.',
+      retryable: false,
+      code: 'method_not_allowed',
+      error: 'Method not allowed. Use GET or POST.',
     },
-    { Allow: 'POST, OPTIONS' },
+    { Allow: 'GET, POST, OPTIONS' },
   );
 }

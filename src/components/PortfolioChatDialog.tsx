@@ -22,6 +22,11 @@ interface LocalizedDialogCopy {
   placeholder: string;
   inputAria: string;
   loadingAriaLabel: string;
+  offlineMessage: string;
+  connectionError: string;
+  emptyReplyError: string;
+  rateLimitError: string;
+  busyError: string;
   startersHeading: string;
   starters: string[];
   disclaimer: string;
@@ -40,6 +45,13 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     placeholder: 'Ask about projects, trading, or skills...',
     inputAria: 'Message for AI assistant',
     loadingAriaLabel: 'Generating response',
+    offlineMessage:
+      'You are offline right now. Your message is saved here so you can send it once you reconnect.',
+    connectionError:
+      'Could not connect to the AI service right now. Please try again in a moment.',
+    emptyReplyError: 'The AI assistant did not return a reply. Please try again.',
+    rateLimitError: 'Too many requests in a short window. Please wait a moment and try again.',
+    busyError: 'The AI service is temporarily busy. Please try again in a moment.',
     startersHeading: 'Suggested questions',
     starters: [
       'List Michael’s featured projects',
@@ -61,6 +73,13 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     placeholder: 'Uliza kuhusu miradi au masoko...',
     inputAria: 'Ujumbe kwa msaidizi wa AI',
     loadingAriaLabel: 'Inaandaa jibu',
+    offlineMessage:
+      'Huna mtandao kwa sasa. Ujumbe wako umehifadhiwa ili uweze kuutuma mtandao ukirudi.',
+    connectionError:
+      'Haikuwezekana kuunganisha na huduma ya AI kwa sasa. Tafadhali jaribu tena baada ya muda mfupi.',
+    emptyReplyError: 'Msaidizi wa AI hakurudisha jibu. Tafadhali jaribu tena.',
+    rateLimitError: 'Maombi ni mengi kwa muda mfupi. Tafadhali subiri kidogo kisha ujaribu tena.',
+    busyError: 'Huduma ya AI ina shughuli nyingi kwa sasa. Tafadhali jaribu tena baada ya muda.',
     startersHeading: 'Maswali yanayopendekezwa',
     starters: [
       'Orodhesha miradi mikuu ya Michael',
@@ -82,6 +101,13 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     placeholder: 'Question sur les projets ou le trading...',
     inputAria: 'Message pour l’assistant IA',
     loadingAriaLabel: 'Génération de la réponse',
+    offlineMessage:
+      'Vous êtes hors ligne. Votre message reste enregistré afin de pouvoir être envoyé dès la reconnexion.',
+    connectionError:
+      'Connexion au service IA impossible pour le moment. Veuillez réessayer dans un instant.',
+    emptyReplyError: 'L’assistant IA n’a renvoyé aucune réponse. Veuillez réessayer.',
+    rateLimitError: 'Trop de requêtes en peu de temps. Veuillez patienter avant de réessayer.',
+    busyError: 'Le service IA est temporairement occupé. Veuillez réessayer dans un instant.',
     startersHeading: 'Questions suggérées',
     starters: [
       'Quels sont les projets phares de Michael ?',
@@ -103,6 +129,13 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     placeholder: 'Pregunta sobre proyectos o trading...',
     inputAria: 'Mensaje para el asistente de IA',
     loadingAriaLabel: 'Generando respuesta',
+    offlineMessage:
+      'No hay conexión en este momento. Tu mensaje está guardado aquí para enviarlo cuando vuelvas a conectarte.',
+    connectionError:
+      'No se pudo conectar con el servicio de IA ahora mismo. Inténtalo de nuevo en un momento.',
+    emptyReplyError: 'El asistente de IA no devolvió respuesta. Inténtalo de nuevo.',
+    rateLimitError: 'Demasiadas solicitudes en poco tiempo. Espera un momento y vuelve a intentarlo.',
+    busyError: 'El servicio de IA está temporalmente ocupado. Inténtalo de nuevo en un momento.',
     startersHeading: 'Preguntas sugeridas',
     starters: [
       '¿Cuáles son los proyectos destacados de Michael?',
@@ -262,6 +295,42 @@ function SpatialOrbLoader({
   );
 }
 
+const MAX_CLIENT_HISTORY_MESSAGES = 10;
+const MAX_AUTO_RETRIES = 2;
+const FIRST_TOKEN_TIMEOUT_MS = 16_000;
+const STREAM_IDLE_TIMEOUT_MS = 30_000;
+
+interface RequestFailure {
+  message: string;
+  retryable: boolean;
+}
+
+function isRetryableHttpStatus(status: number): boolean {
+  return status === 408 || status === 502 || status === 503 || status === 504;
+}
+
+function getRetryDelayMs(attempt: number): number {
+  const base = attempt === 0 ? 400 : 1000;
+  const jitter = Math.floor(Math.random() * (attempt === 0 ? 200 : 300));
+  return base + jitter;
+}
+
+function sleepWithSignal(ms: number, signal: AbortSignal): Promise<boolean> {
+  if (signal.aborted) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(() => {
+      signal.removeEventListener('abort', handleAbort);
+      resolve(true);
+    }, ms);
+    const handleAbort = () => {
+      window.clearTimeout(timer);
+      signal.removeEventListener('abort', handleAbort);
+      resolve(false);
+    };
+    signal.addEventListener('abort', handleAbort, { once: true });
+  });
+}
+
 interface PortfolioChatDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -285,8 +354,13 @@ export function PortfolioChatDialog({
   const [isPageVisible, setIsPageVisible] = useState<boolean>(
     () => typeof document === 'undefined' || document.visibilityState === 'visible',
   );
+  const [isOnline, setIsOnline] = useState<boolean>(
+    () => typeof navigator === 'undefined' || navigator.onLine,
+  );
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const inputValueRef = useRef(inputValue);
+  inputValueRef.current = inputValue;
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const inFlightRef = useRef(false);
@@ -298,6 +372,22 @@ export function PortfolioChatDialog({
     document.addEventListener('visibilitychange', handleVisibility);
     return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, []);
+
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOnline(true);
+      setErrorMessage((current) => (current === copy.offlineMessage ? null : current));
+    };
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [copy.offlineMessage]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -349,15 +439,29 @@ export function PortfolioChatDialog({
     inputRef.current?.focus();
   };
 
-  const sendMessage = async (rawText: string, reuseUserMessage = false) => {
+  const sendMessage = async (rawText: string, forceReuseUserMessage = false) => {
     const trimmed = rawText.trim().slice(0, 600);
     if (!trimmed || isStreaming || inFlightRef.current) return;
-    inFlightRef.current = true;
 
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setIsOnline(false);
+      setErrorMessage(copy.offlineMessage);
+      if (inputValueRef.current.trim() === '') {
+        setInputValue(trimmed);
+      }
+      return;
+    }
+
+    inFlightRef.current = true;
     setErrorMessage(null);
     setLastFailedPrompt(null);
 
     const priorMessages = messages.filter((msg) => !msg.isError && msg.text.trim().length > 0);
+    const lastPrior = priorMessages[priorMessages.length - 1];
+    const reuseUserMessage =
+      forceReuseUserMessage ||
+      (lastPrior?.role === 'user' && lastPrior.text.trim() === trimmed);
+
     const nextHistory = reuseUserMessage
       ? priorMessages
       : [
@@ -369,11 +473,20 @@ export function PortfolioChatDialog({
           },
         ];
 
+    const payloadMessages = nextHistory
+      .slice(-MAX_CLIENT_HISTORY_MESSAGES)
+      .map((m) => ({
+        role: m.role,
+        text: m.text,
+      }));
+
     const assistantMsgId = createMessageId();
 
-    if (!reuseUserMessage) {
+    if (!reuseUserMessage || inputValueRef.current.trim() === trimmed) {
       setInputValue('');
+      inputValueRef.current = '';
     }
+
     setMessages([
       ...nextHistory,
       {
@@ -384,138 +497,248 @@ export function PortfolioChatDialog({
     ]);
     setIsStreaming(true);
 
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
-    let timedOut = false;
-    const timeoutId = window.setTimeout(() => {
-      timedOut = true;
-      controller.abort();
-    }, 25_000);
+    const userController = new AbortController();
+    abortControllerRef.current = userController;
+
+    let accumulated = '';
+    let lastFailure: RequestFailure | null = null;
 
     try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          language,
-          messages: nextHistory.map((m) => ({
-            role: m.role,
-            text: m.text,
-          })),
-        }),
-        signal: controller.signal,
-      });
+      for (let attempt = 0; attempt <= MAX_AUTO_RETRIES; attempt += 1) {
+        if (userController.signal.aborted) break;
 
-      const contentType = response.headers.get('Content-Type') ?? '';
+        const attemptController = new AbortController();
+        const onUserAbort = () => attemptController.abort();
+        userController.signal.addEventListener('abort', onUserAbort, { once: true });
 
-      if (!response.ok || !contentType.includes('text/event-stream') || !response.body) {
-        let errorText = 'Unable to reach the AI assistant right now.';
+        let attemptTimedOut = false;
+        let receivedFirstDelta = false;
+        let firstTokenTimer: number | null = window.setTimeout(() => {
+          attemptTimedOut = true;
+          attemptController.abort();
+        }, FIRST_TOKEN_TIMEOUT_MS);
+        let idleTimer: number | null = null;
+
+        const clearAttemptTimers = () => {
+          if (firstTokenTimer !== null) {
+            window.clearTimeout(firstTokenTimer);
+            firstTokenTimer = null;
+          }
+          if (idleTimer !== null) {
+            window.clearTimeout(idleTimer);
+            idleTimer = null;
+          }
+        };
+
+        const resetIdleTimer = () => {
+          if (idleTimer !== null) {
+            window.clearTimeout(idleTimer);
+          }
+          idleTimer = window.setTimeout(() => {
+            attemptTimedOut = true;
+            attemptController.abort();
+          }, STREAM_IDLE_TIMEOUT_MS);
+        };
+
+        let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+
         try {
-          const data = (await response.json()) as { error?: string };
-          if (data?.error) {
-            errorText = data.error;
-          }
-        } catch {
-          if (response.status === 429) {
-            errorText = 'Too many requests in a short window. Please wait a moment and try again.';
-          } else if (response.status === 503 || response.status === 502 || response.status === 504) {
-            errorText = 'The AI service is temporarily busy. Please try again in a moment.';
-          }
-        }
-        throw new Error(errorText);
-      }
+          const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              language,
+              messages: payloadMessages,
+            }),
+            signal: attemptController.signal,
+            cache: 'no-store',
+          });
 
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let sseBuffer = '';
-      let accumulated = '';
-      let streamError: string | null = null;
+          const contentType = response.headers.get('Content-Type') ?? '';
 
-      const processRawEvents = (rawEvents: string[]) => {
-        for (const rawEvent of rawEvents) {
-          if (!rawEvent.trim()) continue;
-          const lines = rawEvent.split('\n');
-          let eventType = 'message';
-          const dataLines: string[] = [];
+          if (!response.ok || !contentType.includes('text/event-stream') || !response.body) {
+            let errorText = copy.connectionError;
+            let retryable = isRetryableHttpStatus(response.status);
 
-          for (const line of lines) {
-            if (line.startsWith('event:')) {
-              eventType = line.slice(6).trim();
-            } else if (line.startsWith('data:')) {
-              dataLines.push(line.slice(5).trim());
+            try {
+              const data = (await response.json()) as {
+                error?: string;
+                retryable?: boolean;
+              };
+              if (typeof data?.error === 'string' && data.error.trim()) {
+                errorText = data.error;
+              }
+              if (typeof data?.retryable === 'boolean') {
+                retryable = data.retryable;
+              }
+            } catch {
+              if (response.status === 429) {
+                errorText = copy.rateLimitError;
+                retryable = false;
+              } else if (isRetryableHttpStatus(response.status)) {
+                errorText = copy.busyError;
+                retryable = true;
+              }
+            }
+
+            if (response.status === 429 || response.status === 400 || response.status === 403 || response.status === 413 || response.status === 415) {
+              retryable = false;
+            }
+
+            lastFailure = { message: errorText, retryable };
+          } else {
+            reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let sseBuffer = '';
+            let streamError: RequestFailure | null = null;
+
+            const processRawEvents = (rawEvents: string[]) => {
+              for (const rawEvent of rawEvents) {
+                if (!rawEvent.trim()) continue;
+                const lines = rawEvent.split('\n');
+                let eventType = 'message';
+                const dataLines: string[] = [];
+
+                for (const line of lines) {
+                  if (line.startsWith('event:')) {
+                    eventType = line.slice(6).trim();
+                  } else if (line.startsWith('data:')) {
+                    dataLines.push(line.slice(5).trim());
+                  }
+                }
+
+                if (dataLines.length === 0) continue;
+                const payloadStr = dataLines.join('\n');
+
+                try {
+                  const parsed = JSON.parse(payloadStr) as {
+                    text?: string;
+                    error?: string;
+                    retryable?: boolean;
+                  };
+                  if (eventType === 'delta' && typeof parsed.text === 'string') {
+                    if (!receivedFirstDelta && parsed.text.length > 0) {
+                      receivedFirstDelta = true;
+                      if (firstTokenTimer !== null) {
+                        window.clearTimeout(firstTokenTimer);
+                        firstTokenTimer = null;
+                      }
+                    }
+                    accumulated += parsed.text;
+                    setMessages((prev) =>
+                      prev.map((m) =>
+                        m.id === assistantMsgId ? { ...m, text: accumulated } : m,
+                      ),
+                    );
+                  } else if (eventType === 'error' && typeof parsed.error === 'string') {
+                    streamError = {
+                      message: parsed.error,
+                      retryable: parsed.retryable === true,
+                    };
+                  }
+                } catch {
+                  // Ignore malformed SSE chunk
+                }
+              }
+            };
+
+            resetIdleTimer();
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+
+              resetIdleTimer();
+              sseBuffer += decoder.decode(value, { stream: true });
+              const rawEvents = sseBuffer.split('\n\n');
+              sseBuffer = rawEvents.pop() ?? '';
+              processRawEvents(rawEvents);
+            }
+
+            sseBuffer += decoder.decode();
+            if (sseBuffer.trim()) {
+              processRawEvents(sseBuffer.split('\n\n'));
+            }
+
+            if (streamError) {
+              lastFailure = streamError;
+            } else if (!accumulated.trim()) {
+              lastFailure = { message: copy.emptyReplyError, retryable: true };
+            } else {
+              lastFailure = null;
+              break;
             }
           }
+        } catch (err) {
+          if (userController.signal.aborted) {
+            lastFailure = null;
+            break;
+          }
 
-          if (dataLines.length === 0) continue;
-          const payloadStr = dataLines.join('\n');
-
-          try {
-            const parsed = JSON.parse(payloadStr) as { text?: string; error?: string };
-            if (eventType === 'delta' && typeof parsed.text === 'string') {
-              accumulated += parsed.text;
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantMsgId ? { ...m, text: accumulated } : m,
-                ),
-              );
-            } else if (eventType === 'error' && typeof parsed.error === 'string') {
-              streamError = parsed.error;
-            }
-          } catch {
-            // Ignore malformed SSE chunk
+          const rawMessage = err instanceof Error ? err.message : '';
+          const offlineNow = typeof navigator !== 'undefined' && !navigator.onLine;
+          if (offlineNow) {
+            setIsOnline(false);
+            lastFailure = { message: copy.offlineMessage, retryable: false };
+          } else {
+            const isNetworkFailure =
+              attemptTimedOut ||
+              /failed to fetch|load failed|networkerror|network request failed/i.test(rawMessage);
+            lastFailure = {
+              message: isNetworkFailure ? copy.connectionError : rawMessage || copy.connectionError,
+              retryable: isNetworkFailure,
+            };
+          }
+        } finally {
+          clearAttemptTimers();
+          userController.signal.removeEventListener('abort', onUserAbort);
+          if (reader) {
+            void reader.cancel().catch(() => {});
           }
         }
-      };
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+        const canRetry =
+          lastFailure?.retryable === true &&
+          !accumulated &&
+          !userController.signal.aborted &&
+          attempt < MAX_AUTO_RETRIES &&
+          (typeof navigator === 'undefined' || navigator.onLine);
 
-        sseBuffer += decoder.decode(value, { stream: true });
-        const rawEvents = sseBuffer.split('\n\n');
-        sseBuffer = rawEvents.pop() ?? '';
-        processRawEvents(rawEvents);
+        if (!canRetry) {
+          break;
+        }
+
+        const completedWait = await sleepWithSignal(
+          getRetryDelayMs(attempt),
+          userController.signal,
+        );
+        if (!completedWait) {
+          lastFailure = null;
+          break;
+        }
       }
 
-      sseBuffer += decoder.decode();
-      if (sseBuffer.trim()) {
-        processRawEvents(sseBuffer.split('\n\n'));
-      }
-
-      if (streamError) {
-        throw new Error(streamError);
-      }
-
-      if (!accumulated.trim()) {
-        throw new Error('The AI assistant did not return a reply. Please try again.');
-      }
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError' && !timedOut) {
+      if (userController.signal.aborted) {
         setMessages((prev) =>
           prev.filter((m) => m.id !== assistantMsgId || m.text.trim().length > 0),
         );
         return;
       }
 
-      const rawMessage = err instanceof Error ? err.message : '';
-      const isNetworkFailure =
-        timedOut ||
-        /failed to fetch|load failed|networkerror|network request failed/i.test(rawMessage);
-
-      const msg = isNetworkFailure
-        ? 'Could not connect to the AI service right now. Please try again in a moment.'
-        : rawMessage || 'Unable to connect to the AI assistant right now.';
-
-      setMessages((prev) =>
-        prev.filter((m) => m.id !== assistantMsgId || m.text.trim().length > 0),
-      );
-      setErrorMessage(msg);
-      setLastFailedPrompt(trimmed);
+      if (lastFailure) {
+        setMessages((prev) =>
+          prev.filter((m) => m.id !== assistantMsgId || m.text.trim().length > 0),
+        );
+        setErrorMessage(lastFailure.message);
+        setLastFailedPrompt(trimmed);
+        if (!accumulated.trim() && inputValueRef.current.trim() === '') {
+          setInputValue(trimmed);
+          inputValueRef.current = trimmed;
+        }
+      }
     } finally {
-      window.clearTimeout(timeoutId);
-      if (abortControllerRef.current === controller) {
+      if (abortControllerRef.current === userController) {
         abortControllerRef.current = null;
       }
       inFlightRef.current = false;
@@ -664,6 +887,16 @@ export function PortfolioChatDialog({
               );
             })}
 
+            {/* Offline Notice */}
+            {!isOnline && !errorMessage && (
+              <div
+                role="status"
+                className="spatial-chat-bubble-assistant rounded-[14px] border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--fg-muted)]"
+              >
+                {copy.offlineMessage}
+              </div>
+            )}
+
             {/* Error State */}
             {errorMessage && (
               <div
@@ -675,7 +908,8 @@ export function PortfolioChatDialog({
                   <button
                     type="button"
                     onClick={() => void sendMessage(lastFailedPrompt, true)}
-                    className="action-link action-primary mt-2 text-xs font-semibold"
+                    disabled={!isOnline}
+                    className="action-link action-primary mt-2 text-xs font-semibold disabled:opacity-50"
                   >
                     {copy.retryLabel}
                   </button>

@@ -4,6 +4,7 @@ import { Language, useLanguage } from '../context/LanguageContext';
 import { trackAnalyticsEvent } from '../lib/analytics';
 
 let dialogModulePromise: Promise<typeof import('./PortfolioChatDialog')> | null = null;
+let endpointWarmed = false;
 
 function preloadChatDialog() {
   if (!dialogModulePromise) {
@@ -13,6 +14,14 @@ function preloadChatDialog() {
     });
   }
   return dialogModulePromise;
+}
+
+function warmChatEndpointOnce() {
+  if (endpointWarmed || (typeof navigator !== 'undefined' && !navigator.onLine)) return;
+  endpointWarmed = true;
+  void fetch('/api/chat', { method: 'GET', cache: 'no-store' }).catch(() => {
+    endpointWarmed = false;
+  });
 }
 
 const PortfolioChatDialog = lazy(() =>
@@ -96,12 +105,15 @@ export function PortfolioChatWidget() {
             type="button"
             onPointerEnter={() => {
               void preloadChatDialog().catch(() => {});
+              warmChatEndpointOnce();
             }}
             onFocus={() => {
               void preloadChatDialog().catch(() => {});
+              warmChatEndpointOnce();
             }}
             onClick={() => {
               trackAnalyticsEvent('ai_assistant_open', { language }, analyticsConsent);
+              warmChatEndpointOnce();
               setHasOpened(true);
               setIsOpen(true);
             }}
