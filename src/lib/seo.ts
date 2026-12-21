@@ -38,7 +38,7 @@ const LANDING_TITLES: Record<Language, string> = {
 };
 
 const PORTFOLIO_TITLES: Record<Language, string> = {
-  en: 'Portfolio of Michael Muriuki: Software Engineering, AI & Clinical Pharmacy',
+  en: 'Portfolio of Michael Muriuki: Software, AI & Pharmacy',
   sw: 'Wasifu wa Michael Muriuki: Uhandisi wa Programu, AI na Famasia ya Kliniki',
   fr: 'Portfolio de Michael Muriuki : Génie Logiciel, IA et Pharmacie Clinique',
   es: 'Portafolio de Michael Muriuki: Ingeniería de Software, IA y Farmacia Clínica',

@@ -12,7 +12,7 @@ const ROUTE_SEO_ENTRIES = [
   {
     file: 'portfolio.html',
     canonicalUrl: `${PERMANENT_ORIGIN}/portfolio`,
-    title: 'Portfolio of Michael Muriuki: Software Engineering, AI & Clinical Pharmacy',
+    title: 'Portfolio of Michael Muriuki: Software, AI & Pharmacy',
     description:
       'Explore Michael Muriuki’s multidisciplinary portfolio featuring OpportunityBridge, Polypharm ADE clinical support, Michael’s Trading Journal and applied AI workflows from Nairobi, Kenya.',
     ogType: 'profile',

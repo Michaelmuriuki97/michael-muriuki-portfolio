@@ -21,7 +21,14 @@ const ALLOWED_EXTERNAL_VERCEL_HOSTS = new Set([
 ]);
 
 const REQUIRED_DIST_ASSETS = [
+  'favicon.ico',
   'favicon.svg',
+  'favicon-48x48.png',
+  'favicon-96x96.png',
+  'favicon-192x192.png',
+  'favicon-512x512.png',
+  'apple-touch-icon.png',
+  'site.webmanifest',
   'og-share.jpg',
   'theme-init.js',
   'assets/optimized/portrait-thumb.webp',
