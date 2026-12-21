@@ -1,5 +1,5 @@
 import { Fragment, RefObject, useEffect, useRef, useState } from 'react';
-import { Sparkles, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -21,7 +21,7 @@ interface LocalizedDialogCopy {
   retryLabel: string;
   placeholder: string;
   inputAria: string;
-  thinkingLabel: string;
+  loadingAriaLabel: string;
   startersHeading: string;
   starters: string[];
   disclaimer: string;
@@ -39,7 +39,7 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     retryLabel: 'Try again',
     placeholder: 'Ask about projects, trading, or skills...',
     inputAria: 'Message for AI assistant',
-    thinkingLabel: 'Thinking...',
+    loadingAriaLabel: 'Generating response',
     startersHeading: 'Suggested questions',
     starters: [
       'List Michael’s featured projects',
@@ -60,7 +60,7 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     retryLabel: 'Jaribu tena',
     placeholder: 'Uliza kuhusu miradi au masoko...',
     inputAria: 'Ujumbe kwa msaidizi wa AI',
-    thinkingLabel: 'Anafikiria...',
+    loadingAriaLabel: 'Inaandaa jibu',
     startersHeading: 'Maswali yanayopendekezwa',
     starters: [
       'Orodhesha miradi mikuu ya Michael',
@@ -81,7 +81,7 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     retryLabel: 'Réessayer',
     placeholder: 'Question sur les projets ou le trading...',
     inputAria: 'Message pour l’assistant IA',
-    thinkingLabel: 'Réflexion...',
+    loadingAriaLabel: 'Génération de la réponse',
     startersHeading: 'Questions suggérées',
     starters: [
       'Quels sont les projets phares de Michael ?',
@@ -102,7 +102,7 @@ const CHAT_DIALOG_COPY: Record<Language, LocalizedDialogCopy> = {
     retryLabel: 'Reintentar',
     placeholder: 'Pregunta sobre proyectos o trading...',
     inputAria: 'Mensaje para el asistente de IA',
-    thinkingLabel: 'Pensando...',
+    loadingAriaLabel: 'Generando respuesta',
     startersHeading: 'Preguntas sugeridas',
     starters: [
       '¿Cuáles son los proyectos destacados de Michael?',
@@ -233,6 +233,35 @@ function FormattedMessageText({ text }: { text: string }) {
   );
 }
 
+function SpatialOrbLoader({
+  paused,
+  ariaLabel,
+}: {
+  paused: boolean;
+  ariaLabel: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-label={ariaLabel}
+      className="flex items-center justify-center py-1"
+    >
+      <div
+        className="spatial-orb-stage"
+        data-paused={paused ? 'true' : 'false'}
+        aria-hidden="true"
+      >
+        <span className="spatial-orb-halo" />
+        <span className="spatial-orb-ring spatial-orb-ring-a" />
+        <span className="spatial-orb-ring spatial-orb-ring-b" />
+        <span className="spatial-orb-shell">
+          <span className="spatial-orb-core" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
 interface PortfolioChatDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -253,10 +282,22 @@ export function PortfolioChatDialog({
   const [isStreaming, setIsStreaming] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
+  const [isPageVisible, setIsPageVisible] = useState<boolean>(
+    () => typeof document === 'undefined' || document.visibilityState === 'visible',
+  );
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const inFlightRef = useRef(false);
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      setIsPageVisible(document.visibilityState === 'visible');
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -296,6 +337,7 @@ export function PortfolioChatDialog({
   const stopStreaming = () => {
     abortControllerRef.current?.abort();
     abortControllerRef.current = null;
+    inFlightRef.current = false;
     setIsStreaming(false);
   };
 
@@ -309,7 +351,8 @@ export function PortfolioChatDialog({
 
   const sendMessage = async (rawText: string, reuseUserMessage = false) => {
     const trimmed = rawText.trim().slice(0, 600);
-    if (!trimmed || isStreaming) return;
+    if (!trimmed || isStreaming || inFlightRef.current) return;
+    inFlightRef.current = true;
 
     setErrorMessage(null);
     setLastFailedPrompt(null);
@@ -475,6 +518,7 @@ export function PortfolioChatDialog({
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null;
       }
+      inFlightRef.current = false;
       setIsStreaming(false);
     }
   };
@@ -503,12 +547,14 @@ export function PortfolioChatDialog({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,560px)] flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.95)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(74dvh,580px)] sm:w-[420px]"
+          className="spatial-chat-panel fixed inset-x-3 bottom-3 z-50 flex h-[min(78dvh,560px)] flex-col overflow-hidden rounded-[22px] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(74dvh,580px)] sm:w-[420px]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
-            <div className="flex min-w-0 items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[var(--fg-primary)]" aria-hidden="true" />
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5 sm:px-5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="spatial-orb-badge" aria-hidden="true">
+                <span className="spatial-orb-badge-core" />
+              </span>
               <h2
                 id="portfolio-ai-chat-title"
                 className="font-display text-sm font-semibold tracking-tight text-[var(--fg-primary)] truncate sm:text-base"
@@ -549,7 +595,7 @@ export function PortfolioChatDialog({
             aria-live="polite"
           >
             {/* Static Welcome Bubble */}
-            <div className="rounded-md bg-[var(--bg-elevated)] px-3.5 py-3 text-[13.5px] leading-relaxed text-[var(--fg-primary)] sm:text-sm">
+            <div className="spatial-chat-bubble-assistant rounded-[14px] px-3.5 py-3 text-[13.5px] leading-relaxed text-[var(--fg-primary)] sm:text-sm">
               {copy.greeting}
             </div>
 
@@ -579,6 +625,7 @@ export function PortfolioChatDialog({
               const isUser = msg.role === 'user';
               const isActiveAssistant =
                 !isUser && isStreaming && idx === messages.length - 1;
+              const isAwaitingFirstToken = isActiveAssistant && !msg.text;
 
               return (
                 <div
@@ -586,23 +633,30 @@ export function PortfolioChatDialog({
                   className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-md px-3.5 py-2.5 text-[13.5px] leading-relaxed sm:text-sm ${
+                    className={`rounded-[14px] text-[13.5px] leading-relaxed transition-[padding,background-color] duration-200 ease-out sm:text-sm ${
                       isUser
-                        ? 'bg-[var(--fg-primary)] text-[var(--bg-primary)]'
-                        : 'bg-[var(--bg-elevated)] text-[var(--fg-primary)]'
+                        ? 'max-w-[88%] bg-[var(--fg-primary)] px-3.5 py-2.5 text-[var(--bg-primary)]'
+                        : isAwaitingFirstToken
+                          ? 'spatial-chat-bubble-assistant flex min-h-[60px] min-w-[78px] items-center justify-center px-3 py-2 text-[var(--fg-primary)]'
+                          : 'spatial-chat-bubble-assistant max-w-[88%] px-3.5 py-2.5 text-[var(--fg-primary)]'
                     }`}
                   >
                     {msg.text ? (
-                      <FormattedMessageText text={msg.text} />
-                    ) : isActiveAssistant ? (
-                      <span className="font-mono text-xs text-[var(--fg-secondary)]">
-                        {copy.thinkingLabel}
-                      </span>
+                      <div className={!isUser ? 'spatial-response-enter' : undefined}>
+                        <FormattedMessageText text={msg.text} />
+                      </div>
+                    ) : isAwaitingFirstToken ? (
+                      <SpatialOrbLoader
+                        paused={!isOpen || !isPageVisible}
+                        ariaLabel={copy.loadingAriaLabel}
+                      />
                     ) : null}
                     {isActiveAssistant && msg.text && (
                       <span
                         aria-hidden="true"
-                        className="ml-1 inline-block h-3.5 w-1.5 align-middle bg-[var(--fg-primary)] animate-pulse"
+                        className={`ml-1 inline-block h-3.5 w-[2px] rounded-full bg-[#B84700] align-middle ${
+                          !reducedMotion && isOpen && isPageVisible ? 'animate-pulse' : ''
+                        }`}
                       />
                     )}
                   </div>
@@ -614,7 +668,7 @@ export function PortfolioChatDialog({
             {errorMessage && (
               <div
                 role="alert"
-                className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-3 text-xs leading-relaxed text-[var(--fg-primary)]"
+                className="spatial-chat-bubble-assistant rounded-[14px] border border-[var(--border-strong)] px-3.5 py-3 text-xs leading-relaxed text-[var(--fg-primary)]"
               >
                 <p>{errorMessage}</p>
                 {lastFailedPrompt && (
@@ -635,7 +689,7 @@ export function PortfolioChatDialog({
           {/* Composer */}
           <form
             onSubmit={handleSubmit}
-            className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 sm:px-5"
+            className="border-t border-[var(--border-subtle)] bg-transparent px-4 py-3 sm:px-5"
           >
             <div className="flex items-end gap-3">
               <textarea
@@ -648,7 +702,7 @@ export function PortfolioChatDialog({
                 placeholder={copy.placeholder}
                 aria-label={copy.inputAria}
                 disabled={isStreaming}
-                className="min-h-[44px] max-h-28 w-full resize-none overflow-y-auto rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm leading-snug text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:border-[var(--border-strong)] focus:outline-none disabled:opacity-60"
+                className="min-h-[44px] max-h-28 w-full resize-none overflow-y-auto rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm leading-snug text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:border-[var(--border-strong)] focus:outline-none disabled:opacity-60"
               />
 
               {isStreaming ? (

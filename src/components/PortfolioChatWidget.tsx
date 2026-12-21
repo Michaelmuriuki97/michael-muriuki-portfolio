@@ -1,11 +1,22 @@
-import { lazy, Suspense, useRef, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useConsent } from '../context/ConsentContext';
 import { Language, useLanguage } from '../context/LanguageContext';
 import { trackAnalyticsEvent } from '../lib/analytics';
 
+let dialogModulePromise: Promise<typeof import('./PortfolioChatDialog')> | null = null;
+
+function preloadChatDialog() {
+  if (!dialogModulePromise) {
+    dialogModulePromise = import('./PortfolioChatDialog').catch((err) => {
+      dialogModulePromise = null;
+      throw err;
+    });
+  }
+  return dialogModulePromise;
+}
+
 const PortfolioChatDialog = lazy(() =>
-  import('./PortfolioChatDialog').then((module) => ({
+  preloadChatDialog().then((module) => ({
     default: module.PortfolioChatDialog,
   })),
 );
@@ -38,6 +49,37 @@ export function PortfolioChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const launcherRef = useRef<HTMLButtonElement | null>(null);
 
+  // Quietly warm the lightweight dialog chunk once during browser idle time
+  // without sending any API requests or blocking initial page rendering.
+  useEffect(() => {
+    type WindowWithIdle = Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const win = window as WindowWithIdle;
+    let idleId = 0;
+    let timerId = 0;
+
+    const warm = () => {
+      void preloadChatDialog().catch(() => {
+        // Ignore transient prefetch errors; user click will retry naturally.
+      });
+    };
+
+    if (win.requestIdleCallback) {
+      idleId = win.requestIdleCallback(warm, { timeout: 1800 });
+    } else {
+      timerId = window.setTimeout(warm, 1200);
+    }
+
+    return () => {
+      window.clearTimeout(timerId);
+      if (idleId && win.cancelIdleCallback) {
+        win.cancelIdleCallback(idleId);
+      }
+    };
+  }, []);
+
   const launcherOffsetClass =
     bannerVisible && !preferencesOpen
       ? 'bottom-44 sm:bottom-28 lg:bottom-24'
@@ -52,6 +94,12 @@ export function PortfolioChatWidget() {
           <button
             ref={launcherRef}
             type="button"
+            onPointerEnter={() => {
+              void preloadChatDialog().catch(() => {});
+            }}
+            onFocus={() => {
+              void preloadChatDialog().catch(() => {});
+            }}
             onClick={() => {
               trackAnalyticsEvent('ai_assistant_open', { language }, analyticsConsent);
               setHasOpened(true);
@@ -59,11 +107,13 @@ export function PortfolioChatWidget() {
             }}
             aria-expanded={isOpen}
             aria-controls="portfolio-ai-chatbox"
-            className="action-link action-secondary px-4 py-2 text-xs font-medium tracking-[0.06em] uppercase text-[var(--fg-primary)] whitespace-nowrap"
+            className="action-link action-secondary rounded-2xl px-4 py-2 text-xs font-medium tracking-[0.04em] text-[var(--fg-primary)] whitespace-nowrap"
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="spatial-orb-badge" aria-hidden="true">
+              <span className="spatial-orb-badge-core" />
+            </span>
             <span>{copy.label}</span>
-            <span className="sr-only"> — {copy.aria}</span>
+            <span className="sr-only"> {copy.aria}</span>
           </button>
         </div>
       )}
@@ -80,3 +130,4 @@ export function PortfolioChatWidget() {
     </>
   );
 }
+
