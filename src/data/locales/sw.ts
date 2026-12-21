@@ -259,9 +259,9 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
   },
   projects: {
     sectionLabel: 'Kazi Teule',
-    heading: 'Miradi Teule',
+    heading: 'Miradi Niliyoijenga',
     intro:
-      'Mkusanyiko wa miradi inayochunguza teknolojia, ubunifu wa afya, masoko ya fedha na uotomatishaji janja.',
+      'Mkusanyiko wa bidhaa za kidijitali, programu na suluhu za vitendo nilizotengeneza.',
     exploreProjectLabel: 'Tazama mradi',
     viewProjectBtn: 'Maelezo ya Mradi',
     liveWebsiteBtn: 'Tovuti Halisi',

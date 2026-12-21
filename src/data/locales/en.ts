@@ -259,9 +259,9 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
   },
   projects: {
     sectionLabel: 'Selected Work',
-    heading: 'Selected Projects',
+    heading: 'Projects I Have Built',
     intro:
-      'A collection of projects exploring technology, healthcare innovation, financial markets and intelligent automation.',
+      'A collection of digital products, applications and practical solutions I have developed.',
     exploreProjectLabel: 'View project',
     viewProjectBtn: 'View Project Details',
     liveWebsiteBtn: 'Live Website',
