@@ -177,17 +177,24 @@ export function NotificationBell() {
   const alertsActiveRef = useRef(false);
   alertsActiveRef.current = alertsSupported && alertsPermission === 'granted' && alertsOptedIn;
 
+  const mountedRef = useRef(true);
+
   const startLiveSubscription = useCallback(() => {
-    if (startedRef.current) return;
+    if (startedRef.current || !mountedRef.current) return;
     startedRef.current = true;
     setIsLoading(true);
     setHasError(false);
 
     Promise.all([import('../lib/firebase'), import('../lib/announcements')])
       .then(([{ testConnection }, { subscribePublishedAnnouncements }]) => {
+        if (!mountedRef.current) {
+          startedRef.current = false;
+          return;
+        }
         void testConnection();
         const unsub = subscribePublishedAnnouncements(
           (nextItems) => {
+            if (!mountedRef.current) return;
             if (!hydratedRef.current) {
               hydratedRef.current = true;
               knownIdsRef.current = new Set(nextItems.map((i) => i.id));
@@ -214,14 +221,26 @@ export function NotificationBell() {
             setHasError(false);
           },
           () => {
+            if (unsubscribeRef.current) {
+              unsubscribeRef.current();
+              unsubscribeRef.current = null;
+            }
+            startedRef.current = false;
+            if (!mountedRef.current) return;
             setIsLoading(false);
             setHasError(true);
           },
         );
+        if (!mountedRef.current) {
+          unsub();
+          startedRef.current = false;
+          return;
+        }
         unsubscribeRef.current = unsub;
       })
       .catch(() => {
         startedRef.current = false;
+        if (!mountedRef.current) return;
         setIsLoading(false);
         setHasError(true);
       });
@@ -229,6 +248,7 @@ export function NotificationBell() {
 
   // Defer live listener setup until browser idle time so initial page rendering stays instant
   useEffect(() => {
+    mountedRef.current = true;
     type WindowWithIdle = Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -244,6 +264,8 @@ export function NotificationBell() {
     }
 
     return () => {
+      mountedRef.current = false;
+      startedRef.current = false;
       window.clearTimeout(timerId);
       if (idleId && win.cancelIdleCallback) {
         win.cancelIdleCallback(idleId);
