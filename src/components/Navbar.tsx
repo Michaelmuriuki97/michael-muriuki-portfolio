@@ -415,29 +415,29 @@ export function Navbar({ onReturnHome }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="action-icon lg:hidden"
+              className="action-icon lg:hidden text-[var(--fg-primary)] hover:text-[var(--fg-primary)] focus-visible:outline-[var(--fg-primary)] transition-[background-color,border-color,opacity,transform] duration-200"
             >
               {mobileOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-5 w-5 text-current" stroke="currentColor" aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu className="h-5 w-5 text-current" stroke="currentColor" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Full-Screen Pure Black Mobile Navigation Overlay */}
+      {/* Full-Screen Theme-Aware Mobile Navigation Overlay */}
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
-          className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col overflow-x-hidden overflow-y-auto bg-[#000000] text-[#FFFFFF] lg:hidden"
+          className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col overflow-x-hidden overflow-y-auto bg-[var(--bg-primary)] text-[var(--fg-primary)] lg:hidden"
         >
           {/* Compact Top Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
+          <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
             <a
               href={onReturnHome ? '/' : '#home'}
               onClick={(e) => {
@@ -451,9 +451,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 }
               }}
               aria-label={CONTACT_INFO.brandName}
-              className="min-w-0 shrink rounded-sm px-0.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="min-w-0 shrink rounded-sm px-0.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)]"
             >
-              <BrandLogo variant="lockup" size="sm" tone="light" />
+              <BrandLogo variant="lockup" size="sm" />
             </a>
 
             <button
@@ -464,9 +464,9 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                 window.setTimeout(() => mobileToggleBtnRef.current?.focus(), 20);
               }}
               aria-label="Close menu"
-              className="inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[0.875rem] bg-transparent text-[#A3A3A3] transition-[color,background-color,transform] duration-200 hover:bg-white/10 hover:text-[#FFFFFF] active:scale-[0.94] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[0.875rem] bg-transparent text-[var(--fg-primary)] transition-[background-color,transform] duration-200 hover:bg-[var(--btn-icon-hover-bg)] hover:text-[var(--fg-primary)] active:scale-[0.94] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg-primary)] focus-visible:outline-offset-2"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-5 w-5 text-current" stroke="currentColor" aria-hidden="true" />
             </button>
           </div>
 
@@ -486,16 +486,16 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                     handleNavigate(item.id, true);
                   }}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`group relative flex min-h-[54px] items-center overflow-hidden border-b border-white/[0.08] px-2 py-3 font-display text-xl tracking-tight transition-colors duration-[360ms] ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  className={`group relative flex min-h-[54px] items-center overflow-hidden border-b border-[var(--border-subtle)] px-2 py-3 font-display text-xl tracking-tight transition-colors duration-[360ms] ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fg-primary)] ${
                     isActive
-                      ? 'font-semibold text-[#FFFFFF]'
-                      : 'font-normal text-[#A3A3A3] hover:text-[#FFFFFF] active:text-[#FFFFFF]'
+                      ? 'font-semibold text-[var(--fg-primary)]'
+                      : 'font-normal text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] active:text-[var(--fg-primary)]'
                   }`}
                 >
                   {/* Subtle left-to-right background highlight sweep */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 origin-left bg-white/[0.06] ${
+                    className={`pointer-events-none absolute inset-0 origin-left bg-[var(--surface-hover)] ${
                       reducedMotion
                         ? 'transition-none'
                         : 'transition-transform duration-[380ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
@@ -505,7 +505,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
                   {/* Sliding active bottom indicator line */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-[#FFFFFF] ${
+                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-[var(--fg-primary)] ${
                       reducedMotion
                         ? 'transition-none'
                         : 'transition-transform duration-[380ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
@@ -521,7 +521,7 @@ export function Navbar({ onReturnHome }: NavbarProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[0.8125rem] bg-transparent px-1 py-0 text-sm font-normal text-[#A3A3A3] transition-colors duration-200 hover:text-[#FFFFFF] active:text-[#FFFFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[0.8125rem] bg-transparent px-1.5 py-0 text-sm font-normal text-[var(--fg-secondary)] transition-[background-color,color] duration-200 hover:bg-[var(--btn-subtle-hover-bg)] hover:text-[var(--fg-primary)] active:text-[var(--fg-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg-primary)] focus-visible:outline-offset-2"
             >
               {isDark ? (
                 <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
