@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PERMANENT_ORIGIN = 'https://michael-muriuki-portfolio.pages.dev';
@@ -63,6 +64,34 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      VitePWA({
+        strategies: 'injectManifest',
+        srcDir: 'src',
+        filename: 'sw.ts',
+        manifest: false,
+        injectRegister: false,
+        registerType: 'prompt',
+        injectManifest: {
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2,webmanifest}'],
+          globIgnores: [
+            '**/node_modules/**/*',
+            'admin.html',
+            '404.html',
+            'assets/UpdatesAdminPage-*.js',
+            'sw.js',
+            'workbox-*.js',
+            // Keep large photos and uploaded screenshots out of blocking precache; runtime StaleWhileRevalidate caches viewed images on demand.
+            'assets/photos/**/*',
+            'assets/aistudio/**/*',
+            'og-share.jpg',
+          ],
+          maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        },
+        devOptions: {
+          enabled: true,
+          type: 'module',
+        },
+      }),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." still resolve in production builds,
       // and emits per-route SEO HTML files plus 404.html for Cloudflare Pages.

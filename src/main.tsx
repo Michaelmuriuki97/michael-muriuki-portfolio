@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
@@ -15,6 +16,38 @@ if (googleFontsLink instanceof HTMLLinkElement && googleFontsLink.media !== 'all
       { once: true },
     );
   }
+}
+
+const isAdminPath =
+  typeof window !== 'undefined' &&
+  /^\/admin(\/|$|\.html$)/i.test(window.location.pathname);
+
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isAdminPath) {
+  const updateSW = registerSW({
+    immediate: true,
+    onNeedRefresh() {
+      window.dispatchEvent(
+        new CustomEvent('mm-pwa-update-available', { detail: { updateSW } }),
+      );
+    },
+    onRegisteredSW(_swUrl, registration) {
+      if (!registration) return;
+      const checkForUpdate = () => {
+        if (navigator.onLine) {
+          void registration.update().catch(() => {
+            // Ignore transient network errors while checking for updates.
+          });
+        }
+      };
+      // Check for newly deployed versions periodically and when returning to the app.
+      window.setInterval(checkForUpdate, 60 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          checkForUpdate();
+        }
+      });
+    },
+  });
 }
 
 createRoot(document.getElementById('root')!).render(<App />);

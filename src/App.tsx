@@ -2,6 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { LandingPage } from './components/LandingPage';
 import { PortfolioChatWidget } from './components/PortfolioChatWidget';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { PWAStatusBanner } from './components/PWAStatusBanner';
 import { ConsentProvider, useConsent } from './context/ConsentContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -290,6 +292,8 @@ export default function App() {
             </Suspense>
           )}
 
+            <PWAStatusBanner />
+            <PWAInstallButton hidden={route === 'admin'} />
             <PortfolioChatWidget />
             <CookieConsentBanner onNavigateRoute={navigateTo} />
           </div>

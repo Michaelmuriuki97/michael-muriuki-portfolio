@@ -27,8 +27,12 @@ const REQUIRED_DIST_ASSETS = [
   'favicon-96x96.png',
   'favicon-192x192.png',
   'favicon-512x512.png',
+  'pwa-maskable-192x192.png',
+  'pwa-maskable-512x512.png',
   'apple-touch-icon.png',
   'site.webmanifest',
+  'offline.html',
+  'sw.js',
   'og-share.jpg',
   'theme-init.js',
   'assets/optimized/portrait-thumb.webp',
@@ -203,6 +207,9 @@ if (!fs.existsSync(headersPath)) {
     'Strict-Transport-Security:',
     'X-Content-Type-Options: nosniff',
     'Content-Security-Policy:',
+    '/sw.js',
+    '/site.webmanifest',
+    '/offline.html',
   ]) {
     if (!headers.includes(requiredHeader)) {
       fail(`dist/_headers: missing "${requiredHeader}"`);
@@ -248,6 +255,58 @@ if (fs.existsSync(assetsJsDir)) {
         fail(`Unexpected vercel.app domain in dist/assets/${file}: ${url}`);
       }
     }
+  }
+}
+
+// 8. Validate PWA manifest & service worker security invariants
+const manifestPath = path.join(DIST_DIR, 'site.webmanifest');
+if (fs.existsSync(manifestPath)) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+    if (manifest.id !== '/') fail(`site.webmanifest: id must be "/" (got ${manifest.id})`);
+    if (manifest.name !== 'Michael Muriuki') fail(`site.webmanifest: unexpected name "${manifest.name}"`);
+    if (manifest.short_name !== 'Michael') fail(`site.webmanifest: unexpected short_name "${manifest.short_name}"`);
+    if (manifest.display !== 'standalone') fail(`site.webmanifest: display must be "standalone"`);
+    if (manifest.start_url !== '/' || manifest.scope !== '/') {
+      fail('site.webmanifest: start_url and scope must be "/"');
+    }
+    const icons = Array.isArray(manifest.icons) ? manifest.icons : [];
+    for (const [sizes, purpose] of [
+      ['192x192', 'any'],
+      ['512x512', 'any'],
+      ['192x192', 'maskable'],
+      ['512x512', 'maskable'],
+    ]) {
+      const match = icons.find((i) => i.sizes === sizes && i.purpose === purpose);
+      if (!match) {
+        fail(`site.webmanifest: missing ${sizes} icon with purpose "${purpose}"`);
+      } else if (!fs.existsSync(path.join(DIST_DIR, match.src.replace(/^\//, '')))) {
+        fail(`site.webmanifest: icon file missing in dist/: ${match.src}`);
+      }
+    }
+  } catch (err) {
+    fail(`dist/site.webmanifest: invalid JSON (${err instanceof Error ? err.message : String(err)})`);
+  }
+}
+
+const swPath = path.join(DIST_DIR, 'sw.js');
+if (fs.existsSync(swPath)) {
+  const swContent = fs.readFileSync(swPath, 'utf-8');
+  const precachedUrls = [...swContent.matchAll(/"url":"([^"]+)"|'url':'([^']+)'|url:"([^"]+)"/g)].map(
+    (m) => m[1] || m[2] || m[3],
+  );
+  if (precachedUrls.length === 0) {
+    fail('dist/sw.js: precache manifest is unexpectedly empty');
+  }
+  const forbidden = precachedUrls.filter((u) => /admin\.html|UpdatesAdminPage-|404\.html|assets\/aistudio\//i.test(u));
+  if (forbidden.length > 0) {
+    fail(`dist/sw.js: precache must not include sensitive or unused assets (${forbidden.join(', ')})`);
+  }
+  if (!precachedUrls.includes('offline.html')) {
+    fail('dist/sw.js: precache manifest must include offline.html');
+  }
+  if (!precachedUrls.includes('site.webmanifest')) {
+    fail('dist/sw.js: precache manifest must include site.webmanifest');
   }
 }
 
