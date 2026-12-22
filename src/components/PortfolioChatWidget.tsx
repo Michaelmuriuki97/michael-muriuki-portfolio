@@ -89,13 +89,15 @@ export function PortfolioChatWidget() {
     };
   }, []);
 
-  const launcherOffsetClass = 'bottom-4 sm:bottom-6';
-
   return (
     <>
-      {!isOpen && !preferencesOpen && !bannerVisible && (
+      {!isOpen && !preferencesOpen && (
         <div
-          className={`fixed right-3 z-40 transition-[bottom] duration-300 sm:right-6 ${launcherOffsetClass}`}
+          className={`fixed right-3 z-40 transition-[bottom] duration-300 sm:right-6 ${
+            bannerVisible
+              ? 'bottom-[calc(var(--cookie-banner-offset,0px)+0.75rem)]'
+              : 'bottom-[max(1rem,env(safe-area-inset-bottom))]'
+          }`}
         >
           <button
             ref={launcherRef}

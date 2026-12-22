@@ -116,6 +116,7 @@ function persistConsent(state: CookieConsentState) {
 
 export function ConsentProvider({ children }: { children: ReactNode }) {
   const [consent, setConsent] = useState<CookieConsentState | null>(readInitialConsent);
+  const [bannerVisible, setBannerVisible] = useState(true);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
   const analyticsConsent = consent?.analytics === true;
@@ -154,6 +155,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
       persistConsent(nextState);
       setConsent(nextState);
       setPreferencesOpen(false);
+      setBannerVisible(false);
       if (analytics) {
         initializeAnalyticsIfConsented(true);
       } else {
@@ -196,7 +198,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
         analyticsConsent,
         functionalConsent,
         analyticsConfigured,
-        bannerVisible: consent === null,
+        bannerVisible,
         preferencesOpen,
         acceptAll,
         rejectOptional,

@@ -58,7 +58,7 @@ export function LandingPage({ onEnterPortfolio }: LandingPageProps) {
       {/* Static CSS Grid container centered horizontally & vertically within 100svh (with 100vh fallback) */}
       <main
         id="main-content"
-        className="landing-viewport landing-main relative z-10 grid w-full grid-cols-1 place-items-center pt-[max(4rem,calc(env(safe-area-inset-top)+3.5rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:pt-[max(5rem,calc(env(safe-area-inset-top)+4rem))] sm:pb-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]"
+        className="landing-viewport landing-main relative z-10 grid w-full grid-cols-1 place-items-center pt-[max(3.25rem,calc(env(safe-area-inset-top)+2.75rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem),calc(min(var(--cookie-banner-offset,0px),17rem)+4.25rem))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] transition-[padding-bottom] duration-300 ease-out sm:pt-[max(5rem,calc(env(safe-area-inset-top)+4rem))] sm:pb-[max(5rem,calc(env(safe-area-inset-bottom)+4rem),calc(min(var(--cookie-banner-offset,0px),12rem)+1.5rem))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]"
       >
         <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-col items-center text-center">
           {/* 1. Personal MM Monogram Logo */}
