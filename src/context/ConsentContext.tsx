@@ -13,6 +13,11 @@ import {
 } from '../lib/analytics';
 
 export const CONSENT_STORAGE_KEY = 'mm_portfolio_cookie_consent_v1';
+export const OPTIONAL_FUNCTIONAL_STORAGE_KEYS = [
+  'mm-theme',
+  'mm_portfolio_language',
+] as const;
+
 const CONSENT_VERSION = 1;
 
 export type ConsentMethod = 'accept_all' | 'reject_optional' | 'custom';
@@ -21,6 +26,7 @@ export interface CookieConsentState {
   version: number;
   essential: true;
   analytics: boolean;
+  functional: boolean;
   updatedAt: string;
   method: ConsentMethod;
 }
@@ -28,17 +34,29 @@ export interface CookieConsentState {
 interface ConsentContextValue {
   consent: CookieConsentState | null;
   analyticsConsent: boolean;
+  functionalConsent: boolean;
   analyticsConfigured: boolean;
   bannerVisible: boolean;
   preferencesOpen: boolean;
   acceptAll: () => void;
   rejectOptional: () => void;
-  savePreferences: (analytics: boolean) => void;
+  savePreferences: (analytics: boolean, functional: boolean) => void;
   openPreferences: () => void;
   closePreferences: () => void;
 }
 
 const ConsentContext = createContext<ConsentContextValue | undefined>(undefined);
+
+function clearOptionalFunctionalStorage() {
+  if (typeof window === 'undefined') return;
+  for (const key of OPTIONAL_FUNCTIONAL_STORAGE_KEYS) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+}
 
 function parseStoredConsent(raw: string | null): CookieConsentState | null {
   if (!raw) return null;
@@ -55,7 +73,18 @@ function parseStoredConsent(raw: string | null): CookieConsentState | null {
         parsed.method === 'reject_optional' ||
         parsed.method === 'custom')
     ) {
-      return parsed as CookieConsentState;
+      const functional =
+        typeof parsed.functional === 'boolean'
+          ? parsed.functional
+          : parsed.method === 'accept_all';
+      return {
+        version: CONSENT_VERSION,
+        essential: true,
+        analytics: parsed.analytics,
+        functional,
+        updatedAt: parsed.updatedAt,
+        method: parsed.method,
+      };
     }
     return null;
   } catch {
@@ -72,6 +101,11 @@ function readInitialConsent(): CookieConsentState | null {
   }
 }
 
+export function hasFunctionalConsentStored(): boolean {
+  const stored = readInitialConsent();
+  return stored?.functional === true;
+}
+
 function persistConsent(state: CookieConsentState) {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(state));
@@ -85,6 +119,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
   const analyticsConsent = consent?.analytics === true;
+  const functionalConsent = consent?.functional === true;
   const analyticsConfigured = isAnalyticsConfigured();
 
   useEffect(() => {
@@ -106,35 +141,42 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  const writeConsent = useCallback((analytics: boolean, method: ConsentMethod) => {
-    const nextState: CookieConsentState = {
-      version: CONSENT_VERSION,
-      essential: true,
-      analytics,
-      updatedAt: new Date().toISOString(),
-      method,
-    };
-    persistConsent(nextState);
-    setConsent(nextState);
-    setPreferencesOpen(false);
-    if (analytics) {
-      initializeAnalyticsIfConsented(true);
-    } else {
-      disableAnalytics();
-    }
-  }, []);
+  const writeConsent = useCallback(
+    (analytics: boolean, functional: boolean, method: ConsentMethod) => {
+      const nextState: CookieConsentState = {
+        version: CONSENT_VERSION,
+        essential: true,
+        analytics,
+        functional,
+        updatedAt: new Date().toISOString(),
+        method,
+      };
+      persistConsent(nextState);
+      setConsent(nextState);
+      setPreferencesOpen(false);
+      if (analytics) {
+        initializeAnalyticsIfConsented(true);
+      } else {
+        disableAnalytics();
+      }
+      if (!functional) {
+        clearOptionalFunctionalStorage();
+      }
+    },
+    [],
+  );
 
   const acceptAll = useCallback(() => {
-    writeConsent(true, 'accept_all');
+    writeConsent(true, true, 'accept_all');
   }, [writeConsent]);
 
   const rejectOptional = useCallback(() => {
-    writeConsent(false, 'reject_optional');
+    writeConsent(false, false, 'reject_optional');
   }, [writeConsent]);
 
   const savePreferences = useCallback(
-    (analytics: boolean) => {
-      writeConsent(analytics, 'custom');
+    (analytics: boolean, functional: boolean) => {
+      writeConsent(analytics, functional, 'custom');
     },
     [writeConsent],
   );
@@ -152,6 +194,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
       value={{
         consent,
         analyticsConsent,
+        functionalConsent,
         analyticsConfigured,
         bannerVisible: consent === null,
         preferencesOpen,

@@ -7,7 +7,13 @@ interface CookiePolicyPageProps {
 }
 
 export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
-  const { consent, analyticsConsent, analyticsConfigured, openPreferences } = useConsent();
+  const {
+    consent,
+    analyticsConsent,
+    functionalConsent,
+    analyticsConfigured,
+    openPreferences,
+  } = useConsent();
 
   const currentAnalyticsStatus = !analyticsConfigured
     ? 'Not yet active (Google Analytics measurement ID has not been configured)'
@@ -16,6 +22,12 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
       : consent
         ? 'Disabled (you rejected optional analytics)'
         : 'Disabled by default (no consent granted)';
+
+  const currentFunctionalStatus = functionalConsent
+    ? 'Enabled (language and theme preferences are remembered)'
+    : consent
+      ? 'Disabled (preferences apply only during this session)'
+      : 'Disabled by default (no consent granted)';
 
   return (
     <LegalPageLayout
@@ -34,6 +46,9 @@ export function CookiePolicyPage({ onNavigateRoute }: CookiePolicyPageProps) {
             </p>
             <p className="text-sm font-semibold text-[var(--fg-primary)] sm:text-base">
               Optional Analytics: {currentAnalyticsStatus}
+            </p>
+            <p className="text-xs text-[var(--fg-secondary)] sm:text-sm">
+              Functional Preferences: {currentFunctionalStatus}
             </p>
           </div>
           <button

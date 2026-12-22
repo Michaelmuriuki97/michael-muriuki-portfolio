@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import { hasFunctionalConsentStored } from './ConsentContext';
 
 export type Theme = 'dark' | 'light';
 
@@ -57,7 +58,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setThemeState(next);
     applyThemeToDocument(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      if (hasFunctionalConsentStored()) {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      }
     } catch {
       // ignore storage errors
     }
@@ -68,7 +71,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const next: Theme = prev === 'dark' ? 'light' : 'dark';
       applyThemeToDocument(next);
       try {
-        window.localStorage.setItem(STORAGE_KEY, next);
+        if (hasFunctionalConsentStored()) {
+          window.localStorage.setItem(STORAGE_KEY, next);
+        }
       } catch {
         // ignore storage errors
       }

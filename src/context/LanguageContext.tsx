@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { hasFunctionalConsentStored } from './ConsentContext';
 
 export type Language = 'en' | 'sw' | 'fr' | 'es';
 
@@ -67,7 +68,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
     try {
-      window.localStorage.setItem(STORAGE_KEY, language);
+      if (hasFunctionalConsentStored()) {
+        window.localStorage.setItem(STORAGE_KEY, language);
+      }
     } catch {
       // Ignore storage quota or private mode restrictions
     }
