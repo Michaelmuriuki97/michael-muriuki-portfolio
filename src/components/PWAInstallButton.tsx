@@ -48,18 +48,20 @@ export function PWAInstallButton({ hidden = false }: PWAInstallButtonProps) {
     return () => window.clearTimeout(timer);
   }, [feedbackMessage]);
 
-  // Never display an install button when already installed or on excluded routes (e.g., admin).
-  if (isInstalled || hidden) {
+  // Android visitors need the native APK CTA even if a PWA is already installed.
+  const isAndroid = /Android/i.test(window.navigator.userAgent);
+  if ((isInstalled && !isAndroid) || hidden) {
     return null;
   }
 
-  const shouldShowButton = scrolledPastThreshold && !preferencesOpen;
+  // Keep the Android download action immediately accessible; retain the existing
+  // scroll-triggered behaviour for other platforms.
+  const shouldShowButton = (isAndroid || scrolledPastThreshold) && !preferencesOpen;
 
   const handleInstallClick = async () => {
     setFeedbackMessage(null);
 
     // Android visitors receive the signed native APK, not the PWA install flow.
-    const isAndroid = /Android/i.test(window.navigator.userAgent);
     if (isAndroid) {
       window.location.href = 'https://github.com/Michaelmuriuki97/Michael-Android-App/releases/download/android-latest/app-release.apk';
       return;
