@@ -58,6 +58,13 @@ export function PWAInstallButton({ hidden = false }: PWAInstallButtonProps) {
   const handleInstallClick = async () => {
     setFeedbackMessage(null);
 
+    // Android visitors receive the signed native APK, not the PWA install flow.
+    const isAndroid = /Android/i.test(window.navigator.userAgent);
+    if (isAndroid) {
+      window.location.href = 'https://github.com/Michaelmuriuki97/Michael-Android-App/releases/download/android-latest/app-release.apk';
+      return;
+    }
+
     if (isInstallable) {
       const outcome = await install();
       if (outcome === 'dismissed') {
