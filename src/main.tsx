@@ -26,9 +26,9 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !isAdminPat
   const updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {
-      window.dispatchEvent(
-        new CustomEvent('mm-pwa-update-available', { detail: { updateSW } }),
-      );
+      // Apply newly deployed public-site bundles immediately so visitors do not
+      // keep seeing a previous cached version after refreshing the page.
+      void updateSW(true);
     },
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return;
