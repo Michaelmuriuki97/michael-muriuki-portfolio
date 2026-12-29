@@ -6,9 +6,13 @@ import { useSpatialMotion } from '../hooks/useSpatialMotion';
 import { trackAnalyticsEvent } from '../lib/analytics';
 
 const CLOUDINARY_FILM_BASE = 'https://res.cloudinary.com/aqav879z/video/upload';
-const CLOUDINARY_FILM_ID = 'v1798539704/Michael_Muriuki_Portfolio_Showcase_2';
+export const PORTFOLIO_FILM_VERSION = 'v1798539704';
+const CLOUDINARY_FILM_ID = `${PORTFOLIO_FILM_VERSION}/Michael_Muriuki_Portfolio_Showcase_2`;
 
-// Verified adaptive bitrate HLS master playlist (480x270 @270kbps, 960x540 @1.5Mbps, 1280x720 @3.3Mbps)
+// Exact canonical uploaded MP4 URL (final fallback if HLS or a transformed MP4 ever fails)
+export const PORTFOLIO_FILM_ORIGINAL_URL = `${CLOUDINARY_FILM_BASE}/${CLOUDINARY_FILM_ID}.mp4`;
+
+// Verified adaptive bitrate HLS master playlist (5 renditions: 480x270 to 1920x1080)
 // Used only on browsers with native HLS playback (Safari / iOS / iPadOS) and non-constrained networks.
 export const PORTFOLIO_FILM_HLS_URL = `${CLOUDINARY_FILM_BASE}/sp_auto/${CLOUDINARY_FILM_ID}.m3u8`;
 
@@ -21,7 +25,7 @@ export const PORTFOLIO_FILM_MOBILE_URL = `${CLOUDINARY_FILM_BASE}/w_1280,h_720,c
 export const PORTFOLIO_FILM_MOBILE_SAVER_URL = `${CLOUDINARY_FILM_BASE}/w_854,h_480,c_limit,vc_h264,ac_aac,fps_24,q_auto:eco,f_mp4/${CLOUDINARY_FILM_ID}.mp4`;
 
 // Backward-compatible export aliases
-export const PORTFOLIO_FILM_URL = PORTFOLIO_FILM_DESKTOP_URL;
+export const PORTFOLIO_FILM_URL = PORTFOLIO_FILM_ORIGINAL_URL;
 
 // Clean obsidian MM title card frame at 4s (~9.6 KB WebP, ~18 KB JPG fallback)
 export const PORTFOLIO_FILM_POSTER_DESKTOP_URL = `${CLOUDINARY_FILM_BASE}/so_4,w_1280,h_720,c_limit,q_auto:good,f_webp/${CLOUDINARY_FILM_ID}.webp`;
@@ -116,10 +120,12 @@ export function DiscoverFilmSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playRequestIdRef = useRef(0);
+  const pendingPlayRetryRef = useRef<(() => void) | null>(null);
 
   const [videoTier, setVideoTier] = useState<VideoTier>(detectInitialVideoTier);
   const [nativeHlsSupported] = useState<boolean>(detectNativeHlsSupport);
   const [hlsFailed, setHlsFailed] = useState(false);
+  const [originalFallback, setOriginalFallback] = useState(false);
   const [isApproaching, setIsApproaching] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [hasFirstFrame, setHasFirstFrame] = useState(false);
@@ -128,8 +134,11 @@ export function DiscoverFilmSection() {
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
-  const useHlsStream = nativeHlsSupported && !hlsFailed && videoTier !== 'mobile-saver';
-  const mp4FallbackUrl = getMp4UrlForTier(videoTier);
+  const useHlsStream =
+    nativeHlsSupported && !hlsFailed && !originalFallback && videoTier !== 'mobile-saver';
+  const mp4FallbackUrl = originalFallback
+    ? PORTFOLIO_FILM_ORIGINAL_URL
+    : getMp4UrlForTier(videoTier);
   const activeVideoUrl = useHlsStream ? PORTFOLIO_FILM_HLS_URL : mp4FallbackUrl;
   const activePosterUrl = getPosterUrlForTier(videoTier, posterUseFallback);
 
@@ -210,10 +219,40 @@ export function DiscoverFilmSection() {
     };
   }, [enableScrollReveal, reducedMotion]);
 
+  const clearPendingPlayRetry = () => {
+    pendingPlayRetryRef.current?.();
+    pendingPlayRetryRef.current = null;
+  };
+
+  useEffect(() => {
+    return () => {
+      clearPendingPlayRetry();
+    };
+  }, []);
+
+  const fallbackFromFailedStream = (failedUrl: string): boolean => {
+    if (failedUrl === PORTFOLIO_FILM_HLS_URL) {
+      setHlsFailed(true);
+      setIsBuffering(true);
+      startElementPlayback(getMp4UrlForTier(videoTier));
+      return true;
+    }
+
+    if (failedUrl !== PORTFOLIO_FILM_ORIGINAL_URL) {
+      setOriginalFallback(true);
+      setIsBuffering(true);
+      startElementPlayback(PORTFOLIO_FILM_ORIGINAL_URL);
+      return true;
+    }
+
+    return false;
+  };
+
   const startElementPlayback = (url: string, forceReload = false) => {
     const el = videoRef.current;
     if (!el) return;
 
+    clearPendingPlayRetry();
     const requestId = ++playRequestIdRef.current;
 
     // Bind preload and src synchronously inside the user-gesture call stack for reliable Android/iOS play() activation.
@@ -231,7 +270,39 @@ export function DiscoverFilmSection() {
       playPromise.catch((err: DOMException | undefined) => {
         if (playRequestIdRef.current !== requestId) return;
         const name = err?.name;
-        if (name === 'AbortError') return;
+
+        // Chromium/WebKit can abort the very first play() when assigning src on a preload="none" element.
+        // Retry once when media metadata/frames are ready so mobile/tablet users never have to tap Play twice.
+        if (name === 'AbortError') {
+          const isInitialLoadAbort =
+            !el.error && (el.currentTime === 0 || /new load request/i.test(err?.message ?? ''));
+          if (!isInitialLoadAbort || !el.paused || el.ended) return;
+
+          const retryPlay = () => {
+            clearPendingPlayRetry();
+            if (playRequestIdRef.current !== requestId) return;
+            if (!el.paused || el.ended || el.error) return;
+            void el.play().catch((retryErr: DOMException | undefined) => {
+              if (playRequestIdRef.current !== requestId) return;
+              if (retryErr?.name === 'NotAllowedError') {
+                setIsBuffering(false);
+                setHasStarted(false);
+              }
+            });
+          };
+
+          if (el.readyState >= 2) {
+            queueMicrotask(retryPlay);
+          } else {
+            el.addEventListener('canplay', retryPlay, { once: true });
+            el.addEventListener('loadeddata', retryPlay, { once: true });
+            pendingPlayRetryRef.current = () => {
+              el.removeEventListener('canplay', retryPlay);
+              el.removeEventListener('loadeddata', retryPlay);
+            };
+          }
+          return;
+        }
 
         if (name === 'NotAllowedError') {
           // Restore Play trigger cleanly if browser policy or Low Power Mode blocks playback.
@@ -240,13 +311,8 @@ export function DiscoverFilmSection() {
           return;
         }
 
-        // Handle codec/source rejection gracefully (HLS -> MP4 fallback or error UI).
-        if (url === PORTFOLIO_FILM_HLS_URL) {
-          setHlsFailed(true);
-          setIsBuffering(true);
-          startElementPlayback(mp4FallbackUrl);
-          return;
-        }
+        // Advance fallback chain: HLS -> tier MP4 -> exact canonical original MP4 -> error UI.
+        if (fallbackFromFailedStream(url)) return;
 
         setIsBuffering(false);
         setVideoError(true);
@@ -271,14 +337,7 @@ export function DiscoverFilmSection() {
 
   const handleVideoError = () => {
     if (!hasStarted) return;
-
-    // If adaptive HLS fails on a Safari/iOS edge case, automatically fall back to the verified MP4 stream.
-    if (useHlsStream) {
-      setHlsFailed(true);
-      setIsBuffering(true);
-      startElementPlayback(mp4FallbackUrl);
-      return;
-    }
+    if (fallbackFromFailedStream(activeVideoUrl)) return;
 
     setIsBuffering(false);
     setVideoError(true);
@@ -291,7 +350,10 @@ export function DiscoverFilmSection() {
     setHasStarted(true);
     setIsBuffering(true);
     window.requestAnimationFrame(() => {
-      startElementPlayback(mp4FallbackUrl, true);
+      startElementPlayback(
+        originalFallback ? PORTFOLIO_FILM_ORIGINAL_URL : getMp4UrlForTier(videoTier),
+        true,
+      );
     });
   };
 
@@ -339,6 +401,7 @@ export function DiscoverFilmSection() {
                 <>
                   <video
                     ref={videoRef}
+                    data-video-version={PORTFOLIO_FILM_VERSION}
                     src={shouldAttachSrc ? activeVideoUrl : undefined}
                     poster={!posterFailed ? activePosterUrl : undefined}
                     controls={hasStarted}
@@ -492,7 +555,7 @@ export function DiscoverFilmSection() {
                       <span>Try Again</span>
                     </button>
                     <a
-                      href={mp4FallbackUrl}
+                      href={PORTFOLIO_FILM_ORIGINAL_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="action-link action-primary text-xs tracking-[0.08em] uppercase"
