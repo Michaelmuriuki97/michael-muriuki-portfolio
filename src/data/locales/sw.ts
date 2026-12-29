@@ -39,7 +39,7 @@ export const SW_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     subtitle: 'Teknolojia. Akili Bandia. Sayansi ya Famasia.',
     playLabel: 'Cheza filamu ya wasifu',
     captionLabel: 'Mwonekano wa Kisinema',
-    durationLabel: '01:48 HD',
+    durationLabel: '01:20 HD',
     loadingLabel: 'Inapakia filamu...',
     videoAriaLabel: 'Gundua Safari Yangu, Filamu ya Wasifu wa Michael Muriuki',
     errorFallback: 'Imeshindikana kucheza video moja kwa moja hapa. Fungua kiungo hapa chini.',

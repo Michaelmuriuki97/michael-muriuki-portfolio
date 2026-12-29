@@ -39,7 +39,7 @@ export const FR_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     subtitle: 'Technologie. Intelligence Artificielle. Sciences Pharmaceutiques.',
     playLabel: 'Lire le film du portfolio',
     captionLabel: 'Visite Guidée',
-    durationLabel: '01:48 HD',
+    durationLabel: '01:20 HD',
     loadingLabel: 'Chargement du film...',
     videoAriaLabel: 'Découvrir Mon Parcours, Film Portfolio de Michael Muriuki',
     errorFallback: 'Lecture directe impossible pour le moment. Ouvrez la vidéo ci-dessous.',

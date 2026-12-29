@@ -39,7 +39,7 @@ export const EN_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     subtitle: 'Technology. Artificial Intelligence. Pharmaceutical Sciences.',
     playLabel: 'Play portfolio film',
     captionLabel: 'Cinematic Walkthrough',
-    durationLabel: '01:48 HD',
+    durationLabel: '01:20 HD',
     loadingLabel: 'Loading film...',
     videoAriaLabel: 'Discover My Journey, Michael Muriuki Portfolio Film',
     errorFallback: 'Unable to stream inline right now. You can open the film directly below.',

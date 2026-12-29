@@ -39,7 +39,7 @@ export const ES_PORTFOLIO_CONTENT: LocalizedPortfolioContent = {
     subtitle: 'Tecnología. Inteligencia Artificial. Ciencias Farmacéuticas.',
     playLabel: 'Reproducir video del portafolio',
     captionLabel: 'Recorrido Visual',
-    durationLabel: '01:48 HD',
+    durationLabel: '01:20 HD',
     loadingLabel: 'Cargando video...',
     videoAriaLabel: 'Descubre Mi Trayectoria, Video Portafolio de Michael Muriuki',
     errorFallback: 'No se pudo reproducir directamente aquí. Abre el video abajo.',
