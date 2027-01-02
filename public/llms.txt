@@ -1,0 +1,14 @@
+# Michael Muriuki
+
+> Multidisciplinary portfolio spanning software engineering, artificial intelligence systems, and pharmaceutical sciences, based in Nairobi, Kenya.
+
+## Featured Projects
+
+- [Michael's Trading Journal](https://michael-muriuki-portfolio.pages.dev/portfolio): Personal MT5 trading journal platform built to organize trading activity, document trade decisions, and support structured review.
+- [Polypharm ADE](https://polypharm-ade.vercel.app/): Smart clinical decision-support prototype for preventing adverse drug events among elderly patients on polypharmacy.
+- [OpportunityBridge](https://michael-muriuki-portfolio.pages.dev/portfolio): Digital platform connecting people with scholarships, careers, grants, internships, and learning pathways.
+
+## Contact
+
+- Website: https://michael-muriuki-portfolio.pages.dev
+- Email: michaelmuriuki707@gmail.com
